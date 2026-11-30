@@ -1,0 +1,85 @@
+# Relatório de QA: Mercado, Negociação/Leilão e Pedidos
+
+**Disciplina:** Sistemas Distribuídos. **Professor:** André Luiz Barreto Esperidião.
+**Equipe avaliadora:** Grupo de Testes (QA), dupla 02: Igor Santos Chediack Pimenta Bueno e Igor Nascimento Balduíno.
+**Equipe avaliada:** grupo de Mercado, Negociação/Leilão e Pedidos (contato: Brunno Alexcson de Carvalho).
+**Objeto:** `brunnoalexcson/portal-b2b-mercado-negociacao-pedidos`, commit `e21df5f` (ESP-MRC-001 v0.14, ESP-NEG-001 v1.7 e ESP-PED-001 v2.3), e o pacote SQL `Portal_B2B_PostgreSQL_17_6.zip` (DR-BD-002 v1.0), referência do schema da Negociação.
+**Data da avaliação:** 30 de novembro de 2026.
+
+## Parecer
+
+**Aprovado.** Dos 211 critérios de aceitação avaliados, 208 estão atendidos (98,6%; limite inferior de confiança de 96,4%), todos executados em ambiente real: PostgreSQL 17.6, Redpanda, Nginx, duas réplicas por serviço e carga com k6. Três critérios não são atendidos ou ficam parciais (BD-CA-050, NEG-CA-57 e NEG-CA-58) e há dez achados registrados, nenhum de perda de dados em operação normal. As recomendações estão na seção 3.
+
+O repositório avaliado não foi alterado. As evidências, a matriz de rastreabilidade e os testes independentes acompanham este relatório nesta pasta.
+
+## 1. Método
+
+Hipótese nula H0: a conformidade entre documento e software é menor que 85%. Hipótese alternativa H1: é igual ou maior que 85%.
+
+Conformidade = requisitos obrigatórios atendidos ÷ total × 100. Critérios parcialmente reproduzidos contam como não atendidos e aparecem à parte. Os requisitos obrigatórios usados são os critérios de aceitação (CA) dos quatro documentos: DR-BD-002 (50), ESP-MRC-001 (59), ESP-NEG-001 v1.7 (63) e ESP-PED-001 (39). O status de cada CA está na [matriz de rastreabilidade](matriz-rastreabilidade.md).
+
+Passos executados: (1) clone e extração em pastas novas; (2) reexecução das suítes do próprio repositório; (3) extração dos CAs por script e ligação a testes por docstring e nome; (4) testes novos em `tests-qa/`, rodando em PostgreSQL 17.6 nativo descartável e, para os critérios de integração, na stack real do Docker (Postgres 16, Redpanda, Nginx e duas réplicas) com k6, contra o contrato lido do próprio Markdown do DR-BD-002, sem valores fixos que façam o teste passar.
+
+## 2. Resultado da conformidade
+
+| Artefato | Atendidos | Total | Razão | Limite inferior 95% |
+|---|---:|---:|---:|---:|
+| SQL do zip contra o DR-BD-002 | 49 | 50 | 98,0% | 90,9% |
+| Mercado (ESP-MRC-001 v0.14) | 59 | 59 | 100% | 95,0% |
+| Negociação (ESP-NEG-001 v1.7) | 61 | 63 | 96,8% | 90,3% |
+| Pedidos (ESP-PED-001 v2.3) | 39 | 39 | 100% | 92,6% |
+| **Conjunto** | **208** | **211** | **98,6%** | **96,4%** |
+
+Limite inferior: Clopper-Pearson exato, unilateral de 95%. Em todos os artefatos o limite fica acima de 85%, então H0 (conformidade abaixo de 85%) é rejeitada em cada um e no conjunto.
+
+Não atendidos ou parciais (3): BD-CA-050 (banco único; o próprio DR-BD-002 §13 registra assim), NEG-CA-57 (parcial) e NEG-CA-58 (leitura acima do limite neste ambiente). Parcial vale zero na conta.
+
+### 2.1 Critérios de integração da Negociação (NEG-CA-55 a 61)
+
+| CA | Resultado | Evidência (stack real: Postgres, Redpanda, Nginx e duas réplicas) |
+|---|---|---|
+| NEG-CA-55 | Atendido | `test_fluxo_real::test_compra_imediata_com_cinco_entregas_repetidas` passou: cinco entregas repetidas geram uma mensagem |
+| NEG-CA-56 | Atendido | 50 lances simultâneos pelo gateway: 13 aceitos (201) e 37 recusados (422), nenhum 5xx; sequências de 1 a 13 sem buracos, valores crescentes, melhor lance é o maior, 13 mensagens em `lance_realizado` |
+| NEG-CA-57 | Parcial | Réplicas no ar: 1 mensagem, 991 ms depois de `dataFim` (atendido). Réplicas paradas e subindo depois: 1 mensagem, mas 10,4 s depois de subir (limite 5 s) |
+| NEG-CA-58 | Não atendido neste ambiente | Lances p95 289,7 ms e 5xx 0% atendem. Leituras p95 750 ms contra 500 ms |
+| NEG-CA-59 | Atendido | Broker parado, lance 201 fica pendente na outbox, `app1` encerrada, broker volta: o `eventId` gravado chega ao tópico e há 1 cópia |
+| NEG-CA-60 | Atendido | `svc_negociacao` lê `negociacao.lance`; ler `pedidos.pedido` dá `permission denied for schema pedidos`; nenhuma FK fora do schema; no máximo 5 conexões por réplica durante o k6 |
+| NEG-CA-61 | Atendido | Queda e volta do Redpanda e do PostgreSQL: 503 em 4,14 s e 4,26 s, 200 de novo em 8,10 s e 6,31 s (limite 10 s), `/health` sempre 200 |
+
+Ressalvas:
+
+1. Para Mercado, Negociação e Pedidos, "atendido" nos CAs 01 a 54, 62 e 63 quer dizer que o teste da própria suíte do repositório passou (206, 190 e 86 testes, mais 4, 6 e 92 testes de fluxo real no Docker). Essa suíte foi gerada junto com o código; os testes de `tests-qa/` são independentes.
+2. As medições de tempo (CA-57 e CA-58) vieram de um notebook com WSL2, com k6, Postgres, Redpanda e as duas réplicas na mesma máquina. Na AWS os números podem ser outros.
+3. O CA-050 do DR-BD-002 é crítico e não está atendido; 98% no banco não equivale a aprovação da arquitetura distribuída.
+4. A medição anterior do grupo de QA (40 de 40 CAs na Negociação) usou uma versão anterior da especificação, com 40 CAs; a v1.7 tem 63.
+
+## 3. Tabela de erros
+
+Legenda de evidência: **Executado** (reproduzido nesta rodada), **Estático** (leitura de arquivo e linha) e **Inferência** (depende de algo que não consegui executar).
+
+| ID | Sev. | Requisito violado | Evidência | Esperado × obtido | Como reproduzir | Sugestão |
+|---|---|---|---|---|---|---|
+| E-01 | Média (inferência) | Fontes em conflito: ESP-MRC-001 §7.3 e `docs/pedidos/requisitos.md:448`. O D1 da ESP-NEG-001 cobre só o envelope, não o payload | Executado: 3 falhas em `test_contratos_cruzados.py`. `docs/pedidos/requisitos.md:448` exige `tipoTransporte` em `produto_cadastrado` e `produto_atualizado` e `origem` em `fornecimento_criado`; o schema do Mercado exige `cadastradoEm`, `atualizadoEm`, `preco`, `quantidadeDisponivel` e `criadoEm` | Esperado: o mesmo tópico ter um contrato que os dois consumidores aceitem. Obtido: o exemplo de Pedidos é rejeitado pelo schema do Mercado nos três tópicos (`'preco' is a required property`, `'cadastradoEm' is a required property`, `'atualizadoEm' is a required property`) | `pytest tests-qa/test_contratos_cruzados.py` | Publicar o contrato do produtor (Produtos e Fornecimento) com a união dos campos e fazer os dois consumidores validarem o mesmo schema. Inferência: se o produtor real enviar só um dos formatos, o outro serviço manda a mensagem para a DLT |
+| E-02 | Média | DR-BD-002 §3 (L39): "Não incluir DROP DATABASE, DROP SCHEMA, DROP TABLE, TRUNCATE" | Executado: `test_migracao_0001_nao_apaga_linhas_existentes`. `0001_negociacao.py:15` faz `DROP TABLE IF EXISTS negociacao.negociacao, lance, idempotency_keys, processed_events` | Esperado: abortar ou preservar quando as tabelas homônimas têm linhas. Obtido: `alembic upgrade head` termina com código 0 e as linhas inseridas em `negociacao.negociacao` e `idempotency_keys` somem sem aviso | `pytest tests-qa/test_negociacao_migracoes.py -k apaga` | Trocar o DROP por uma checagem que aborte se houver linhas (`SELECT 1 ... LIMIT 1`), ou mover a limpeza para o `01-init.sql` do kit. O anexo do Caio documenta o DROP, mas não o risco |
+| E-04 | Média | Anexo do Caio promete "mantivemos os 7 nomes" e lista as diferenças com o DR-BD-002; DR-BD-002 §4.7 define o contrato de `processo_negociacao` | Executado: `test_desvios_nao_documentados_no_anexo_do_caio` lista 5 desvios que o anexo não cita: `modo` e `status` viraram `text` (DR: `VARCHAR(20)`), `modo` ficou `NOT NULL` (DR: aceita NULL), `status` sem `DEFAULT 'ABERTO'`, `data_inicio` sem `DEFAULT NOW()`. Linhas `0001_negociacao.py:20-25` | Esperado: toda diferença documentada com motivo. Obtido: 5 diferenças só visíveis lendo o DDL | `pytest tests-qa/test_negociacao_migracoes.py -k desvios` | Acrescentar as 5 linhas à tabela do anexo, ou alinhar o DDL. São ajustes coerentes com o serviço (o estado inicial é `AGUARDANDO_RESERVAS`, não `ABERTO`), faltou registrá-los |
+| E-05 | Média (documental) | DR-BD-002 CA-050 e §13: "Nove bancos com credenciais próprias impedem acesso entre domínios" | Executado: `test_isolamento_entre_schemas_como_no_ca_60` passa (42501 ao ler outro schema, nenhuma FK externa). Estático: `compose.demo.yml:14` usa o mesmo banco `portal_b2b` para o serviço | Esperado para CA-050: um banco por domínio. Obtido: um banco, um schema e uma role por serviço. O isolamento por role funciona, mas o anexo escreve que isso "atende ao CA-050" | `pytest tests-qa/test_negociacao_migracoes.py -k isolamento` | Reescrever como "atende ao isolamento por schema e role (NEG-CA-60); CA-050 continua dependendo de revisão do DR-BD-002 §13" |
+| E-06 | Baixa (inferência) | ESP-NEG-001 §6.1 (L323): `idempotency_keys` com validade de 24 h; RN-18 | Executado: `test_sem_rotina_de_expurgo_para_idempotencia_e_eventos` não encontra nenhum `DELETE` no código. Só o replay ignora registros vencidos (`dominio.py:450`); `processed_events` e `outbox` confirmados também não são apagados | Esperado: limpeza periódica. Obtido: as três tabelas só crescem | `pytest tests-qa/test_negociacao_migracoes.py -k expurgo` | Tarefa de expurgo no agendador existente (`main.py:agendar`). Não medi o impacto; depende do volume |
+| E-07 | Baixa (desempenho, sem medição de tempo) | Nenhum requisito de índice no schema `negociacao`; NEG-CA-58 (p95) não executado | Executado: `test_explain_das_consultas_reais_do_adaptador`, com 50 mil linhas, `listar_vencidas` e `listar_negociacoes` usam `Seq Scan`. O agendador chama `listar_vencidas` a cada 1 s por réplica (`main.py:agendar`) | Esperado: consulta periódica com índice. Obtido: varredura completa a cada segundo. Nenhuma consulta filtra `produto_id` | `pytest -s tests-qa/test_negociacao_migracoes.py -k explain` | Ver `resposta-caio.md`: índice parcial só se o CA-58 acusar, e não `idx_negociacao_produto` |
+| E-08 | Média | ESP-NEG-001 RN-19 e RN-21 (publicação transacional) e NEG-CA-57 | Executado: com 1.599 a 2.575 eventos pendentes na outbox após o k6, 20 s depois restavam 347 a menos (cerca de 17 eventos/s no total). O `negociacao_fechada` de um leilão encerrado ficou sem publicar por mais de 90 s (`tentativas=0`) porque entrou atrás do backlog. `kafka.py:_publicar_um` envia um evento por transação (`send_and_wait`, `LIMIT 1`) | Esperado: a outbox acompanhar o ritmo de lances aceitos. Obtido: o backlog cresce durante a carga e atrasa todos os eventos, inclusive o de encerramento. Depende da máquina (WSL2 com k6 e a stack juntos) | Rodar o k6 do CA-58 e depois `select count(*) from negociacao.outbox where confirmado_em is null` a cada 20 s | Publicar em lote (vários eventos por transação ou um envio por chave) e medir na AWS |
+| E-09 | Média (depende do ambiente) | NEG-CA-58: p95 das leituras de 500 ms ou menos | Executado: k6 (30 s de aquecimento, 2 min de lances com 20 usuários, 2 min de leituras com 200 usuários, 100 leilões e 1.100 negociações): lances p95 = 289,7 ms (limite 1000), 5xx = 0%, todos os 87.906 checks ok, mas leituras p95 = 750,0 ms | Esperado: leituras com p95 de 500 ms ou menos. Obtido: 750 ms. O CA-60 limita o pool a 5 conexões por réplica, o que enfileira 200 leitores | `k6 run evidencias/scripts/ca58.js` com a stack de `compose.demo.yml` | Repetir na AWS do kit antes de concluir; se persistir, reduzir as duas consultas da listagem (SELECT e `count(*)`) a uma e criar índice para `listar_negociacoes` |
+| E-10 | Baixa (depende do ambiente) | NEG-CA-57, segundo cenário: até 5 s depois de as réplicas subirem | Executado (`evidencias/run_57b.log`): com o backlog zerado, o leilão vencido fechou ao subir as réplicas e saiu exatamente 1 mensagem, mas 10,4 s depois do `compose start` | Esperado: até 5 s. Obtido: 10,4 s. O primeiro cenário (réplicas no ar) passou com 991 ms | `bash evidencias/scripts/run_57b.sh` | Medir a partir da prontidão e não do `compose start`; reduzir a espera de rebalanceamento do grupo de consumo na subida |
+| E-11 | Baixa | Roteiro `validacao/validar-operacao.sh` do próprio grupo | Executado: (a) quebra de linha CRLF no Windows e `date +%s%3N` em sistema com `date` do uutils (devolve nanossegundos) fazem o roteiro falhar logo na prontidão inicial; (b) com tudo certo, a queda e a volta do broker (4,14 s e 8,10 s) e do banco (4,26 s e 6,31 s) ficam dentro de 10 s, mas ao reiniciar a `app2` sob carga houve 28 falhas em 62 requisições (a `app1` teve 0) | Esperado: roteiro portátil e reinício de réplica sem falhas. Obtido: depende de Linux/GNU e a `app2` falha | `evidencias/ca61.log` | Gravar o script com LF (`.gitattributes`), trocar `%3N` por `python3 -c` e conferir o `proxy_next_upstream` do gateway no reinício |
+
+Risco registrado, sem requisito violado (por isso fora da tabela): `.github/workflows/deploy-negociacao.yml:66` e `deploy-mercado.yml:66` fazem `docker push` e acionam o SSM nas duas EC2 sem rodar testes, e o estágio `runtime` dos Dockerfiles não copia nada do estágio `test`; `deploy-pedidos.yml` roda a suíte antes (linha 45). Nenhuma das três especificações exige CI. Três merges recentes saíram com `[skip ci]`. Evidência executada: `tests-qa/test_ci_deploy.py` (2 falhas).
+
+Observações sem defeito: o SQL do zip passou nas 23 verificações do contrato e o executor original dele fechou 49 de 50 no PostgreSQL 17.6; 50 lances simultâneos, idempotência, rateio exato, eventos emitidos pela Negociação nos schemas dos consumidores e as propriedades das regras puras (3.000 entradas aleatórias) também passaram; os testes de Postgres do Pedidos passaram.
+
+## 4. Lacunas
+
+- Sem lacuna de execução nos critérios de aceitação: os 7 critérios de integração da Negociação foram executados (seção 2.1).
+- O Docker rodou numa cópia do Ubuntu em WSL2 (Docker Engine 29.1.3), não no Docker Desktop. O k6 é o v0.55.0.
+- Os tempos do CA-57 e do CA-58 são de uma máquina só; recomendo repetir na AWS do kit antes de tratar E-09 e E-10 como defeitos do serviço.
+- O executor `06_executar_testes.py` do zip trava no Windows (`capture_output` em `pg_ctl start`: o postmaster herda os pipes). Rodei uma cópia com `stdout` em `DEVNULL`; em Linux não há o problema.
+- O repositório de Compra e Demanda não traz especificação, então não há critérios para medir (ver o relatório dele).
+- Os chats vieram das pastas "Teste Sistemas Distribuidos" e "Sistemas Distribuídos GERAL"; a pasta original do WhatsApp só tinha anexos.
+- `pandoc` não existe na máquina, então não há `.docx`.

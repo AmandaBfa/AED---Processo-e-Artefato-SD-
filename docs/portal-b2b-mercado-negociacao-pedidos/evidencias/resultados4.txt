@@ -1,0 +1,3 @@
+K6 lance_p95_ms= None leitura_p95_ms= None taxa_5xx= 0
+NEG-CA-58 FAIL (k6 rc=99)
+NEG-CA-60 PASS select_proprio_schema=t leitura_pedidos_negada=sim fk_fora_do_schema=0 max_conexoes_por_replica_durante_k6=5

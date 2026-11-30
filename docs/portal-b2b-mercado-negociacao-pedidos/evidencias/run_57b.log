@@ -1,0 +1,6 @@
+backlog inicial: 1599
+backlog zerou em 85 s
+dataFim=1796065845952 agora=1796065806381
+status_antes_de_subir=ABERTO subiu=1796065849686
+NEG-CA-57b FAIL mensagens=1 status_antes=ABERTO status_depois=ENCERRADO ate_fechar_apos_subir_ms=10370
+FIM_57B

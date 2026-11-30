@@ -1,0 +1,8 @@
+NEG-CA-61 FAIL Prontidão inicial não atingiu HTTP 200 em 45s. 
+NEG-CA-56 PASS status=[     13 201      37 422 ] aceitos=13 sem5xx(outros=0) seq_sem_buracos=t crescente=t melhor=t publicados=13
+NEG-CA-57a PASS mensagens=1 atraso_ms=991
+NEG-CA-57b PASS mensagens=1 ate_fechar_apos_subir_ms=-1796061471103637646
+NEG-CA-59 PASS lance_http=201 pendente_com_broker_parado=t confirmado_depois=t copias_no_topico=1 com_eventId_gravado=1
+K6 lance_p95_ms= None leitura_p95_ms= None taxa_5xx= 0
+NEG-CA-58 FAIL (k6 rc=99)
+NEG-CA-60 PASS select_proprio_schema=t leitura_pedidos_negada=sim fk_fora_do_schema=0 max_conexoes_por_replica_durante_k6=5
