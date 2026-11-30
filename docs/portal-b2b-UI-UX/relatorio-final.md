@@ -8,16 +8,17 @@ Versão em PDF: [`status-report-testes-frontend.pdf`](status-report-testes-front
 
 | Item | Status | Situação |
 |---|---|---|
-| **Status geral** | 🟡 AMARELO | O produto passou nos testes, mas a versão final ainda não está no endereço público |
+| **Status geral** | 🟢 VERDE | O produto passou nos testes e a versão final está publicada; os ajustes pendentes não bloqueiam a entrega |
 | Qualidade do produto | 🟢 VERDE | 94,7% de conformidade (meta 85%) e nenhum critério crítico reprovado |
-| Publicação | 🔴 VERMELHO | O endereço público ainda mostra o protótipo antigo; as páginas novas não abrem |
+| Publicação | 🟢 VERDE | A versão final está em [portal-b2b-ui-ux-public.vercel.app](https://portal-b2b-ui-ux-public.vercel.app/), idêntica à versão do repositório. O endereço antigo ainda mostra o protótipo |
 | Regras novas do professor | 🟡 AMARELO | Duas de quatro regras ainda precisam de ajuste nas telas |
 
 | Item | Situação |
 |---|---|
 | Escopo do grupo | Testar o frontend do Portal B2B produzido pelo grupo de UX/UI |
-| Situação geral | Rodada de testes de 29/11 concluída sobre a versão final, já com as atualizações do grupo de UX/UI. O produto atende aos critérios da disciplina |
-| Bloqueio principal | Publicação da versão final no endereço público, que depende do grupo de UX/UI |
+| Situação geral | Rodada de testes de 29/11 concluída sobre a versão final, já com as atualizações do grupo de UX/UI. O produto atende aos critérios da disciplina e está publicado |
+| Endereço avaliado | https://portal-b2b-ui-ux-public.vercel.app/ |
+| Bloqueio principal | Nenhum. Pendências: atualizar os critérios de Fornecimentos e ajustar as telas às regras novas do professor |
 
 ## 2. Indicadores
 
@@ -56,7 +57,8 @@ Fornecimentos perde pontos porque três critérios ainda descrevem a versão ant
 | Casos complementares para as regras novas do professor | Entregue | [`testes/casos-complementares.cjs`](testes/casos-complementares.cjs) |
 | Matriz de rastreabilidade | Entregue | [`matriz-de-rastreabilidade.csv`](matriz-de-rastreabilidade.csv) |
 | Registro de falhas | Entregue | [`registro-de-falhas.md`](registro-de-falhas.md) |
-| Validação final no endereço público | Pendente | Aguarda a publicação da versão final |
+| Conferência da versão publicada | Entregue | O endereço público serve exatamente a versão do repositório |
+| Reteste com as telas novas de Negociação | Pendente | Telas adicionadas em 30/11, depois da rodada de testes |
 
 ## 5. Regras novas do professor
 
@@ -71,18 +73,18 @@ Fornecimentos perde pontos porque três critérios ainda descrevem a versão ant
 
 | # | Ação | Responsável |
 |---|---|---|
-| 1 | Publicar a versão final no endereço público | Grupo de UX/UI |
+| 1 | Desativar ou redirecionar o endereço antigo do Vercel, que ainda mostra o protótipo | Grupo de UX/UI |
 | 2 | Atualizar os critérios da tela de Fornecimentos para a versão atual da tela | Grupo de UX/UI, com revisão do grupo de Teste |
 | 3 | Permitir que o administrador da empresa gerencie ofertas | Grupo de UX/UI |
 | 4 | Corrigir o contraste do texto nos cards selecionados e o layout da negociação em celular estreito | Grupo de UX/UI |
 | 5 | Marcar a oferta com preço zero como fora da vitrine para o fornecedor | Grupo de UX/UI |
-| 6 | Repetir os testes no endereço público e emitir a validação final | Grupo de Teste |
+| 6 | Repetir os testes na versão publicada, incluindo as telas novas de Negociação, e emitir a validação final | Grupo de Teste |
 
 ## 7. Dependências de outros grupos
 
 | Grupo | O que falta | Efeito para nós |
 |---|---|---|
-| UX/UI | Publicar a versão final | Sem isso não conseguimos fazer a validação final no endereço que o professor vai acessar |
+| UX/UI | Desativar o endereço antigo | Evita que alguém avalie o protótipo antigo por engano |
 | UX/UI | Atualizar os critérios de Fornecimentos | Três critérios ficam reprovados por descreverem uma versão antiga; a nota iria a 98,5% |
 | UX/UI | Decidir o acesso do administrador às ofertas | Define se o caso de teste do administrador passa a ser exigido |
 
@@ -90,11 +92,12 @@ Fornecimentos perde pontos porque três critérios ainda descrevem a versão ant
 
 | Risco | Efeito | Tratamento |
 |---|---|---|
-| Versão final não publicada até a apresentação | O professor vê o protótipo antigo, que não atende aos critérios, em vez da versão aprovada (94,7%) | Pedido ao grupo de UX/UI com prioridade alta |
+| Endereço antigo ainda no ar | Quem abrir o link antigo vê o protótipo, que não atende aos critérios | Divulgar só o endereço -public e desativar o antigo |
+| Telas novas de Negociação ainda não retestadas | Defeitos nessas telas podem passar despercebidos | Reteste dos 66 critérios na versão publicada |
 | Critérios de Fornecimentos desatualizados | A nota oficial fica abaixo da qualidade real da tela | Revisão conjunta UX/UI e Teste |
 | Mapa depende de um serviço de internet externo | Sem conexão, o mapa do rastreamento não aparece | Recomendado manter uma cópia local |
 | Mudanças de última hora nas telas | Defeitos novos sem tempo de reteste | Reteste automático dos 66 critérios a cada nova versão |
 
 ## 9. Conclusão
 
-O frontend está aprovado na meta da disciplina, com 94,7% de conformidade e nenhum critério crítico reprovado. Para fechar a entrega faltam a publicação da versão final e a atualização dos critérios de Fornecimentos. Com os ajustes recomendados, o produto chega a 66 de 66 critérios.
+O frontend está aprovado na meta da disciplina, com 94,7% de conformidade e nenhum critério crítico reprovado. A versão final está publicada; as telas de Negociação adicionadas em 30/11 entram no próximo reteste. Faltam atualizar os critérios de Fornecimentos e ajustar as telas às regras novas do professor. Com os ajustes recomendados, o produto chega a 66 de 66 critérios.

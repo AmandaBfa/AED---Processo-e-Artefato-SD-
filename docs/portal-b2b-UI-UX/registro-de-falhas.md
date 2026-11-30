@@ -1,10 +1,10 @@
 # Registro de falhas — Frontend do Portal B2B (UX/UI)
 
-Rodada de 29/11/2026. Responsável pela correção: grupo de UX/UI. Situação de todas: **aberta**.
+Rodada de 29/11/2026. Endereço avaliado: https://portal-b2b-ui-ux-public.vercel.app/. Responsável pela correção: grupo de UX/UI. Situação de todas: **aberta**.
 
 | ID | Prioridade | Falha | Critério ou caso |
 |---|---|---|---|
-| F-01 | Alta | A versão final não está no endereço público | Publicação |
+| F-01 | Baixa | O endereço antigo do Vercel ainda mostra o protótipo | Publicação |
 | F-02 | Alta | Critérios de Fornecimentos descrevem a versão antiga da tela | UX-FOR-01, UX-FOR-02, UX-FOR-05 |
 | F-03 | Média | O administrador da empresa não acessa Fornecimentos | IMP-05 |
 | F-04 | Média | Contraste insuficiente no texto do card selecionado | UX-GLB-10 |
@@ -14,14 +14,12 @@ Rodada de 29/11/2026. Responsável pela correção: grupo de UX/UI. Situação d
 
 ---
 
-## F-01 — A versão final não está no endereço público
+## F-01 — O endereço antigo do Vercel ainda mostra o protótipo
 
-- **Prioridade:** Alta
-- **Como reproduzir:** abrir `https://portal-b2b-ui-ux.vercel.app/fornecimentos` (ou `/dashboard`, `/negociacoes`).
-- **Esperado:** a tela da versão final.
-- **Obtido:** página "404: NOT_FOUND". A página inicial mostra o protótipo antigo de nove telas.
-- **Efeito:** quem acessar o endereço público não vê o produto testado.
-- **Sugestão:** publicar a pasta `projeto-final` no Vercel.
+- **Prioridade:** Baixa
+- **Situação:** a versão final está publicada em `https://portal-b2b-ui-ux-public.vercel.app/` e é idêntica à versão do repositório. O endereço antigo, `https://portal-b2b-ui-ux.vercel.app/`, continua no ar com o protótipo de nove telas, e as páginas novas dão 404 nele.
+- **Efeito:** quem abrir o link antigo avalia uma versão que não atende aos critérios.
+- **Sugestão:** desativar o endereço antigo ou redirecioná-lo para o `-public`, e divulgar só o endereço novo.
 
 ## F-02 — Critérios de Fornecimentos descrevem a versão antiga da tela
 
