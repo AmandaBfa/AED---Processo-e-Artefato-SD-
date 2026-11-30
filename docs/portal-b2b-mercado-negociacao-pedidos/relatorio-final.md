@@ -105,5 +105,4 @@ Observações sem defeito: o SQL do zip passou nas 23 verificações do contrato
 - Os tempos do CA-57 e do CA-58 são de uma máquina só; recomendo repetir na AWS do kit antes de tratar E-09 e E-10 como defeitos do serviço.
 - O executor `06_executar_testes.py` do zip trava no Windows (`capture_output` em `pg_ctl start`: o postmaster herda os pipes). Rodei uma cópia com `stdout` em `DEVNULL`; em Linux não há o problema.
 - O repositório de Compra e Demanda não traz especificação, então não há critérios para medir (ver o relatório dele).
-- Os chats vieram das pastas "Teste Sistemas Distribuidos" e "Sistemas Distribuídos GERAL"; a pasta original do WhatsApp só tinha anexos.
 - `pandoc` não existe na máquina, então não há `.docx`.
