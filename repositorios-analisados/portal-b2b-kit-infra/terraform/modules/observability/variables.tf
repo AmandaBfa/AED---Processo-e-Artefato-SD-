@@ -17,8 +17,14 @@ variable "log_retention_days" {
 
 variable "alert_email" {
   type        = string
-  description = "E-mail de destino para notificações críticas via SNS"
+  description = "E-mail principal de destino para notificações críticas via SNS"
   default     = "ops-alertas@portalb2b.local"
+}
+
+variable "additional_alert_emails" {
+  type        = list(string)
+  description = "Lista opcional de e-mails adicionais para receber alertas via SNS"
+  default     = []
 }
 
 variable "alb_arn_suffix" {
@@ -31,6 +37,18 @@ variable "target_group_arn_suffix" {
   type        = string
   description = "ARN suffix do Target Group para métricas CloudWatch"
   default     = ""
+}
+
+variable "rds_instance_id" {
+  type        = string
+  description = "Identificador da instância RDS PostgreSQL para alarmes e dashboard (RNF-34)"
+  default     = ""
+}
+
+variable "ec2_instance_ids" {
+  type        = map(string)
+  description = "Mapa de rótulo (ex: app1, app2, msg) para Instance ID das EC2 monitoradas no dashboard (RNF-30)"
+  default     = {}
 }
 
 variable "tags" {
