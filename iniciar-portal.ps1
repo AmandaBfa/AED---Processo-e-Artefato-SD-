@@ -85,8 +85,9 @@ if (-not $Check) {
     }
     $env:DOCKER_CONTEXT = 'desktop-linux'
     function Test-DockerReady {
-        cmd.exe /d /c 'docker.exe info --format "{{.OSType}}" 2>nul | findstr.exe /x linux >nul'
-        return $LASTEXITCODE -eq 0
+        $ErrorActionPreference = 'Continue'
+        $engine = & docker.exe --context desktop-linux info --format '{{.OSType}}' 2>$null
+        return ($LASTEXITCODE -eq 0 -and ([string]$engine).Trim() -eq 'linux')
     }
 
     if (-not (Test-DockerReady)) {

@@ -57,7 +57,7 @@ printf '%s\n' 'Subindo PostgreSQL, Redpanda e Redis...'
 ready=false
 for ((attempt = 1; attempt <= 60; attempt++)); do
   if "${compose[@]}" exec -T pg-primary pg_isready -h 127.0.0.1 >/dev/null 2>&1 &&
-     "${compose[@]}" exec -T rp-0 rpk cluster health --brokers rp-0:9092 2>/dev/null |
+     "${compose[@]}" exec -T rp-0 rpk cluster health -X admin.hosts=rp-0:9644 2>/dev/null |
        grep -Ei 'Healthy:[[:space:]]+true' >/dev/null; then
     ready=true
     break
@@ -70,6 +70,15 @@ if [[ "$ready" != true ]]; then
   exit 1
 fi
 
+# O PostgreSQL do kit não autoriza a réplica da rede do Compose por padrão.
+"${compose[@]}" exec -T --user postgres pg-primary sh -ec '
+  rule="host replication portal_admin samenet scram-sha-256"
+  if ! grep -Fxq "$rule" "$PGDATA/pg_hba.conf"; then
+    printf "\n%s\n" "$rule" >> "$PGDATA/pg_hba.conf"
+    pg_ctl reload -D "$PGDATA"
+  fi
+'
+
 printf '%s\n' 'Inicializando e conferindo os tópicos do kit...'
 # Remove CRLF de checkouts do Windows antes de executar o script original.
 sed 's/\r$//' scripts/init_topics.sh | bash
@@ -81,7 +90,7 @@ while IFS= read -r topic; do
   fi
 done < <(awk -F '"' '/^[[:space:]]*"[^"]+"[[:space:]]*\r?$/ { print $2 }' scripts/init_topics.sh)
 
-printf '%s\n' 'Subindo os microsserviços, frontend e ferramentas do kit...'
+printf '%s\n' 'Subindo os microsserviços, a interface unificada de UX/UI e as ferramentas do kit...'
 # O gateway resolve os nomes dos upstreams ao iniciar. Suba-o por último.
 mapfile -t upstream_services <<< "$services"
 for index in "${!upstream_services[@]}"; do
@@ -99,6 +108,12 @@ if ! curl --fail --silent --show-error --max-time 5 --retry 10 \
   "${compose[@]}" logs --tail 30 gateway
   exit 1
 fi
+dashboard='http://127.0.0.1:4178/dashboard'
+if ! curl --fail --silent --show-error --max-time 10 --noproxy 127.0.0.1 "$dashboard" >/dev/null; then
+  "${compose[@]}" logs --tail 30 ux-ui
+  exit 1
+fi
 "${compose[@]}" ps
 printf 'Gateway do kit respondeu em %s/health\n' "$url"
-printf '%s\n' 'Stack de referência iniciada. A validação ponta a ponta das entregas dos grupos é separada.'
+printf 'Interface unificada de UX/UI disponível em %s\n' "$dashboard"
+printf '%s\n' 'A interface de demonstração usa dados simulados. O backend do kit está disponível na porta 8080.'

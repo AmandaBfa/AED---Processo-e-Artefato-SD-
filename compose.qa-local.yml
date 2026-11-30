@@ -19,6 +19,23 @@ services:
   gateway:
     volumes:
       - ./gateway/common_routes.conf:/etc/nginx/common_routes.conf:ro
+  ux-ui:
+    image: node:22-alpine
+    working_dir: /app
+    command:
+      - node
+      - --input-type=module
+      - -e
+      - "import { createServer } from './server.js'; createServer().listen(4178, '0.0.0.0');"
+    ports:
+      - "127.0.0.1:4178:4178"
+    volumes:
+      - ../portal-b2b-UI-UX/projeto-final:/app:ro
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:4178/dashboard').then(r => process.exit(r.ok ? 0 : 1)).catch(() => process.exit(1))"]
+      interval: 3s
+      timeout: 3s
+      retries: 10
   app1-usuarios: *app
   app1-produtos: *app
   app1-fornecimentos: *app
