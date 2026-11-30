@@ -1,0 +1,856 @@
+[19:53:18] kit: 03098e9 | docker 29.4.3 | projeto qa-causa
+[19:53:18] diff do override A em relação ao compose original: remove '-c synchronous_standby_names=FIRST 1 (walreceiver)'
+[19:53:18] === TESTE A: infra-up com volume vazio, SEM a replicação síncrona
+ Image portal-b2b/frontends:1.0.0 Building 
+ Image qa-causa-app2-usuarios Building 
+ Image qa-causa-app1-usuarios Building 
+ Image portal-b2b/gateway:1.0.0 Building 
+#1 [internal] load local bake definitions
+#1 reading from stdin 1.97kB 0.0s done
+#1 DONE 0.0s
+
+#2 [app2-usuarios internal] load build definition from Dockerfile
+#2 transferring dockerfile: 845B 0.0s done
+#2 DONE 0.0s
+
+#3 [app2-usuarios internal] load metadata for docker.io/library/python:3.12-slim
+#3 DONE 1.0s
+
+#4 [app2-usuarios internal] load .dockerignore
+#4 transferring context: 2B done
+#4 DONE 0.0s
+
+#5 [app1-usuarios internal] load build context
+#5 transferring context: 9.14kB 0.0s done
+#5 DONE 0.0s
+
+#6 [app1-usuarios builder 1/4] FROM docker.io/library/python:3.12-slim@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016
+#6 resolve docker.io/library/python:3.12-slim@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016 0.1s done
+#6 DONE 0.1s
+
+#7 [app1-usuarios builder 3/4] COPY requirements.txt .
+#7 CACHED
+
+#8 [app1-usuarios builder 4/4] RUN pip install --no-cache-dir --user -r requirements.txt
+#8 CACHED
+
+#9 [app1-usuarios runner 4/5] COPY --from=builder /root/.local /home/appuser/.local
+#9 CACHED
+
+#10 [app1-usuarios builder 2/4] WORKDIR /app
+#10 CACHED
+
+#11 [app1-usuarios runner 3/5] RUN groupadd -g 1000 appuser && useradd -u 1000 -g appuser -s /bin/bash -m appuser
+#11 CACHED
+
+#12 [app2-usuarios runner 5/5] COPY . /app/
+#12 CACHED
+
+#13 [app1-usuarios] exporting to image
+#13 exporting layers done
+#13 exporting manifest sha256:46817903f0bd60dd8fcdc6c33fc06182b865ff469943faadecdc4b2bf0557566 0.0s done
+#13 exporting config sha256:4e25d9bebdb7722aaaedec63538cf517a34c874ec3d3f9efbd9a43ac72ad5d5f 0.0s done
+#13 exporting attestation manifest sha256:ab42add6504e92dcbaf97ede3f4b768d2224a352812f74033c25e26ce760023c 0.1s done
+#13 exporting manifest list sha256:f5f9fa313a49ea79d9c5da67d64a98f4ee29d1141e74d0ebd27182d96c8f49d8
+#13 exporting manifest list sha256:f5f9fa313a49ea79d9c5da67d64a98f4ee29d1141e74d0ebd27182d96c8f49d8 0.0s done
+#13 naming to docker.io/library/qa-causa-app1-usuarios:latest 0.0s done
+#13 unpacking to docker.io/library/qa-causa-app1-usuarios:latest 0.0s done
+#13 DONE 0.3s
+
+#14 [app2-usuarios] exporting to image
+#14 exporting layers done
+#14 exporting manifest sha256:837cb27ee5ca12bc00d4f248e5acfab43d2622ae4a59a169468ec98cf7273372 0.0s done
+#14 exporting config sha256:a304fd033015b3a66b7a29cb17f9e97064bd78135e0749dcad1dac5edb84c212 0.0s done
+#14 exporting attestation manifest sha256:158f66ed9433cf6a9da8868bb0cd26164c5435bad06a97eacf18fe212b2a2c2d 0.1s done
+#14 exporting manifest list sha256:b8322b2ff2404606a489efff341ccb2d2bb9bf637245ea2f0e2dbc167db71423 0.0s done
+#14 naming to docker.io/library/qa-causa-app2-usuarios:latest done
+#14 unpacking to docker.io/library/qa-causa-app2-usuarios:latest 0.0s done
+#14 DONE 0.3s
+
+#15 [app1-usuarios] resolving provenance for metadata file
+#15 DONE 0.1s
+
+#16 [app2-usuarios] resolving provenance for metadata file
+#16 DONE 0.0s
+ Image qa-causa-app1-usuarios Built 
+ Image qa-causa-app2-usuarios Built 
+ Network portal-net Creating 
+ Network portal-net Created 
+ Volume qa-causa_pg_primary_data Creating 
+ Volume qa-causa_pg_primary_data Created 
+ Volume qa-causa_rp_2_data Creating 
+ Volume qa-causa_rp_2_data Created 
+ Volume qa-causa_rp_0_data Creating 
+ Volume qa-causa_rp_0_data Created 
+ Volume qa-causa_rp_1_data Creating 
+ Volume qa-causa_rp_1_data Created 
+ Container portal-b2b-kafka-ui Creating 
+ Container app1-usuarios Creating 
+ Container portal-b2b-pg-primary Creating 
+ Container portal-b2b-rp-0 Creating 
+ Container portal_b2b_redis Creating 
+ Container app2-usuarios Creating 
+ Container portal-b2b-frontends Creating 
+ Container portal-b2b-pgadmin Creating 
+ Container portal-b2b-rp-0 Created 
+ Container portal-b2b-kafka-ui Created 
+ Container portal-b2b-rp-2 Creating 
+ Container portal-b2b-rp-1 Creating 
+ Container app1-usuarios Created 
+ Container app2-usuarios Created 
+ Container portal-b2b-frontends Created 
+ Container portal-b2b-gateway Creating 
+ Container portal-b2b-pg-primary Created 
+ Container portal_b2b_redis Created 
+ Container portal-b2b-pgadmin Created 
+ Container portal-b2b-rp-2 Created 
+ Container portal-b2b-rp-1 Created 
+ Container portal-b2b-gateway Created 
+ Container portal-b2b-frontends Starting 
+ Container portal-b2b-pg-primary Starting 
+ Container app2-usuarios Starting 
+ Container portal-b2b-pgadmin Starting 
+ Container portal_b2b_redis Starting 
+ Container portal-b2b-rp-0 Starting 
+ Container app1-usuarios Starting 
+ Container portal-b2b-kafka-ui Starting 
+ Container portal-b2b-frontends Started 
+ Container app1-usuarios Started 
+ Container app2-usuarios Started 
+ Container portal-b2b-gateway Starting 
+ Container portal-b2b-rp-0 Started 
+ Container portal-b2b-rp-2 Starting 
+ Container portal-b2b-rp-1 Starting 
+ Container portal_b2b_redis Started 
+ Container portal-b2b-kafka-ui Started 
+ Container portal-b2b-pgadmin Started 
+ Container portal-b2b-pg-primary Started 
+ Container portal-b2b-gateway Started 
+ Container portal-b2b-rp-2 Started 
+ Container portal-b2b-rp-1 Started 
+[19:53:38] pg-primary aceitando conexões TCP
+[19:53:39] banco portal_b2b existe? 1 
+[19:53:41] schemas criados pelo 01-init.sql: 9 
+[19:53:42] sessões presas em SyncRep: 0 
+[19:53:43] fim da inicialização no log do postgres: 1 ocorrência(s) de 'PostgreSQL init process complete'
+[19:53:44] === TESTE C: gateway no infra-up (banco OK, common_routes montado) — sobra só a falta dos serviços?
+ Container portal-b2b-frontends Running 
+ Container app2-usuarios Running 
+ Container portal-b2b-gateway Recreate 
+ Container portal-b2b-gateway Recreated 
+ Container app2-usuarios Starting 
+ Container app1-usuarios Starting 
+ Container app1-usuarios Started 
+ Container app2-usuarios Started 
+ Container portal-b2b-gateway Starting 
+ Container portal-b2b-gateway Started 
+[19:54:13] gateway: running restarts=2 | /health -> 000
+[19:54:13] erros emerg distintos (desde a última recriação):
+      2 emerg] host not found in upstream "app1-produtos:8102" in /etc/nginx/nginx.conf:42
+      2 host not found in upstream "app1-produtos:8102" in /etc/nginx/nginx.conf:42
+[19:54:14] === TESTE B0 (linha de base): todos os serviços no ar, SEM common_routes montado
+ Image qa-causa-app2-mercado Building 
+ Image qa-causa-app1-demanda Building 
+ Image qa-causa-app2-pedidos Building 
+ Image qa-causa-app2-fornecimentos Building 
+ Image qa-causa-app2-produtos Building 
+ Image portal-b2b/gateway:1.0.0 Building 
+ Image qa-causa-app1-produtos Building 
+ Image portal-b2b/frontends:1.0.0 Building 
+ Image qa-causa-app2-transportadoras Building 
+ Image qa-causa-app1-negociacao Building 
+ Image qa-causa-app2-logistica Building 
+ Image qa-causa-app1-transportadoras Building 
+ Image qa-causa-app2-usuarios Building 
+ Image qa-causa-app2-negociacao Building 
+ Image qa-causa-app1-fornecimentos Building 
+ Image qa-causa-app1-logistica Building 
+ Image qa-causa-app1-pedidos Building 
+ Image qa-causa-app2-demanda Building 
+ Image qa-causa-app1-usuarios Building 
+ Image qa-causa-app1-mercado Building 
+#1 [internal] load local bake definitions
+#1 reading from stdin 10.12kB 0.0s done
+#1 DONE 0.0s
+
+#2 [app2-negociacao internal] load build definition from Dockerfile
+#2 transferring dockerfile: 30B 0.0s
+#2 ...
+
+#3 [app1-logistica internal] load build definition from Dockerfile
+#3 transferring dockerfile: 550B 0.1s done
+#3 DONE 0.1s
+
+#4 [app1-pedidos internal] load build definition from Dockerfile
+#4 transferring dockerfile: 550B 0.1s done
+#4 DONE 0.2s
+
+#5 [app2-transportadoras internal] load build definition from Dockerfile
+#5 transferring dockerfile: 550B 0.1s done
+#5 DONE 0.2s
+
+#2 [app2-negociacao internal] load build definition from Dockerfile
+#2 transferring dockerfile: 550B 0.1s done
+#2 DONE 0.2s
+
+#6 [app1-produtos internal] load build definition from Dockerfile
+#6 transferring dockerfile: 550B 0.1s done
+#6 DONE 0.3s
+
+#7 [app2-fornecimentos internal] load build definition from Dockerfile
+#7 transferring dockerfile: 550B 0.0s done
+#7 DONE 0.3s
+
+#8 [app2-negociacao internal] load metadata for docker.io/library/python:3.12-slim
+#8 ...
+
+#7 [app1-fornecimentos internal] load build definition from Dockerfile
+#7 DONE 0.3s
+
+#9 [app2-demanda internal] load build definition from Dockerfile
+#9 transferring dockerfile: 550B 0.0s done
+#9 DONE 0.3s
+
+#10 [app2-mercado internal] load build definition from Dockerfile
+#10 transferring dockerfile: 550B 0.0s done
+#10 DONE 0.4s
+
+#8 [app2-mercado internal] load metadata for docker.io/library/python:3.12-slim
+#8 DONE 1.2s
+
+#11 [app2-logistica internal] load .dockerignore
+#11 transferring context: 2B 0.0s done
+#11 DONE 0.1s
+
+#12 [app1-mercado internal] load .dockerignore
+#12 transferring context: 2B 0.0s done
+#12 DONE 0.1s
+
+#13 [app1-transportadoras internal] load .dockerignore
+#13 transferring context: 2B 0.0s done
+#13 DONE 0.1s
+
+#14 [app2-demanda internal] load .dockerignore
+#14 transferring context: 2B 0.0s done
+#14 DONE 0.1s
+
+#15 [app2-produtos internal] load .dockerignore
+#15 transferring context: 2B 0.0s done
+#15 DONE 0.1s
+
+#16 [app1-demanda internal] load build context
+#16 ...
+
+#17 [app2-negociacao internal] load .dockerignore
+#17 transferring context: 2B 0.0s done
+#17 DONE 0.3s
+
+#18 [app2-demanda builder 1/4] FROM docker.io/library/python:3.12-slim@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016
+#18 resolve docker.io/library/python:3.12-slim@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016 0.1s done
+#18 DONE 0.2s
+
+#16 [app1-demanda internal] load build context
+#16 transferring context: 6.94kB 0.0s done
+#16 DONE 0.2s
+
+#18 [app1-negociacao builder 1/4] FROM docker.io/library/python:3.12-slim@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016
+#18 resolve docker.io/library/python:3.12-slim@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016 0.1s done
+#18 DONE 0.2s
+
+#19 [app2-fornecimentos internal] load .dockerignore
+#19 transferring context: 2B 0.0s done
+#19 DONE 0.3s
+
+#20 [app2-pedidos internal] load .dockerignore
+#20 transferring context: 2B 0.0s done
+#20 DONE 0.3s
+
+#21 [app1-logistica internal] load build context
+#21 transferring context: 8.41kB 0.0s done
+#21 DONE 0.2s
+
+#22 [app2-mercado internal] load build context
+#22 transferring context: 8.46kB 0.0s done
+#22 DONE 0.2s
+
+#23 [app2-transportadoras internal] load build context
+#23 transferring context: 5.04kB 0.0s done
+#23 DONE 0.2s
+
+#24 [app2-produtos internal] load build context
+#24 transferring context: 4.97kB 0.0s done
+#24 DONE 0.2s
+
+#18 [app2-pedidos builder 1/4] FROM docker.io/library/python:3.12-slim@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016
+#18 resolve docker.io/library/python:3.12-slim@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016 0.1s done
+#18 DONE 0.2s
+
+#25 [app1-produtos runner 4/5] COPY --from=builder /root/.local /home/appuser/.local
+#25 CACHED
+
+#26 [app1-produtos builder 3/4] COPY requirements.txt .
+#26 CACHED
+
+#27 [app1-produtos builder 4/4] RUN pip install --no-cache-dir --user -r requirements.txt
+#27 CACHED
+
+#28 [app1-produtos runner 5/5] COPY . /app/
+#28 CACHED
+
+#29 [app2-demanda runner 4/5] COPY --from=builder /root/.local /home/appuser/.local
+#29 CACHED
+
+#30 [app2-demanda builder 4/4] RUN pip install --no-cache-dir --user -r requirements.txt
+#30 CACHED
+
+#31 [app2-demanda builder 3/4] COPY requirements.txt .
+#31 CACHED
+
+#32 [app2-demanda runner 5/5] COPY . /app/
+#32 CACHED
+
+#33 [app2-mercado builder 4/4] RUN pip install --no-cache-dir --user -r requirements.txt
+#33 CACHED
+
+#34 [app2-mercado builder 3/4] COPY requirements.txt .
+#34 CACHED
+
+#35 [app2-mercado runner 4/5] COPY --from=builder /root/.local /home/appuser/.local
+#35 CACHED
+
+#36 [app2-mercado runner 5/5] COPY . /app/
+#36 CACHED
+
+#37 [app1-logistica builder 3/4] COPY requirements.txt .
+#37 CACHED
+
+#38 [app1-logistica builder 4/4] RUN pip install --no-cache-dir --user -r requirements.txt
+#38 CACHED
+
+#39 [app1-logistica runner 4/5] COPY --from=builder /root/.local /home/appuser/.local
+#39 CACHED
+
+#40 [app1-transportadoras runner 4/5] COPY --from=builder /root/.local /home/appuser/.local
+#40 CACHED
+
+#41 [app1-logistica builder 2/4] WORKDIR /app
+#41 CACHED
+
+#42 [app1-logistica runner 3/5] RUN groupadd -g 1000 appuser && useradd -u 1000 -g appuser -s /bin/bash -m appuser
+#42 CACHED
+
+#43 [app1-transportadoras builder 3/4] COPY requirements.txt .
+#43 CACHED
+
+#44 [app1-transportadoras builder 4/4] RUN pip install --no-cache-dir --user -r requirements.txt
+#44 CACHED
+
+#45 [app1-logistica runner 5/5] COPY . /app/
+#45 CACHED
+
+#46 [app1-transportadoras runner 5/5] COPY . /app/
+#46 CACHED
+
+#47 [app1-produtos] exporting to image
+#47 exporting layers
+#47 exporting layers 0.0s done
+#47 exporting manifest sha256:89d411e67d761184142bb77248552fce4761196e4abeae4660f2b96a859ecc8d
+#47 ...
+
+#48 [app1-negociacao internal] load build context
+#48 transferring context: 7.86kB 0.0s done
+#48 DONE 0.3s
+
+#41 [app1-negociacao builder 2/4] WORKDIR /app
+#41 CACHED
+
+#49 [app1-negociacao runner 4/5] COPY --from=builder /root/.local /home/appuser/.local
+#49 CACHED
+
+#50 [app1-negociacao builder 3/4] COPY requirements.txt .
+#50 CACHED
+
+#51 [app1-negociacao builder 4/4] RUN pip install --no-cache-dir --user -r requirements.txt
+#51 CACHED
+
+#42 [app1-negociacao runner 3/5] RUN groupadd -g 1000 appuser && useradd -u 1000 -g appuser -s /bin/bash -m appuser
+#42 CACHED
+
+#52 [app1-negociacao runner 5/5] COPY . /app/
+#52 CACHED
+
+#41 [app2-negociacao builder 2/4] WORKDIR /app
+#41 CACHED
+
+#49 [app2-negociacao runner 4/5] COPY --from=builder /root/.local /home/appuser/.local
+#49 CACHED
+
+#50 [app2-negociacao builder 3/4] COPY requirements.txt .
+#50 CACHED
+
+#51 [app2-negociacao builder 4/4] RUN pip install --no-cache-dir --user -r requirements.txt
+#51 CACHED
+
+#42 [app2-negociacao runner 3/5] RUN groupadd -g 1000 appuser && useradd -u 1000 -g appuser -s /bin/bash -m appuser
+#42 CACHED
+
+#53 [app2-pedidos internal] load build context
+#53 transferring context: 7.96kB 0.0s done
+#53 DONE 0.5s
+
+#54 [app1-fornecimentos internal] load build context
+#54 transferring context: 7.20kB 0.0s done
+#54 DONE 0.6s
+
+#55 [app2-produtos] exporting to image
+#55 exporting layers 0.0s done
+#55 exporting manifest sha256:8156797f33b1b0fa79206390827ce032fa7342c11975d6e4e57686c7e19ea4b0 0.3s done
+#55 exporting config sha256:3d9e0d4f8c1d3e6e232e2a474cdc95e61f41173246d0654d0bc8802788fae427
+#55 ...
+
+#54 [app2-fornecimentos internal] load build context
+#54 DONE 0.6s
+
+#56 [app1-pedidos builder 3/4] COPY requirements.txt .
+#56 CACHED
+
+#42 [app1-pedidos runner 3/5] RUN groupadd -g 1000 appuser && useradd -u 1000 -g appuser -s /bin/bash -m appuser
+#42 CACHED
+
+#57 [app1-pedidos runner 4/5] COPY --from=builder /root/.local /home/appuser/.local
+#57 CACHED
+
+#41 [app1-pedidos builder 2/4] WORKDIR /app
+#41 CACHED
+
+#58 [app1-pedidos builder 4/4] RUN pip install --no-cache-dir --user -r requirements.txt
+#58 CACHED
+
+#59 [app1-negociacao] exporting to image
+#59 exporting layers 0.0s done
+#59 exporting manifest sha256:e697ff8b197d92d2a2517186eca42eb507253e72f55990a4654fcf1d9de2bb8a
+#59 ...
+
+#60 [app2-pedidos runner 5/5] COPY . /app/
+#60 CACHED
+
+#41 [app2-fornecimentos builder 2/4] WORKDIR /app
+#41 CACHED
+
+#61 [app2-fornecimentos builder 3/4] COPY requirements.txt .
+#61 CACHED
+
+#42 [app2-fornecimentos runner 3/5] RUN groupadd -g 1000 appuser && useradd -u 1000 -g appuser -s /bin/bash -m appuser
+#42 CACHED
+
+#62 [app2-fornecimentos builder 4/4] RUN pip install --no-cache-dir --user -r requirements.txt
+#62 CACHED
+
+#63 [app2-fornecimentos runner 4/5] COPY --from=builder /root/.local /home/appuser/.local
+#63 CACHED
+
+#64 [app2-fornecimentos runner 5/5] COPY . /app/
+#64 CACHED
+
+#60 [app1-pedidos runner 5/5] COPY . /app/
+#60 CACHED
+
+#65 [app2-negociacao] exporting to image
+#65 exporting layers 0.0s done
+#65 exporting manifest sha256:751ac4c3517b6ce516e7e5e0aa2839931cf065912bf9ea2277d19ad4be3db24d
+#65 exporting manifest sha256:751ac4c3517b6ce516e7e5e0aa2839931cf065912bf9ea2277d19ad4be3db24d 0.4s done
+#65 exporting config sha256:8d2056b356384e92db811adf01f26f162266bbd9b920cebab339d46861515701
+#65 exporting config sha256:8d2056b356384e92db811adf01f26f162266bbd9b920cebab339d46861515701 0.4s done
+#65 exporting attestation manifest sha256:cdde3f4d88725f47ca7743bc24f7c62679576221f00b6cf90ba7c273ca9c5571
+#65 exporting attestation manifest sha256:cdde3f4d88725f47ca7743bc24f7c62679576221f00b6cf90ba7c273ca9c5571 0.7s done
+#65 exporting manifest list sha256:ab9da3837e5fa9c66be82cc90426cd0c5c87b66db6d83019201dfb48f5ff4f33
+#65 ...
+
+#66 [app2-mercado] exporting to image
+#66 exporting layers 0.0s done
+#66 exporting manifest sha256:05ae09f0a18973ed5db31b928acb6d49926a573cc0c2a7f1f673eb20228c1287 0.2s done
+#66 exporting config sha256:7c79a2447cbcde0654622b6d3b23ae33af5cc10fd60d64979950a427b5d200f3 0.3s done
+#66 exporting attestation manifest sha256:0b848e3db86d1892d1791692a9f38f9dd345135e926415a0f3f97ccb64887fb2 0.7s done
+#66 exporting manifest list sha256:9e5319209f9385461d476d08431db100ec1103e14994a4b646f1335fd4cdd5ea 0.5s done
+#66 naming to docker.io/library/qa-causa-app2-mercado:latest 0.4s done
+#66 unpacking to docker.io/library/qa-causa-app2-mercado:latest 0.2s done
+#66 DONE 2.9s
+
+#65 [app2-negociacao] exporting to image
+#65 exporting manifest list sha256:ab9da3837e5fa9c66be82cc90426cd0c5c87b66db6d83019201dfb48f5ff4f33 0.3s done
+#65 naming to docker.io/library/qa-causa-app2-negociacao:latest
+#65 ...
+
+#67 [app2-transportadoras] exporting to image
+#67 exporting layers 0.0s done
+#67 exporting manifest sha256:1354a2321edbf10e6cd9caf9a265f3320cede46dc43081b4f9cc5e768070249f 0.2s done
+#67 exporting config sha256:101ca93cbcbdf11dd7bbe6c073d9bb4943f7527a24ca165dd1c49755484383d4 0.3s done
+#67 exporting attestation manifest sha256:a6997d7065232be3c2e9730e4290884b7be9405d25eea1b4516d79d858131188 0.9s done
+#67 exporting manifest list sha256:8d60e3e0f01f8333a2f6b127c975332c825f0fd419ddbf70984e04cb8fc4661d 0.5s done
+#67 naming to docker.io/library/qa-causa-app2-transportadoras:latest 0.2s done
+#67 unpacking to docker.io/library/qa-causa-app2-transportadoras:latest 0.3s done
+#67 DONE 3.3s
+
+#68 [app2-demanda] exporting to image
+#68 exporting layers 0.0s done
+#68 exporting manifest sha256:d4e60c247027f6540740b5c10496b1f29989b5792fee2c6adebd52e34601fd5c 0.3s done
+#68 exporting config sha256:c411bfcf886e2c5f80f038079823fe5c4ebf973243a2940a7eacae1fed435632 0.3s done
+#68 exporting attestation manifest sha256:b8c84fc4efb0085f2454daaed0abf333d26067b0eea9d8bd60343927a4651af8 0.9s done
+#68 exporting manifest list sha256:1e37a5a2c4b400bd2f749a62f68a0d9e00538cd582108c46dbd6961cd9c74a30 0.5s done
+#68 naming to docker.io/library/qa-causa-app2-demanda:latest 0.2s done
+#68 unpacking to docker.io/library/qa-causa-app2-demanda:latest 0.3s done
+#68 DONE 3.3s
+
+#69 [app1-mercado] exporting to image
+#69 exporting layers 0.0s done
+#69 exporting manifest sha256:f29cc585e13ca0fb544a5ee19208ff03dc4684632c346c3c020f89939943fc60 0.2s done
+#69 exporting config sha256:ce0ed7be59871f0a32536d955f0c94b48eba185cf892abab8d3bc0e317150494 0.3s done
+#69 exporting attestation manifest sha256:71e7c53577d2d1212f90e6cfb724600f2663e7f373768864a9b068f44246a61f 0.9s done
+#69 exporting manifest list sha256:328b56e13c15f49eaf9af0afc387cee1383a17d2b0f7ec8e637e5e0ee796c286 0.5s done
+#69 naming to docker.io/library/qa-causa-app1-mercado:latest 0.2s done
+#69 unpacking to docker.io/library/qa-causa-app1-mercado:latest 0.3s done
+#69 DONE 3.3s
+
+#55 [app2-produtos] exporting to image
+#55 exporting config sha256:3d9e0d4f8c1d3e6e232e2a474cdc95e61f41173246d0654d0bc8802788fae427 0.4s done
+#55 exporting attestation manifest sha256:69283581598ed595bd1b493c370dbb6893e78da639411a4b7da3319a1bcfc345 0.9s done
+#55 exporting manifest list sha256:63c4d792de9007165780dede029ce6927047850e63fe4c527cbbeb9bab1844e2 0.4s done
+#55 naming to docker.io/library/qa-causa-app2-produtos:latest 0.2s done
+#55 unpacking to docker.io/library/qa-causa-app2-produtos:latest 0.3s done
+#55 DONE 3.3s
+
+#70 [app2-logistica] exporting to image
+#70 exporting layers 0.0s done
+#70 exporting manifest sha256:c65d4efec7ce808ca11f47e995f2f13247732e94aab23e013c24ad9d41031b59 0.3s done
+#70 exporting config sha256:9b3a704f87bca01a12ce253d311cbb3ccd095dfbc0c588734507a04c0211ea55 0.4s done
+#70 exporting attestation manifest sha256:dce0b538514c749b674adbefde0b0a26958094f14edfed330eedd77ee55fd2fd 0.9s done
+#70 exporting manifest list sha256:0cd6a26edd764d64d3079274f9fbafc936add5a464d09e3dbb501f66c2358fa9 0.5s done
+#70 naming to docker.io/library/qa-causa-app2-logistica:latest 0.2s done
+#70 unpacking to docker.io/library/qa-causa-app2-logistica:latest 0.3s done
+#70 DONE 3.3s
+
+#71 [app1-transportadoras] exporting to image
+#71 exporting layers 0.0s done
+#71 exporting manifest sha256:4f2359d375b68690d1fa8903f5668da52064c3f0d50ec0633ac47920e9242f4f 0.3s done
+#71 exporting config sha256:cf346043e7ec1dafb847758fc971778b955f694eee8701222f6455f6d7a2266c 0.3s done
+#71 exporting attestation manifest sha256:2e56efbd5c0dd5d1fa964c2d928f5668ecf6e4c40cb102fc4d829d79aed329c5 0.9s done
+#71 exporting manifest list sha256:3f0372a0b7a621c85069c1a3d788ef322a0ab8330e39455a0bda6c62826e785d 0.5s done
+#71 naming to docker.io/library/qa-causa-app1-transportadoras:latest 0.2s done
+#71 unpacking to docker.io/library/qa-causa-app1-transportadoras:latest 0.3s done
+#71 DONE 3.3s
+
+#72 [app1-logistica] exporting to image
+#72 exporting layers 0.0s done
+#72 exporting manifest sha256:4d2bd1bb408bd5f990223d06abae69117e139afb33834b5952155003023a350b 0.3s done
+#72 exporting config sha256:394359b9563adbffc680af68cdfd7b3f4e9e570faa8a03d31be0ee099e3be7cc 0.4s done
+#72 exporting attestation manifest sha256:e88457b1b5ee619f841fc1f3f3eaacd0d4a2a93eb148ea6e47440c92fdceb9ea 0.9s done
+#72 exporting manifest list sha256:0a0e06800542c7f76234b813d70cd9ea360131358ba2a44c3d668b82593a6b35 0.4s done
+#72 naming to docker.io/library/qa-causa-app1-logistica:latest 0.2s done
+#72 unpacking to docker.io/library/qa-causa-app1-logistica:latest 0.3s done
+#72 DONE 3.3s
+
+#65 [app2-negociacao] exporting to image
+#65 naming to docker.io/library/qa-causa-app2-negociacao:latest 0.2s done
+#65 unpacking to docker.io/library/qa-causa-app2-negociacao:latest
+#65 ...
+
+#47 [app1-produtos] exporting to image
+#47 exporting manifest sha256:89d411e67d761184142bb77248552fce4761196e4abeae4660f2b96a859ecc8d 0.3s done
+#47 exporting config sha256:69d35dd1a52cff595d0b2782e9f30bd225faf1b7763deb030fbe4a036a41b363 0.4s done
+#47 exporting attestation manifest sha256:0057a0b3048b2b180f08c2853325b179e9b33e52b879239860902e7b8576834d 0.9s done
+#47 exporting manifest list sha256:39671ca31e073687351895c2601f9f33af7c8e3a80150d720c4c67c85746f4a8 0.4s done
+#47 naming to docker.io/library/qa-causa-app1-produtos:latest 0.2s done
+#47 unpacking to docker.io/library/qa-causa-app1-produtos:latest 0.3s done
+#47 DONE 3.4s
+
+#73 [app1-demanda] exporting to image
+#73 exporting layers 0.0s done
+#73 exporting manifest sha256:7ac9e6c8a4e7c6671b40d65215e4367c4e48b13c40fc9650626299b396a629ef 0.2s done
+#73 exporting config sha256:92bb5782857902f3b1b75eca3d19a1cc80443726c3db00d953d918e1528895e1 0.3s done
+#73 exporting attestation manifest sha256:6cc6cc9b5728b7055e4cf7dd5dd2e68a2a2539f56c542fb4f7eaeda6cda133f0 0.9s done
+#73 exporting manifest list sha256:83050ab869fb4ee0f148da43bd1f406772a7fa11ea512883331a38df30e75b0c 0.4s done
+#73 naming to docker.io/library/qa-causa-app1-demanda:latest 0.2s done
+#73 unpacking to docker.io/library/qa-causa-app1-demanda:latest 0.3s done
+#73 DONE 3.4s
+
+#65 [app2-negociacao] exporting to image
+#65 unpacking to docker.io/library/qa-causa-app2-negociacao:latest 0.3s done
+#65 DONE 3.2s
+
+#59 [app1-negociacao] exporting to image
+#59 exporting manifest sha256:e697ff8b197d92d2a2517186eca42eb507253e72f55990a4654fcf1d9de2bb8a 0.4s done
+#59 exporting config sha256:34bff4531c68c00e51ca0f4605da694d1ebafaca421d08c85a87e75990fb15bf 0.4s done
+#59 exporting attestation manifest sha256:10f2dc2a2eda34e963df259011cf66a2416c3942752ea3fe2f55e771888a6914 0.7s done
+#59 exporting manifest list sha256:169245c0df3f6fbf589f093d9f3583e15b98f7803dc308ea140ab66812587d76 0.3s done
+#59 naming to docker.io/library/qa-causa-app1-negociacao:latest 0.2s done
+#59 unpacking to docker.io/library/qa-causa-app1-negociacao:latest 0.2s done
+#59 DONE 3.1s
+
+#74 [app2-fornecimentos] exporting to image
+#74 exporting layers 0.0s done
+#74 exporting manifest sha256:ae90644a852ddcbb909efc7b67c65cb8467a323b94ab830ca4d7e86b847377e5 0.4s done
+#74 exporting config sha256:572d7e73b7aff988da48f0ce1797e1dbe86dc749cec57f92560aaa9a78bf1725 0.5s done
+#74 exporting attestation manifest sha256:0be994785757e7577e60ff7709aef0884188ff602b67a719aa14e47d168ff95f 0.4s done
+#74 exporting manifest list sha256:c6eb1b15827c95fe450f7f52c328d992ce746d7e5af4cab895b5c45da03ce697 0.3s done
+#74 naming to docker.io/library/qa-causa-app2-fornecimentos:latest 0.2s done
+#74 unpacking to docker.io/library/qa-causa-app2-fornecimentos:latest 0.3s done
+#74 DONE 2.8s
+
+#75 [app1-pedidos] exporting to image
+#75 exporting layers 0.0s done
+#75 exporting manifest sha256:72ff5ec24f5857eee18b34f118e18f0ad256832a34f62eae67c77f0646c0072c 0.4s done
+#75 exporting config sha256:787d9ea36e54ab5f849ceee29fb495489bda66245ccab4d9fce3412afeca7c67 0.5s done
+#75 exporting attestation manifest sha256:928b2533c6ee7603bbd01af8f2f2384291c98df3ce71aaa3060894b542045daa 0.6s done
+#75 exporting manifest list sha256:a76ce309f7cc1af68e762fef8887554c23630c80a43ed738c5552fa0ad6ae2bf 0.3s done
+#75 naming to docker.io/library/qa-causa-app1-pedidos:latest 0.2s done
+#75 unpacking to docker.io/library/qa-causa-app1-pedidos:latest 0.4s done
+#75 ...
+
+#76 [app1-fornecimentos] exporting to image
+#76 exporting layers 0.0s done
+#76 exporting manifest sha256:5766757479f9d6fe0a8fe7d628d69657c3657a13ebf3cb277647cc29a743f6a3 0.4s done
+#76 exporting config sha256:66e7713eb24a1a734ba906d2b1de1dd4cb4d6457612377e2e20fbc2c9df523ac 0.5s done
+#76 exporting attestation manifest sha256:33fa550dd5e2539867207569f98b0e78577c7dff39352e4d8f45e932d1a9c983 0.5s done
+#76 exporting manifest list sha256:85e0f539f64fec5e5dc3a7ad0d47ee00c89b287c83c1f0ae94871595ac66fa47 0.3s done
+#76 naming to docker.io/library/qa-causa-app1-fornecimentos:latest 0.2s done
+#76 unpacking to docker.io/library/qa-causa-app1-fornecimentos:latest 0.4s done
+#76 DONE 3.1s
+
+#77 [app2-pedidos] exporting to image
+#77 exporting layers 0.0s done
+#77 exporting manifest sha256:71fc69ca4da24f6ae3b098dbd81211f339dfc993180e7ac4d67d04bf9190557d 0.4s done
+#77 exporting config sha256:0cff5ab011b23dbe809a9ab8c425f175e8e7ea90f4a04f71eb65ea12152ba095 0.5s done
+#77 exporting attestation manifest sha256:9168fb879496fa841de009f2d12771008a4cc45adfb2a78b059c2da700f0c92f 0.5s done
+#77 exporting manifest list sha256:b1fcebcbde6d18657caa389c28b13436774135ea6a850499a9c2002c23c36620 0.3s done
+#77 naming to docker.io/library/qa-causa-app2-pedidos:latest 0.2s done
+#77 unpacking to docker.io/library/qa-causa-app2-pedidos:latest 0.4s done
+#77 DONE 3.1s
+
+#75 [app1-pedidos] exporting to image
+#75 DONE 3.2s
+
+#78 [app2-mercado] resolving provenance for metadata file
+#78 DONE 2.5s
+
+#79 [app1-negociacao] resolving provenance for metadata file
+#79 DONE 0.2s
+
+#80 [app1-demanda] resolving provenance for metadata file
+#80 DONE 2.3s
+
+#81 [app2-produtos] resolving provenance for metadata file
+#81 DONE 1.7s
+
+#82 [app2-demanda] resolving provenance for metadata file
+#82 DONE 1.9s
+
+#83 [app2-negociacao] resolving provenance for metadata file
+#83 DONE 0.1s
+
+#84 [app1-produtos] resolving provenance for metadata file
+#84 DONE 0.4s
+
+#85 [app1-fornecimentos] resolving provenance for metadata file
+#85 DONE 1.0s
+
+#86 [app2-fornecimentos] resolving provenance for metadata file
+#86 DONE 0.6s
+
+#87 [app2-pedidos] resolving provenance for metadata file
+#87 DONE 0.9s
+
+#88 [app1-pedidos] resolving provenance for metadata file
+#88 DONE 0.7s
+
+#89 [app1-mercado] resolving provenance for metadata file
+#89 DONE 1.2s
+
+#90 [app1-transportadoras] resolving provenance for metadata file
+#90 DONE 2.1s
+
+#91 [app1-logistica] resolving provenance for metadata file
+#91 DONE 1.5s
+
+#92 [app2-logistica] resolving provenance for metadata file
+#92 DONE 1.4s
+
+#93 [app2-transportadoras] resolving provenance for metadata file
+#93 DONE 2.4s
+ Image qa-causa-app2-demanda Built 
+ Image qa-causa-app2-transportadoras Built 
+ Image qa-causa-app1-negociacao Built 
+ Image qa-causa-app2-negociacao Built 
+ Image qa-causa-app1-produtos Built 
+ Image qa-causa-app2-fornecimentos Built 
+ Image qa-causa-app2-mercado Built 
+ Image qa-causa-app2-pedidos Built 
+ Image qa-causa-app1-mercado Built 
+ Image qa-causa-app1-fornecimentos Built 
+ Image qa-causa-app1-transportadoras Built 
+ Image qa-causa-app2-logistica Built 
+ Image qa-causa-app1-pedidos Built 
+ Image qa-causa-app2-produtos Built 
+ Image qa-causa-app1-logistica Built 
+ Image qa-causa-app1-demanda Built 
+ Volume qa-causa_prometheus_data Creating 
+ Volume qa-causa_prometheus_data Created 
+ Volume qa-causa_pg_replica_data Creating 
+ Volume qa-causa_pg_replica_data Created 
+ Volume qa-causa_grafana_data Creating 
+ Volume qa-causa_grafana_data Created 
+ Container app1-pedidos Creating 
+ Container app2-mercado Creating 
+ Container app2-fornecimentos Creating 
+ Container portal-b2b-frontends Running 
+ Container portal-b2b-uptime-kuma Creating 
+ Container app2-logistica Creating 
+ Container portal-b2b-loki Creating 
+ Container portal-b2b-jaeger Creating 
+ Container app1-transportadoras Creating 
+ Container portal-b2b-pg-primary Running 
+ Container portal-b2b-rp-0 Running 
+ Container portal-b2b-pg-replica Creating 
+ Container portal-b2b-pgadmin Running 
+ Container app2-negociacao Creating 
+ Container portal-b2b-rp-1 Running 
+ Container app1-negociacao Creating 
+ Container app2-demanda Creating 
+ Container portal-b2b-grafana Creating 
+ Container portal-b2b-alertmanager Creating 
+ Container portal-b2b-rp-2 Running 
+ Container portal_b2b_redis Running 
+ Container app2-produtos Creating 
+ Container app1-produtos Creating 
+ Container portal-b2b-prometheus Creating 
+ Container app1-logistica Creating 
+ Container app2-transportadoras Creating 
+ Container app1-fornecimentos Creating 
+ Container app1-demanda Creating 
+ Container app1-mercado Creating 
+ Container portal-b2b-gateway Recreate 
+ Container portal-b2b-kafka-ui Running 
+ Container app2-pedidos Creating 
+ Container app2-fornecimentos Created 
+ Container app1-pedidos Created 
+ Container app2-pedidos Created 
+ Container app2-negociacao Created 
+ Container app2-produtos Created 
+ Container app1-logistica Created 
+ Container portal-b2b-grafana Created 
+ Container portal-b2b-loki Created 
+ Container app1-mercado Created 
+ Container portal-b2b-uptime-kuma Created 
+ Container app2-demanda Created 
+ Container app1-transportadoras Created 
+ Container app1-fornecimentos Created 
+ Container app1-produtos Created 
+ Container app2-mercado Created 
+ Container portal-b2b-prometheus Created 
+ Container app1-demanda Created 
+ Container app2-logistica Created 
+ Container app1-negociacao Created 
+ Container app2-transportadoras Created 
+ Container portal-b2b-jaeger Created 
+ Container portal-b2b-pg-replica Created 
+ Container portal-b2b-alertmanager Created 
+ Container portal-b2b-gateway Recreated 
+ Container portal-b2b-alertmanager Starting 
+ Container app1-mercado Starting 
+ Container app2-mercado Starting 
+ Container app2-logistica Starting 
+ Container portal-b2b-grafana Starting 
+ Container app1-produtos Starting 
+ Container portal-b2b-pg-replica Starting 
+ Container app2-produtos Starting 
+ Container portal-b2b-loki Starting 
+ Container app1-pedidos Starting 
+ Container portal-b2b-uptime-kuma Starting 
+ Container app1-negociacao Starting 
+ Container app2-demanda Starting 
+ Container app2-fornecimentos Starting 
+ Container app2-negociacao Starting 
+ Container app1-demanda Starting 
+ Container portal-b2b-prometheus Starting 
+ Container app1-transportadoras Starting 
+ Container app2-transportadoras Starting 
+ Container app1-fornecimentos Starting 
+ Container app1-logistica Starting 
+ Container app2-pedidos Starting 
+ Container portal-b2b-gateway Starting 
+ Container portal-b2b-jaeger Starting 
+ Container app1-mercado Started 
+ Container app1-fornecimentos Started 
+ Container app2-negociacao Started 
+ Container app1-pedidos Started 
+ Container app1-produtos Started 
+ Container app1-demanda Started 
+ Container app2-mercado Started 
+ Container app2-produtos Started 
+ Container app1-transportadoras Started 
+ Container app2-logistica Started 
+ Container app1-negociacao Started 
+ Container portal-b2b-pg-replica Started 
+ Container portal-b2b-alertmanager Started 
+ Container portal-b2b-loki Started 
+ Container portal-b2b-grafana Started 
+ Container app1-logistica Started 
+ Container portal-b2b-uptime-kuma Started 
+ Container app2-transportadoras Started 
+ Container portal-b2b-prometheus Started 
+ Container portal-b2b-jaeger Started 
+ Container app2-pedidos Started 
+ Container portal-b2b-gateway Started 
+ Container app2-fornecimentos Started 
+ Container app2-demanda Started 
+ Container portal-b2b-frontends Running 
+ Container portal-b2b-gateway Recreate 
+ Container portal-b2b-gateway Recreated 
+ Container app1-usuarios Starting 
+ Container app1-usuarios Started 
+ Container portal-b2b-gateway Starting 
+ Container portal-b2b-gateway Started 
+[19:55:39] gateway: restarting restarts=5 | /health -> 000
+[19:55:40] erros emerg distintos (desde a última recriação):
+      1 emerg] host not found in upstream "app1-demanda:8104" in /etc/nginx/nginx.conf:52
+      1 emerg] host not found in upstream "app1-usuarios:8101" in /etc/nginx/nginx.conf:36
+      3 emerg] open() "/etc/nginx/common_routes.conf" failed (2: No such file or directory) in /etc/nginx/nginx.conf:109
+      1 host not found in upstream "app1-demanda:8104" in /etc/nginx/nginx.conf:52
+      1 host not found in upstream "app1-usuarios:8101" in /etc/nginx/nginx.conf:36
+      3 open() "/etc/nginx/common_routes.conf" failed (2: No such file or directory) in /etc/nginx/nginx.conf:109
+[19:55:44] serviços app reiniciando: 1
+[19:55:44] === TESTE B: todos os serviços no ar, COM common_routes montado (única diferença em relação ao B0)
+ Container app2-usuarios Running 
+ Container portal-b2b-frontends Running 
+ Container app1-usuarios Running 
+ Container portal-b2b-gateway Recreate 
+ Container portal-b2b-gateway Recreated 
+ Container portal-b2b-gateway Starting 
+ Container portal-b2b-gateway Started 
+[19:56:15] gateway: running restarts=1 | /health -> 000
+[19:56:15] erros emerg distintos (desde a última recriação):
+      1 emerg] host not found in upstream "app2-transportadoras:8109" in /etc/nginx/nginx.conf:78
+      1 host not found in upstream "app2-transportadoras:8109" in /etc/nginx/nginx.conf:78
+[19:56:17] === TESTE D: religar a replicação síncrona ORIGINAL reaproveitando o volume já inicializado
+ Container portal-b2b-pg-primary Recreate 
+ Container portal-b2b-pg-primary Recreated 
+ Container portal-b2b-pg-primary Starting 
+ Container portal-b2b-pg-primary Started 
+[19:56:30] pg-primary subiu com a config original
+[19:56:32] synchronous_standby_names = FIRST 1 (walreceiver) 
+ Container portal-b2b-pg-primary Running 
+ Container portal-b2b-pg-replica Starting 
+ Container portal-b2b-pg-replica Started 
+[19:57:18] réplica: restarting restarts=11
+[19:57:18] réplica (últimas 6 linhas do log):
+pg-primary:5432 - accepting connections
+pg_basebackup: error: connection to server at "pg-primary" (172.18.0.9), port 5432 failed: FATAL:  no pg_hba.conf entry for replication connection from host "172.18.0.21", user "portal_admin", no encryption
+pg-primary:5432 - accepting connections
+pg_basebackup: error: connection to server at "pg-primary" (172.18.0.9), port 5432 failed: FATAL:  no pg_hba.conf entry for replication connection from host "172.18.0.19", user "portal_admin", no encryption
+pg-primary:5432 - accepting connections
+pg_basebackup: error: connection to server at "pg-primary" (172.18.0.34), port 5432 failed: FATAL:  no pg_hba.conf entry for replication connection from host "172.18.0.27", user "portal_admin", no encryption
+[19:57:20] primário, linhas com pg_hba/replication:
+	Connection matched file "/var/lib/postgresql/data/pg_hba.conf" line 128: "host all all all scram-sha-256"
+2026-11-30 22:56:54.454 UTC [48] FATAL:  no pg_hba.conf entry for replication connection from host "172.18.0.27", user "portal_admin", no encryption
+[19:57:22] pg_stat_replication: nenhuma 
+[19:57:45] escrita no primário: exit 124 em 21s (124 = travou esperando réplica)
+[19:57:45] === FIM
