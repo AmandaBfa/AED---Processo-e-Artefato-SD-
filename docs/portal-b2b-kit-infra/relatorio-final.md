@@ -6,7 +6,7 @@
 **Equipe de QA Responsável:** Amanda Barbosa, Antonio Calixto e Matheus Silva Pains  
 **Data da Avaliação:** 30/11/2026  
 
-> **Versão avaliada:** os resultados valem para o commit `f791e23` (30/11/2026, 08h56). Depois dele, a equipe de Infraestrutura publicou 5 commits (`0db9f36` a `30c0b30`), entre eles observabilidade na AWS (ADOT/X-Ray, CloudWatch, dashboard e alarmes), novos tópicos e ajustes no `docker-compose.aws.yml`. Esses commits não foram avaliados, e os achados ST-29 a ST-35 (observabilidade) devem ser revistos na próxima rodada.
+> **Versão avaliada:** os resultados e o parecer da rodada original valem para `f791e23` (30/11/2026, 08h56). A seção 8.3 registra a revisão de código até `30c0b30` e a implantação anunciada pela Infraestrutura. O reteste permanece pendente.
 
 ---
 
@@ -107,6 +107,19 @@ O plano contempla **80 casos de teste**:
 - `T-INF-01` a `T-INF-05`, `T-INF-07` a `T-INF-12`, `T-RNF-19`, `T-RNF-22`, `T-RNF-36`: Arquitetura Terraform/AWS bem estruturada (VPC multi-AZ, SGs restritos, ALB+ACM+Route53, EC2 cifradas, SSM sem porta 22, IAM sem `*:*`, ECR imutável com scan, Budget US$ 500/80%, WAF gerenciado, CloudWatch 30d com KMS, Secrets Manager sem senhas em `user_data`).
 
 ---
+
+### 8.3 Atualização de observabilidade e integração (30/11/2026)
+
+Às **16h01, horário de Brasília**, a equipe de Infraestrutura informou que a observabilidade havia sido configurada na AWS. No commit `30c0b30`, o código e o guia já descrevem logs no CloudWatch com retenção de 30 dias e KMS, painéis e alarmes via SNS, coleta de métricas pelo ADOT e envio de traces para o X-Ray. **Situação: implantação anunciada pela Infraestrutura, aguardando validação do QA na AWS.** [Guia de observabilidade](https://github.com/Printf-PedroCardoso/portal-b2b-kit-infra/blob/30c0b30/docs/GUIA-OBSERVABILIDADE-GRUPOS.md)
+
+| Item | Situação após revisão do código | Evidência a obter no reteste |
+| --- | --- | --- |
+| RNF-27 / RF-15 — Logs | O kit configura envio ao CloudWatch. Cada grupo é responsável por emitir logs JSON com `correlationId` e sem dados sensíveis. | Confirmar a chegada de logs correlacionados no CloudWatch e revisar os campos registrados. |
+| RNF-31 — Métricas HTTP | O contador fixo foi substituído nos nove serviços de referência do kit por métricas Prometheus de requisições e latência. | Confirmar que os contadores e histogramas variam com tráfego e são coletados no Prometheus local e pelo ADOT na AWS. |
+| RNF-32 — Tracing | O código prevê instrumentação OpenTelemetry e coleta via ADOT/X-Ray. Cada microsserviço precisa propagar `traceparent` nos eventos Kafka. | Correlacionar a publicação e o consumo de um evento no X-Ray. |
+| RNF-29, RNF-05, RFI-12 e RFI-14 | O Loki local continua sem coletor configurado. O readiness permanece fixo. O kit segue sem `make test` e mantém as configurações fixas apontadas pela auditoria. | Reavaliar esses itens após correção no kit. |
+
+O teste publicado por Logística indica que o SQL do BDSD pode coexistir com seus schemas atuais. Para o reteste integrado, preservar usuários e schemas do kit e conferir as migrações de peso `009` e `006`, ainda ausentes da lista de `aws-migrate-logistica.sh` em `30c0b30`. A execução no RDS segue pendente. [Evidência de Logística](https://github.com/ArrozbR/portal-b2b-logistica-transporte/commit/82a6e8f2b11317fb6c236174d2afd935cc82aaf3) · [Script de migração](https://github.com/Printf-PedroCardoso/portal-b2b-kit-infra/blob/30c0b30/scripts/aws-migrate-logistica.sh)
 
 ## 9. Matriz de Rastreabilidade
 

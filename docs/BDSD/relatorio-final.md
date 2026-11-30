@@ -94,6 +94,14 @@ Detalhado em `plano-de-testes.md` (408 casos em 6 suítes + não aplicáveis). R
 - **Estático/documentação (G):** sem credenciais; `senha_hash` de demonstração é marcador não utilizável; sem DROP/TRUNCATE/DELETE nos scripts 00–03; BEGIN/COMMIT onde exigido. Reprovados: G-D01 (hashes) e G-D08 (variável não documentada) — F-002 e F-003.
 - **Desempenho (informativo, sem limites definidos):** com o volume sintético (20000 empresas, 200000 pedidos, 400000 cotações de frete), Q-002 completa 291 ms e Q-003 completa 319 ms (sem filtro, como entregues); filtradas usam os índices (Q-002 por comprador 1.1 ms; Q-003 por solicitação 6.5 ms). Custo das FKs sem índice de apoio na exclusão de um endereço: Trigger for constraint fk_pedido_endereco: time=18.185 calls=1; Trigger for constraint fk_solicitacao_origem: time=12.366 calls=1; Trigger for constraint fk_solicitacao_destino: time=11.589 calls=1 vs. com índices ilustrativos: Trigger for constraint fk_pedido_endereco: time=0.692 calls=1; Trigger for constraint fk_solicitacao_origem: time=0.330 calls=1; Trigger for constraint fk_solicitacao_destino: time=0.150 calls=1.
 
+### 10.1 Evidência complementar de integração com Logística (30/11/2026)
+
+A equipe de Logística reportou **20 testes de integração aprovados** depois de aplicar o `01_estrutura.sql` do BDSD ao seu banco local, preservando os schemas `logistica` e `transportadoras` e suas migrações. O resultado cobre os serviços de Logística e foi registrado pelo próprio grupo. A equipe de QA ainda precisa reproduzi-lo. [Registro de Logística (L20)](https://github.com/ArrozbR/portal-b2b-logistica-transporte/commit/82a6e8f2b11317fb6c236174d2afd935cc82aaf3)
+
+O SQL do BDSD cria as 13 tabelas de negócio em `public`. Os serviços de Logística dependem dos usuários e schemas do kit, que precisam ser preservados. A ordem proposta para o RDS é provisionar usuários e schemas do kit, aplicar o SQL do BDSD e executar as migrações oficiais de Logística. No commit de Infraestrutura `30c0b30`, o script `aws-migrate-logistica.sh` ainda omite `009_peso_tres_casas.sql` de Logística e `006_peso_tres_casas.sql` de Transportadoras. A ordem e a execução no RDS ficam pendentes de validação. [Script de migração da Infraestrutura](https://github.com/Printf-PedroCardoso/portal-b2b-kit-infra/blob/30c0b30/scripts/aws-migrate-logistica.sh)
+
+Essa evidência de coexistência mantém o **CA-050 não atendido**. O critério exige nove bancos isolados por domínio, com credenciais próprias. Os indicadores da rodada original registram os testes do banco único.
+
 ## 11. Matriz de rastreabilidade
 
 Em `matriz-de-rastreabilidade.md` (50 critérios × componente × casos × evidência × status).
@@ -130,7 +138,7 @@ Os testes reprovados não indicam defeito do banco: representam o requisito não
 1. **Versão:** PostgreSQL 16.15 (Ubuntu 16.15-0ubuntu0.24.04.1), não 17.6. A evidência do grupo em 17.6 foi verificada quanto à coerência (hashes dos SQL/executor conferem; resultados idênticos aos reproduzidos), mas **não reproduzida** na versão-alvo; foi gerada com um adaptador de UID (F-003).
 2. A parada "abrupta" é `pg_ctl stop -m immediate` (equivale a pane do processo), não queda de energia nem falha de disco.
 3. Concorrência, recuperação, backup e desempenho são complementares: a especificação não os exige nem fixa limites. As medições usam volume sintético, contêiner compartilhado e cache quente.
-4. Não há camada de aplicação: integração, tratamento de erros de conexão e SQL Injection são NÃO APLICÁVEIS.
+4. A rodada original cobriu o banco isolado. O teste de integração publicado por Logística complementa a avaliação na seção 10.1. Tratamento de erros de conexão da aplicação e SQL Injection ficaram fora da rodada original.
 5. O oráculo depende da extração fiel das tabelas Markdown (validada por contagens 13/107/25/4/19).
 6. Defeitos dos próprios testes da QA corrigidos durante o trabalho estão listados no final do registro de falhas.
 
@@ -148,6 +156,7 @@ Os testes reprovados não indicam defeito do banco: representam o requisito não
 - B-ORC-09 / CA-050 (e todo o plano B–D) após a nova especificação de distribuição.
 - G-D01, G-D02 e G-D08 após regenerar hashes e atualizar o README.
 - F-00: instalação e execução do executor **original** em PostgreSQL 17.6 não-root.
+- Reproduzir a integração de Logística em PostgreSQL 17.6 isolado. Preservar usuários e schemas do kit, aplicar o DDL do BDSD e as migrações de Logística e Transportadoras, executar os 20 casos e anexar os resultados. Validar a mesma ordem no RDS de testes quando o script incluir as duas migrações pendentes.
 - Regressão completa: `scripts/00_executar_tudo.sh`.
 
 ## 17. Parecer técnico final
