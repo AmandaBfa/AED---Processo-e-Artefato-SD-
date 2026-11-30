@@ -1,0 +1,171 @@
+name: negociacao-demo
+
+x-build-teste: &build-teste
+  context: .
+  target: test
+  additional_contexts:
+    contratos: ../../docs/negociacao/contratos
+
+x-app: &app
+  build:
+    context: .
+    target: runtime
+  environment:
+    DATABASE_URL: postgresql://svc_negociacao:negociacao_demo_app@db:5432/portal_b2b
+    KAFKA_BOOTSTRAP_SERVERS: broker:9092
+    KAFKA_GROUP_ID: negociacao-service-v1
+    JWKS_URL: http://identity:8000/.well-known/jwks.json
+    LOG_LEVEL: INFO
+  healthcheck:
+    test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8106/health/ready', timeout=2)"]
+    interval: 2s
+    timeout: 3s
+    retries: 30
+  depends_on:
+    migrar:
+      condition: service_completed_successfully
+    topicos:
+      condition: service_completed_successfully
+    identity:
+      condition: service_started
+
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: portal_b2b
+      POSTGRES_USER: demo_admin
+      POSTGRES_PASSWORD: negociacao_demo_admin
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./demo/init.sql:/docker-entrypoint-initdb.d/01-negociacao.sql:ro
+    healthcheck:
+      test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-U", "demo_admin", "-d", "portal_b2b"]
+      interval: 2s
+      timeout: 2s
+      retries: 20
+
+  broker:
+    image: docker.redpanda.com/redpandadata/redpanda:v24.1.8
+    command:
+      - redpanda
+      - start
+      - --mode=dev-container
+      - --smp=1
+      - --memory=512M
+      - --kafka-addr=0.0.0.0:9092
+      - --advertise-kafka-addr=broker:9092
+      - --set
+      - redpanda.auto_create_topics_enabled=false
+    volumes:
+      - rpdata:/var/lib/redpanda/data
+    healthcheck:
+      test: ["CMD", "rpk", "cluster", "info", "-X", "brokers=broker:9092"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+
+  topicos:
+    image: docker.redpanda.com/redpandadata/redpanda:v24.1.8
+    entrypoint: ["sh", "-ec"]
+    command:
+      - |
+        for topic in leilao_iniciado modo_negociacao_definido pedido_atualizado pedido_temporario_solicitado lance_realizado negociacao_fechada negociacao.dlt; do
+          rpk topic describe "$$topic" -X brokers=broker:9092 >/dev/null 2>&1 ||
+          rpk topic create "$$topic" -p 3 -r 1 -X brokers=broker:9092
+        done
+    depends_on:
+      broker:
+        condition: service_healthy
+
+  migrar:
+    build:
+      context: .
+      target: runtime
+    command: ["python", "-m", "alembic", "upgrade", "head"]
+    environment:
+      MIGRATION_DATABASE_URL: postgresql://portal_ddl:negociacao_demo_ddl@db:5432/portal_b2b
+    depends_on:
+      db:
+        condition: service_healthy
+
+  identity:
+    build: *build-teste
+    command: ["uvicorn", "tests.demo_identity:app", "--host", "0.0.0.0", "--port", "8000"]
+    ports:
+      - "127.0.0.1:18107:8000"
+
+  app1:
+    <<: *app
+
+  app2:
+    <<: *app
+
+  gateway:
+    image: nginx:1.27-alpine
+    volumes:
+      - ./demo/nginx.conf:/etc/nginx/conf.d/default.conf:ro
+    ports:
+      - "127.0.0.1:${NEGOCIACAO_HTTP_PORT:-18106}:8080"
+    depends_on:
+      app1:
+        condition: service_healthy
+        restart: true
+      app2:
+        condition: service_healthy
+        restart: true
+
+  console:
+    image: docker.redpanda.com/redpandadata/console:v2.7.2
+    environment:
+      KAFKA_BROKERS: broker:9092
+    ports:
+      - "127.0.0.1:${NEGOCIACAO_CONSOLE_PORT:-18086}:8080"
+    depends_on:
+      broker:
+        condition: service_healthy
+
+  popular:
+    profiles: ["demo"]
+    build: *build-teste
+    environment:
+      NEGOCIACAO_API_URL: http://gateway:8080
+      NEGOCIACAO_IDENTITY_URL: http://identity:8000
+      KAFKA_BOOTSTRAP_SERVERS: broker:9092
+      PYTHONPATH: /srv/negociacao
+    volumes:
+      - ./demo:/srv/negociacao/demo:ro
+    command: ["python", "demo/popular.py"]
+    depends_on:
+      - gateway
+
+  portal:
+    # tela de teste da demonstração, em localhost:18108
+    profiles: ["demo"]
+    build: *build-teste
+    environment:
+      PYTHONPATH: /srv/negociacao
+    volumes:
+      - ./demo:/srv/negociacao/demo:ro
+    command: ["uvicorn", "demo.portal:app", "--host", "0.0.0.0", "--port", "8000"]
+    ports:
+      - "127.0.0.1:${NEGOCIACAO_PORTAL_PORT:-18108}:8000"
+    depends_on:
+      - gateway
+
+  teste:
+    profiles: ["teste"]
+    build: *build-teste
+    environment:
+      NEGOCIACAO_DEMO: "1"
+      NEGOCIACAO_API_URL: http://gateway:8080
+      NEGOCIACAO_IDENTITY_URL: http://identity:8000
+      DATABASE_URL: postgresql://svc_negociacao:negociacao_demo_app@db:5432/portal_b2b
+      KAFKA_BOOTSTRAP_SERVERS: broker:9092
+    command: ["python", "-m", "pytest", "-q", "-s", "-p", "no:cacheprovider", "tests/test_fluxo_real.py"]
+    depends_on:
+      - gateway
+
+volumes:
+  pgdata:
+  rpdata:

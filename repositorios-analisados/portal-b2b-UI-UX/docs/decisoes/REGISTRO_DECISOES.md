@@ -1,0 +1,33 @@
+# Registro cronológico de decisões
+
+Formato: ID · data · decisão · motivo · evidência · estado. Decisões históricas "DEC-UX/TEC/EXT" estão em [06_DECISOES_E_CONTRATOS_UX.md](../../entrega-academica/EDI_Portal_B2B_UX_Entrega/02_ESTUDO_DE_CASO_UX/06_DECISOES_E_CONTRATOS_UX.md) e seguem "a ratificar".
+
+| ID | Data | Decisão | Motivo / evidência | Estado |
+|---|---|---|---|---|
+| H-01 | 2026-10-20 | Usar a transcrição como enunciado | EAD não acessado | Ativa, limitação registrada |
+| H-02 | 2026-10-26 | Converter protótipo HTML em Vite (nove vistas) | [PLANO_CONVERSAO](../PLANO_CONVERSAO.md), [CONVERSAO_E_VALIDACAO](../CONVERSAO_E_VALIDACAO.md) | Concluída; publicação pendente |
+| H-03 | 2026-10-26 | R2: 58/66 = 87,88%, pesos iguais | [AVALIACAO_66_R2.csv](../../experimentos/R2-20261026T193414Z/avaliacao/AVALIACAO_66_R2.csv) | Histórico exploratório |
+| H-04 | 2026-11-12 | R3: corrigir foco, landmark, reflow; sem nota | [RELATORIO_R3](../../experimentos/R3-20261112T180430Z/avaliacao/RELATORIO_R3.md) | Candidata, 94/94 regressão |
+| H-05 | 2026-11-12 | R4: evoluir (não reconstruir); `perfis.mjs`, `/entrada` | [DECISAO_E_PLANO_R4](../../experimentos/R4-20261112T200000Z/DECISAO_E_PLANO_R4.md); 41/41, 94/94, 29/29 | Candidata, sem nota |
+| DEC-S0-01 | 2026-11-12 | Sprint 0 só documenta; **nada de `entrega-academica/`, `referencias/`, R1–R3 é movido** | Hashes em `SHA256SUMS.json`, `MANIFESTO_PACOTE*.json` fixam caminhos | Ativa |
+| DEC-S0-02 | 2026-11-12 | Frontend novo = `site/` seedado da R4, sem reescrita | [DECISAO_FRONTEND](../arquitetura/DECISAO_FRONTEND.md) | Proposta para Sprint 1 |
+| DEC-S0-03 | 2026-11-12 | Requisitos novos do produto (HIP-xx) separados dos 66 | Evitar contaminar nota histórica | Ativa |
+| DEC-S0-04 | 2026-11-12 | MicServ é só referência de metodologia | [REFERENCIA_MICSERV](../arquitetura/REFERENCIA_MICSERV.md) | Ativa |
+| DEC-S1-01 | 2026-11-12 | Base do `site/` = R4 | R3 intacta (6 hashes OK); `diff` R3×R4 = só `perfis.mjs`, `/entrada`, rótulos, 1 teste; R4 tem 94/94 e 29/29. R2 não tem correções de foco/reflow; raiz Vite é outro produto (9 vistas, sem os 66 critérios) | Ativa |
+| DEC-S1-02 | 2026-11-12 | Sem framework nem dependências; módulos só onde há fronteira (`src/routes.mjs`, `src/services/fixtures.mjs`, `src/domain/`) | `app.js` fica inteiro para não mexer em foco/regressão; o avaliador usa o número de linha de `state.demands.push(payload)` em `src/app.js` | Ativa |
+| DEC-S1-03 | 2026-11-12 | `services/fixtures.mjs` é o único ponto de dados | Ponto de troca futura por HTTP; sem contrato (P-02) não há integração | Ativa |
+| DEC-S1-04 | 2026-11-12 | Rótulo "DEMONSTRAÇÃO SITE (Sprint 1)" no lugar de "R4 (candidata)"; asserção do avaliador ajustada só nessa string | `site/` não é a candidata R4; ver `site/tests/e2e/avaliador/navegador.cjs` | Ativa |
+| DEC-M-01 | 2026-11-12 | Meta mínima interna de conformidade = **≥ 95%** (63/66); 100% só se comprovado | Decisão do responsável pelo projeto; o enunciado (85%) e os relatórios históricos **não** foram alterados; [CRITERIO_CONCLUSAO](../requisitos/CRITERIO_CONCLUSAO.md) | Ativa |
+| DEC-M-02 | 2026-11-12 | Escopo do grupo = só frontend; gateway, auth, serviços, Kafka e bancos são de outras equipes | [ARQUITETURA_PORTAL](../arquitetura/ARQUITETURA_PORTAL.md); `site/` só tem servidor estático e fixtures | Ativa |
+| DEC-M-03 | 2026-11-12 | Admins, leilão, catálogo e transportadoras ficam como hipóteses (HIP-03/06/11/12), sem implementação | Sem requisito confirmado | Ativa |
+| DEC-S2-01 | 2026-11-12 | Homologação do `site/` (trilha A) separada da rodada de geração por LLM (trilha B); só B sustenta a conclusão da disciplina | [AVALIACAO_INDEPENDENTE](../testes/AVALIACAO_INDEPENDENTE.md) | Ativa |
+| DEC-S2-02 | 2026-11-12 | Fichas e guia novos em `docs/testes/` (ativos); o roteiro R4 e o checklist R3 ficam históricos | Evitar duplicar e manter rótulos corretos do `site/` | Ativa |
+| DEC-S2-03 | 2026-11-12 | **Defeito de UX corrigido:** trocar o perfil pelo seletor mantinha a rota do perfil anterior, mostrando "Trocar contexto demonstrativo" sem o usuário ter pedido. Agora a troca explícita vai à tela inicial do perfil (ou permanece se a tela atual já é dele); URL direta incompatível continua protegida. Foco permanece no seletor e a tela nova é anunciada | Causa-raiz: o `onchange` de `#profile` só atribuía `state.profile` e fazia `render()` (`site/src/app.js`, agora `selectProfile`). O gate é contratual (DEC-UX-02, NAV-01); o defeito era a troca preservar rota incompatível. `site/tests/e2e/perfis.mjs`: 12 de 20 verificações falhavam no código anterior, 20/20 depois. Alternativa rejeitada: levar o foco ao `h1` (quebra o uso de setas no seletor e a asserção `FOCO-troca-perfil-select`) | Ativa |
+| DEC-S2-04 | 2026-11-12 | Asserção do avaliador de 29 grupos em `vazios_perfis_e_limpeza` atualizada: esperava "Trocar contexto demonstrativo" após trocar o perfil (comportamento defeituoso); agora exige a rota `/dashboard`, o título "Visão geral" e mantém a ausência de `new-supply` | Obrigações UX-GLB-07/03 preservadas (ação de fornecedor oculta ao Comprador); asserção reforçada, não enfraquecida | Ativa |
+| DEC-F-01 | 2026-11-12 | Ferramentas de teste do `site/` fixadas como devDependencies (`playwright` 1.62.1, `axe-core` 4.12.1, versões exatas, lockfile); scripts e2e resolvem `node_modules` por padrão e não usam caminhos pessoais | Responde a P-10; alternativa rejeitada: depender de cópias fora do repositório. Asserções não mudaram; regressão 94/94 e perfis 20/20 repetidas | Ativa |
+| DEC-F-02 | 2026-11-12 | Autoridade corrigida: ratificar 66 critérios e pesos é do projeto (DEC-TEC-02); professor só fonte/recorte (DEC-EXT) | Revisão apontou que `AVALIACAO_INDEPENDENTE` atribuía ao professor; relatório diz que independência é controle do projeto | Ativa |
+| DEC-P-01 | 2026-11-13 | Versões prospectivas v1.2 (modelo, guia, especificação preenchida) em arquivos novos ao lado das v1.1; v1.1 e relatórios históricos intactos | P-19; `validar_especificacao.py` 74/0; nenhum ID, A/B, criticidade ou peso mudou | Proposta, não ratificada |
+| DEC-P-02 | 2026-11-13 | Errata separada `entrega-academica/ERRATA_E1_E4.md`; os 58/66 só são citados com versão, rodada e arquivo-fonte; versão 1.2.3 × 1.2.5 fica pendente do grupo | P-20; evidência por arquivo:linha | Ativa |
+| DEC-P-03 | 2026-11-13 | R5 exige gates G1–G7 antes de gerar (diferença da R2, que gerou sem ratificação); gerador, avaliador e corretor são papéis distintos | `12_PROTOCOLO_R5_PROPOSTA.md` | Proposta |
+| DEC-P-04 | 2026-11-13 | Regra de navegação 2 da v1.2 (troca explícita → tela inicial) é PROPOSTA, de origem DEC-S2-03; sem efeito nos 66 critérios | spec v1.2 §D; P-21 | Proposta |
+

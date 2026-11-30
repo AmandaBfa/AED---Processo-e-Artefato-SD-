@@ -1,0 +1,130 @@
+# ==============================================================================
+# Controle Manual de Energia AWS (Start/Stop sob demanda)
+# Para e inicia as EC2 (app1, app2, msg) e o RDS do ambiente de integracao
+# via aba Actions -> Run workflow.
+# O agendamento automatico (00:00 stop / 09:50 start BRT) e gerenciado pelo
+# AWS EventBridge Scheduler (terraform/modules/scheduler).
+# ==============================================================================
+
+name: Controle Manual Stop/Start AWS (Integracao)
+
+on:
+  workflow_dispatch:
+    inputs:
+      action:
+        description: "Acao manual desejada"
+        required: true
+        type: choice
+        options:
+          - start
+          - stop
+
+env:
+  AWS_REGION: us-east-2
+  ENVIRONMENT: integracao
+  RDS_IDENTIFIER: portal-b2b-integracao-rds
+  # Enquanto estiver em desenvolvimento, liga apenas app1 (app2 fica parada economizando creditos).
+  # Para voltar ao ativo-ativo na entrega/testes de carga, troque para: app1,app2
+  ACTIVE_APP_NODES: app1
+
+jobs:
+  power-manage:
+    name: Gerenciar Energia das Instancias
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Determinar acao (start ou stop)
+        id: decide
+        run: |
+          ACTION="${{ inputs.action }}"
+          echo "action=${ACTION}" >> "$GITHUB_OUTPUT"
+          echo "==> Acao selecionada: ${ACTION}"
+
+      - name: Configurar credenciais AWS
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          aws-access-key-id: ${{ secrets.AWS_ACCESS_KEY_ID }}
+          aws-secret-access-key: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+          aws-region: ${{ env.AWS_REGION }}
+
+      - name: Parar EC2 e RDS (00:00 BRT)
+        if: steps.decide.outputs.action == 'stop'
+        run: |
+          echo "==> Buscando EC2 em execucao no ambiente ${ENVIRONMENT}..."
+          EC2_IDS=$(aws ec2 describe-instances \
+            --filters "Name=tag:Ambiente,Values=${ENVIRONMENT}" "Name=instance-state-name,Values=running" \
+            --query "Reservations[].Instances[].InstanceId" \
+            --output text)
+
+          if [[ -n "${EC2_IDS}" ]]; then
+            echo "==> Parando EC2: ${EC2_IDS}"
+            aws ec2 stop-instances --instance-ids ${EC2_IDS}
+          else
+            echo "==> Nenhuma EC2 em execucao para parar."
+          fi
+
+          RDS_STATUS=$(aws rds describe-db-instances \
+            --db-instance-identifier "${RDS_IDENTIFIER}" \
+            --query "DBInstances[0].DBInstanceStatus" \
+            --output text)
+          echo "==> Status atual do RDS (${RDS_IDENTIFIER}): ${RDS_STATUS}"
+
+          if [[ "${RDS_STATUS}" == "available" ]]; then
+            echo "==> Parando RDS ${RDS_IDENTIFIER}..."
+            aws rds stop-db-instance --db-instance-identifier "${RDS_IDENTIFIER}"
+          else
+            echo "==> RDS nao esta em estado 'available' (${RDS_STATUS}); pulando stop."
+          fi
+
+      - name: Iniciar RDS e EC2 na ordem correta (09:50 BRT)
+        if: steps.decide.outputs.action == 'start'
+        run: |
+          # 1. Inicia o RDS primeiro (leva ~5 min)
+          RDS_STATUS=$(aws rds describe-db-instances \
+            --db-instance-identifier "${RDS_IDENTIFIER}" \
+            --query "DBInstances[0].DBInstanceStatus" \
+            --output text)
+          echo "==> Status atual do RDS (${RDS_IDENTIFIER}): ${RDS_STATUS}"
+
+          if [[ "${RDS_STATUS}" == "stopped" ]]; then
+            echo "==> Iniciando RDS ${RDS_IDENTIFIER}..."
+            aws rds start-db-instance --db-instance-identifier "${RDS_IDENTIFIER}"
+          fi
+
+          # 2. Inicia a EC2 de mensageria (Redpanda + Redis)
+          MSG_IDS=$(aws ec2 describe-instances \
+            --filters "Name=tag:Ambiente,Values=${ENVIRONMENT}" "Name=tag:Role,Values=Messaging" "Name=instance-state-name,Values=stopped" \
+            --query "Reservations[].Instances[].InstanceId" \
+            --output text)
+          if [[ -n "${MSG_IDS}" ]]; then
+            echo "==> Iniciando EC2 de mensageria: ${MSG_IDS}"
+            aws ec2 start-instances --instance-ids ${MSG_IDS}
+          fi
+
+          # 3. Aguarda o RDS ficar disponivel (timeout ~10 min) antes de subir app1/app2
+          echo "==> Aguardando RDS ficar 'available'..."
+          for i in $(seq 1 20); do
+            STATUS=$(aws rds describe-db-instances \
+              --db-instance-identifier "${RDS_IDENTIFIER}" \
+              --query "DBInstances[0].DBInstanceStatus" \
+              --output text)
+            echo "[Tentativa ${i}/20] RDS status: ${STATUS}"
+            if [[ "${STATUS}" == "available" ]]; then
+              break
+            fi
+            sleep 30
+          done
+
+          # 4. Inicia apenas os nos de aplicacao ativos (padrao: app1; app2 fica parada para economia)
+          APP_IDS=$(aws ec2 describe-instances \
+            --filters "Name=tag:Ambiente,Values=${ENVIRONMENT}" "Name=tag:Role,Values=Application" "Name=tag:Node,Values=${ACTIVE_APP_NODES}" "Name=instance-state-name,Values=stopped" \
+            --query "Reservations[].Instances[].InstanceId" \
+            --output text)
+          if [[ -n "${APP_IDS}" ]]; then
+            echo "==> Iniciando EC2 de aplicacao (${ACTIVE_APP_NODES}): ${APP_IDS}"
+            aws ec2 start-instances --instance-ids ${APP_IDS}
+          else
+            echo "==> EC2 de aplicacao (${ACTIVE_APP_NODES}) ja estao ligadas."
+          fi
+
+          echo "==> Ambiente ${ENVIRONMENT} iniciado com sucesso!"
