@@ -1,0 +1,100 @@
+﻿Evidência de pré-checagem; teste interrompido por bloqueios de ambiente.
+[2026-11-30T19:04:45.493-03:00] Sistema: Microsoft Windows NT 10.0.26200.0; PowerShell 5.1.26100.9818
+[2026-11-30T19:04:45.502-03:00] Repositório: C:\Users\antonio.calixo\Desktop\Artefatos\AED---Processo-e-Artefato-SD-
+[2026-11-30T19:04:45.517-03:00] INÍCIO: git status inicial
+warning: unable to access 'C:\Users\antonio.calixo/.config/git/ignore': Permission denied
+warning: unable to access 'C:\Users\antonio.calixo/.config/git/ignore': Permission denied
+## main...origin/main
+?? docs/portal-b2b-kit-infra/evidencias/2026-11-30-teste-make-infra-up-antonio.log
+?? docs/portal-b2b-kit-infra/evidencias/preflight-infra-up.ps1
+[2026-11-30T19:04:45.700-03:00] EXIT_CODE: 0
+[2026-11-30T19:04:45.702-03:00] FIM: git status inicial
+[2026-11-30T19:04:45.714-03:00] INÍCIO: git pull --ff-only origin main (solicitado)
+fatal: unable to access 'https://github.com/AmandaBfa/AED---Processo-e-Artefato-SD-.git/': schannel: AcquireCredentialsHandle failed: SEC_E_NO_CREDENTIALS (0x8009030e) - Credenciais n�o dispon�veis no pacote de seguran�a
+[2026-11-30T19:04:45.938-03:00] EXIT_CODE: 1
+[2026-11-30T19:04:45.945-03:00] FIM: git pull --ff-only origin main (solicitado)
+[2026-11-30T19:04:45.951-03:00] INÍCIO: commit HEAD após tentativa de pull
+HEAD=b06fead8013198a4664d8fcc12ee979092685fdd
+CommitterDate=2026-11-30T18:59:12-03:00
+Subject=Atualização do Report com o novo portal do Vercel
+[2026-11-30T19:04:46.026-03:00] EXIT_CODE: 0
+[2026-11-30T19:04:46.034-03:00] FIM: commit HEAD após tentativa de pull
+[2026-11-30T19:04:46.044-03:00] INÍCIO: linha Infraestrutura em repositorios-analisados/README.md
+C:\Users\antonio.calixo\Desktop\Artefatos\AED---Processo-e-Artefato-SD-\repositorios-analisados\README.md:7:| Infraestrutura | [portal-b2b-kit-infra](./portal-b2b-kit-infra/) | [`76f863b`](https://github.com/Printf-PedroCardoso/portal-b2b-kit-infra/tree/76f863bef264483b3c1a09f2951e483e4db84e81) |
+[2026-11-30T19:04:46.059-03:00] EXIT_CODE: 0
+[2026-11-30T19:04:46.068-03:00] FIM: linha Infraestrutura em repositorios-analisados/README.md
+[2026-11-30T19:04:46.076-03:00] INÍCIO: versão do cliente Docker
+WARNING: Error loading config file: open C:\Users\antonio.calixo\.docker\config.json: Access is denied.
+Client:
+ Version:           29.4.3
+ API version:       1.54
+ Go version:        go1.26.2
+ Git commit:        055a478
+ Built:             Wed May  6 17:10:36 2026
+ OS/Arch:           windows/amd64
+ Context:           default
+failed to connect to the docker API at npipe:////./pipe/docker_engine; check if the path is correct and if the daemon is running: open //./pipe/docker_engine: The system cannot find the file specified.
+[2026-11-30T19:04:46.239-03:00] EXIT_CODE: 1
+[2026-11-30T19:04:46.251-03:00] FIM: versão do cliente Docker
+[2026-11-30T19:04:46.263-03:00] INÍCIO: conexão com Docker Engine
+WARNING: Error loading config file: open C:\Users\antonio.calixo\.docker\config.json: Access is denied.
+Client:
+ Version:    29.4.3
+ Context:    default
+ Debug Mode: true
+ Plugins:
+  agent: Docker AI Agent Runner (Docker Inc.)
+    Version:  v1.54.0
+    Path:     C:\Program Files\Docker\cli-plugins\docker-agent.exe
+  ai: Docker AI Agent - Ask Gordon (Docker Inc.)
+    Version:  v1.20.2
+    Path:     C:\Program Files\Docker\cli-plugins\docker-ai.exe
+  buildx: Docker Buildx (Docker Inc.)
+    Version:  v0.33.0-desktop.1
+    Path:     C:\Program Files\Docker\cli-plugins\docker-buildx.exe
+  compose: Docker Compose (Docker Inc.)
+    Version:  v5.1.3
+    Path:     C:\Program Files\Docker\cli-plugins\docker-compose.exe
+  debug: Get a shell into any image or container (Docker Inc.)
+    Version:  0.0.47
+    Path:     C:\Program Files\Docker\cli-plugins\docker-debug.exe
+  desktop: Docker Desktop commands (Docker Inc.)
+    Version:  v0.3.0
+failed to connect to the docker API at npipe:////./pipe/docker_engine; check if the path is correct and if the daemon is running: open //./pipe/docker_engine: The system cannot find the file specified.
+    Path:     C:\Program Files\Docker\cli-plugins\docker-desktop.exe
+  dhi: CLI for managing Docker Hardened Images (Docker Inc.)
+    Version:  v0.0.3
+    Path:     C:\Program Files\Docker\cli-plugins\docker-dhi.exe
+  extension: Manages Docker extensions (Docker Inc.)
+    Version:  v0.2.31
+    Path:     C:\Program Files\Docker\cli-plugins\docker-extension.exe
+  init: Creates Docker-related starter files for your project (Docker Inc.)
+    Version:  v1.4.0
+    Path:     C:\Program Files\Docker\cli-plugins\docker-init.exe
+  mcp: Docker MCP Plugin (Docker Inc.)
+    Version:  v0.42.0
+    Path:     C:\Program Files\Docker\cli-plugins\docker-mcp.exe
+  model: Docker Model Runner (Docker Inc.)
+    Version:  v1.1.37
+    Path:     C:\Program Files\Docker\cli-plugins\docker-model.exe
+  offload: Docker Offload (Docker Inc.)
+    Version:  v0.5.85
+    Path:     C:\Program Files\Docker\cli-plugins\docker-offload.exe
+  pass: Docker Pass Secrets Manager Plugin (beta) (Docker Inc.)
+    Version:  v0.0.25
+    Path:     C:\Program Files\Docker\cli-plugins\docker-pass.exe
+  sandbox: Docker Sandbox (Docker Inc.)
+    Version:  v0.12.0
+    Path:     C:\Program Files\Docker\cli-plugins\docker-sandbox.exe
+  sbom: View the packaged-based Software Bill Of Materials (SBOM) for an image (Anchore Inc.)
+    Version:  0.6.0
+    Path:     C:\Program Files\Docker\cli-plugins\docker-sbom.exe
+  scout: Docker Scout (Docker Inc.)
+    Version:  v1.20.4
+    Path:     C:\Program Files\Docker\cli-plugins\docker-scout.exe
+
+Server:
+[2026-11-30T19:04:47.219-03:00] EXIT_CODE: 1
+[2026-11-30T19:04:47.228-03:00] FIM: conexão com Docker Engine
+[2026-11-30T19:04:47.240-03:00] Containers/volumes originais: NÃO ENUMERADOS, Docker Engine indisponível; nenhuma ação Docker executada.
+[2026-11-30T19:04:47.251-03:00] Resultado: teste infra-up não iniciado. Não foi criada cópia temporária, não houve docker compose down, nem alteração de containers/volumes.
