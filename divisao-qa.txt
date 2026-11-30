@@ -14,7 +14,7 @@ DUPLA — Igor Santos e Igor Nascimento Balduíno
 
 TRIO — Amanda Barbosa, Antonio Calixto e Matheus Silva Pains
 
-• Banco de Dados — proposto pela Amanda. Conseguir o link da entrega com o grupo. Depois, testar a criação do banco, migrações, restrições de integridade e permissões por serviço.
+• Banco de Dados — proposto pela Amanda. Entrega disponível em repositorios-analisados/BDSD/ (https://github.com/zzMaverick/BDSD). Rodar a criação do banco e os testes de aceitação em uma instância isolada, conferir as restrições de integridade e revisar o critério CA-050 apontado na entrega.
 • Infraestrutura — proposta para resolver a sobreposição em Autenticação. Validar a subida do ambiente, os health checks e a comunicação entre gateway, serviços, broker e banco.
 
 DUPLA — Lavínia Maria Moreira e Nicole Gomes C Yssob
@@ -26,4 +26,4 @@ PENDÊNCIAS COMUNS
 
 • Confirmar no grupo de QA as alocações marcadas como proposta. Autenticação apareceu nas mensagens do Kayky e da Amanda. Nesta divisão, fica com Kayky e Gabriel, e Infraestrutura entra como a segunda entrega do trio.
 • Para cada entrega, conferir os critérios de aceitação e executar os casos aplicáveis. Registrar o commit testado, os passos, o resultado esperado, o resultado obtido e as evidências. Marcar como bloqueados os casos que dependem de acesso, ambiente ou entrega.
-• O índice repositorios-analisados/README.md lista as sete cópias disponíveis e seus commits. O link de Banco de Dados segue pendente.
+• O índice repositorios-analisados/README.md lista as oito cópias disponíveis e seus commits.

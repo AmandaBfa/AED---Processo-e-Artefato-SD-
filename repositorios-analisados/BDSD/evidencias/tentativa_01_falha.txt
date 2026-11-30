@@ -1,0 +1,1 @@
+05 testes SQL falhou (código 3). Veja /workspace/scratch/9f0724b2cd79/.work/execucao_01/evidencias/execucao.log

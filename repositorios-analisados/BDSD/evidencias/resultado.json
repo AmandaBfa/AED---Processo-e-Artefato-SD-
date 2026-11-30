@@ -1,0 +1,47 @@
+{
+  "instante_utc": "2026-10-19T13:18:26.757021+00:00",
+  "versao_executavel": "postgres (PostgreSQL) 17.6",
+  "versao_servidor": "17.6",
+  "banco": "portal_b2b",
+  "usuario": "b2b_teste",
+  "cluster_novo": "/workspace/scratch/9f0724b2cd79/.work/execucao_02/dados",
+  "porta_local": 46031,
+  "estado_antes": {
+    "banco": "portal_b2b",
+    "usuario": "b2b_teste",
+    "perfil_commit": "1c44831a-53b2-4852-b48c-bca53bcd2f46",
+    "perfil_savepoint": "91061552-9cd0-4e34-bf5e-a1cd8c507137",
+    "telefone": "62911110044",
+    "saldo": 100,
+    "pedidos": 1,
+    "total_pedido": "50.6170"
+  },
+  "estado_depois": {
+    "banco": "portal_b2b",
+    "usuario": "b2b_teste",
+    "perfil_commit": "1c44831a-53b2-4852-b48c-bca53bcd2f46",
+    "perfil_savepoint": "91061552-9cd0-4e34-bf5e-a1cd8c507137",
+    "telefone": "62911110044",
+    "saldo": 100,
+    "pedidos": 1,
+    "total_pedido": "50.6170"
+  },
+  "sessao_antes": "45|2026-10-19 13:18:25.693756+00",
+  "sessao_depois": "60|2026-10-19 13:18:26.64631+00",
+  "atendidos": 49,
+  "total": 50,
+  "conformidade_percentual": 98.0,
+  "ca050": "não atendido",
+  "adaptacao_namespace_uid": true,
+  "hashes_arquivos_executados": {
+    "00_criar_banco.sql": "48655898cb076ff72509c8f3b563bb75903f0cfdc3d42c097f8251a03070deb5",
+    "01_estrutura.sql": "43ba446e95bb123a4b8910330b93e56c69bed9ee2d02fb7eefe889ba5ca36c4f",
+    "02_carga_perfis.sql": "841aab1e809ee85499dbccb402216e9e822d92412eca6821998557ac4fd23a83",
+    "03_dados_demonstracao.sql": "68452ef11082340ba7e379897d272fdd98a4539e5b04b0aa0ef610bba134ce72",
+    "04_consultas_validacao.sql": "055e4dd466df97e38eda0437eec607240356db8928a54d2903b1a9f39c045994",
+    "05_testes_aceitacao.sql": "501c50e53fa87778544d0b48522b1012deef7d957461928103a45c1ce0a2dbdf",
+    "06_executar_testes.py": "d2b4e9eac5853a9b9cd2715b3bf7be3f9f5179e64985bb002d0b5c5045762170",
+    "Requisitos_Originais.md": "65d6ecbe57e0c23c37011e5809548621758215d6e204c5b981a89964ceab66ed"
+  },
+  "limite_prova": "Persistência após encerramento normal; não comprova pane, backup ou restauração."
+}

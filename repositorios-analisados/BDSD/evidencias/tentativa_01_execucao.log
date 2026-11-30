@@ -1,0 +1,727 @@
+
+[2026-10-19T13:18:06.903855+00:00] Versão do executável nativo
+postgres (PostgreSQL) 17.6
+
+exit_code=0
+
+[2026-10-19T13:18:07.842354+00:00] Inicialização de cluster isolado
+The files belonging to this database system will be owned by user "root".
+This user must also own the server process.
+
+The database cluster will be initialized with locale "C".
+The default text search configuration will be set to "english".
+
+Data page checksums are disabled.
+
+creating directory /workspace/scratch/9f0724b2cd79/.work/execucao_01/dados ... ok
+creating subdirectories ... ok
+selecting dynamic shared memory implementation ... posix
+selecting default "max_connections" ... 100
+selecting default "shared_buffers" ... 128MB
+selecting default time zone ... Asia/Bangkok
+creating configuration files ... ok
+running bootstrap script ... ok
+performing post-bootstrap initialization ... ok
+syncing data to disk ... ok
+
+exit_code=0
+
+[2026-10-19T13:18:07.947941+00:00] Início do servidor isolado
+waiting for server to start.... done
+server started
+
+exit_code=0
+
+[2026-10-19T13:18:07.977268+00:00] 00 criação de portal_b2b
+CREATE DATABASE
+
+exit_code=0
+
+[2026-10-19T13:18:08.021712+00:00] 01_estrutura.sql
+BEGIN
+SET
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+COMMIT
+
+exit_code=0
+
+[2026-10-19T13:18:08.026686+00:00] 02_carga_perfis.sql
+BEGIN
+INSERT 0 3
+COMMIT
+
+exit_code=0
+
+[2026-10-19T13:18:08.037345+00:00] 03_dados_demonstracao.sql
+BEGIN
+SET
+INSERT 0 3
+INSERT 0 4
+INSERT 0 2
+INSERT 0 1
+INSERT 0 1
+INSERT 0 1
+INSERT 0 1
+INSERT 0 1
+INSERT 0 1
+INSERT 0 1
+INSERT 0 1
+INSERT 0 2
+UPDATE 1
+COMMIT
+
+exit_code=0
+
+[2026-10-19T13:18:08.053593+00:00] 04_consultas_validacao.sql
+SET
+              empresa_id              |        razao_social        |     perfil     
+--------------------------------------+----------------------------+----------------
+ 10000000-0000-4000-8000-000000000001 | Compradora Exemplo B2B     | COMPRADOR
+ 10000000-0000-4000-8000-000000000001 | Compradora Exemplo B2B     | FORNECEDOR
+ 10000000-0000-4000-8000-000000000002 | Fornecedora Exemplo B2B    | FORNECEDOR
+ 10000000-0000-4000-8000-000000000003 | Transportadora Exemplo B2B | TRANSPORTADORA
+(4 rows)
+
+              pedido_id               |       comprador        |       fornecedor        |         produto         | quantidade | valor_unitario | valor_total 
+--------------------------------------+------------------------+-------------------------+-------------------------+------------+----------------+-------------
+ 80000000-0000-4000-8000-000000000001 | Compradora Exemplo B2B | Fornecedora Exemplo B2B | Produto de demonstração |          5 |        10.1234 |     50.6170
+(1 row)
+
+            solicitacao_id            |              cotacao_id              |       transportadora       | valor_frete | prazo_entrega_dias 
+--------------------------------------+--------------------------------------+----------------------------+-------------+--------------------
+ a0000000-0000-4000-8000-000000000001 | b0000000-0000-4000-8000-000000000002 | Transportadora Exemplo B2B |      8.0000 |                  3
+ a0000000-0000-4000-8000-000000000001 | b0000000-0000-4000-8000-000000000001 | Transportadora Exemplo B2B |      9.0000 |                  2
+(2 rows)
+
+ table_schema |     table_name      
+--------------+---------------------
+ public       | categoria_produto
+ public       | cotacao_frete
+ public       | demanda
+ public       | empresa
+ public       | empresa_perfil
+ public       | endereco
+ public       | fornecimento
+ public       | pedido
+ public       | perfil
+ public       | processo_negociacao
+ public       | produto
+ public       | solicitacao_frete
+ public       | transportadora
+(13 rows)
+
+       tabela        | posicao |           coluna           |           tipo           | permite_null |           padrao            
+---------------------+---------+----------------------------+--------------------------+--------------+-----------------------------
+ categoria_produto   |       1 | id                         | uuid                     | f            | gen_random_uuid()
+ categoria_produto   |       2 | nome                       | character varying(100)   | f            | 
+ categoria_produto   |       3 | descricao                  | character varying(255)   | t            | 
+ categoria_produto   |       4 | ativa                      | boolean                  | f            | true
+ cotacao_frete       |       1 | id                         | uuid                     | f            | gen_random_uuid()
+ cotacao_frete       |       2 | solicitacao_frete_id       | uuid                     | f            | 
+ cotacao_frete       |       3 | transportadora_id          | uuid                     | f            | 
+ cotacao_frete       |       4 | valor_frete                | numeric(18,4)            | f            | 
+ cotacao_frete       |       5 | prazo_entrega_dias         | integer                  | t            | 
+ cotacao_frete       |       6 | status                     | character varying(20)    | t            | 
+ cotacao_frete       |       7 | data_cotacao               | timestamp with time zone | f            | now()
+ cotacao_frete       |       8 | observacoes                | character varying(255)   | t            | 
+ demanda             |       1 | id                         | uuid                     | f            | gen_random_uuid()
+ demanda             |       2 | comprador_id               | uuid                     | f            | 
+ demanda             |       3 | produto_id                 | uuid                     | f            | 
+ demanda             |       4 | quantidade_desejada        | integer                  | f            | 
+ demanda             |       5 | tipo_demanda               | character varying(20)    | t            | 
+ demanda             |       6 | preco_maximo               | numeric(18,4)            | t            | 
+ demanda             |       7 | frequencia                 | character varying(20)    | t            | 
+ demanda             |       8 | data_limite                | date                     | t            | 
+ demanda             |       9 | fornecedor_id              | uuid                     | t            | 
+ demanda             |      10 | preco_final                | numeric(18,4)            | t            | 
+ demanda             |      11 | valor_total                | numeric(18,4)            | t            | 
+ demanda             |      12 | frete_selecionado_id       | uuid                     | t            | 
+ demanda             |      13 | valor_frete                | numeric(18,4)            | t            | 
+ demanda             |      14 | status_frete               | character varying(20)    | t            | 
+ demanda             |      15 | solicitacao_frete_id       | uuid                     | t            | 
+ demanda             |      16 | fornecimento_id            | uuid                     | t            | 
+ demanda             |      17 | status                     | character varying(20)    | t            | 
+ demanda             |      18 | data_criacao               | timestamp with time zone | f            | now()
+ empresa             |       1 | id                         | uuid                     | f            | gen_random_uuid()
+ empresa             |       2 | razao_social               | character varying(150)   | f            | 
+ empresa             |       3 | nome_fantasia              | character varying(150)   | t            | 
+ empresa             |       4 | cnpj                       | character varying(14)    | f            | 
+ empresa             |       5 | email                      | character varying(150)   | f            | 
+ empresa             |       6 | telefone                   | character varying(20)    | t            | 
+ empresa             |       7 | senha_hash                 | character varying(255)   | f            | 
+ empresa             |       8 | status                     | character varying(20)    | f            | 'ATIVA'::character varying
+ empresa             |       9 | data_cadastro              | timestamp with time zone | f            | now()
+ empresa_perfil      |       1 | id                         | uuid                     | f            | gen_random_uuid()
+ empresa_perfil      |       2 | empresa_id                 | uuid                     | f            | 
+ empresa_perfil      |       3 | perfil_id                  | uuid                     | f            | 
+ empresa_perfil      |       4 | ativo                      | boolean                  | f            | true
+ endereco            |       1 | id                         | uuid                     | f            | gen_random_uuid()
+ endereco            |       2 | empresa_id                 | uuid                     | f            | 
+ endereco            |       3 | tipo                       | character varying(30)    | t            | 
+ endereco            |       4 | logradouro                 | character varying(150)   | t            | 
+ endereco            |       5 | numero                     | character varying(20)    | t            | 
+ endereco            |       6 | bairro                     | character varying(100)   | t            | 
+ endereco            |       7 | cidade                     | character varying(100)   | t            | 
+ endereco            |       8 | estado                     | character varying(2)     | t            | 
+ endereco            |       9 | cep                        | character varying(8)     | t            | 
+ endereco            |      10 | latitude                   | numeric(10,8)            | t            | 
+ endereco            |      11 | longitude                  | numeric(11,8)            | t            | 
+ endereco            |      12 | principal                  | boolean                  | f            | false
+ fornecimento        |       1 | id                         | uuid                     | f            | gen_random_uuid()
+ fornecimento        |       2 | negociacao_id              | uuid                     | f            | 
+ fornecimento        |       3 | fornecedor_id              | uuid                     | f            | 
+ fornecimento        |       4 | produto_id                 | uuid                     | f            | 
+ fornecimento        |       5 | preco_unitario             | numeric(18,4)            | f            | 
+ fornecimento        |       6 | quantidade_disponivel      | integer                  | f            | 
+ fornecimento        |       7 | ativo                      | boolean                  | f            | true
+ pedido              |       1 | id                         | uuid                     | f            | gen_random_uuid()
+ pedido              |       2 | negociacao_id              | uuid                     | f            | 
+ pedido              |       3 | comprador_id               | uuid                     | f            | 
+ pedido              |       4 | fornecedor_id              | uuid                     | f            | 
+ pedido              |       5 | produto_id                 | uuid                     | f            | 
+ pedido              |       6 | quantidade                 | integer                  | f            | 
+ pedido              |       7 | valor_unitario             | numeric(18,4)            | f            | 
+ pedido              |       8 | valor_total                | numeric(18,4)            | f            | 
+ pedido              |       9 | valor_comissao             | numeric(18,4)            | t            | 
+ pedido              |      10 | endereco_destino_id        | uuid                     | t            | 
+ pedido              |      11 | status                     | character varying(20)    | t            | 
+ pedido              |      12 | data_criacao               | timestamp with time zone | f            | now()
+ perfil              |       1 | id                         | uuid                     | f            | gen_random_uuid()
+ perfil              |       2 | nome                       | character varying(50)    | f            | 
+ perfil              |       3 | descricao                  | character varying(255)   | t            | 
+ perfil              |       4 | ativo                      | boolean                  | f            | true
+ processo_negociacao |       1 | id                         | uuid                     | f            | gen_random_uuid()
+ processo_negociacao |       2 | produto_id                 | uuid                     | f            | 
+ processo_negociacao |       3 | modo                       | character varying(20)    | t            | 
+ processo_negociacao |       4 | status                     | character varying(20)    | f            | 'ABERTO'::character varying
+ processo_negociacao |       5 | data_inicio                | timestamp with time zone | f            | now()
+ processo_negociacao |       6 | data_fim                   | timestamp with time zone | t            | 
+ processo_negociacao |       7 | valor_reserva              | numeric(18,4)            | t            | 
+ produto             |       1 | id                         | uuid                     | f            | gen_random_uuid()
+ produto             |       2 | categoria_id               | uuid                     | f            | 
+ produto             |       3 | nome                       | character varying(150)   | f            | 
+ produto             |       4 | descricao                  | character varying(255)   | t            | 
+ produto             |       5 | unidade_medida             | character varying(30)    | t            | 
+ produto             |       6 | tipo_transporte_necessario | character varying(50)    | t            | 
+ produto             |       7 | ativo                      | boolean                  | f            | true
+ solicitacao_frete   |       1 | id                         | uuid                     | f            | gen_random_uuid()
+ solicitacao_frete   |       2 | pedido_id                  | uuid                     | f            | 
+ solicitacao_frete   |       3 | origem_id                  | uuid                     | f            | 
+ solicitacao_frete   |       4 | destino_id                 | uuid                     | f            | 
+ solicitacao_frete   |       5 | status                     | character varying(20)    | t            | 
+ solicitacao_frete   |       6 | data_solicitacao           | timestamp with time zone | f            | now()
+ solicitacao_frete   |       7 | data_limite                | timestamp with time zone | t            | 
+ solicitacao_frete   |       8 | observacoes                | character varying(255)   | t            | 
+ transportadora      |       1 | id                         | uuid                     | f            | gen_random_uuid()
+ transportadora      |       2 | empresa_id                 | uuid                     | f            | 
+ transportadora      |       3 | modal_transporte           | character varying(30)    | t            | 
+ transportadora      |       4 | raio_atendimento           | integer                  | t            | 
+ transportadora      |       5 | cnh_antt                   | character varying(30)    | t            | 
+ transportadora      |       6 | avaliacao_media            | numeric(3,2)             | t            | 
+ transportadora      |       7 | ativa                      | boolean                  | f            | true
+(107 rows)
+
+       tabela        |           restricao           | tipo |                              definicao                              | diferivel | inicialmente_diferida 
+---------------------+-------------------------------+------+---------------------------------------------------------------------+-----------+-----------------------
+ categoria_produto   | categoria_produto_pkey        | p    | PRIMARY KEY (id)                                                    | f         | f
+ cotacao_frete       | fk_cotacao_solicitacao        | f    | FOREIGN KEY (solicitacao_frete_id) REFERENCES solicitacao_frete(id) | f         | f
+ cotacao_frete       | fk_cotacao_transportadora     | f    | FOREIGN KEY (transportadora_id) REFERENCES transportadora(id)       | f         | f
+ cotacao_frete       | cotacao_frete_pkey            | p    | PRIMARY KEY (id)                                                    | f         | f
+ demanda             | ck_demanda_quantidade         | c    | CHECK (quantidade_desejada > 0)                                     | f         | f
+ demanda             | fk_demanda_comprador          | f    | FOREIGN KEY (comprador_id) REFERENCES empresa(id)                   | f         | f
+ demanda             | fk_demanda_fornecedor         | f    | FOREIGN KEY (fornecedor_id) REFERENCES empresa(id)                  | f         | f
+ demanda             | fk_demanda_fornecimento       | f    | FOREIGN KEY (fornecimento_id) REFERENCES fornecimento(id)           | f         | f
+ demanda             | fk_demanda_frete_selecionado  | f    | FOREIGN KEY (frete_selecionado_id) REFERENCES cotacao_frete(id)     | f         | f
+ demanda             | fk_demanda_produto            | f    | FOREIGN KEY (produto_id) REFERENCES produto(id)                     | f         | f
+ demanda             | fk_demanda_solicitacao_frete  | f    | FOREIGN KEY (solicitacao_frete_id) REFERENCES solicitacao_frete(id) | f         | f
+ demanda             | demanda_pkey                  | p    | PRIMARY KEY (id)                                                    | f         | f
+ empresa             | empresa_pkey                  | p    | PRIMARY KEY (id)                                                    | f         | f
+ empresa             | empresa_cnpj_key              | u    | UNIQUE (cnpj)                                                       | f         | f
+ empresa             | empresa_email_key             | u    | UNIQUE (email)                                                      | f         | f
+ empresa_perfil      | fk_empresa_perfil_empresa     | f    | FOREIGN KEY (empresa_id) REFERENCES empresa(id)                     | f         | f
+ empresa_perfil      | fk_empresa_perfil_perfil      | f    | FOREIGN KEY (perfil_id) REFERENCES perfil(id)                       | f         | f
+ empresa_perfil      | empresa_perfil_pkey           | p    | PRIMARY KEY (id)                                                    | f         | f
+ empresa_perfil      | uq_empresa_perfil             | u    | UNIQUE (empresa_id, perfil_id)                                      | f         | f
+ endereco            | fk_endereco_empresa           | f    | FOREIGN KEY (empresa_id) REFERENCES empresa(id)                     | f         | f
+ endereco            | endereco_pkey                 | p    | PRIMARY KEY (id)                                                    | f         | f
+ fornecimento        | ck_fornecimento_preco         | c    | CHECK (preco_unitario >= 0::numeric)                                | f         | f
+ fornecimento        | ck_fornecimento_quantidade    | c    | CHECK (quantidade_disponivel >= 0)                                  | f         | f
+ fornecimento        | fk_fornecimento_fornecedor    | f    | FOREIGN KEY (fornecedor_id) REFERENCES empresa(id)                  | f         | f
+ fornecimento        | fk_fornecimento_negociacao    | f    | FOREIGN KEY (negociacao_id) REFERENCES processo_negociacao(id)      | f         | f
+ fornecimento        | fk_fornecimento_produto       | f    | FOREIGN KEY (produto_id) REFERENCES produto(id)                     | f         | f
+ fornecimento        | fornecimento_pkey             | p    | PRIMARY KEY (id)                                                    | f         | f
+ pedido              | ck_pedido_quantidade          | c    | CHECK (quantidade > 0)                                              | f         | f
+ pedido              | fk_pedido_comprador           | f    | FOREIGN KEY (comprador_id) REFERENCES empresa(id)                   | f         | f
+ pedido              | fk_pedido_endereco            | f    | FOREIGN KEY (endereco_destino_id) REFERENCES endereco(id)           | f         | f
+ pedido              | fk_pedido_fornecedor          | f    | FOREIGN KEY (fornecedor_id) REFERENCES empresa(id)                  | f         | f
+ pedido              | fk_pedido_negociacao          | f    | FOREIGN KEY (negociacao_id) REFERENCES processo_negociacao(id)      | f         | f
+ pedido              | fk_pedido_produto             | f    | FOREIGN KEY (produto_id) REFERENCES produto(id)                     | f         | f
+ pedido              | pedido_pkey                   | p    | PRIMARY KEY (id)                                                    | f         | f
+ perfil              | perfil_pkey                   | p    | PRIMARY KEY (id)                                                    | f         | f
+ perfil              | perfil_nome_key               | u    | UNIQUE (nome)                                                       | f         | f
+ processo_negociacao | fk_negociacao_produto         | f    | FOREIGN KEY (produto_id) REFERENCES produto(id)                     | f         | f
+ processo_negociacao | processo_negociacao_pkey      | p    | PRIMARY KEY (id)                                                    | f         | f
+ produto             | fk_produto_categoria          | f    | FOREIGN KEY (categoria_id) REFERENCES categoria_produto(id)         | f         | f
+ produto             | produto_pkey                  | p    | PRIMARY KEY (id)                                                    | f         | f
+ solicitacao_frete   | fk_solicitacao_destino        | f    | FOREIGN KEY (destino_id) REFERENCES endereco(id)                    | f         | f
+ solicitacao_frete   | fk_solicitacao_origem         | f    | FOREIGN KEY (origem_id) REFERENCES endereco(id)                     | f         | f
+ solicitacao_frete   | fk_solicitacao_pedido         | f    | FOREIGN KEY (pedido_id) REFERENCES pedido(id)                       | f         | f
+ solicitacao_frete   | solicitacao_frete_pkey        | p    | PRIMARY KEY (id)                                                    | f         | f
+ transportadora      | fk_transportadora_empresa     | f    | FOREIGN KEY (empresa_id) REFERENCES empresa(id)                     | f         | f
+ transportadora      | transportadora_pkey           | p    | PRIMARY KEY (id)                                                    | f         | f
+ transportadora      | transportadora_empresa_id_key | u    | UNIQUE (empresa_id)                                                 | f         | f
+(47 rows)
+
+      tablename      |           indexname           |                                              indexdef                                               
+---------------------+-------------------------------+-----------------------------------------------------------------------------------------------------
+ categoria_produto   | categoria_produto_pkey        | CREATE UNIQUE INDEX categoria_produto_pkey ON public.categoria_produto USING btree (id)
+ cotacao_frete       | cotacao_frete_pkey            | CREATE UNIQUE INDEX cotacao_frete_pkey ON public.cotacao_frete USING btree (id)
+ cotacao_frete       | idx_cotacao_solicitacao       | CREATE INDEX idx_cotacao_solicitacao ON public.cotacao_frete USING btree (solicitacao_frete_id)
+ cotacao_frete       | idx_cotacao_transportadora    | CREATE INDEX idx_cotacao_transportadora ON public.cotacao_frete USING btree (transportadora_id)
+ demanda             | demanda_pkey                  | CREATE UNIQUE INDEX demanda_pkey ON public.demanda USING btree (id)
+ demanda             | idx_demanda_comprador         | CREATE INDEX idx_demanda_comprador ON public.demanda USING btree (comprador_id)
+ demanda             | idx_demanda_fornecedor        | CREATE INDEX idx_demanda_fornecedor ON public.demanda USING btree (fornecedor_id)
+ demanda             | idx_demanda_fornecimento      | CREATE INDEX idx_demanda_fornecimento ON public.demanda USING btree (fornecimento_id)
+ demanda             | idx_demanda_produto           | CREATE INDEX idx_demanda_produto ON public.demanda USING btree (produto_id)
+ empresa             | empresa_cnpj_key              | CREATE UNIQUE INDEX empresa_cnpj_key ON public.empresa USING btree (cnpj)
+ empresa             | empresa_email_key             | CREATE UNIQUE INDEX empresa_email_key ON public.empresa USING btree (email)
+ empresa             | empresa_pkey                  | CREATE UNIQUE INDEX empresa_pkey ON public.empresa USING btree (id)
+ empresa_perfil      | empresa_perfil_pkey           | CREATE UNIQUE INDEX empresa_perfil_pkey ON public.empresa_perfil USING btree (id)
+ empresa_perfil      | idx_empresa_perfil_empresa    | CREATE INDEX idx_empresa_perfil_empresa ON public.empresa_perfil USING btree (empresa_id)
+ empresa_perfil      | idx_empresa_perfil_perfil     | CREATE INDEX idx_empresa_perfil_perfil ON public.empresa_perfil USING btree (perfil_id)
+ empresa_perfil      | uq_empresa_perfil             | CREATE UNIQUE INDEX uq_empresa_perfil ON public.empresa_perfil USING btree (empresa_id, perfil_id)
+ endereco            | endereco_pkey                 | CREATE UNIQUE INDEX endereco_pkey ON public.endereco USING btree (id)
+ endereco            | idx_endereco_empresa          | CREATE INDEX idx_endereco_empresa ON public.endereco USING btree (empresa_id)
+ fornecimento        | fornecimento_pkey             | CREATE UNIQUE INDEX fornecimento_pkey ON public.fornecimento USING btree (id)
+ fornecimento        | idx_fornecimento_fornecedor   | CREATE INDEX idx_fornecimento_fornecedor ON public.fornecimento USING btree (fornecedor_id)
+ fornecimento        | idx_fornecimento_negociacao   | CREATE INDEX idx_fornecimento_negociacao ON public.fornecimento USING btree (negociacao_id)
+ fornecimento        | idx_fornecimento_produto      | CREATE INDEX idx_fornecimento_produto ON public.fornecimento USING btree (produto_id)
+ pedido              | idx_pedido_comprador          | CREATE INDEX idx_pedido_comprador ON public.pedido USING btree (comprador_id)
+ pedido              | idx_pedido_fornecedor         | CREATE INDEX idx_pedido_fornecedor ON public.pedido USING btree (fornecedor_id)
+ pedido              | idx_pedido_negociacao         | CREATE INDEX idx_pedido_negociacao ON public.pedido USING btree (negociacao_id)
+ pedido              | idx_pedido_produto            | CREATE INDEX idx_pedido_produto ON public.pedido USING btree (produto_id)
+ pedido              | pedido_pkey                   | CREATE UNIQUE INDEX pedido_pkey ON public.pedido USING btree (id)
+ perfil              | perfil_nome_key               | CREATE UNIQUE INDEX perfil_nome_key ON public.perfil USING btree (nome)
+ perfil              | perfil_pkey                   | CREATE UNIQUE INDEX perfil_pkey ON public.perfil USING btree (id)
+ processo_negociacao | idx_negociacao_produto        | CREATE INDEX idx_negociacao_produto ON public.processo_negociacao USING btree (produto_id)
+ processo_negociacao | processo_negociacao_pkey      | CREATE UNIQUE INDEX processo_negociacao_pkey ON public.processo_negociacao USING btree (id)
+ produto             | idx_produto_categoria         | CREATE INDEX idx_produto_categoria ON public.produto USING btree (categoria_id)
+ produto             | produto_pkey                  | CREATE UNIQUE INDEX produto_pkey ON public.produto USING btree (id)
+ solicitacao_frete   | idx_solicitacao_pedido        | CREATE INDEX idx_solicitacao_pedido ON public.solicitacao_frete USING btree (pedido_id)
+ solicitacao_frete   | solicitacao_frete_pkey        | CREATE UNIQUE INDEX solicitacao_frete_pkey ON public.solicitacao_frete USING btree (id)
+ transportadora      | transportadora_empresa_id_key | CREATE UNIQUE INDEX transportadora_empresa_id_key ON public.transportadora USING btree (empresa_id)
+ transportadora      | transportadora_pkey           | CREATE UNIQUE INDEX transportadora_pkey ON public.transportadora USING btree (id)
+(37 rows)
+
+     objeto     | quantidade 
+----------------+------------
+ tabelas        |         13
+ colunas        |        107
+ PK             |         13
+ UNIQUE         |          5
+ FK             |         25
+ CHECK          |          4
+ indices_totais |         37
+(7 rows)
+
+
+exit_code=0
+
+[2026-10-19T13:18:08.459955+00:00] 05 testes SQL
+SET
+   banco    |  usuario  | sessao |                                                versao                                                 | fuso 
+------------+-----------+--------+-------------------------------------------------------------------------------------------------------+------
+ portal_b2b | b2b_teste |     40 | PostgreSQL 17.6 on x86_64-pc-linux-gnu, compiled by gcc (Ubuntu 13.3.0-6ubuntu2~24.04) 13.3.0, 64-bit | UTC
+(1 row)
+
+CREATE TABLE
+CREATE FUNCTION
+CREATE FUNCTION
+CREATE FUNCTION
+CREATE TABLE
+INSERT 0 107
+CREATE TABLE
+INSERT 0 25
+CREATE TABLE
+INSERT 0 19
+CREATE TABLE
+INSERT 0 5
+CREATE TABLE
+INSERT 0 4
+CREATE VIEW
+CREATE VIEW
+CREATE VIEW
+CREATE FUNCTION
+ b2b_assert 
+------------
+ 
+(1 row)
+
+ b2b_assert 
+------------
+ 
+(1 row)
+
+ b2b_assert 
+------------
+ 
+(1 row)
+
+ b2b_assert 
+------------
+ 
+(1 row)
+
+ b2b_assert 
+------------
+ 
+(1 row)
+
+ b2b_assert 
+------------
+ 
+(1 row)
+
+ b2b_assert 
+------------
+ 
+(1 row)
+
+ b2b_assert 
+------------
+ 
+(1 row)
+
+ b2b_assert 
+------------
+ 
+(1 row)
+
+ b2b_assert 
+------------
+ 
+(1 row)
+
+ b2b_assert 
+------------
+ 
+(1 row)
+
+ b2b_assert 
+------------
+ 
+(1 row)
+
+ b2b_assert 
+------------
+ 
+(1 row)
+
+ b2b_assert_true 
+-----------------
+ 
+(1 row)
+
+CREATE TABLE
+BEGIN
+DO
+       tabela        |                  id                  
+---------------------+--------------------------------------
+ categoria_produto   | 3ef438f3-dc95-4bf6-bd3b-998aa58c6641
+ cotacao_frete       | 4e952b06-f289-49d2-963a-21735827dcce
+ demanda             | d89fedff-aef0-4006-b032-fb791d575d06
+ empresa             | 46e66b01-2b8d-4916-bbff-f517beb5682b
+ empresa_perfil      | dcecc70d-6d0b-4b5a-b726-efa18131ee42
+ endereco            | 985ff420-56eb-40ec-b013-50f03ddc1399
+ fornecimento        | 90ea2f1e-6246-4399-8542-05c603515447
+ pedido              | 9858b819-16d9-4acb-8cb5-d8025ef9d5b2
+ perfil              | a46c070d-338b-43da-959e-a3e887cae38a
+ processo_negociacao | a0c4f518-5ba5-4bdc-92f2-df8436287ea6
+ produto             | bd8a14c9-8de5-488a-b6ea-737c527185d9
+ solicitacao_frete   | fcc30734-db07-41f0-a714-ceb8626b04e0
+ transportadora      | 623f8900-41e0-43d4-baf8-c53e4ac4ece9
+(13 rows)
+
+ROLLBACK
+ b2b_assert 
+------------
+ 
+(1 row)
+
+ b2b_assert 
+------------
+ 
+(1 row)
+
+ b2b_assert 
+------------
+ 
+(1 row)
+
+ b2b_assert 
+------------
+ 
+(1 row)
+
+ b2b_assert 
+------------
+ 
+(1 row)
+
+ b2b_assert 
+------------
+ 
+(1 row)
+
+ b2b_assert 
+------------
+ 
+(1 row)
+
+ b2b_assert 
+------------
+ 
+(1 row)
+
+ b2b_assert 
+------------
+ 
+(1 row)
+
+ b2b_assert 
+------------
+ 
+(1 row)
+
+ b2b_assert 
+------------
+ 
+(1 row)
+
+ b2b_assert 
+------------
+ 
+(1 row)
+
+ b2b_assert 
+------------
+ 
+(1 row)
+
+ b2b_assert 
+------------
+ 
+(1 row)
+
+ b2b_assert 
+------------
+ 
+(1 row)
+
+ b2b_assert 
+------------
+ 
+(1 row)
+
+ b2b_assert 
+------------
+ 
+(1 row)
+
+ b2b_assert 
+------------
+ 
+(1 row)
+
+ b2b_assert 
+------------
+ 
+(1 row)
+
+ b2b_assert 
+------------
+ 
+(1 row)
+
+ b2b_assert 
+------------
+ 
+(1 row)
+
+ b2b_assert 
+------------
+ 
+(1 row)
+
+BEGIN
+UPDATE 1
+ b2b_assert_true 
+-----------------
+ 
+(1 row)
+
+ROLLBACK
+ b2b_assert 
+------------
+ 
+(1 row)
+
+ b2b_assert 
+------------
+ 
+(1 row)
+
+BEGIN
+UPDATE 1
+ b2b_assert_true 
+-----------------
+ 
+(1 row)
+
+ROLLBACK
+ b2b_assert 
+------------
+ 
+(1 row)
+
+BEGIN
+UPDATE 1
+ b2b_assert_true 
+-----------------
+ 
+(1 row)
+
+ROLLBACK
+ b2b_assert 
+------------
+ 
+(1 row)
+
+BEGIN
+INSERT 0 1
+ b2b_assert_true 
+-----------------
+ 
+(1 row)
+
+ROLLBACK
+ b2b_assert 
+------------
+ 
+(1 row)
+
+ b2b_assert 
+------------
+ 
+(1 row)
+
+BEGIN
+INSERT 0 1
+COMMIT
+ b2b_assert 
+------------
+ 
+(1 row)
+
+SELECT 1
+BEGIN
+UPDATE 1
+UPDATE 1
+ b2b_assert_true 
+-----------------
+ 
+(1 row)
+
+ROLLBACK
+ b2b_assert 
+------------
+ 
+(1 row)
+
+BEGIN
+UPDATE 1
+SAVEPOINT
+ROLLBACK
+ b2b_assert_true 
+-----------------
+ 
+(1 row)
+
+INSERT 0 1
+COMMIT
+ b2b_assert 
+------------
+ 
+(1 row)
+
+CREATE VIEW
+psql:/workspace/scratch/9f0724b2cd79/portal_b2b/05_testes_aceitacao.sql:477: ERROR:  duplicate key value violates unique constraint "perfil_nome_key"
+DETAIL:  Key (nome)=(COMPRADOR) already exists.
+psql:/workspace/scratch/9f0724b2cd79/portal_b2b/05_testes_aceitacao.sql:496: ERROR:  operator does not exist: character varying[] = text[]
+LINE 1: ...T count(*)=2 AND array_agg(perfil ORDER BY perfil)=ARRAY['CO...
+                                                             ^
+HINT:  No operator matches the given name and argument types. You might need to add explicit type casts.
+
+exit_code=3
+
+[2026-10-19T13:18:08.662618+00:00] Encerramento final do servidor isolado
+waiting for server to shut down.... done
+server stopped
+
+exit_code=0

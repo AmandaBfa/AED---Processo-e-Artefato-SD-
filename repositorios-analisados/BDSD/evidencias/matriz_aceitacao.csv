@@ -1,0 +1,51 @@
+﻿criterio,requisito,critico,atendido,esperado,observado
+CA-001,RF-001,Sim,t,Contrato completo de perfil,"Colunas, tipos, nulos, padrões, PK, UNIQUE, FKs, CHECKs e índices conferem"
+CA-002,RF-001,Sim,t,Contrato completo de empresa,"Colunas, tipos, nulos, padrões, PK, UNIQUE, FKs, CHECKs e índices conferem"
+CA-003,RF-001,Sim,t,Contrato completo de empresa_perfil,"Colunas, tipos, nulos, padrões, PK, UNIQUE, FKs, CHECKs e índices conferem"
+CA-004,RF-001,Sim,t,Contrato completo de endereco,"Colunas, tipos, nulos, padrões, PK, UNIQUE, FKs, CHECKs e índices conferem"
+CA-005,RF-001,Sim,t,Contrato completo de categoria_produto,"Colunas, tipos, nulos, padrões, PK, UNIQUE, FKs, CHECKs e índices conferem"
+CA-006,RF-001,Sim,t,Contrato completo de produto,"Colunas, tipos, nulos, padrões, PK, UNIQUE, FKs, CHECKs e índices conferem"
+CA-007,RF-001,Sim,t,Contrato completo de processo_negociacao,"Colunas, tipos, nulos, padrões, PK, UNIQUE, FKs, CHECKs e índices conferem"
+CA-008,RF-001,Sim,t,Contrato completo de fornecimento,"Colunas, tipos, nulos, padrões, PK, UNIQUE, FKs, CHECKs e índices conferem"
+CA-009,RF-001,Sim,t,Contrato completo de demanda,"Colunas, tipos, nulos, padrões, PK, UNIQUE, FKs, CHECKs e índices conferem"
+CA-010,RF-001,Sim,t,Contrato completo de pedido,"Colunas, tipos, nulos, padrões, PK, UNIQUE, FKs, CHECKs e índices conferem"
+CA-011,RF-001,Sim,t,Contrato completo de transportadora,"Colunas, tipos, nulos, padrões, PK, UNIQUE, FKs, CHECKs e índices conferem"
+CA-012,RF-001,Sim,t,Contrato completo de solicitacao_frete,"Colunas, tipos, nulos, padrões, PK, UNIQUE, FKs, CHECKs e índices conferem"
+CA-013,RF-001,Sim,t,Contrato completo de cotacao_frete,"Colunas, tipos, nulos, padrões, PK, UNIQUE, FKs, CHECKs e índices conferem"
+CA-014,RF-001,Sim,t,13 inclusões válidas com UUID automático e campos opcionais nulos,Incluído e consultado um registro em cada tabela; transação de sondagem desfeita
+CA-015,RN-001,Não,t,Rejeitar com SQLSTATE 23505,SQLSTATE=23505; constraint=perfil_nome_key
+CA-016,RN-001,Sim,t,Rejeitar com SQLSTATE 23505,SQLSTATE=23505; constraint=empresa_email_key
+CA-017,RN-001,Sim,t,Rejeitar com SQLSTATE 23505,SQLSTATE=23505; constraint=empresa_cnpj_key
+CA-018,RN-001,Não,t,Rejeitar com SQLSTATE 23505,SQLSTATE=23505; constraint=uq_empresa_perfil
+CA-019,RN-001,Não,t,Rejeitar com SQLSTATE 23505,SQLSTATE=23505; constraint=transportadora_empresa_id_key
+CA-020,RN-002,Não,t,Rejeitar com SQLSTATE 23503,SQLSTATE=23503; constraint=fk_empresa_perfil_perfil
+CA-021,RN-002,Não,t,Rejeitar com SQLSTATE 23503,SQLSTATE=23503; constraint=fk_demanda_comprador
+CA-022,RN-002,Não,t,Rejeitar com SQLSTATE 23503,SQLSTATE=23503; constraint=fk_produto_categoria
+CA-023,RN-002,Não,t,Rejeitar com SQLSTATE 23503,SQLSTATE=23503; constraint=fk_fornecimento_produto
+CA-024,RN-002,Não,t,Rejeitar com SQLSTATE 23503,SQLSTATE=23503; constraint=fk_pedido_comprador
+CA-025,RN-002,Não,t,Rejeitar com SQLSTATE 23503,SQLSTATE=23503; constraint=fk_solicitacao_pedido
+CA-026,RN-002,Não,t,Rejeitar com SQLSTATE 23503,SQLSTATE=23503; constraint=fk_cotacao_transportadora
+CA-027,RN-002,Não,t,Rejeitar com SQLSTATE 23503,SQLSTATE=23503; constraint=fk_demanda_frete_selecionado
+CA-028,RN-002,Sim,t,Rejeitar com SQLSTATE 23503,SQLSTATE=23503; constraint=fk_empresa_perfil_empresa
+CA-029,RN-003,Não,t,Rejeitar com SQLSTATE 23502,SQLSTATE=23502; constraint=
+CA-030,RN-003,Não,t,Rejeitar com SQLSTATE 23502,SQLSTATE=23502; constraint=
+CA-031,RN-004,Não,t,Preço e saldo zero aceitos,UPDATE válido e SELECT retornou 0 e 0 antes de ROLLBACK
+CA-032,RN-004,Sim,t,Rejeitar com SQLSTATE 23514,SQLSTATE=23514; constraint=ck_fornecimento_preco
+CA-033,RN-004,Sim,t,Rejeitar com SQLSTATE 23514,SQLSTATE=23514; constraint=ck_fornecimento_quantidade
+CA-034,RN-004,Não,t,Rejeitar com SQLSTATE 23514,SQLSTATE=23514; constraint=ck_demanda_quantidade
+CA-035,RN-004,Não,t,Rejeitar com SQLSTATE 23514,SQLSTATE=23514; constraint=ck_demanda_quantidade
+CA-036,RN-004,Não,t,Rejeitar com SQLSTATE 23514,SQLSTATE=23514; constraint=ck_pedido_quantidade
+CA-037,RF-002,Não,t,Preço decimal 10.1234 com escala 4,10.1234
+CA-038,RF-002,Não,t,Preservar 12.3456 e 7.8901 sem recálculo,Valores exatos conferidos na linha; cenário desfeito
+CA-039,RF-002,Não,t,18:00 -03 = 21:00 UTC,Instante inserido e consultado; equivalência confirmada em UTC
+CA-040,RF-002,Não,t,ATIVA e NOW() com campos opcionais NULL,INSERT sem status/data seguido de SELECT na mesma transação
+CA-041,RF-002,Não,t,TRUE em ativo/ativa; FALSE em endereco.principal,Todos os booleanos conferidos nos registros novos da sondagem CA-014
+CA-042,RF-003,Sim,t,Inclusão válida persiste após COMMIT,Registros encontrados após COMMIT: 1
+CA-043,RF-003,Sim,t,Telefone e saldo voltam aos valores anteriores,telefone=62900000001; saldo=100
+CA-044,RF-003,Não,t,"23505, ROLLBACK TO SAVEPOINT, correção e COMMIT; preservar alteração anterior",SQLSTATE=23505; telefone e perfil corrigido consultados após COMMIT
+CA-045,RF-003,Sim,t,Dados confirmados após encerramento normal e reabertura do armazenamento,"pg_ctl stop/start; nova conexão; UUIDs, telefone, saldo e valores iguais antes/depois"
+CA-046,RF-004,Não,t,Compradora com 2 perfis ativos,Resultado da consulta Q-001 comparado aos dados conhecidos
+CA-047,RF-004,Não,t,"Pedido com comprador, fornecedor, produto e valores corretos",Resultado da consulta Q-002 comparado aos dados conhecidos
+CA-048,RF-004,Não,t,Mesma solicitação com 8.0000 antes de 9.0000,Resultado da consulta Q-003 comparado aos dados conhecidos
+CA-049,RNF-001,Sim,t,Criação e carga executadas em PostgreSQL nativo,initdb + pg_ctl + psql; servidor PostgreSQL 17.6; todos os scripts concluídos
+CA-050,RNF-002,Sim,f,Nove bancos com credenciais próprias e rejeição de acesso entre domínios,Não atendido: o contrato gera somente portal_b2b; distribuição depende de nova especificação.

@@ -11,8 +11,7 @@ Cada pasta contém os arquivos rastreados no commit indicado da branch `main` do
 | Logística/Transporte | [portal-b2b-logistica-transporte](./portal-b2b-logistica-transporte/) | [`ce4c755`](https://github.com/ArrozbR/portal-b2b-logistica-transporte/tree/ce4c7551142c1856d7787a0242ddec115b76a9af) |
 | Compra e Demanda | [portal-b2b-compra-demanda](./portal-b2b-compra-demanda/) | [`d0b96c6`](https://github.com/LuccaStuart/portal-b2b-compra-demanda/tree/d0b96c6c985071f42ba14a6862d33fe27de58077) |
 | Mercado, Negociação/Leilão e Pedidos | [portal-b2b-mercado-negociacao-pedidos](./portal-b2b-mercado-negociacao-pedidos/) | [`94fbe88`](https://github.com/brunnoalexcson/portal-b2b-mercado-negociacao-pedidos/tree/94fbe88eafdfb10c42aae04ced31517c24f5f74f) |
-
-O grupo de **Banco de Dados** ficou sem link na lista recebida. Seus integrantes são Rafael Miranda Borba, Rafaella Agapito, Leonardo Oliveira, João Pedro Lima Ribeiro Costa e Marcus Vinícius Santos Silva.
+| Banco de Dados | [BDSD](./BDSD/) | [`c07e0e3`](https://github.com/zzMaverick/BDSD/tree/c07e0e30fe1db32a1bdbac9a5a886779d75d7842) |
 
 A entrega do grupo de **Teste/QA** está neste repositório, em [Entrega_QA_ERS-LLM](../Entrega_QA_ERS-LLM/).
 
