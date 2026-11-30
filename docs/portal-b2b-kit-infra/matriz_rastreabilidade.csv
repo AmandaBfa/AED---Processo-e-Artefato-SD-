@@ -1,0 +1,56 @@
+req,prio,escopo,peso,status,testes,evidencia
+RFI-01,M,REDUZIDO,3,NÃO VALIDADO,"ST-06,ST-24,ST-25,ST-27,DT-02",Portas 8101-8109 não publicadas e rotas ok (estático); risco H1: gateway sem depends_on dos 16 upstreams
+RFI-02,M,REDUZIDO,3,NÃO VALIDADO,"ST-26,DT-07",upstreams app1/app2 + X-Served-By (estático favorável)
+RFI-03,M,REDUZIDO,3,NÃO VALIDADO,"ST-26,DT-08",só verificação passiva (max_fails=3/15s); sem health check ativo; latência de failover a medir
+RFI-04,M,LOCAL,3,NÃO VALIDADO,"ST-24,DT-09",9 prefixos corretos na configuração (estático favorável)
+RFI-05,M,LOCAL,2,NÃO VALIDADO,"ST-25,DT-10",7 subcaminhos configurados; carga de ativos não verificada
+RFI-06,M,LOCAL,3,NÃO VALIDADO,DT-12,bloqueado (sem contêineres); rp-1/rp-2 anunciam localhost:19093/19094
+RFI-07,M,REDUZIDO,3,NÃO VALIDADO,"ST-11,ST-14,DT-11","RF=3 por padrão no script, mas falhas são mascaradas por '|| true'"
+RFI-10,M,LOCAL,3,NÃO VALIDADO,DT-01,bloqueado
+RFI-11,S,REDUZIDO,2,NÃO ATENDIDO,ST-39,scripts/deploy.sh ausente (há só aws-*.sh e workflows)
+RFI-12,M,LOCAL,2,NÃO ATENDIDO,ST-38,sem 'make test' e sem tests/ (nenhum tests/results/<ID>.json)
+RFI-13.1,S,LOCAL,1,NÃO ATENDIDO,ST-36,PgAdmin sem servers.json: não lista pg-primary/pg-replica
+RFI-13.2,S,LOCAL,1,NÃO VALIDADO,DT-01,bind 127.0.0.1:8090 ok; sem login (ver RNF-21); contagem de tópicos ≠ 15
+RFI-14,M,LOCAL,2,NÃO ATENDIDO,"ST-09,ST-08",defaults literais de host/senha/JWT em services/common e PORT constante em 9/9 main.py
+RFI-15,S,REDUZIDO,2,NÃO ATENDIDO,ST-39,scripts/rolling_update.sh ausente
+RFI-16,M,LOCAL,2,NÃO VALIDADO,"ST-03,DT-21",restart unless-stopped em 34/34; recuperação ≤60 s não medida
+INF-01,M,SOMENTE-AWS,3,ATENDIDO,T-INF-01,VPC + 2 públicas + 2 app + 2 db em 2 AZs
+INF-02,M,SOMENTE-AWS,3,ATENDIDO,T-INF-02,só ALB abre 80/443; sem 22; RDS só do SG app (obs.: faixa 18081-19092 entre SGs)
+INF-03,M,SOMENTE-AWS,3,ATENDIDO,T-INF-03,"443+ACM, 80→443, health /health/ready, Route 53 (obs.: o endpoint é estático — ver RNF-05)"
+INF-04,M,SOMENTE-AWS,3,ATENDIDO,T-INF-04,"2×t3.large, gp3 50 GB cifrado, AZs distintas, no target group"
+INF-05,M,SOMENTE-AWS,3,ATENDIDO,T-INF-05,1×t3.large msg
+INF-06,M,SOMENTE-AWS,3,PARCIAL,T-INF-06,módulo ok; envs/integracao força multi_az=false
+INF-07,M,SOMENTE-AWS,3,ATENDIDO,T-INF-07,sem key_name/22; SSM
+INF-08,M,SOMENTE-AWS,2,ATENDIDO,T-INF-08,sem *:*
+INF-09,S,SOMENTE-AWS,2,ATENDIDO,T-INF-09,scan_on_push e IMMUTABLE
+INF-10,S,SOMENTE-AWS,1,ATENDIDO,T-INF-10,"budget US$500, alerta 80%"
+INF-11,M,SOMENTE-AWS,2,ATENDIDO,T-INF-11,"3 envs, backend e tags; validate não executado"
+INF-12,M,SOMENTE-AWS,2,ATENDIDO,T-INF-12,user_data completo
+RNF-02,M,REDUZIDO,3,NÃO VALIDADO,DT-08,detecção passiva; meta 5s×3 não comprovável sem execução
+RNF-03,M,REDUZIDO,3,NÃO VALIDADO,DT-08,bloqueado
+RNF-04,M,REDUZIDO,3,NÃO VALIDADO,"DT-08,DT-21",bloqueado (caos)
+RNF-05,M,REDUZIDO,3,NÃO ATENDIDO,"ST-16,DT-23",/health/ready fixo em 9/9 serviços e no gateway
+RNF-16,M,REDUZIDO,2,PARCIAL,"ST-19,ST-20,DT-04",TLS1.2/1.3 ok; HTTP 8080 só redireciona em /ssl-redirect/
+RNF-19,M,SOMENTE-AWS,2,ATENDIDO,T-RNF-19,Secrets Manager; sem senha em user_data
+RNF-20,S,REDUZIDO,2,NÃO ATENDIDO,ST-40,sem TLS no Postgres/Redpanda locais (RDS tem rds.force_ssl)
+RNF-21,M,LOCAL,3,PARCIAL,"ST-04,ST-05,ST-37,DT-19",loopback ok nas 4 ferramentas; Kafka UI sem login
+RNF-22,S,SOMENTE-AWS,1,ATENDIDO,T-RNF-22,WAF Common + KnownBadInputs associado
+RNF-29,M,REDUZIDO,3,NÃO ATENDIDO,ST-29,Loki sem Promtail/driver; Grafana sem datasources provisionados
+RNF-30,S,REDUZIDO,2,NÃO ATENDIDO,ST-30,sem cAdvisor/node-exporter
+RNF-31,M,LOCAL,2,NÃO ATENDIDO,ST-17,/metrics devolve contador constante em 9/9
+RNF-32,S,REDUZIDO,2,NÃO ATENDIDO,ST-31,Jaeger sem OTel Collector nem instrumentação
+RNF-33,S,REDUZIDO,2,PARCIAL,"ST-32,ST-34",regra de alerta existe; sem exportador da métrica kafka_consumer_lag
+RNF-34,S,REDUZIDO,1,NÃO ATENDIDO,ST-33,sem postgres-exporter
+RNF-35,S,REDUZIDO,2,NÃO VALIDADO,"ST-34,ST-35,DT-20,DT-22",regra up==0/30s ok; alvo gateway:8080/metrics provavelmente DOWN (alerta permanente)
+RNF-36,S,SOMENTE-AWS,1,ATENDIDO,T-RNF-36,30 dias + KMS
+RNF-37,M,SOMENTE-AWS,2,NÃO VALIDADO,—,exige exercício de recuperação em hml
+RNF-41,S,SOMENTE-AWS,1,ATENDIDO,inspeção docs/arquitetura-aws.md §7.3,runbook com ordem rede→RDS→Redpanda→apps→ALB e declarante do incidente
+RNF-42,M,REDUZIDO,3,PARCIAL,"ST-12,ST-18,DT-13","acks=all/idempotência no código, mas sem min.insync.replicas=2 e aiokafka ausente"
+RNF-43,S,LOCAL,1,NÃO VALIDADO,"ST-13,DT-11",valores 7 d/14 d corretos no script (estático favorável)
+CT-E07,S,REDUZIDO,2,NÃO ATENDIDO,ST-15,nenhum schema registrado
+CT-E08,S,LOCAL,1,ATENDIDO,inspeção CONTRACTS.md,15 tópicos com produtor definido
+CT-E09,M,REDUZIDO,3,PARCIAL,"ST-11,DT-11",15 requeridos presentes + 7 adicionais (22); exige 'exatamente 15'
+SW-01,M,LOCAL,2,NÃO VALIDADO,"ST-07a,ST-07b",non-root ok em 11/11; gateway e frontends single-stage; build não executado
+SW-02,M,LOCAL,2,NÃO VALIDADO,"ST-01,DT-01",compose config válido em 10/10; subida da stack bloqueada
+SW-03,M,LOCAL,2,ATENDIDO,inspeção .env.example/.gitignore,placeholders; .env ignorado (obs.: mesmos valores literais em outros arquivos — ST-08)
+SW-05,M,LOCAL,1,ATENDIDO,ST-03,34/34 serviços com unless-stopped

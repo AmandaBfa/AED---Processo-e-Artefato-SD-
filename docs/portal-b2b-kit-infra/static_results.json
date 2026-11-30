@@ -1,0 +1,408 @@
+[
+ {
+  "id": "ST-01",
+  "nome": "docker compose config válido (raiz + 9 serviços)",
+  "requisito": "SW-02",
+  "status": "PASS",
+  "evidencia": "raiz rc=0; compose por serviço: 9 arquivos, inválidos=[]"
+ },
+ {
+  "id": "ST-02",
+  "nome": "Imagens com versão fixa (sem latest)",
+  "requisito": "RNF-28",
+  "status": "PASS",
+  "evidencia": "16 imagens no compose, 20 FROM em Dockerfiles; sem tag/latest=[]"
+ },
+ {
+  "id": "ST-03",
+  "nome": "restart: unless-stopped em todos os serviços (compose resolvido)",
+  "requisito": "SW-05",
+  "status": "PASS",
+  "evidencia": "34 serviços; sem a política=[]"
+ },
+ {
+  "id": "ST-04",
+  "nome": "Ferramentas administrativas escutam só em 127.0.0.1",
+  "requisito": "RNF-21",
+  "status": "PASS",
+  "evidencia": "verificados ['pgadmin', 'kafka-ui', 'uptime-kuma', 'grafana']; fora do loopback=[]"
+ },
+ {
+  "id": "ST-05",
+  "nome": "Dados/observabilidade/mensageria sem exposição em 0.0.0.0",
+  "requisito": "CA-08, RNF-21",
+  "status": "FAIL",
+  "evidencia": "publicados em todas as interfaces: {'pg-primary': [(5432, 5432)], 'pg-replica': [(5433, 5432)], 'redis': [(6379, 6379)], 'prometheus': [(9090, 9090)], 'alertmanager': [(9093, 9093)], 'loki': [(3100, 3100)], 'jaeger': [(4317, 4317), (4318, 4318)], 'rp-0': [(19092, 19092), (18081, 18081)]}"
+ },
+ {
+  "id": "ST-06",
+  "nome": "Portas 8101-8109 dos serviços não publicadas no host (compose raiz)",
+  "requisito": "RFI-01",
+  "status": "PASS",
+  "evidencia": "serviços app* com ports publicadas=[]"
+ },
+ {
+  "id": "ST-07a",
+  "nome": "Dockerfiles executam como usuário não-root (11 imagens)",
+  "requisito": "SW-01, R12",
+  "status": "PASS",
+  "evidencia": "11 Dockerfiles; problemas=[]"
+ },
+ {
+  "id": "ST-07b",
+  "nome": "Dockerfiles em múltiplos estágios (11 imagens)",
+  "requisito": "SW-01",
+  "status": "FAIL",
+  "evidencia": "single-stage: ['gateway/Dockerfile', 'frontends/Dockerfile'] (gateway/frontends usam imagem única nginx)"
+ },
+ {
+  "id": "ST-08",
+  "nome": "Nenhuma credencial literal versionada em código/compose/scripts/SQL",
+  "requisito": "CA-07, RES-13, SW-03",
+  "status": "FAIL",
+  "evidencia": "52 ocorrências em 16 arquivos (valores omitidos): ['database/01-init.sql', 'docker-compose.yml', 'scripts/aws-init-rds.sh', 'scripts/aws-migrate-logistica.sh', 'services/common/auth.py', 'services/common/db.py', 'services/common/db_roles.sql', 'services/demanda-service/docker-compose.yml', 'services/fornecimentos-service/docker-compose.yml', 'services/logistica-service/docker-compose.yml', 'services/mercado-service/docker-compose.yml', 'services/negociacao-service/docker-compose.yml', 'services/pedidos-service/docker-compose.yml', 'services/produtos-service/docker-compose.yml', 'services/transportadoras-service/docker-compose.yml', 'services/usuarios-service/docker-compose.yml']"
+ },
+ {
+  "id": "ST-09",
+  "nome": "Sem host/senha/porta de dependência fixos no código (tudo por env)",
+  "requisito": "RFI-14",
+  "status": "FAIL",
+  "evidencia": "defaults literais em services/common: ['DB_HOST', 'DB_PASSWORD', 'JWT_SECRET_KEY', 'KAFKA_BOOTSTRAP_SERVERS']; main.py com PORT constante: 9/9"
+ },
+ {
+  "id": "ST-10",
+  "nome": "Sintaxe válida de scripts shell e módulos Python",
+  "requisito": "Qualidade geral",
+  "status": "PASS",
+  "evidencia": "bash -n em scripts/*.sh=True; py_compile em 17 arquivos=True"
+ },
+ {
+  "id": "ST-11",
+  "nome": "Exatamente 15 tópicos de negócio com 3 partições (CT-E09)",
+  "requisito": "CT-E09, D-03",
+  "status": "FAIL",
+  "evidencia": "script cria 22 tópicos oficiais + 9 DLT (docs divergem: README/CONTRACTS=22, Makefile=18, ORIENTACOES=15)"
+ },
+ {
+  "id": "ST-12",
+  "nome": "min.insync.replicas=2 configurado nos tópicos",
+  "requisito": "RNF-42",
+  "status": "FAIL",
+  "evidencia": "init_topics.sh só define retention.ms; ausência de min.insync.replicas"
+ },
+ {
+  "id": "ST-13",
+  "nome": "Retenção 7 d (negócio) e 14 d (DLT) nos tópicos",
+  "requisito": "RNF-43",
+  "status": "PASS",
+  "evidencia": "valores 604800000 e 1209600000 presentes"
+ },
+ {
+  "id": "ST-14",
+  "nome": "Script de tópicos propaga erro (não mascara falha de criação)",
+  "requisito": "RFI-07, RFI-12",
+  "status": "FAIL",
+  "evidencia": "4 ocorrências de '|| true'; mensagem final de sucesso é incondicional"
+ },
+ {
+  "id": "ST-15",
+  "nome": "Registro dos schemas dos eventos no Schema Registry",
+  "requisito": "CT-E07",
+  "status": "FAIL",
+  "evidencia": "nenhum passo de registro (subjects) em scripts/Makefile; nenhum diretório de schemas"
+ },
+ {
+  "id": "ST-16",
+  "nome": "/health/ready testa PostgreSQL e Redpanda (503 se falhar)",
+  "requisito": "RNF-05, ORIENTACOES §1",
+  "status": "FAIL",
+  "evidencia": "9/9 serviços retornam READY fixo; gateway também (nginx.conf)"
+ },
+ {
+  "id": "ST-17",
+  "nome": "/metrics com histograma de latência e taxa de erro por rota",
+  "requisito": "RNF-31",
+  "status": "FAIL",
+  "evidencia": "9/9 serviços expõem contador constante (valor fixo)"
+ },
+ {
+  "id": "ST-18",
+  "nome": "Dependência aiokafka declarada (publicação real no Redpanda)",
+  "requisito": "RF-14, RFI-06",
+  "status": "FAIL",
+  "evidencia": "0/9 requirements.txt têm aiokafka; events.py captura ImportError e grava só em memória"
+ },
+ {
+  "id": "ST-19",
+  "nome": "TLS ≥ 1.2 no endereço único (8443)",
+  "requisito": "RNF-16",
+  "status": "PASS",
+  "evidencia": "ssl_protocols TLSv1.2 TLSv1.3"
+ },
+ {
+  "id": "ST-20",
+  "nome": "HTTP (8080) responde 301 para HTTPS em todas as rotas",
+  "requisito": "RNF-16",
+  "status": "FAIL",
+  "evidencia": "o 301 existe apenas em /ssl-redirect/; 'location /' da 8080 serve as rotas em HTTP"
+ },
+ {
+  "id": "ST-21",
+  "nome": "Rate limiting 100 r/s, burst 50, status 429",
+  "requisito": "RNF-23",
+  "status": "PASS",
+  "evidencia": "rate=100r/s; burst=50 nodelay; 429"
+ },
+ {
+  "id": "ST-22",
+  "nome": "Limite de corpo 1 MB (413)",
+  "requisito": "RNF-11",
+  "status": "PASS",
+  "evidencia": "client_max_body_size 1M"
+ },
+ {
+  "id": "ST-23",
+  "nome": "Timeouts gateway→serviço de 30 s",
+  "requisito": "CT-A07",
+  "status": "PASS",
+  "evidencia": "connect/send/read=30s"
+ },
+ {
+  "id": "ST-24",
+  "nome": "9 prefixos /api/v1/* roteados ao upstream correto",
+  "requisito": "RFI-04",
+  "status": "PASS",
+  "evidencia": "prefixos ausentes/incorretos=[]"
+ },
+ {
+  "id": "ST-25",
+  "nome": "7 front-ends em subcaminhos",
+  "requisito": "RFI-05",
+  "status": "PASS",
+  "evidencia": "ausentes=[]"
+ },
+ {
+  "id": "ST-26",
+  "nome": "Upstream ativo-ativo app1/app2 com max_fails/fail_timeout",
+  "requisito": "RFI-02, RFI-03",
+  "status": "PASS",
+  "evidencia": "9 upstreams com app1+app2; verificação passiva (sem health check ativo no nginx OSS)"
+ },
+ {
+  "id": "ST-27",
+  "nome": "gateway depende de todos os upstreams que resolve no start",
+  "requisito": "RFI-01, README (infra-up)",
+  "status": "FAIL",
+  "evidencia": "depends_on do gateway=['app1-usuarios', 'app2-usuarios', 'frontends']; nginx exige resolver todos os 18 hosts de upstream no boot"
+ },
+ {
+  "id": "ST-28",
+  "nome": "Rotas /api/v1/* desconhecidas não caem em 200 text/plain",
+  "requisito": "CT-A01, CT-A03",
+  "status": "FAIL",
+  "evidencia": "location / devolve 200 text/plain para qualquer caminho não mapeado"
+ },
+ {
+  "id": "ST-29",
+  "nome": "Coletor de logs para o Loki (Promtail ou driver)",
+  "requisito": "RNF-29",
+  "status": "FAIL",
+  "evidencia": "padrão /promtail|loki-docker-driver/ no compose e prometheus.yml"
+ },
+ {
+  "id": "ST-30",
+  "nome": "cAdvisor e node-exporter",
+  "requisito": "RNF-30",
+  "status": "FAIL",
+  "evidencia": "padrão /cadvisor|node-exporter|node_exporter/ no compose e prometheus.yml"
+ },
+ {
+  "id": "ST-31",
+  "nome": "OpenTelemetry Collector e instrumentação",
+  "requisito": "RNF-32",
+  "status": "FAIL",
+  "evidencia": "padrão /otel|opentelemetry/ no compose e prometheus.yml"
+ },
+ {
+  "id": "ST-32",
+  "nome": "kafka-exporter (fonte da métrica kafka_consumer_lag)",
+  "requisito": "RNF-33",
+  "status": "FAIL",
+  "evidencia": "padrão /kafka-exporter|kafka_exporter/ no compose e prometheus.yml"
+ },
+ {
+  "id": "ST-33",
+  "nome": "postgres-exporter",
+  "requisito": "RNF-34",
+  "status": "FAIL",
+  "evidencia": "padrão /postgres-exporter|postgres_exporter/ no compose e prometheus.yml"
+ },
+ {
+  "id": "ST-34",
+  "nome": "Regra de alerta 'serviço fora > 30 s'",
+  "requisito": "RNF-35",
+  "status": "PASS",
+  "evidencia": "ServicoForaDoAr: up == 0 for 30s"
+ },
+ {
+  "id": "ST-35",
+  "nome": "Alvo do Prometheus para o gateway expõe /metrics válido",
+  "requisito": "RNF-35, RNF-31",
+  "status": "FAIL",
+  "evidencia": "prometheus.yml raspa gateway:8080/metrics; o nginx responde com texto livre em 'location /' (alvo ficaria DOWN)"
+ },
+ {
+  "id": "ST-36",
+  "nome": "PgAdmin já lista pg-primary e pg-replica (servers.json)",
+  "requisito": "RFI-13.1",
+  "status": "FAIL",
+  "evidencia": "sem servers.json nem PGADMIN_SERVER_JSON_FILE"
+ },
+ {
+  "id": "ST-37",
+  "nome": "Kafka UI exige login",
+  "requisito": "RNF-21, RFI-13.2",
+  "status": "FAIL",
+  "evidencia": "sem AUTH_TYPE; README declara 'Acesso livre'"
+ },
+ {
+  "id": "ST-38",
+  "nome": "Alvo `make test` gera tests/results/<ID>.json",
+  "requisito": "RFI-12",
+  "status": "FAIL",
+  "evidencia": "Makefile sem alvo test; diretório tests/ inexistente"
+ },
+ {
+  "id": "ST-39",
+  "nome": "scripts/deploy.sh e scripts/rolling_update.sh (versão reduzida)",
+  "requisito": "RFI-11, RFI-15",
+  "status": "FAIL",
+  "evidencia": "ausentes; existem apenas scripts aws-*.sh e workflows GitHub Actions"
+ },
+ {
+  "id": "ST-40",
+  "nome": "TLS no PostgreSQL e Redpanda locais (sslmode=require / listeners TLS+SASL)",
+  "requisito": "RNF-20",
+  "status": "FAIL",
+  "evidencia": "sem ssl=on no Postgres e sem TLS/SASL no Redpanda no compose"
+ },
+ {
+  "id": "ST-41",
+  "nome": "Servidor Postgres não bloqueia commits sem standby (sync rep condicionada)",
+  "requisito": "RFI-08.1, disponibilidade",
+  "status": "FAIL",
+  "evidencia": "pg-primary usa synchronous_standby_names=FIRST 1 (walreceiver); `make infra-up` NÃO sobe pg-replica (hipótese: commits bloqueiam)"
+ },
+ {
+  "id": "T-INF-01",
+  "nome": "VPC + ≥4 sub-redes (2 públicas, 2 privadas) em ≥2 AZs",
+  "requisito": "INF-01",
+  "status": "PASS",
+  "evidencia": "aws_vpc; public/app/db com 2 CIDRs e AZ por índice (count.index)"
+ },
+ {
+  "id": "T-INF-02",
+  "nome": "SGs por função; 0.0.0.0/0 só 80/443 no ALB; sem porta 22; RDS só do SG app",
+  "requisito": "INF-02",
+  "status": "PASS",
+  "evidencia": "ingress abertos=2 (ambos 80/443); observação: regra app↔msg usa faixa 18081-19092 (ampla)"
+ },
+ {
+  "id": "T-INF-03",
+  "nome": "ALB: 443+ACM, 80→443, health_check /health/ready, DNS Route 53",
+  "requisito": "INF-03",
+  "status": "PASS",
+  "evidencia": "listeners e health check presentes; aws_route53_record presente no módulo alb"
+ },
+ {
+  "id": "T-INF-04",
+  "nome": "2 EC2 de app t3.large, gp3 50 GB cifrado, AZs distintas, no target group",
+  "requisito": "INF-04",
+  "status": "PASS",
+  "evidencia": "count=2 com subnet_ids[count.index]; t3.large; gp3/50/encrypted; attachment count=2"
+ },
+ {
+  "id": "T-INF-05",
+  "nome": "1 EC2 de mensageria t3.large gp3 50 GB",
+  "requisito": "INF-05",
+  "status": "PASS",
+  "evidencia": "aws_instance.msg"
+ },
+ {
+  "id": "T-INF-06",
+  "nome": "RDS 16 Multi-AZ, privado, cifrado, backup 7 d — em TODOS os ambientes",
+  "requisito": "INF-06",
+  "status": "FAIL",
+  "evidencia": "módulo OK (default multi_az=true, retention=7); envs/integracao/main.tf força multi_az=false (comentário: economia de créditos)"
+ },
+ {
+  "id": "T-INF-07",
+  "nome": "Acesso por SSM; sem key_name e sem porta 22",
+  "requisito": "INF-07",
+  "status": "PASS",
+  "evidencia": "sem key_name; policy AmazonSSMManagedInstanceCore anexada"
+ },
+ {
+  "id": "T-INF-08",
+  "nome": "IAM das instâncias sem *:* (menor privilégio)",
+  "requisito": "INF-08",
+  "status": "PASS",
+  "evidencia": "sem Action=\"*\"; há Resource=\"*\" em ações pontuais (ex.: logs/ECR GetAuthorizationToken)"
+ },
+ {
+  "id": "T-INF-09",
+  "nome": "ECR com scan_on_push e tags imutáveis",
+  "requisito": "INF-09",
+  "status": "PASS",
+  "evidencia": "ambos presentes"
+ },
+ {
+  "id": "T-INF-10",
+  "nome": "Budget com alerta em 80% de US$ 500",
+  "requisito": "INF-10",
+  "status": "PASS",
+  "evidencia": "limit=500; threshold=80"
+ },
+ {
+  "id": "T-INF-11",
+  "nome": "3 ambientes com backend próprio e tags Projeto/Ambiente/Responsavel",
+  "requisito": "INF-11",
+  "status": "PASS",
+  "evidencia": "ambientes=['integracao', 'hml', 'prod']; tags padrão via default_tags. `terraform validate` NÃO executado (CLI ausente)"
+ },
+ {
+  "id": "T-INF-12",
+  "nome": "user_data instala Docker, Compose, Git, AWS CLI, psql, chrony, unattended-upgrades",
+  "requisito": "INF-12",
+  "status": "PASS",
+  "evidencia": "todos citados no user_data_app.sh"
+ },
+ {
+  "id": "T-RNF-19",
+  "nome": "Sem senha em user_data; segredos no Secrets Manager",
+  "requisito": "RNF-19",
+  "status": "PASS",
+  "evidencia": "sem senha no user_data; 4 segredos no Secrets Manager"
+ },
+ {
+  "id": "T-RNF-22",
+  "nome": "WAF com Common e KnownBadInputs associado ao ALB",
+  "requisito": "RNF-22",
+  "status": "PASS",
+  "evidencia": "ACL + associação"
+ },
+ {
+  "id": "T-RNF-36",
+  "nome": "Logs 30 dias, cifrados com KMS",
+  "requisito": "RNF-36",
+  "status": "PASS",
+  "evidencia": "retention=30; kms_key_id"
+ },
+ {
+  "id": "T-RNF-25",
+  "nome": "Rotação de credenciais do RDS ≤ 90 dias",
+  "requisito": "RNF-25",
+  "status": "FAIL",
+  "evidencia": "nenhum aws_secretsmanager_secret_rotation (só rotação de chave KMS)"
+ }
+]
