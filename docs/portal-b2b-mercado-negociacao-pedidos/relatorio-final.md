@@ -5,7 +5,7 @@
 **Equipe avaliada:** grupo de Mercado, Negociação/Leilão e Pedidos (contato: Brunno Alexcson de Carvalho).
 **Objeto:** `brunnoalexcson/portal-b2b-mercado-negociacao-pedidos`, commit `e21df5f` (ESP-MRC-001 v0.14, ESP-NEG-001 v1.7 e ESP-PED-001 v2.3), e o pacote SQL `Portal_B2B_PostgreSQL_17_6.zip` (DR-BD-002 v1.0), referência do schema da Negociação.
 
-**Reteste de 30/11/2026 (commit `e20c75b` do Pedidos):** a suíte do Pedidos passou a 109 aprovados e 21 pulados (linha de base: 86 e 6), os testes independentes da dupla ficaram em 79 aprovados e 9 falhas (linha de base: 76 e 12), o E-01 foi corrigido e não houve regressão. As contagens de conformidade acima permanecem as medidas no commit `e21df5f`; os testes que exigem Docker não foram reexecutados.
+**Reteste de 30/11/2026 (commit `e20c75b` do Pedidos):** a suíte do Pedidos passou a 109 aprovados e 21 pulados (linha de base: 86 e 6), os testes independentes da dupla ficaram em 79 aprovados e 9 falhas (linha de base: 76 e 12), o E-01 foi corrigido e não houve regressão. O `deploy-pedidos.yml` também passou a rodar os testes Node do cliente de UX antes do push; o padrão do teste `test_ci_deploy.py` foi ampliado para reconhecer os testes de Pedidos, e o risco R-01 continua valendo só para os deploys de Negociação e Mercado. As contagens de conformidade acima permanecem as medidas no commit `e21df5f`; os testes que exigem Docker não foram reexecutados.
 **Data da avaliação:** 30 de novembro de 2026.
 
 ## Parecer
