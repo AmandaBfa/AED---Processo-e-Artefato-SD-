@@ -15,3 +15,7 @@ Cada pasta contém os arquivos rastreados no commit indicado da branch `main` do
 O grupo de **Banco de Dados** ficou sem link na lista recebida. Seus integrantes são Rafael Miranda Borba, Rafaella Agapito, Leonardo Oliveira, João Pedro Lima Ribeiro Costa e Marcus Vinícius Santos Silva.
 
 A entrega do grupo de **Teste/QA** está neste repositório, em [Entrega_QA_ERS-LLM](../Entrega_QA_ERS-LLM/).
+
+## Atualizações
+
+O workflow [Atualizar cópias de QA](../.github/workflows/sync-qa.yml) confere as origens diariamente às 9h23, horário de Brasília. Também é possível executá-lo manualmente na aba Actions. Quando há mudanças, o workflow abre um pull request com as cópias atualizadas e os novos commits de origem. A equipe pode revisar o PR e fazer o merge quando concluir os testes da versão atual.
