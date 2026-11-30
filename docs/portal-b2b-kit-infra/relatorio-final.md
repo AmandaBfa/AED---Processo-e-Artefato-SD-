@@ -6,6 +6,8 @@
 **Equipe de QA Responsável:** Amanda Barbosa, Antonio Calixto e Matheus Silva Pains  
 **Data da Avaliação:** 30/11/2026  
 
+> **Versão avaliada:** os resultados valem para o commit `f791e23` (30/11/2026, 08h56). Depois dele, a equipe de Infraestrutura publicou 5 commits (`0db9f36` a `30c0b30`), entre eles observabilidade na AWS (ADOT/X-Ray, CloudWatch, dashboard e alarmes), novos tópicos e ajustes no `docker-compose.aws.yml`. Esses commits não foram avaliados, e os achados ST-29 a ST-35 (observabilidade) devem ser revistos na próxima rodada.
+
 ---
 
 ## 1. Resumo Executivo
