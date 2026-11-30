@@ -1,0 +1,6 @@
+services:
+  identity-teste:
+    image: negociacao-demo-identity
+    command: ["uvicorn", "tests.demo_identity:app", "--host", "0.0.0.0", "--port", "8000"]
+    ports: ["127.0.0.1:28100:8000"]
+    networks: [portal-net]

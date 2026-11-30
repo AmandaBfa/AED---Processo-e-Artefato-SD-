@@ -1,0 +1,107 @@
+# Fluxo integrado: Mercado, Negociacao e Pedidos reais no kit (30/11/2026)
+# Parte 1: direta, leilao (abertura e lances), recusada, leilao-recusa, leilao-sem-lance
+== topicos faltantes
+== recriando replicas reais (cluster estavel)
+prontas: 4/6
+prontas: 6/6
+== roteiro direta
+  ok  POST /mercado/negociacoes → 201
+  Negociação 31e074d0-ec59-48a7-a1fe-9a8334e6dae1: ABERTO, reserva PENDENTE, vez BUYER, precoOferta 7.50
+  Pedidos: 1 pedido CRIADO, reserva PENDENTE, comprador None
+  ok  POST /negociacoes/31e074d0-ec59-48a7-a1fe-9a8334e6dae1/aceitar → 409
+  Fornecimento confirmou a reserva → Pedidos → pedido_atualizado → Negociação: CONFIRMADA
+  ok  POST /negociacoes/31e074d0-ec59-48a7-a1fe-9a8334e6dae1/propostas → 201
+  ok  POST /negociacoes/31e074d0-ec59-48a7-a1fe-9a8334e6dae1/aceitar → 200
+  Negociação: ENCERRADO a 7.00
+  Pedidos: VENDA_CONCLUIDA, comprador comprador-a-38b73f, valor 70.00
+  Mercado: negociação CONCLUIDA; demanda A: {"demandaId": "demanda-a-38b73f", "demandaOrigemId": null, "produtoId": "milho-38b73f", "unidade": "TON", "quantidade": "50.00", "saldo": "40.00", "emNegociacao": "0.00", "saldoNegocia
+
+2. Compra imediata: Comprador B (demanda B, oferta X, 5)
+  ok  POST /mercado/negociacoes → 201
+  Negociação b60cc569-f92d-4cf3-8e26-e8c1d0be1b67: ENCERRADO a 8.00; Pedidos: VENDA_CONCLUIDA, comprador comprador-b-38b73f, valor 40.00
+
+DIRETA OK
+== roteiro leilao
+
+3. Leilão (cenário 38b73f)
+  Sugestão 2e1a237e-6846-4212-a1de-b946ead12607: ABERTA, excesso 30.00
+  Saldo das ofertas no Mercado: {"oferta-y-38b73f": "30.00", "oferta-x-38b73f": "55.00"}
+  ok  POST /mercado/sugestoes-leilao/2e1a237e-6846-4212-a1de-b946ead12607/aceites → 201
+  ok  POST /mercado/sugestoes-leilao/2e1a237e-6846-4212-a1de-b946ead12607/aceites → 201
+  Aceites: CONVERTIDA, leilão 2930a780-535a-4060-8af4-3a7817c84d86
+  Negociação: AGUARDANDO_RESERVAS, precoInicial 665.00, incremento 6.65, dataFim 2026-11-30T21:35:23.779Z, ofertas ['PENDENTE', 'PENDENTE']
+  Reservas confirmadas: ABERTO, acoes ['DAR_LANCE']
+  ok  POST /negociacoes/2930a780-535a-4060-8af4-3a7817c84d86/lances → 201
+  ok  POST /negociacoes/2930a780-535a-4060-8af4-3a7817c84d86/lances → 201
+
+LEILÃO ABERTO: vencedor esperado Comprador B com 671.65; encerra em 2026-11-30T21:35:23.779Z
+== roteiro fechar
+FALHOU: tempo esgotado esperando o encerramento do leilão
+== roteiro recusada
+Cenário 8bbac0: produto, ofertas X (8.00 x 60) e Y (7.50 x 40), demandas A (50) e B (80)
+
+1. Reserva recusada na direta: Comprador A abre no Mercado (demanda A, oferta Y, 10)
+  ok  POST /mercado/negociacoes → 201
+  Mercado na abertura: saldo 50.00, emNegociacao 10.00, saldoNegociavel 40.00
+  Pedidos: pedido 7adc1e5e-4433-4776-8038-92949c45b0b1 CRIADO, reserva PENDENTE
+  Fornecimento recusou a reserva → Pedidos: CANCELADO (RECUSADA, ESTOQUE_INSUFICIENTE) → Negociação: RECUSADO (RECUSADA)
+  Mercado: negociação SEM_ACORDO; demanda A: saldo 50.00, emNegociacao 0.00, saldoNegociavel 50.00
+
+RECUSADA OK
+== roteiro leilao-recusa
+
+2. Leilão com uma oferta recusada (cenário 8bbac0)
+  Sugestão 1f4f8d63-c0fe-422e-a129-7b9be7a01665: ABERTA, excesso 30.00
+  ok  POST /mercado/sugestoes-leilao/1f4f8d63-c0fe-422e-a129-7b9be7a01665/aceites → 201
+  ok  POST /mercado/sugestoes-leilao/1f4f8d63-c0fe-422e-a129-7b9be7a01665/aceites → 201
+  Aceites: CONVERTIDA, leilão 0b3853cf-870f-41f6-836a-9155417d2294
+  Antes das reservas: AGUARDANDO_RESERVAS, qtd 100.00, precoInicial 780.00, incremento 7.80, ofertas [('oferta-x-8bbac0', Decimal('0.6154'), 'PENDENTE'), ('oferta-y-8bbac0', Decimal('0.3846'), 'PENDENTE')]
+  Pedidos oferta Y: CANCELADO (RECUSADA, ESTOQUE_INSUFICIENTE)
+  Recálculo antes dos lances: ABERTO, qtd 60.00, precoInicial 480.00, incremento 4.80, acoes ['DAR_LANCE']
+  Ofertas no leilão: [('oferta-x-8bbac0', Decimal('1.0000'), 'CONFIRMADA'), ('oferta-y-8bbac0', Decimal('0.3846'), 'RECUSADA')]
+
+LEILÃO COM RECUSA OK
+== roteiro leilao-sem-lance
+
+3. Leilão sem lance com as 2 reservas confirmadas (cenário bc5894)
+  Sugestão 7b401a84-9d11-4cf0-a55d-f2b930d0508c: ABERTA, excesso 30.00
+  ok  POST /mercado/sugestoes-leilao/7b401a84-9d11-4cf0-a55d-f2b930d0508c/aceites → 201
+  ok  POST /mercado/sugestoes-leilao/7b401a84-9d11-4cf0-a55d-f2b930d0508c/aceites → 201
+  Aceites: CONVERTIDA, leilão e35db4e2-6c59-46ed-afc5-4712142b69f2
+  Reservas confirmadas: ABERTO, qtd 100.00, ofertas [('oferta-x-bc5894', 'CONFIRMADA'), ('oferta-y-bc5894', 'CONFIRMADA')]
+
+LEILÃO SEM LANCE ABERTO: encerra em 2026-11-30T21:38:05.395Z
+FIM_INTEGRADO
+
+# Parte 2: deserto (data_fim adiantado, como manda o relatorio-integrado.md)
+== deserto: adiantando data_fim do leilao sem lance e35db4e2-6c59-46ed-afc5-4712142b69f2
+UPDATE 1
+
+4. Encerramento sem lance: DESERTO, comprador None, melhorLance None, totalLances 0
+  Pedidos cancelados: X=(CANCELADO, ENCERRADA, NEGOCIACAO_SEM_VENDA), Y=(CANCELADO, ENCERRADA, NEGOCIACAO_SEM_VENDA)
+  Mercado: leilão SEM_ACORDO; demanda A saldo 50.00 (AGUARDANDO), demanda B saldo 80.00 (AGUARDANDO)
+
+DESERTO OK
+
+# Parte 3: direta nova, leilao, data_fim adiantado e fechar
+== direta (cenario novo)
+  Negociação 58112827-6f5f-4c74-90d4-252a199fd3fa: ENCERRADO a 8.00; Pedidos: VENDA_CONCLUIDA, comprador comprador-b-8145d3, valor 40.00
+
+DIRETA OK
+== leilao
+  Negociação: AGUARDANDO_RESERVAS, precoInicial 665.00, incremento 6.65, dataFim 2026-11-30T21:40:57.732Z, ofertas ['PENDENTE', 'PENDENTE']
+  Reservas confirmadas: ABERTO, acoes ['DAR_LANCE']
+  ok  POST /negociacoes/d2a95e2f-ee82-49f6-9d7d-e25022c3ebed/lances → 201
+  ok  POST /negociacoes/d2a95e2f-ee82-49f6-9d7d-e25022c3ebed/lances → 201
+
+LEILÃO ABERTO: vencedor esperado Comprador B com 671.65; encerra em 2026-11-30T21:40:57.732Z
+== adiantando data_fim de d2a95e2f-ee82-49f6-9d7d-e25022c3ebed
+UPDATE 1
+== fechar
+
+4. Encerramento: ENCERRADO, comprador comprador-b-8145d3, melhor 671.65
+  Pedidos: [('oferta-x-8145d3', 'comprador-b-8145d3', Decimal('444.40')), ('oferta-y-8145d3', 'comprador-b-8145d3', Decimal('227.25'))]; soma 671.65 (lance 671.65)
+  Mercado: leilão CONCLUIDA; demanda B: {"demandaId": "demanda-b-8145d3", "demandaOrigemId": null, "produtoId": "milho-8145d3", "unidade": "TON", "quantidade": "80.00", "saldo": "0.00", "emNegociacao": "0.00", "saldoNegociavel": 
+
+LEILÃO OK
+FIM_FECHAR

@@ -8,7 +8,7 @@
 
 ## Parecer
 
-**Aprovado.** Dos 211 critérios de aceitação avaliados, 208 estão atendidos (98,6%; limite inferior de confiança de 96,4%), todos executados em ambiente real: PostgreSQL 17.6, Redpanda, Nginx, duas réplicas por serviço e carga com k6. Três critérios não são atendidos ou ficam parciais (BD-CA-050, NEG-CA-57 e NEG-CA-58) e há dez achados registrados, nenhum de perda de dados em operação normal. As recomendações estão na seção 3.
+**Aprovado.** Dos 211 critérios de aceitação avaliados, 208 estão atendidos (98,6%; limite inferior de confiança de 96,4%), todos executados em ambiente real: PostgreSQL 17.6, Redpanda, Nginx, duas réplicas por serviço e carga com k6. Além disso, os três serviços reais rodaram juntos dentro do kit completo da infraestrutura (34 containers, Postgres com réplica e três brokers Redpanda), e os oito cenários do roteiro integrado do próprio grupo passaram de ponta a ponta (seção 2.2). Três critérios não são atendidos ou ficam parciais (BD-CA-050, NEG-CA-57 e NEG-CA-58) e há doze achados registrados, nenhum de perda de dados em operação normal. As recomendações estão na seção 3.
 
 O repositório avaliado não foi alterado. As evidências, a matriz de rastreabilidade e os testes independentes acompanham este relatório nesta pasta.
 
@@ -53,6 +53,27 @@ Ressalvas:
 3. O CA-050 do DR-BD-002 é crítico e não está atendido; 98% no banco não equivale a aprovação da arquitetura distribuída.
 4. A medição anterior do grupo de QA (40 de 40 CAs na Negociação) usou uma versão anterior da especificação, com 40 CAs; a v1.7 tem 63.
 
+### 2.2 Fluxo integrado no kit completo
+
+**Ambiente.** O kit `portal-b2b-kit-infra` (cópia em `repositorios-analisados`, iniciado por `iniciar-portal.sh`) subiu com 34 containers: nove serviços de referência com duas réplicas cada, gateway, frontends, PostgreSQL primário e réplica, Redis, três brokers Redpanda, Prometheus, Grafana, Loki, Jaeger, Alertmanager, Uptime Kuma, pgAdmin, Kafka UI e a interface de UX/UI (`/dashboard`, 200, com dados simulados). Sobre ele, as seis réplicas de referência de Mercado, Negociação e Pedidos foram trocadas pelas reais (`compose.mercado.yml`, `compose.negociacao.yml` e `compose.pedidos.yml` do repositório avaliado), com as migrações das três roles concluídas e um emissor de tokens de teste no lugar do Identity. Produtos, Fornecimento e Demanda foram simulados pelo roteiro, que publica os eventos no formato dos contratos.
+
+**Resultado.** Os oito cenários do `validacao/roteiro_integrado.py` do próprio grupo passaram:
+
+| Cenário | Resultado observado |
+|---|---|
+| `direta` | Mercado abre, Negociação recebe, Pedidos cria o pedido temporário, a reserva confirma, contraproposta de 7,00 e aceite: `VENDA_CONCLUIDA` de 70,00. Aceite antes da reserva: 409 |
+| Compra imediata (dentro de `direta`) | Fecha sozinha ao confirmar a reserva: `ENCERRADO` a 8,00 e `VENDA_CONCLUIDA` de 40,00 |
+| `leilao` | Aceites dos dois fornecedores, `leilao_iniciado`, `AGUARDANDO_RESERVAS` com dois pedidos temporários, reservas confirmadas, `ABERTO`, dois lances (201) |
+| `fechar` | Com o `data_fim` adiantado, `ENCERRADO` com o Comprador B a 671,65; rateio 444,40 + 227,25 = 671,65, igual ao lance; Mercado em `CONCLUIDA` |
+| `recusada` | Reserva recusada: Pedidos `CANCELADO` (`ESTOQUE_INSUFICIENTE`), Negociação `RECUSADO`, Mercado `SEM_ACORDO` e saldo da demanda restaurado |
+| `leilao-recusa` | Uma oferta recusada: lote recalculado de 100 para 60 (preço inicial 780,00 para 480,00) e leilão `ABERTO` |
+| `leilao-sem-lance` | Duas reservas confirmadas, leilão `ABERTO` sem lances |
+| `deserto` | Com o `data_fim` adiantado: `DESERTO`, os dois pedidos `CANCELADO` (`NEGOCIACAO_SEM_VENDA`), Mercado `SEM_ACORDO` |
+
+Evidências em `evidencias/integrado/` (log dos cenários, saúde do kit e scripts). O passo de adiantar o `data_fim` no banco é o que o próprio `relatorio-integrado.md` do grupo indica, porque o leilão do roteiro dura 120 minutos.
+
+**Limites.** Identity, Produtos, Fornecimento, Demanda e Logística reais não participaram (as réplicas do kit são de referência, e o `/health/ready` delas é fixo, como o relatório de QA da Infraestrutura já apontou); a interface de UX/UI foi só conferida (200), sem teste funcional.
+
 ## 3. Tabela de erros
 
 Legenda de evidência: **Executado** (reproduzido nesta rodada), **Estático** (leitura de arquivo e linha) e **Inferência** (depende de algo que não consegui executar).
@@ -69,6 +90,8 @@ Legenda de evidência: **Executado** (reproduzido nesta rodada), **Estático** (
 | E-09 | Média (depende do ambiente) | NEG-CA-58: p95 das leituras de 500 ms ou menos | Executado: k6 (30 s de aquecimento, 2 min de lances com 20 usuários, 2 min de leituras com 200 usuários, 100 leilões e 1.100 negociações): lances p95 = 289,7 ms (limite 1000), 5xx = 0%, todos os 87.906 checks ok, mas leituras p95 = 750,0 ms | Esperado: leituras com p95 de 500 ms ou menos. Obtido: 750 ms. O CA-60 limita o pool a 5 conexões por réplica, o que enfileira 200 leitores | `k6 run evidencias/scripts/ca58.js` com a stack de `compose.demo.yml` | Repetir na AWS do kit antes de concluir; se persistir, reduzir as duas consultas da listagem (SELECT e `count(*)`) a uma e criar índice para `listar_negociacoes` |
 | E-10 | Baixa (depende do ambiente) | NEG-CA-57, segundo cenário: até 5 s depois de as réplicas subirem | Executado (`evidencias/run_57b.log`): com o backlog zerado, o leilão vencido fechou ao subir as réplicas e saiu exatamente 1 mensagem, mas 10,4 s depois do `compose start` | Esperado: até 5 s. Obtido: 10,4 s. O primeiro cenário (réplicas no ar) passou com 991 ms | `bash evidencias/scripts/run_57b.sh` | Medir a partir da prontidão e não do `compose start`; reduzir a espera de rebalanceamento do grupo de consumo na subida |
 | E-11 | Baixa | Roteiro `validacao/validar-operacao.sh` do próprio grupo | Executado: (a) quebra de linha CRLF no Windows e `date +%s%3N` em sistema com `date` do uutils (devolve nanossegundos) fazem o roteiro falhar logo na prontidão inicial; (b) com tudo certo, a queda e a volta do broker (4,14 s e 8,10 s) e do banco (4,26 s e 6,31 s) ficam dentro de 10 s, mas ao reiniciar a `app2` sob carga houve 28 falhas em 62 requisições (a `app1` teve 0) | Esperado: roteiro portátil e reinício de réplica sem falhas. Obtido: depende de Linux/GNU e a `app2` falha | `evidencias/ca61.log` | Gravar o script com LF (`.gitattributes`), trocar `%3N` por `python3 -c` e conferir o `proxy_next_upstream` do gateway no reinício |
+| E-12 | Média | Kit de infraestrutura (grupo de Infra): integração com os serviços reais | Executado: o `.env.example` do kit define `KAFKA_BOOTSTRAP_SERVERS=rp-0:19092,rp-1:19092,rp-2:19092`, a porta externa dos brokers, que anuncia `localhost:19092` a `19094` (`docker-compose.yml:93`, `118` e `141`). Com esse valor, as réplicas reais tentam conectar em `localhost` dentro da rede do Docker e ficam em 503 `DEPENDENCIA_INDISPONIVEL` (log: `Unable connect to node ... ('::1', 19093)`) | Esperado: serviços na rede do kit alcançam o Kafka. Obtido: só alcançam com `rp-0:9092,rp-1:9092,rp-2:9092`, o listener interno | `evidencias/integrado/` (o ambiente usado já traz a correção) | Usar a porta interna 9092 no `.env.example` para serviços em container e deixar a 19092 só para clientes no host |
+| E-13 | Baixa | Kit de infraestrutura: tópicos | Executado: o kit atual não cria `pedido_temporario_solicitado` (a Negociação publica e Pedidos consome) nem `demanda_cancelada`; criei os dois por `rpk` antes dos cenários. Sem o primeiro, a Negociação não consegue abrir as reservas | Esperado: o `init_topics.sh` cria os tópicos dos contratos. Obtido: faltam 2 dos 22 tópicos conferidos | `rpk topic list` no broker `rp-0` | Acrescentar os dois tópicos ao `init_topics.sh` |
 
 Risco registrado, sem requisito violado (por isso fora da tabela): `.github/workflows/deploy-negociacao.yml:66` e `deploy-mercado.yml:66` fazem `docker push` e acionam o SSM nas duas EC2 sem rodar testes, e o estágio `runtime` dos Dockerfiles não copia nada do estágio `test`; `deploy-pedidos.yml` roda a suíte antes (linha 45). Nenhuma das três especificações exige CI. Três merges recentes saíram com `[skip ci]`. Evidência executada: `tests-qa/test_ci_deploy.py` (2 falhas).
 
@@ -76,7 +99,8 @@ Observações sem defeito: o SQL do zip passou nas 23 verificações do contrato
 
 ## 4. Lacunas
 
-- Sem lacuna de execução nos critérios de aceitação: os 7 critérios de integração da Negociação foram executados (seção 2.1).
+- Sem lacuna de execução nos critérios de aceitação: os 7 critérios de integração da Negociação foram executados (seção 2.1) e os três serviços foram executados juntos no kit completo (seção 2.2).
+- Ficaram fora do fluxo integrado: Identity real (usei um emissor de tokens de teste), Produtos, Fornecimento, Demanda e Logística reais, e o teste funcional da interface de UX/UI. As réplicas de referência do kit para esses serviços têm `/health/ready` fixo.
 - O Docker rodou numa cópia do Ubuntu em WSL2 (Docker Engine 29.1.3), não no Docker Desktop. O k6 é o v0.55.0.
 - Os tempos do CA-57 e do CA-58 são de uma máquina só; recomendo repetir na AWS do kit antes de tratar E-09 e E-10 como defeitos do serviço.
 - O executor `06_executar_testes.py` do zip trava no Windows (`capture_output` em `pg_ctl start`: o postmaster herda os pipes). Rodei uma cópia com `stdout` em `DEVNULL`; em Linux não há o problema.

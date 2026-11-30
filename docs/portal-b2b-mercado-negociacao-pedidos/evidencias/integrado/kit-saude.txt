@@ -1,0 +1,8 @@
+Kit portal-b2b-kit-infra (copia em repositorios-analisados), iniciado com iniciar-portal.sh, 30/11/2026
+Containers: 34 (9 servicos x 2 replicas de referencia, gateway, frontends, Postgres primario e replica, Redis, 3 brokers Redpanda,
+Prometheus, Grafana, Loki, Jaeger, Alertmanager, Uptime Kuma, pgAdmin, Kafka UI, UX/UI)
+Gateway: /health 200, /health/ready 200
+UX/UI: http://127.0.0.1:4178/dashboard 200 (dados simulados)
+18 replicas de referencia: /health/ready 200 (o relatorio de QA da Infraestrutura ja apontou que esse retorno e fixo nos boilerplates)
+Topicos Redpanda: 35; nenhum container unhealthy
+Depois da troca por Mercado, Negociacao e Pedidos reais: 6 replicas, migracoes 0001/0002 concluidas (exit 0)
