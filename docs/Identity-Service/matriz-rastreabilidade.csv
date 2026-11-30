@@ -1,0 +1,24 @@
+req,nome,prio,status,criterios,testes_qa,evidencia
+M-00,"Rotas, bypass e tratador global",MUST,NÃO ATENDIDO,"CA-15.1,CA-15.2,CA-15.3,CA-17.1,CA-17.2","DT-01,DT-06,DT-07,DT-08","suíte do grupo: 10/10 testes aprovados (5 CAs, 2 críticos); caixa-preta QA: 3/4 aprovados; falhas: DT-08 Respostas de erro seguem RFC 9457 sem vazar detalhes internos"
+M-01,Login e bloqueio de conta,MUST,ATENDIDO,"CA-01.1,CA-01.2,CA-01.3,CA-01.4,CA-01.5,CA-01.6,CA-01.7","DT-03,DT-04,DT-05,DT-06,DT-12,DT-13","suíte do grupo: 20/20 testes aprovados (7 CAs, 4 críticos); caixa-preta QA: 6/6 aprovados"
+M-02,"Sessão, refresh e reuso",MUST,ATENDIDO,"CA-04.1,CA-04.2,CA-04.3,CA-04.4,CA-04.5,CA-04.6,CA-04.7,CA-04.8",DT-15,"suíte do grupo: 18/18 testes aprovados (8 CAs, 3 críticos); caixa-preta QA: 1/1 aprovados"
+M-03,Troca de contexto,MUST,ATENDIDO,"CA-02.1,CA-02.2,CA-02.3,CA-02.4,CA-03.1,CA-03.2,CA-03.3,CA-03.4",DT-10,"suíte do grupo: 38/38 testes aprovados (8 CAs, 4 críticos); caixa-preta QA: 1/1 aprovados"
+M-04,Criar tenant,MUST,ATENDIDO,"CA-07.1,CA-07.2,CA-07.3,CA-07.4,CA-07.5,CA-07.6,CA-07.7,CA-07.8",DT-11,"suíte do grupo: 50/50 testes aprovados (8 CAs, 4 críticos); caixa-preta QA: 1/1 aprovados"
+M-05,Membros e papéis,MUST,ATENDIDO,"CA-08.1,CA-08.2,CA-08.3,CA-08.4,CA-08.5,CA-08.6,CA-08.7,CA-08.8",,"suíte do grupo: 36/36 testes aprovados (8 CAs, 4 críticos); sem teste caixa-preta próprio do QA (coberto só pela suíte do grupo)"
+M-06,Impersonation,MUST,ATENDIDO,"CA-06.1,CA-06.2,CA-06.3,CA-06.4,CA-06.5,CA-06.6,CA-06.7",DT-11,"suíte do grupo: 48/48 testes aprovados (7 CAs, 3 críticos); caixa-preta QA: 1/1 aprovados"
+M-07,Chaves RSA e JWKS,MUST,ATENDIDO,"CA-11.1,CA-11.2,CA-11.3,CA-11.4,CA-11.5,CA-11.6,CA-11.7,CA-11.8","DT-02,DT-03","suíte do grupo: 16/16 testes aprovados (8 CAs, 3 críticos); caixa-preta QA: 2/2 aprovados"
+M-08,Acessos e RBAC,MUST,ATENDIDO,"CA-18.1,CA-18.2,CA-18.3,CA-18.4,CA-18.5",DT-10,"suíte do grupo: 10/10 testes aprovados (5 CAs, 3 críticos); caixa-preta QA: 1/1 aprovados"
+M-09,Logout e revogação,MUST,ATENDIDO,"CA-05.1,CA-05.2,CA-05.3,CA-05.4,CA-05.5,CA-05.6,CA-05.7,CA-05.8",DT-14,"suíte do grupo: 38/38 testes aprovados (8 CAs, 4 críticos); caixa-preta QA: 1/1 aprovados"
+M-10,Estado do utilizador,MUST,ATENDIDO,"CA-10.1,CA-10.2,CA-10.3,CA-10.4,CA-10.5,CA-13.1,CA-13.2,CA-13.3","DT-11,DT-12,DT-13","suíte do grupo: 34/34 testes aprovados (8 CAs, 3 críticos); caixa-preta QA: 3/3 aprovados"
+M-11,"Esquema, migrações e seed",MUST,ATENDIDO,"CA-19.1,CA-19.2,CA-19.3,CA-19.4,CA-19.5,CA-19.6",DT-01,"suíte do grupo: 13/13 testes aprovados (6 CAs, 2 críticos); caixa-preta QA: 1/1 aprovados"
+M-12,Estado do tenant,MUST,ATENDIDO,"CA-09.1,CA-09.2,CA-09.3,CA-09.4,CA-12.1,CA-12.2,CA-12.3",,"suíte do grupo: 31/31 testes aprovados (7 CAs, 3 críticos); sem teste caixa-preta próprio do QA (coberto só pela suíte do grupo)"
+M-13,Isolamento multi-tenant (RLS),MUST,ATENDIDO,"CA-16.1,CA-16.2,CA-16.3,CA-16.4,CA-16.5,CA-16.6,CA-16.7,CA-16.8",,"suíte do grupo: 17/17 testes aprovados (8 CAs, 4 críticos); sem teste caixa-preta próprio do QA (coberto só pela suíte do grupo)"
+M-14,Eventos e outbox Kafka,MUST,ATENDIDO,"CA-14.1,CA-14.2,CA-14.3,CA-14.4,CA-14.5,CA-14.6,CA-14.7,CA-14.8",,"suíte do grupo: 19/19 testes aprovados (8 CAs, 3 críticos); sem teste caixa-preta próprio do QA (coberto só pela suíte do grupo)"
+QW-02,GET /auth/me (pós-MVP),SHOULD,ATENDIDO,CA-QW02.1..5,DT-09,status=200; claims iguais ao token=True; contexto vazio=True; sem token=401 ERR-AUTH-002
+NEW-06,Client credentials e introspect (pós-MVP),SHOULD,ATENDIDO,CA-NEW06.1..8,"DT-16,DT-17,DT-18",3/3 aprovados; obs.: client_secret de demonstração igual à senha das personas (ST-10)
+SEG-01,Chave de assinatura fora do repositório,MUST,NÃO ATENDIDO,-,ST-06,chave privada RSA em docker-compose.yml (usada pelo deploy.sh) e em evidencias/env70/Cunhagem.cs
+SEG-02,Segredos de infraestrutura fora do compose,SHOULD,NÃO ATENDIDO,-,ST-07,senha do PostgreSQL literal em docker-compose.yml
+SEG-03,Contas de demonstração fora do servidor público,MUST,NÃO ATENDIDO,-,"ST-09,ST-10","deploy.sh aplica seed-demo.sql; senha das personas, inclusive PLATFORM_ADMIN, publicada em pages/js/personas.js"
+SEG-04,Erros sem detalhes internos (RFC 9457),MUST,NÃO ATENDIDO,-,"ST-11,DT-08",detail do ERR-AUTH-002 traz a exceção do .NET com stack trace
+SEG-05,Resistência a tokens forjados e enumeração,MUST,ATENDIDO,"CA-15.1,CA-01.3","DT-04,DT-05,DT-07","alg none, HS256 com chave pública e payload adulterado recusados; respostas e tempos indistinguíveis"
+DOC-01,Especificação congelada íntegra e rastreável,MUST,ATENDIDO,-,"ST-01,ST-02,ST-05",23 arquivos conferem com spec.sha256; 10/10 endpoints; 109/109 CAs com teste

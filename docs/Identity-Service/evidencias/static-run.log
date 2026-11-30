@@ -1,0 +1,13 @@
+[PASS] ST-01 Especificação congelada confere com spec.sha256 :: 23 arquivos; divergentes=[]
+[PASS] ST-02 Os 10 endpoints do contrato (EP-01 a EP-10) estão mapeados :: ausentes=[]
+[PASS] ST-03 Argon2id com m=19456, t=2, p=1 :: PasswordHasher.cs
+[PASS] ST-04 Validação do token exige emissor, audiência, RS256 e sem tolerância de relógio :: {'ValidateIssuer': True, 'ValidateAudience': True, 'ClockSkew zero': True, 'alg RS256': True}
+[PASS] ST-05 Cada critério de aceitação tem teste automatizado :: 109 CAs; sem teste=[]
+[FAIL] ST-06 Nenhuma chave privada versionada no repositório :: arquivos=['Etapa2/spec-v2/evidencias/env70/tests/IdentityService.Tests/Cunhagem.cs', 'docker-compose.yml']
+[FAIL] ST-07 docker-compose.yml sem senhas literais :: senhas literais=['identity-test']
+[PASS] ST-08 Portas do serviço publicadas só em 127.0.0.1 :: publicadas=['127.0.0.1:8081:8080', '127.0.0.1:8082:8080']
+[FAIL] ST-09 deploy.sh não aplica o seed de demonstração no servidor :: deploy.sh executa psql < seed-demo.sql no deploy
+[FAIL] ST-10 Seed não reutiliza o mesmo segredo entre utilizadores e contas de serviço :: 7 hashes, 1 distintos (inclui PLATFORM_ADMIN e client_secret)
+[FAIL] ST-11 Erros de autenticação não incluem o texto da exceção no detail :: AuthContextMiddleware.cs usa validationResult.Exception?.ToString() como detail
+
+commit 5e43fcb: 6/11 PASS -> evidencias/static-results-identity.json

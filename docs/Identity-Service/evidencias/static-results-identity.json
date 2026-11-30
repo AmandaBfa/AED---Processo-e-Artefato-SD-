@@ -1,0 +1,82 @@
+{
+ "commit": "5e43fcb",
+ "resultados": [
+  {
+   "id": "ST-01",
+   "nome": "Especificação congelada confere com spec.sha256",
+   "requisito": "Gate 4 / README",
+   "status": "PASS",
+   "evidencia": "23 arquivos; divergentes=[]"
+  },
+  {
+   "id": "ST-02",
+   "nome": "Os 10 endpoints do contrato (EP-01 a EP-10) estão mapeados",
+   "requisito": "40-contratos §1",
+   "status": "PASS",
+   "evidencia": "ausentes=[]"
+  },
+  {
+   "id": "ST-03",
+   "nome": "Argon2id com m=19456, t=2, p=1",
+   "requisito": "RNF-01",
+   "status": "PASS",
+   "evidencia": "PasswordHasher.cs"
+  },
+  {
+   "id": "ST-04",
+   "nome": "Validação do token exige emissor, audiência, RS256 e sem tolerância de relógio",
+   "requisito": "RG-06",
+   "status": "PASS",
+   "evidencia": "{'ValidateIssuer': True, 'ValidateAudience': True, 'ClockSkew zero': True, 'alg RS256': True}"
+  },
+  {
+   "id": "ST-05",
+   "nome": "Cada critério de aceitação tem teste automatizado",
+   "requisito": "70-ambiente-teste §2",
+   "status": "PASS",
+   "evidencia": "109 CAs; sem teste=[]"
+  },
+  {
+   "id": "ST-06",
+   "nome": "Nenhuma chave privada versionada no repositório",
+   "requisito": "Segurança / RNF-segredos",
+   "status": "FAIL",
+   "evidencia": "arquivos=['Etapa2/spec-v2/evidencias/env70/tests/IdentityService.Tests/Cunhagem.cs', 'docker-compose.yml']"
+  },
+  {
+   "id": "ST-07",
+   "nome": "docker-compose.yml sem senhas literais",
+   "requisito": "Segurança",
+   "status": "FAIL",
+   "evidencia": "senhas literais=['identity-test']"
+  },
+  {
+   "id": "ST-08",
+   "nome": "Portas do serviço publicadas só em 127.0.0.1",
+   "requisito": "Segurança",
+   "status": "PASS",
+   "evidencia": "publicadas=['127.0.0.1:8081:8080', '127.0.0.1:8082:8080']"
+  },
+  {
+   "id": "ST-09",
+   "nome": "deploy.sh não aplica o seed de demonstração no servidor",
+   "requisito": "Segurança",
+   "status": "FAIL",
+   "evidencia": "deploy.sh executa psql < seed-demo.sql no deploy"
+  },
+  {
+   "id": "ST-10",
+   "nome": "Seed não reutiliza o mesmo segredo entre utilizadores e contas de serviço",
+   "requisito": "NEW-06 / Segurança",
+   "status": "FAIL",
+   "evidencia": "7 hashes, 1 distintos (inclui PLATFORM_ADMIN e client_secret)"
+  },
+  {
+   "id": "ST-11",
+   "nome": "Erros de autenticação não incluem o texto da exceção no detail",
+   "requisito": "10-nucleo §3.4 / Segurança",
+   "status": "FAIL",
+   "evidencia": "AuthContextMiddleware.cs usa validationResult.Exception?.ToString() como detail"
+  }
+ ]
+}

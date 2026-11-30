@@ -1,0 +1,20 @@
+[PASS   ] DT-01 Health live e ready respondem 200 :: live=200 ready=200
+[PASS   ] DT-02 JWKS público, RS256, ignora query :: status=200 chaves=1 kid=key-2026-01 alg=RS256
+[PASS   ] DT-03 Login com e-mail normalizado emite sessão e tokens corretos :: status=200; verificações falhas=nenhuma
+[PASS   ] DT-04 Credencial errada e e-mail inexistente: mesma resposta 401 :: senha errada=401 ERR-AUTH-001; e-mail inexistente=401 ERR-AUTH-001; corpo igual=True
+[PASS   ] DT-05 Tempo de resposta não revela se o e-mail existe :: mediana aprox.: existente=125 ms, inexistente=134 ms, razão=1.08 (limite 1,5)
+[PASS   ] DT-06 Validação de entrada do login (400/413/415/422) :: 10/10 ok
+[PASS   ] DT-07 Rotas protegidas recusam token ausente, forjado ou adulterado :: 5/5 recusados com 401 ERR-AUTH-002
+[FAIL   ] DT-08 Respostas de erro seguem RFC 9457 sem vazar detalhes internos :: content-type=application/problem+json; charset=utf-8; campos extras=[]; vaza exceção=True; detail[:160]="Microsoft.IdentityModel.Tokens.SecurityTokenInvalidSignatureException: IDX10511: Signature validation failed. Keys tried: 'Microsoft.IdentityModel.Tokens.RsaSec"
+[PASS   ] DT-09 GET /auth/me devolve as claims do token (NONE) :: status=200; claims iguais ao token=True; contexto vazio=True; sem token=401 ERR-AUTH-002
+[PASS   ] DT-10 Troca de contexto SINGLE válida e recusa de tenant sem vínculo :: válida=200 tenant=01900000-0000-7000-8000-000000000010; sem vínculo=403 ERR-CTX-001 (esperado 403 ERR-CTX-001)
+[PASS   ] DT-11 Utilizador comum não cria tenant, não altera status nem faz impersonation :: criar tenant=403 ERR-CTX-007; status utilizador=403 ERR-CTX-007; impersonate=403 ERR-AUTH-010
+[PASS   ] DT-12 Suspensão global bloqueia login com senha correta; reativação libera :: suspender=200 None; login suspenso=403 ERR-AUTH-004; reativar=200; login após=200
+[PASS   ] DT-13 Bloqueio após 5 senhas erradas e desbloqueio administrativo :: 5 tentativas=[401, 401, 401, 401, 401]; senha correta com conta bloqueada=401 ERR-AUTH-001; reativar=200; login após=200
+[PASS   ] DT-14 Logout revoga o token de acesso; corpo com propriedades é recusado :: logout com corpo=400 ERR-VAL-001; logout=204; token após logout=401 ERR-AUTH-002
+[PASS   ] DT-15 Refresh roda o token; reuso revoga a família :: 1ª rotação=200; reuso do antigo=401 ERR-AUTH-006; novo após reuso=401 ERR-AUTH-005
+[PASS   ] DT-16 Client credentials: emite token de serviço e recusa segredo errado :: válido=200 token_use=service; segredo errado=401 ERR-AUTH-001; grant password=400 ERR-VAL-001. Obs.: o client_secret de demonstração é a mesma senha das personas
+[PASS   ] DT-17 Token de serviço não é aceito pelo próprio Identity :: 401 ERR-AUTH-002
+[PASS   ] DT-18 Introspect: token válido ativo, token inválido inativo :: válido=200 active=True; inválido=200 active=False
+
+Resumo: {'PASS': 17, 'FAIL': 1, 'BLOCKED': 0} -> evidencias/dynamic-results-identity.json

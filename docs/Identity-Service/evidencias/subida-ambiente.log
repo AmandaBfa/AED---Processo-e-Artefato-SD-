@@ -1,0 +1,105 @@
+ Volume identity_kafka_data Creating 
+ Volume identity_kafka_data Created 
+ Volume identity_postgres_data Creating 
+ Volume identity_postgres_data Created 
+ Volume identity_redis_data Creating 
+ Volume identity_redis_data Created 
+ Container identity-postgres Creating 
+ Container identity-kafka Creating 
+ Container identity-redis Creating 
+ Container identity-kafka Created 
+ Container identity-redis Created 
+ Container identity-postgres Created 
+ Container identity-kafka Starting 
+ Container identity-postgres Starting 
+ Container identity-redis Starting 
+ Container identity-postgres Started 
+ Container identity-redis Started 
+ Container identity-kafka Started 
+ Container identity-kafka Waiting 
+ Container identity-postgres Waiting 
+ Container identity-redis Waiting 
+ Container identity-redis Healthy 
+ Container identity-postgres Healthy 
+ Container identity-kafka Healthy 
+ Image identity-service:latest Building 
+#1 [internal] load local bake definitions
+#1 reading from stdin 790B 0.1s done
+#1 DONE 0.1s
+
+#2 [internal] load build definition from Dockerfile
+#2 transferring dockerfile: 330B done
+#2 DONE 0.0s
+
+#3 [internal] load metadata for mcr.microsoft.com/dotnet/aspnet:10.0.13
+#3 ...
+
+#4 [internal] load metadata for mcr.microsoft.com/dotnet/sdk:10.0.402
+#4 DONE 0.1s
+
+#3 [internal] load metadata for mcr.microsoft.com/dotnet/aspnet:10.0.13
+#3 DONE 1.3s
+
+#5 [internal] load .dockerignore
+#5 transferring context: 70B done
+#5 DONE 0.0s
+
+#6 [build 1/4] FROM mcr.microsoft.com/dotnet/sdk:10.0.402@sha256:747cbade5bfd918a175ac32f8f1d931edec2c7d0d5397a3de72eaef1ac1f66d2
+#6 resolve mcr.microsoft.com/dotnet/sdk:10.0.402@sha256:747cbade5bfd918a175ac32f8f1d931edec2c7d0d5397a3de72eaef1ac1f66d2 0.0s done
+#6 ...
+
+#7 [stage-1 1/3] FROM mcr.microsoft.com/dotnet/aspnet:10.0.13@sha256:8af87eba5e7cdafb1514d7388be287365da97c132509e84dfe252ffd552398ca
+#7 resolve mcr.microsoft.com/dotnet/aspnet:10.0.13@sha256:8af87eba5e7cdafb1514d7388be287365da97c132509e84dfe252ffd552398ca 0.0s done
+#7 DONE 0.2s
+
+#8 [stage-1 2/3] WORKDIR /app
+#8 DONE 0.1s
+
+#9 [internal] load build context
+#9 ...
+
+#6 [build 1/4] FROM mcr.microsoft.com/dotnet/sdk:10.0.402@sha256:747cbade5bfd918a175ac32f8f1d931edec2c7d0d5397a3de72eaef1ac1f66d2
+#6 DONE 0.4s
+
+#10 [build 2/4] WORKDIR /src
+#10 DONE 0.1s
+
+#9 [internal] load build context
+#9 transferring context: 7.68MB 0.5s done
+#9 DONE 0.6s
+
+#11 [build 3/4] COPY . .
+#11 DONE 0.2s
+
+#12 [build 4/4] RUN dotnet publish src/IdentityService/IdentityService.csproj -c Release -o /app
+#12 1.600   Determining projects to restore...
+#12 10.29   Restored /src/src/IdentityService/IdentityService.csproj (in 8.14 sec).
+#12 15.50   IdentityService -> /src/src/IdentityService/bin/Release/net10.0/IdentityService.dll
+#12 15.68   IdentityService -> /app/
+#12 DONE 16.8s
+
+#13 [stage-1 3/3] COPY --from=build /app .
+#13 DONE 1.8s
+
+#14 exporting to image
+#14 exporting layers
+#14 exporting layers 5.0s done
+#14 exporting manifest sha256:52f4867e4b49e64987dcac468367874f859dd2ff76f398dfa0380813d0ff4574 0.0s done
+#14 exporting config sha256:e45ad6cc681957a3d1e752a9e91c4168ebbda52af9000356b1b4f54966a7f468 0.0s done
+#14 exporting attestation manifest sha256:d76f798319dac1134d410e08046246810a26032165572e3f6f473931f250e171 0.0s done
+#14 exporting manifest list sha256:df6dded817daa122f9dea858c470888a3594640323840b7156944f9bf1a0af25 0.0s done
+#14 naming to docker.io/library/identity-service:latest done
+#14 unpacking to docker.io/library/identity-service:latest
+#14 unpacking to docker.io/library/identity-service:latest 0.7s done
+#14 DONE 5.8s
+
+#15 resolving provenance for metadata file
+#15 DONE 0.0s
+ Image identity-service:latest Built 
+ Container identity-service-blue Creating 
+ Container identity-service-blue Created 
+ Container identity-service-blue Starting 
+ Container identity-service-blue Started 
+ Container identity-service-blue Waiting 
+ Container identity-service-blue Healthy 
+{"status":"UP","checks":{"database":"UP","redis":"UP"}} <- pronto em http://127.0.0.1:8081

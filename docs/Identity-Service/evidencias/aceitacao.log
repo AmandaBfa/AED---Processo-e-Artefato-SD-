@@ -1,0 +1,13 @@
+  Determining projects to restore...
+  Restored /src/tests/IdentityService.Acceptance/IdentityService.Acceptance.csproj (in 10.3 sec).
+  Restored /src/src/IdentityService/IdentityService.csproj (in 10.3 sec).
+  IdentityService -> /src/src/IdentityService/bin/Release/net10.0/IdentityService.dll
+  IdentityService.Acceptance -> /src/tests/IdentityService.Acceptance/bin/Release/net10.0/IdentityService.Acceptance.dll
+Test run for /src/tests/IdentityService.Acceptance/bin/Release/net10.0/IdentityService.Acceptance.dll (.NETCoreApp,Version=v10.0)
+A total of 1 test files matched the specified pattern.
+Data collector 'Blame' message: All tests finished running, Sequence file will not be generated.
+WARNING: Overwriting results file: /out/IdentityService.Acceptance.trx
+Results File: /out/IdentityService.Acceptance.trx
+
+Passed!  - Failed:     0, Passed:   211, Skipped:     0, Total:   211, Duration: 53 s - IdentityService.Acceptance.dll (net10.0)
+EXIT_ACC=0
