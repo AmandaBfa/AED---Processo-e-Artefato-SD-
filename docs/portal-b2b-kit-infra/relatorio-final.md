@@ -6,7 +6,7 @@
 **Equipe de QA Responsável:** Amanda Barbosa, Antonio Calixto e Matheus Silva Pains  
 **Data da Avaliação:** 30/11/2026  
 
-> **Versão avaliada:** os resultados e o parecer da rodada original valem para `f791e23` (30/11/2026, 08h56). A seção 8.3 registra a revisão de código até `30c0b30` e a implantação anunciada pela Infraestrutura. O reteste permanece pendente.
+> **Versão avaliada:** os resultados e o parecer da rodada original valem para `f791e23` (30/11/2026, 08h56). A seção 8.3 registra a revisão de código até `30c0b30` e a implantação anunciada pela Infraestrutura. O reteste permanece pendente. A cópia local já está em `76f863b`. Os dois commits após `30c0b30` (`36f3ebb` e `76f863b`) alteram o checklist de produção, o RDS (`apply_immediately`) e o alarme de hosts não saudáveis do ALB. Esse alarme corrigiu o nome da métrica (`UnHealthyHostCount`), mas o período passou de 10 s para 60 s. O comentário anterior vinculava os 10 s à detecção em até 15 s (RNF-02), então o reteste deve verificar se esse requisito continua atendido.
 
 ---
 
