@@ -64,14 +64,18 @@ CORPO = {"produtoId": "milho-1", "unidade": "TON", "quantidade": 10, "precoMaxim
 
 def _cliente(armazenamento=None):
     import sys
-    sys.path.insert(0, str(CD / "services" / "demanda-service"))
+    pasta = str(CD / "services" / "demanda-service")
     os.environ["JWT_SECRET_KEY"] = SEGREDO
     os.environ["JWT_ALGORITHM"] = "HS256"
     from fastapi import FastAPI
     from fastapi.testclient import TestClient
-    from demanda import problemas
-    from demanda.api import router
-    from demanda.armazenamento import ArmazenamentoMemoria
+    sys.path.insert(0, pasta)
+    try:
+        from demanda import problemas
+        from demanda.api import router
+        from demanda.armazenamento import ArmazenamentoMemoria
+    finally:
+        sys.path.remove(pasta)  # o pacote "tests" desse servico colidiria com o "tests" da Negociacao
     app = FastAPI()
     app.state.armazenamento = armazenamento or ArmazenamentoMemoria()
     problemas.instalar(app)

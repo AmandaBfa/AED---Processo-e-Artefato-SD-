@@ -21,8 +21,7 @@ AQUI = Path(__file__).resolve().parent
 RAIZ = AQUI.parents[1]
 REPO = Path(os.environ.get("QA_REPO", RAIZ / "repo"))
 SQL_DIR = Path(os.environ.get("QA_SQL_DIR", RAIZ / "sql" / "portal_b2b"))
-REQ_BD = Path(os.environ.get(
-    "QA_REQ_BD", Path.home() / "Downloads" / "OneDrive_1_30-11-2026" / "Requisitos_Banco_Portal_B2B_Para_IA.md"))
+REQ_BD = Path(os.environ.get("QA_REQ_BD", SQL_DIR / "Requisitos_Originais.md"))
 SERVICOS = REPO / "services"
 
 

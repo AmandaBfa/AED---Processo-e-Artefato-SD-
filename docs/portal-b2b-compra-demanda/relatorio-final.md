@@ -44,6 +44,13 @@ Pontos de atenção que dependem do banco, ainda sem prova: o rascunho de DDL us
 
 ## Limites desta rodada
 
-- Não executei o serviço com Postgres e Redpanda, porque o repositório ainda não liga o serviço a nenhum dos dois e não traz um Compose de demonstração; a integração foi conferida por contrato (schemas) e pelo comportamento da API em memória.
+- A dupla não executou o serviço com Postgres e Redpanda, porque o repositório ainda não liga o serviço a nenhum dos dois e não traz um Compose de demonstração; a integração foi conferida por contrato (schemas) e pelo comportamento da API em memória.
 - O comportamento entre réplicas foi demonstrado com duas instâncias da aplicação no mesmo processo de teste, não com o gateway do kit.
 - Os testes independentes ficam em `test_compra_demanda.py`, nesta pasta.
+- Não há percentual de conformidade nem teste de hipótese para este serviço: sem especificação, não existem critérios de aceitação a contar, e a amostra seria de uma geração só.
+
+## Melhorias propostas ao processo e ao artefato
+
+1. **Especificação antes do código.** O serviço foi gerado e já tem 167 testes, mas `docs/especificacoes/` continua vazia. No processo ERS-LLM a especificação aprovada (gate G1) é pré-requisito da geração; sem ela o QA não consegue medir o que o professor pede, a conformidade entre documento e software.
+2. **Requisitos não funcionais no modelo.** Persistência, comportamento com duas réplicas, formato do token e prontidão real são requisitos de sistema distribuído que o modelo deve forçar a declarar. Os pontos CD-01, CD-02 e CD-03 apareceram justamente porque nada os exigia.
+3. **Dependências de teste declaradas.** Incluir no modelo a exigência de um arquivo de dependências de teste versionado, para que a suíte rode em ambiente limpo (CD-04).
