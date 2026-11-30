@@ -49,5 +49,82 @@ def test_requirements_cobre_os_testes():
 
 
 def test_api_de_demandas_implementada():
-    src = (CD / "services" / "demanda-service" / "demanda" / "main.py").read_text(encoding="utf-8")
-    assert "@app.post" in src and "/api/v1/demandas" in src, "README promete POST/GET/DELETE /api/v1/demandas; main.py so tem GET provisorio"
+    codigo = "\n".join(p.read_text(encoding="utf-8") for p in (CD / "services" / "demanda-service" / "demanda").glob("*.py"))
+    import re
+    for metodo, caminho in (("post", ""), ("get", ""), ("get", "/{demanda_id}"), ("delete", "/{demanda_id}")):
+        assert re.search(rf'@router\.{metodo}\("{re.escape(caminho)}"', codigo), f"rota ausente: {metodo.upper()} {caminho or '/'}"
+
+
+# ---- comportamento da API nova (commit 48a4e63) ------------------------------------------------
+
+SEGREDO = "qa-segredo-de-teste-com-32-bytes-ok!"
+CORPO = {"produtoId": "milho-1", "unidade": "TON", "quantidade": 10, "precoMaximo": 4.8,
+         "destino": {"cidade": "Goiania", "uf": "GO"}}
+
+
+def _cliente(armazenamento=None):
+    import sys
+    sys.path.insert(0, str(CD / "services" / "demanda-service"))
+    os.environ["JWT_SECRET_KEY"] = SEGREDO
+    os.environ["JWT_ALGORITHM"] = "HS256"
+    from fastapi import FastAPI
+    from fastapi.testclient import TestClient
+    from demanda import problemas
+    from demanda.api import router
+    from demanda.armazenamento import ArmazenamentoMemoria
+    app = FastAPI()
+    app.state.armazenamento = armazenamento or ArmazenamentoMemoria()
+    problemas.instalar(app)
+    app.include_router(router)
+    return TestClient(app, raise_server_exceptions=False)
+
+
+def _token_hs256(empresa="emp-1", perfil="comprador"):
+    import jwt
+    return jwt.encode({"sub": "u-1", "empresa_id": empresa, "perfil": perfil}, SEGREDO, algorithm="HS256")
+
+
+def _auth(tok):
+    return {"Authorization": f"Bearer {tok}"}
+
+
+def test_api_cria_e_consulta_demanda():
+    c = _cliente()
+    r = c.post("/api/v1/demandas", json=CORPO, headers=_auth(_token_hs256()))
+    assert r.status_code == 201, r.text
+    i = r.json()["demandaId"]
+    g = c.get(f"/api/v1/demandas/{i}", headers=_auth(_token_hs256()))
+    assert g.status_code == 200 and g.json()["compradorId"] == "emp-1"
+
+
+def test_api_sem_token_e_401_e_outra_empresa_nao_ve_a_demanda():
+    c = _cliente()
+    assert c.post("/api/v1/demandas", json=CORPO).status_code == 401
+    i = c.post("/api/v1/demandas", json=CORPO, headers=_auth(_token_hs256("emp-1"))).json()["demandaId"]
+    assert c.get(f"/api/v1/demandas/{i}", headers=_auth(_token_hs256("emp-2"))).status_code in (403, 404)
+
+
+def test_api_recusa_quantidade_com_tres_casas_e_uf_invalida():
+    c = _cliente()
+    h = _auth(_token_hs256())
+    assert c.post("/api/v1/demandas", json={**CORPO, "quantidade": 10.123}, headers=h).status_code == 422
+    assert c.post("/api/v1/demandas", json={**CORPO, "destino": {"cidade": "X", "uf": "ZZ"}}, headers=h).status_code == 422
+
+
+def test_duas_replicas_enxergam_a_mesma_demanda():
+    """No kit cada servico tem duas replicas atras do gateway. Com armazenamento em memoria, cada uma tem o seu estado."""
+    replica1, replica2 = _cliente(), _cliente()
+    i = replica1.post("/api/v1/demandas", json=CORPO, headers=_auth(_token_hs256())).json()["demandaId"]
+    r = replica2.get(f"/api/v1/demandas/{i}", headers=_auth(_token_hs256()))
+    assert r.status_code == 200, f"a segunda replica respondeu {r.status_code}: o estado fica na memoria de cada processo"
+
+
+def test_aceita_token_rs256_do_identity():
+    """O Identity do portal emite RS256 (JWKS) com tenant_id, active_scope e view_mode; outros servicos validam assim."""
+    import jwt
+    from cryptography.hazmat.primitives.asymmetric import rsa
+    chave = rsa.generate_private_key(public_exponent=65537, key_size=2048)
+    tok = jwt.encode({"iss": "identity-service", "aud": "b2b-platform", "sub": "u-1", "tenant_id": "emp-1",
+                      "active_scope": "BUYER", "view_mode": "SINGLE"}, chave, algorithm="RS256", headers={"kid": "k1"})
+    r = _cliente().post("/api/v1/demandas", json=CORPO, headers=_auth(tok))
+    assert r.status_code != 401, "token RS256 no formato do Identity foi recusado (servico valida so HS256 com segredo compartilhado)"
