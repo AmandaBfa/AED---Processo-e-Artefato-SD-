@@ -1,0 +1,14 @@
+{
+  "name": "qa-portal-b2b-ui-ux",
+  "private": true,
+  "description": "Testes do grupo de QA sobre o frontend do Portal B2B (UX/UI)",
+  "scripts": {
+    "complementares": "node casos-complementares.cjs",
+    "fornecimentos": "node checagem-fornecimentos.cjs"
+  },
+  "dependencies": {
+    "axe-core": "4.12.1",
+    "leaflet": "1.9.4",
+    "playwright": "1.62.1"
+  }
+}
