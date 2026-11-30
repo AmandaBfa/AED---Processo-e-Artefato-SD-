@@ -1,0 +1,29 @@
+DIVISÃO DE QA — SISTEMAS DISTRIBUÍDOS
+
+9 pessoas, organizadas em 1 trio e 3 duplas. Cada equipe de QA cobre 2 grupos, totalizando as 8 entregas externas ao QA.
+
+DUPLA — Kayky Momoli e Gabriel Jonas Lucio
+
+• Autenticação (Equipe A) — anunciado na conversa. Revisar os requisitos e testar login, emissão e validação de token, acesso sem credenciais e permissões por perfil.
+• Fornecimento e Produtos — anunciado na conversa. Testar cadastro de produtos e fornecimentos, atualização e reserva de estoque e eventos de integração.
+
+DUPLA — Igor Santos e Igor Nascimento Balduíno
+
+• Mercado, Negociação/Leilão e Pedidos — anunciado na conversa. Testar o fluxo de oferta ou lance até a criação do pedido e verificar as transições de estado e os casos rejeitados.
+• Compra e Demanda — proposta. Testar cadastro e alterações de demandas, validação de dados de entrada e integração com o cadastro de produtos.
+
+TRIO — Amanda Barbosa, Antonio Calixto e Matheus Silva Pains
+
+• Banco de Dados — proposto pela Amanda. Conseguir o link da entrega com o grupo. Depois, testar a criação do banco, migrações, restrições de integridade e permissões por serviço.
+• Infraestrutura — proposta para resolver a sobreposição em Autenticação. Validar a subida do ambiente, os health checks e a comunicação entre gateway, serviços, broker e banco.
+
+DUPLA — Lavínia Maria Moreira e Nicole Gomes C Yssob
+
+• UX/UI — proposta. Testar navegação, formulários, mensagens de erro, uso em telas menores e acessibilidade básica por teclado.
+• Logística/Transporte — proposta. Testar cotação, escolha e rastreio do frete e verificar o comportamento com dados inválidos ou sem cotação disponível.
+
+PENDÊNCIAS COMUNS
+
+• Confirmar no grupo de QA as alocações marcadas como proposta. Autenticação apareceu nas mensagens do Kayky e da Amanda. Nesta divisão, fica com Kayky e Gabriel, e Infraestrutura entra como a segunda entrega do trio.
+• Para cada entrega, conferir os critérios de aceitação e executar os casos aplicáveis. Registrar o commit testado, os passos, o resultado esperado, o resultado obtido e as evidências. Marcar como bloqueados os casos que dependem de acesso, ambiente ou entrega.
+• O índice repositorios-analisados/README.md lista as sete cópias disponíveis e seus commits. O link de Banco de Dados segue pendente.
