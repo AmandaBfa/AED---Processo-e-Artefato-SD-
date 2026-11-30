@@ -1,0 +1,65 @@
+# Como executar os testes do frontend (UX/UI)
+
+Os testes rodam contra a cópia do frontend em `repositorios-analisados/portal-b2b-UI-UX/projeto-final`, que este repositório atualiza automaticamente.
+
+## Preparação
+
+Requisitos: Node 20 ou mais novo e Google Chrome.
+
+```bash
+cd docs/portal-b2b-UI-UX/testes
+npm install
+```
+
+Se o Chrome não estiver no caminho padrão, informe o executável em `CHROME_PATH`. Para testar outra cópia do frontend, informe a pasta em `PRODUTO_DIR`.
+
+## Casos complementares e Fornecimentos
+
+```bash
+npm run complementares   # 8 casos das regras novas do professor (porta 4310)
+npm run fornecimentos    # critérios UX-FOR-01 a UX-FOR-08 (porta 4311)
+```
+
+Os resultados ficam em `testes/resultados/`.
+
+## Os 66 critérios
+
+Os roteiros de `testes/instrumentos-r5-ajustados/` são os instrumentos de avaliação do próprio projeto de UX/UI, ajustados para a versão atual das telas. Cada bloco grava o log em `testes/resultados/logs/`, que o consolidador lê.
+
+```bash
+cd docs/portal-b2b-UI-UX/testes
+mkdir -p resultados/logs
+export NODE_OPTIONS="--require ./cdn-local.cjs"   # mapa sem depender da internet
+
+# Blocos GLOBAL (precisam do frontend rodando na porta 4301)
+(cd ../../../repositorios-analisados/portal-b2b-UI-UX/projeto-final && PORT=4301 node server.js &)
+for n in 01 02 03 04 05 06 07 08 09 10 11 12; do node instrumentos-r5-ajustados/GLOBAL/glb$n.cjs; done
+
+# Demais blocos
+node instrumentos-r5-ajustados/DASH_FOR/avaliar_dash_for.cjs > resultados/logs/dash_for.log
+node instrumentos-r5-ajustados/DEM_NEG/dem.cjs > resultados/logs/dem.log
+node instrumentos-r5-ajustados/DEM_NEG/neg.cjs > resultados/logs/neg.log
+(cd ../../../repositorios-analisados/portal-b2b-UI-UX/projeto-final && PORT=4304 node server.js &)
+node instrumentos-r5-ajustados/PED_FRT/avaliar.cjs 4304 > resultados/logs/ped_frt.log
+(cd ../../../repositorios-analisados/portal-b2b-UI-UX/projeto-final && PORT=4305 node server.js &)
+node instrumentos-r5-ajustados/RAS/avaliar_ras.cjs 4305
+
+# Fornecimentos (substitui a parte FOR do DASH_FOR) e nota final
+npm run fornecimentos
+python3 consolidar.py
+```
+
+O consolidador calcula a nota pela rubrica (1 / 0,5 / 0) e grava `testes/resultados/consolidado.json`.
+
+## Ajustes nos instrumentos originais
+
+| Ajuste | Motivo |
+|---|---|
+| Caminhos do Windows trocados por caminhos relativos a este repositório | Rodar em qualquer máquina |
+| Menu Pedidos abre a lista; menu com o item Mercado; formulário de fornecimento com produto do catálogo e origem em cidade + UF | As telas mudaram depois da avaliação original |
+| Mapa lido pelo rótulo do mapa novo | O mapa foi refeito com uma biblioteca de mapas |
+| `cdn-local.cjs`: serve a biblioteca do mapa localmente, com o navegador em português e no fuso de São Paulo | Ambiente sem internet; campo de data no formato brasileiro |
+| A parte de Fornecimentos foi refeita em `checagem-fornecimentos.cjs` | O formulário antigo não existe mais |
+| O carregamento da biblioteca do mapa não conta como "contato externo acionado" em UX-GLB-04 e UX-PED-07 | Ocorre em toda página, não pela ação testada. Sem esse ajuste, o resultado seria 61/66 (92,4%) |
+
+A tela de rastreamento é julgada a partir dos dados que o roteiro coleta.
