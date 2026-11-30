@@ -7,8 +7,8 @@
 # Pré-requisitos (máquina do avaliador): Docker + Compose v2, curl, openssl, psql,
 # python3. Opcional: k6.  Rode a partir de uma CÓPIA do repositório:
 #     git clone <repo> /tmp/avaliacao && cd /tmp/avaliacao
-#     bash /caminho/qa_dynamic_tests.sh            # roda todos
-#     bash /caminho/qa_dynamic_tests.sh DT-02      # roda um teste
+#     bash /caminho/qa-dynamic-tests.sh            # roda todos
+#     bash /caminho/qa-dynamic-tests.sh DT-02      # roda um teste
 # Resultado: results/<ID>.json  {"id","status","evidencia"}  (status: pass|fail|blocked)
 # Não altera o código; usa apenas `docker compose up/stop/kill` no ambiente local.
 # =============================================================================

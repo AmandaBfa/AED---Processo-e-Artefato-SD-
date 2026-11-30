@@ -3,16 +3,16 @@
 Suíte de verificações ESTÁTICAS automatizadas - Portal B2B (Kit de Infraestrutura).
 
 Não modifica o repositório avaliado (somente leitura) e não instala nada.
-Uso:  python3 -I qa_static_checks.py <caminho-do-repo> [saida.json]
+Uso:  python3 -I qa-static-checks.py <caminho-do-repo> [saida.json]
 
 Cada teste devolve PASS/FAIL e a evidência objetiva (arquivo/trecho).
 Atenção: são inspeções de código/configuração e execução de `docker compose config`.
-Nenhum contêiner é iniciado aqui; testes dinâmicos estão em qa_dynamic_tests.sh.
+Nenhum contêiner é iniciado aqui; testes dinâmicos estão em qa-dynamic-tests.sh.
 """
 import json, re, subprocess, sys, glob, os, tempfile, shutil
 
 REPO = os.path.abspath(sys.argv[1]) if len(sys.argv) > 1 else "."
-OUT = sys.argv[2] if len(sys.argv) > 2 else "static_results.json"
+OUT = sys.argv[2] if len(sys.argv) > 2 else "static-results.json"
 R = []  # resultados
 
 
