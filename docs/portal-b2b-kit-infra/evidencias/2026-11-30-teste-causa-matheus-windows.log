@@ -1,0 +1,251 @@
+[19:11:41] kit: 03098e9 | docker 29.10.1 | projeto qa-causa
+[19:11:41] diff do override A em relação ao compose original: remove '-c synchronous_standby_names=FIRST 1 (walreceiver)'
+[19:11:41] === TESTE A: infra-up com volume vazio, SEM a replicação síncrona
+ Volume qa-causa_pg_primary_data Creating 
+ Volume qa-causa_rp_0_data Creating 
+ Volume qa-causa_rp_1_data Creating 
+ Network portal-net Creating 
+ Volume qa-causa_rp_2_data Creating 
+ Volume qa-causa_pg_primary_data Created 
+ Volume qa-causa_rp_1_data Created 
+ Volume qa-causa_rp_0_data Created 
+ Volume qa-causa_rp_2_data Created 
+ Network portal-net Created 
+ Container portal-b2b-kafka-ui Creating 
+ Container app1-usuarios Creating 
+ Container portal-b2b-rp-0 Creating 
+ Container portal_b2b_redis Creating 
+ Container portal-b2b-pgadmin Creating 
+ Container portal-b2b-frontends Creating 
+ Container app2-usuarios Creating 
+ Container portal-b2b-pg-primary Creating 
+ Container portal-b2b-rp-0 Created 
+ Container portal-b2b-rp-2 Creating 
+ Container portal-b2b-rp-1 Creating 
+ Container app2-usuarios Created 
+ Container portal-b2b-frontends Created 
+ Container portal-b2b-kafka-ui Created 
+ Container portal_b2b_redis Created 
+ Container portal-b2b-pgadmin Created 
+ Container portal-b2b-pg-primary Created 
+ Container app1-usuarios Created 
+ Container portal-b2b-gateway Creating 
+ Container portal-b2b-rp-1 Created 
+ Container portal-b2b-rp-2 Created 
+ Container portal-b2b-gateway Created 
+ Container app2-usuarios Starting 
+ Container portal-b2b-kafka-ui Starting 
+ Container portal-b2b-frontends Starting 
+ Container portal-b2b-pg-primary Starting 
+ Container portal_b2b_redis Starting 
+ Container portal-b2b-rp-0 Starting 
+ Container app1-usuarios Starting 
+ Container portal-b2b-pgadmin Starting 
+ Container app2-usuarios Started 
+ Container portal-b2b-kafka-ui Started 
+ Container portal-b2b-frontends Started 
+ Container portal-b2b-pg-primary Started 
+ Container portal_b2b_redis Started 
+ Container portal-b2b-rp-0 Started 
+ Container portal-b2b-rp-2 Starting 
+ Container portal-b2b-rp-1 Starting 
+ Container app1-usuarios Started 
+ Container portal-b2b-gateway Starting 
+ Container portal-b2b-pgadmin Started 
+ Container portal-b2b-rp-2 Started 
+ Container portal-b2b-rp-1 Started 
+ Container portal-b2b-gateway Started 
+[19:12:23] pg-primary aceitando conexões TCP
+[19:12:25] banco portal_b2b existe? 1 
+[19:12:26] schemas criados pelo 01-init.sql: 9 
+[19:12:27] sessões presas em SyncRep: 0 
+[19:12:28] fim da inicialização no log do postgres: 1 ocorrência(s) de 'PostgreSQL init process complete'
+[19:12:28] === TESTE C: gateway no infra-up (banco OK, common_routes montado) — sobra só a falta dos serviços?
+ Container portal-b2b-frontends Running 
+ Container app1-usuarios Running 
+ Container app2-usuarios Running 
+ Container portal-b2b-gateway Recreate 
+ Container portal-b2b-gateway Recreated 
+ Container portal-b2b-gateway Starting 
+ Container portal-b2b-gateway Started 
+[19:13:10] gateway: restarting restarts=1 | /health -> 000
+[19:13:10] erros emerg distintos (desde a última recriação):
+      1 emerg] host not found in upstream "app1-produtos:8102" in /etc/nginx/nginx.conf:42
+      1 host not found in upstream "app1-produtos:8102" in /etc/nginx/nginx.conf:42
+[19:13:14] === TESTE B0 (linha de base): todos os serviços no ar, SEM common_routes montado
+ Container portal-b2b-rp-0 Running 
+ Container portal-b2b-rp-2 Running 
+ Container portal-b2b-frontends Running 
+ Container portal-b2b-pg-primary Running 
+ Container portal-b2b-kafka-ui Running 
+ Container portal_b2b_redis Running 
+ Container portal-b2b-pgadmin Running 
+ Container app2-usuarios Running 
+ Container portal-b2b-rp-1 Running 
+ Container portal-b2b-uptime-kuma Creating 
+ Container app1-fornecimentos Creating 
+ Container app1-produtos Creating 
+ Container app2-demanda Creating 
+ Volume qa-causa_pg_replica_data Creating 
+ Container app1-pedidos Creating 
+ Container app1-demanda Creating 
+ Container app2-pedidos Creating 
+ Container portal-b2b-jaeger Creating 
+ Container app1-transportadoras Creating 
+ Container app2-mercado Creating 
+ Container app1-mercado Creating 
+ Container app1-logistica Creating 
+ Container app2-negociacao Creating 
+ Container portal-b2b-gateway Recreate 
+ Container app2-transportadoras Creating 
+ Container portal-b2b-loki Creating 
+ Container app1-negociacao Creating 
+ Container app2-fornecimentos Creating 
+ Container portal-b2b-alertmanager Creating 
+ Volume qa-causa_prometheus_data Creating 
+ Volume qa-causa_grafana_data Creating 
+ Container app2-produtos Creating 
+ Container app2-logistica Creating 
+ Volume qa-causa_pg_replica_data Created 
+ Container portal-b2b-pg-replica Creating 
+ Volume qa-causa_prometheus_data Created 
+ Container portal-b2b-prometheus Creating 
+ Volume qa-causa_grafana_data Created 
+ Container portal-b2b-grafana Creating 
+ Container app1-mercado Created 
+ Container app2-transportadoras Created 
+ Container app1-demanda Created 
+ Container app2-fornecimentos Created 
+ Container app1-fornecimentos Created 
+ Container app1-pedidos Created 
+ Container portal-b2b-uptime-kuma Created 
+ Container app2-logistica Created 
+ Container portal-b2b-jaeger Created 
+ Container app1-produtos Created 
+ Container portal-b2b-loki Created 
+ Container app1-transportadoras Created 
+ Container app1-negociacao Created 
+ Container app1-logistica Created 
+ Container portal-b2b-alertmanager Created 
+ Container app2-produtos Created 
+ Container app2-negociacao Created 
+ Container app2-demanda Created 
+ Container portal-b2b-pg-replica Created 
+ Container app2-mercado Created 
+ Container app2-pedidos Created 
+ Container portal-b2b-grafana Created 
+ Container portal-b2b-prometheus Created 
+ Container portal-b2b-gateway Recreated 
+ Container app1-mercado Starting 
+ Container app1-usuarios Starting 
+ Container portal-b2b-uptime-kuma Starting 
+ Container app2-fornecimentos Starting 
+ Container app2-logistica Starting 
+ Container app2-mercado Starting 
+ Container app2-negociacao Starting 
+ Container app2-pedidos Starting 
+ Container app2-produtos Starting 
+ Container app2-transportadoras Starting 
+ Container portal-b2b-grafana Starting 
+ Container portal-b2b-jaeger Starting 
+ Container portal-b2b-loki Starting 
+ Container portal-b2b-pg-replica Starting 
+ Container portal-b2b-prometheus Starting 
+ Container portal-b2b-alertmanager Starting 
+ Container app1-demanda Starting 
+ Container app1-produtos Starting 
+ Container app2-demanda Starting 
+ Container app1-transportadoras Starting 
+ Container app1-pedidos Starting 
+ Container app1-negociacao Starting 
+ Container app1-fornecimentos Starting 
+ Container app1-logistica Starting 
+ Container app1-mercado Started 
+ Container app1-usuarios Started 
+ Container portal-b2b-gateway Starting 
+ Container portal-b2b-uptime-kuma Started 
+ Container app2-fornecimentos Started 
+ Container app2-logistica Started 
+ Container app2-mercado Started 
+ Container app2-negociacao Started 
+ Container app2-pedidos Started 
+ Container app2-produtos Started 
+ Container app2-transportadoras Started 
+ Container portal-b2b-grafana Started 
+ Container portal-b2b-jaeger Started 
+ Container portal-b2b-loki Started 
+ Container portal-b2b-pg-replica Started 
+ Container portal-b2b-prometheus Started 
+ Container portal-b2b-alertmanager Started 
+ Container app1-demanda Started 
+ Container app1-produtos Started 
+ Container app2-demanda Started 
+ Container app1-transportadoras Started 
+ Container app1-pedidos Started 
+ Container app1-negociacao Started 
+ Container app1-fornecimentos Started 
+ Container app1-logistica Started 
+ Container portal-b2b-gateway Started 
+ Container app2-usuarios Running 
+ Container portal-b2b-frontends Running 
+ Container portal-b2b-gateway Recreate 
+ Container portal-b2b-gateway Recreated 
+ Container app1-usuarios Starting 
+ Container app1-usuarios Started 
+ Container portal-b2b-gateway Starting 
+ Container portal-b2b-gateway Started 
+[19:17:16] gateway: restarting restarts=4 | /health -> 000
+[19:17:16] erros emerg distintos (desde a última recriação):
+      1 emerg] host not found in upstream "app1-negociacao:8106" in /etc/nginx/nginx.conf:62
+      3 emerg] open() "/etc/nginx/common_routes.conf" failed (2: No such file or directory) in /etc/nginx/nginx.conf:109
+      1 host not found in upstream "app1-negociacao:8106" in /etc/nginx/nginx.conf:62
+      3 open() "/etc/nginx/common_routes.conf" failed (2: No such file or directory) in /etc/nginx/nginx.conf:109
+[19:17:23] serviços app reiniciando: 12
+[19:17:23] === TESTE B: todos os serviços no ar, COM common_routes montado (única diferença em relação ao B0)
+ Container portal-b2b-frontends Running 
+ Container app1-usuarios Running 
+ Container app2-usuarios Running 
+ Container portal-b2b-gateway Recreate 
+ Container portal-b2b-gateway Recreated 
+ Container portal-b2b-gateway Starting 
+ Container portal-b2b-gateway Started 
+[19:18:09] gateway: running restarts=0 | /health -> 200
+[19:18:09] erros emerg distintos (desde a última recriação):
+[19:18:10] === TESTE D: religar a replicação síncrona ORIGINAL reaproveitando o volume já inicializado
+ Container portal-b2b-pg-primary Recreate 
+ Container portal-b2b-pg-primary Recreated 
+ Container portal-b2b-pg-primary Starting 
+ Container portal-b2b-pg-primary Started 
+[19:18:16] pg-primary subiu com a config original
+[19:18:17] synchronous_standby_names = FIRST 1 (walreceiver) 
+ Container portal-b2b-pg-primary Running 
+ Container portal-b2b-pg-replica Starting 
+ Container portal-b2b-pg-replica Started 
+[19:18:58] réplica: restarting restarts=14
+[19:18:58] réplica (últimas 6 linhas do log):
+pg-primary:5432 - accepting connections
+pg_basebackup: error: connection to server at "pg-primary" (172.19.0.5), port 5432 failed: FATAL:  no pg_hba.conf entry for replication connection from host "172.19.0.35", user "portal_admin", no encryption
+pg-primary:5432 - accepting connections
+pg_basebackup: error: connection to server at "pg-primary" (172.19.0.5), port 5432 failed: FATAL:  no pg_hba.conf entry for replication connection from host "172.19.0.12", user "portal_admin", no encryption
+pg-primary:5432 - accepting connections
+pg_basebackup: error: connection to server at "pg-primary" (172.19.0.5), port 5432 failed: FATAL:  no pg_hba.conf entry for replication connection from host "172.19.0.12", user "portal_admin", no encryption
+[19:18:59] primário, linhas com pg_hba/replication:
+	Connection matched file "/var/lib/postgresql/data/pg_hba.conf" line 128: "host all all all scram-sha-256"
+2026-11-30 22:18:24.651 UTC [48] FATAL:  no pg_hba.conf entry for replication connection from host "172.19.0.12", user "portal_admin", no encryption
+[19:18:59] pg_stat_replication: nenhuma 
+[19:19:19] escrita no primário: exit 124 em 20s (124 = travou esperando réplica)
+[19:19:19] === FIM
+
+=== CONCLUSÃO DOS TESTES DE CAUSA (cada teste muda uma única coisa)
+A) Sem a linha synchronous_standby_names, o banco inicializa com volume vazio: portal_b2b criado, 9 schemas do
+   01-init.sql, "PostgreSQL init process complete". CAUSA DO TRAVAMENTO COMPROVADA.
+C) Com o banco OK e o common_routes.conf montado, o gateway no infra-up ainda cai:
+   host not found in upstream "app1-produtos:8102". A falta dos serviços é causa independente.
+B0/B) Com todos os serviços no ar, o gateway cai com open() "/etc/nginx/common_routes.conf" failed (B0).
+   Montando SÓ esse arquivo, o gateway fica de pé e /health responde 200 (B). CAUSA COMPROVADA.
+D) Reaproveitando o volume já inicializado, o primário sobe com a replicação síncrona original, mas a réplica
+   NÃO conecta: "no pg_hba.conf entry for replication connection ... user portal_admin". Sem réplica
+   síncrona, qualquer escrita no primário trava (20s, cortada pelo timeout). Ou seja: mesmo depois de
+   criado o banco, o kit não tem permissão de replicação no pg_hba.conf, e o banco fica somente-leitura
+   na prática. Isso também explica por que nosso inicializador adiciona a regra
+   "host replication portal_admin samenet scram-sha-256".
