@@ -1,0 +1,39 @@
+# Caminhos relativos à pasta do Compose original do kit.
+x-app: &app
+  volumes:
+    - ./services/common:/app/common:ro
+
+services:
+  # Permite inicializar a base local antes de a réplica se conectar.
+  pg-primary:
+    command:
+      - postgres
+      - -c
+      - wal_level=replica
+      - -c
+      - max_wal_senders=10
+      - -c
+      - max_replication_slots=10
+      - -c
+      - synchronous_commit=local
+  gateway:
+    volumes:
+      - ./gateway/common_routes.conf:/etc/nginx/common_routes.conf:ro
+  app1-usuarios: *app
+  app1-produtos: *app
+  app1-fornecimentos: *app
+  app1-demanda: *app
+  app1-mercado: *app
+  app1-negociacao: *app
+  app1-pedidos: *app
+  app1-logistica: *app
+  app1-transportadoras: *app
+  app2-usuarios: *app
+  app2-produtos: *app
+  app2-fornecimentos: *app
+  app2-demanda: *app
+  app2-mercado: *app
+  app2-negociacao: *app
+  app2-pedidos: *app
+  app2-logistica: *app
+  app2-transportadoras: *app
