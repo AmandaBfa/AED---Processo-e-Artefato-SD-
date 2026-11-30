@@ -4,7 +4,7 @@ Cada pasta contém os arquivos rastreados no commit indicado da branch `main` do
 
 | Grupo | Cópia local | Origem e commit |
 | --- | --- | --- |
-| Infraestrutura | [portal-b2b-kit-infra](./portal-b2b-kit-infra/) | [`f791e23`](https://github.com/Printf-PedroCardoso/portal-b2b-kit-infra/tree/f791e232bab1f04100cd798e8c19d5f5db90c95d) |
+| Infraestrutura | [portal-b2b-kit-infra](./portal-b2b-kit-infra/) | [`0db9f36`](https://github.com/Printf-PedroCardoso/portal-b2b-kit-infra/tree/0db9f364229480fb524744337e370dcff5b42a24) |
 | Fornecimento e Produtos | [Sistema-MicServ-SD](./Sistema-MicServ-SD/) | [`96a7a8c`](https://github.com/davicalvarenga/Sistema-MicServ-SD/tree/96a7a8cfe93696dddfb69f938a203503e101b0f2) |
 | Autenticação (Equipe A) | [Identity-Service](./Identity-Service/) | [`a763ed5`](https://github.com/Matheus-Allvz/Identity-Service/tree/a763ed5bf99f142c436e1e0ea28ff35ddadeb1ef) |
 | UX/UI | [portal-b2b-UI-UX](./portal-b2b-UI-UX/) | [`2247f6d`](https://github.com/HugoParzival007/portal-b2b-UI-UX/tree/2247f6d9a42e6a22579175176f9a3b595256954d) |
