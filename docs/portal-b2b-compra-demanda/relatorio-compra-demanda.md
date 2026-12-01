@@ -26,11 +26,11 @@ Critérios não atendidos: não se aplica.
 ## 5. Erros encontrados
 | ID | Severidade | Descrição | Evidência | Encontrado em | Situação | Corrigido em |
 |---|---|---|---|---|---|---|
-| CD-01 | média | As demandas ficam em memória, sem Postgres nem outbox; a segunda réplica responde 404 | `demanda/main.py` (`ArmazenamentoMemoria`); `test_duas_replicas_enxergam_a_mesma_demanda` | 30/11/2026 | enviado ao grupo | aberto |
-| CD-02 | média | O token aceito é HS256 com segredo compartilhado; token RS256 no formato do Identity dá 401 | `demanda/auth.py`; `test_aceita_token_rs256_do_identity` | 30/11/2026 | enviado ao grupo | aberto |
-| CD-03 | média | `/health/ready` responde sempre UP, mesmo sem banco ou broker | `demanda/main.py`; `test_ready_reflete_dependencias` | 30/11/2026 | enviado ao grupo | aberto |
-| CD-04 | baixa | `requirements.txt` sem `pytest`, `httpx` e `jsonschema`, que a suíte exige | `test_requirements_cobre_os_testes` | 30/11/2026 | enviado ao grupo | aberto |
-| CD-05 | média | Sem especificação, não há como medir conformidade | `docs/especificacoes/` vazia | 30/11/2026 | enviado ao grupo | aberto |
+| CD-01 | média | As demandas ficam em memória, sem Postgres nem outbox; a segunda réplica responde 404 | `demanda/main.py` (`ArmazenamentoMemoria`); `test_duas_replicas_enxergam_a_mesma_demanda` | 30/11/2026 | enviado ao grupo | não corrigido |
+| CD-02 | média | O token aceito é HS256 com segredo compartilhado; token RS256 no formato do Identity dá 401 | `demanda/auth.py`; `test_aceita_token_rs256_do_identity` | 30/11/2026 | enviado ao grupo | não corrigido |
+| CD-03 | média | `/health/ready` responde sempre UP, mesmo sem banco ou broker | `demanda/main.py`; `test_ready_reflete_dependencias` | 30/11/2026 | enviado ao grupo | não corrigido |
+| CD-04 | baixa | `requirements.txt` sem `pytest`, `httpx` e `jsonschema`, que a suíte exige | `test_requirements_cobre_os_testes` | 30/11/2026 | enviado ao grupo | não corrigido |
+| CD-05 | média | Sem especificação, não há como medir conformidade | `docs/especificacoes/` vazia | 30/11/2026 | enviado ao grupo | não corrigido |
 
 Corrigidos entre as duas rodadas, ambos em 30/11/2026: a API de demandas (antes só um `GET` provisório) e os exemplos de `demanda_cancelada` e `demanda_recorrente_gerada`.
 
