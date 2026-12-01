@@ -30,16 +30,16 @@ Fórmula: atendidos ÷ total × 100. Critério parcial conta como não atendido.
 ## 5. Erros encontrados
 | ID | Severidade | Descrição | Evidência | Encontrado em | Situação | Corrigido em |
 |---|---|---|---|---|---|---|
-| E-02 | média | A migração 0001 faz `DROP TABLE IF EXISTS` e apaga linhas sem aviso | `0001_negociacao.py:15`; `test_migracao_0001_nao_apaga_linhas_existentes` | 30/11/2026 | enviado ao grupo | aberto |
-| E-04 | média | Cinco desvios de `processo_negociacao` em relação ao DR-BD-002 fora do anexo de DDL | `test_desvios_nao_documentados_no_anexo_do_caio` | 30/11/2026 | enviado ao grupo | aberto |
-| E-05 | média (documental) | O texto diz "atende ao CA-050" com um banco e vários schemas | relatório do grupo; DR-BD-002 | 30/11/2026 | enviado ao grupo | aberto |
-| E-08 | média | A outbox publica um evento por transação; backlog de 1,6 mil a 2,6 mil eventos e `negociacao_fechada` atrasado mais de 90 s sob carga | `kafka.py:_publicar_um`; `evidencias/k6_summary.json` | 30/11/2026 | enviado ao grupo | aberto |
-| E-09 | média (ambiente) | Leituras com p95 de 750 ms (limite 500 ms) | `evidencias/k6_summary.json` | 30/11/2026 | enviado ao grupo | aberto |
-| E-10 | baixa (ambiente) | 10,4 s para fechar depois que as réplicas sobem (limite 5 s) | `evidencias/run_57b.log` | 30/11/2026 | enviado ao grupo | aberto |
-| E-06 | baixa | Nada expurga `idempotency_keys` e `processed_events` | `test_sem_rotina_de_expurgo_para_idempotencia_e_eventos` | 30/11/2026 | enviado ao grupo | aberto |
-| E-07 | baixa | `listar_vencidas` roda a cada segundo por réplica com varredura sequencial | leitura do código | 30/11/2026 | não enviado (só vale com volume maior) | aberto |
-| E-11 | baixa | `validar-operacao.sh` quebra com CRLF e com o `date` do uutils; a `app2` falha ao reiniciar sob carga (28 falhas em 62 requisições) | `evidencias/` | 30/11/2026 | enviado ao grupo | aberto |
-| R-01 | risco | `deploy-negociacao.yml` publica na AWS sem rodar testes | `.github/workflows/deploy-negociacao.yml:66`; `test_ci_deploy.py` | 30/11/2026 | enviado ao grupo | aberto |
+| E-02 | média | A migração 0001 faz `DROP TABLE IF EXISTS` e apaga linhas sem aviso | `0001_negociacao.py:15`; `test_migracao_0001_nao_apaga_linhas_existentes` | 30/11/2026 | enviado ao grupo | não corrigido |
+| E-04 | média | Cinco desvios de `processo_negociacao` em relação ao DR-BD-002 fora do anexo de DDL | `test_desvios_nao_documentados_no_anexo_do_caio` | 30/11/2026 | enviado ao grupo | não corrigido |
+| E-05 | média (documental) | O texto diz "atende ao CA-050" com um banco e vários schemas | relatório do grupo; DR-BD-002 | 30/11/2026 | enviado ao grupo | não corrigido |
+| E-08 | média | A outbox publica um evento por transação; backlog de 1,6 mil a 2,6 mil eventos e `negociacao_fechada` atrasado mais de 90 s sob carga | `kafka.py:_publicar_um`; `evidencias/k6_summary.json` | 30/11/2026 | enviado ao grupo | não corrigido |
+| E-09 | média (ambiente) | Leituras com p95 de 750 ms (limite 500 ms) | `evidencias/k6_summary.json` | 30/11/2026 | enviado ao grupo | não corrigido |
+| E-10 | baixa (ambiente) | 10,4 s para fechar depois que as réplicas sobem (limite 5 s) | `evidencias/run_57b.log` | 30/11/2026 | enviado ao grupo | não corrigido |
+| E-06 | baixa | Nada expurga `idempotency_keys` e `processed_events` | `test_sem_rotina_de_expurgo_para_idempotencia_e_eventos` | 30/11/2026 | enviado ao grupo | não corrigido |
+| E-07 | baixa | `listar_vencidas` roda a cada segundo por réplica com varredura sequencial | leitura do código | 30/11/2026 | não enviado (só vale com volume maior) | não corrigido |
+| E-11 | baixa | `validar-operacao.sh` quebra com CRLF e com o `date` do uutils; a `app2` falha ao reiniciar sob carga (28 falhas em 62 requisições) | `evidencias/` | 30/11/2026 | enviado ao grupo | não corrigido |
+| R-01 | risco | `deploy-negociacao.yml` publica na AWS sem rodar testes | `.github/workflows/deploy-negociacao.yml:66`; `test_ci_deploy.py` | 30/11/2026 | enviado ao grupo | não corrigido |
 
 ## 6. O que foi passado ao grupo para corrigir
 | Issue ou canal | Data | Assunto | Resposta do grupo |

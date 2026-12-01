@@ -30,7 +30,7 @@ Fórmula: atendidos ÷ total × 100. Critério parcial conta como não atendido.
 | ID | Severidade | Descrição | Evidência | Encontrado em | Situação | Corrigido em |
 |---|---|---|---|---|---|---|
 | E-01 | média (inferência) | Os exemplos de `produto_cadastrado`, `produto_atualizado` e `fornecimento_criado` de Pedidos eram rejeitados pelos schemas do Mercado | `test_contratos_cruzados.py` (3 casos) | 30/11/2026 | corrigido e confirmado no reteste | 30/11/2026, commit `e20c75b` (correção em Pedidos) |
-| R-01 | risco | `deploy-mercado.yml` publica na AWS sem rodar testes. O commit `f118385` trouxe cinco dependências e uma migração e manteve o deploy sem teste | `.github/workflows/deploy-mercado.yml:66`; `test_ci_deploy.py` | 30/11/2026 | enviado ao grupo | aberto |
+| R-01 | risco | `deploy-mercado.yml` publica na AWS sem rodar testes. O commit `f118385` trouxe cinco dependências e uma migração e manteve o deploy sem teste | `.github/workflows/deploy-mercado.yml:66`; `test_ci_deploy.py` | 30/11/2026 | enviado ao grupo | não corrigido |
 
 ## 6. O que foi passado ao grupo para corrigir
 | Issue ou canal | Data | Assunto | Resposta do grupo |
