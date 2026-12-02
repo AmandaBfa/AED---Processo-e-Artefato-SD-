@@ -19,6 +19,7 @@ on:
       - main
     paths:
       - "servicos/fornecimentos-service/**"
+      - ".github/workflows/deploy-fornecimentos.yml"
   workflow_dispatch:
 
 env:
@@ -29,8 +30,45 @@ env:
   ENVIRONMENT: integracao
 
 jobs:
+  testes:
+    name: Testes de conformidade, observabilidade e PostgreSQL 16
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_HOST_AUTH_METHOD: trust
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U postgres"
+          --health-interval 5s --health-timeout 3s --health-retries 10
+    defaults:
+      run:
+        working-directory: servicos/fornecimentos-service
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Instalar dependências
+        run: pip install -r requirements-dev.txt
+      - name: Baixar o script do banco do kit de infraestrutura
+        # Kit fixado no commit 0db9f36 (30/11/2026), o último com database/01-init.sql e já com os nossos 4 tópicos.
+        # No 9d0f36c (01/12/2026), o banco do kit passou a ser o do grupo de Banco (schema public) e o
+        # 01-init.sql virou 01-init.legacy.sql; os nossos schemas e a role portal_ddl deixaram de ser criados.
+        run: |
+          git init -q "$RUNNER_TEMP/kit"
+          git -C "$RUNNER_TEMP/kit" fetch -q --depth 1 https://github.com/Printf-PedroCardoso/portal-b2b-kit-infra 0db9f364229480fb524744337e370dcff5b42a24
+          git -C "$RUNNER_TEMP/kit" checkout -q FETCH_HEAD
+      - name: Executar suíte completa de testes
+        env:
+          PG_ADMIN_DSN: host=localhost port=5432 dbname=postgres user=postgres
+          KIT_INIT_SQL: ${{ runner.temp }}/kit/database/01-init.sql
+        run: python -m pytest -v
+
   build-and-deploy:
     name: Build ECR e Deploy em app1/app2
+    needs: testes
     runs-on: ubuntu-latest
 
     steps:

@@ -1,5 +1,14 @@
 # Gitignore - Kit de Integração da Infraestrutura
+# Variáveis de ambiente e segredos
 .env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+.aws/
+
 __pycache__/
 *.pyc
 *.pyo
@@ -23,3 +32,6 @@ venv/
 *.tfplan
 crash.log
 .bin/
+
+# Backups locais
+*.bak
