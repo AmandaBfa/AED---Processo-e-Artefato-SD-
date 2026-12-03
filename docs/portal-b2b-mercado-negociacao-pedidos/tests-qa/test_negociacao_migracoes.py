@@ -48,9 +48,9 @@ def migrado(novo_banco, psql_bin):
         yield c, uri
 
 
-def test_upgrade_head_chega_a_0002(migrado):
+def test_upgrade_head_chega_a_0003(migrado):
     c, _ = migrado
-    assert c.execute("select version_num from negociacao.alembic_version").fetchone()[0] == "0002"
+    assert c.execute("select version_num from negociacao.alembic_version").fetchone()[0] == "0003"
     tabs = {r[0] for r in c.execute("select tablename from pg_tables where schemaname='negociacao'")}
     assert tabs >= {"processo_negociacao", "oferta_leilao", "lance", "proposta", "idempotency_keys",
                     "processed_events", "outbox", "alembic_version"}
