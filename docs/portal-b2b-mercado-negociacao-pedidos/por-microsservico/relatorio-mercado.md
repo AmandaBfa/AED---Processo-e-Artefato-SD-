@@ -16,6 +16,7 @@
 | 30/11/2026 | `f118385` | Suíte da dupla e suíte do Mercado (métricas Prometheus, migração 0003, cinco dependências de OpenTelemetry) | Sem regressão: 79 aprovados e 9 falhas na suíte da dupla; suíte do Mercado sem falhas, com 4 pulados. Testes com Docker não reexecutados. Achado R-01: o deploy publica na AWS sem testes |
 | 02/12/2026 | `3fb68a6` | Reteste do `deploy-mercado.yml` e da suíte da dupla | `test_ci_deploy.py` passa a valer para o workflow do Mercado; suíte do Mercado com 211 aprovados e 4 pulados; R-01 corrigido para o Mercado |
 | 03/12/2026 | `9e8c7c9` | Reteste dos testes independentes depois dos PRs da Negociação | Sem regressão no Mercado; 83 aprovados e 5 falhas nos 88 testes da dupla, nenhuma do Mercado (as falhas são o E-04 da Negociação e CD-01 a CD-04 de Compra e Demanda) |
+| 03/12/2026 | `9e8c7c9` | Conferência das issues e dos commits do repositório | Sem commit novo no Mercado desde `3fb68a6`; sem issue nova |
 
 ## 3. Parecer atual
 Aprovado com ressalvas. Os 59 critérios do Mercado foram atendidos no commit `e21df5f`, em boa parte pela suíte do próprio repositório, e o único risco registrado, o deploy sem testes (R-01), foi corrigido em 02/12/2026.
@@ -38,7 +39,7 @@ Fórmula: atendidos ÷ total × 100. Critério parcial conta como não atendido.
 | Issue ou canal | Data | Assunto | Resposta do grupo |
 |---|---|---|---|
 | [#43](https://github.com/brunnoalexcson/portal-b2b-mercado-negociacao-pedidos/issues/43) | 30/11/2026 | Contratos de evento divergentes entre Mercado e Pedidos | Corrigido no commit `e20c75b`; dupla comentou o reteste e sugeriu fechar. O grupo fechou a issue em 02/12/2026 |
-| [#47](https://github.com/brunnoalexcson/portal-b2b-mercado-negociacao-pedidos/issues/47) | 30/11/2026 | Deploys do Mercado e da Negociação sem testes | Parte do Mercado corrigida em `3fb68a6` (02/12/2026) e confirmada pela dupla; a issue segue aberta para a Negociação |
+| [#47](https://github.com/brunnoalexcson/portal-b2b-mercado-negociacao-pedidos/issues/47) | 30/11/2026 | Deploys do Mercado e da Negociação sem testes | Parte do Mercado corrigida em `3fb68a6` (02/12/2026) e confirmada pela dupla; o grupo fechou a issue em 03/12/2026, depois da correção da Negociação (#51) |
 
 ## 7. Limites desta avaliação
 - A conformidade vem em boa parte da suíte do próprio repositório, gerada junto com o código, o que torna a medição pouco independente. A dupla acrescentou testes independentes nos pontos mais sensíveis.
