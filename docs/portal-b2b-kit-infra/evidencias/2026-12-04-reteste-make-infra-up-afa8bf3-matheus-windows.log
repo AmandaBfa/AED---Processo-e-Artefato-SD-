@@ -1,0 +1,497 @@
+[08:32:59] kit: afa8bf3 | branch QA 0ac086c | docker 29.10.1 | projeto qa-reteste
+[08:32:59] === ETAPA 1: make env + make certs
+[08:33:00] usuário do banco no .env: portal_admin
+==> Gerando CA local e certificado TLS para cluster Redpanda (rp-0, rp-1, rp-2, localhost)...
+[08:33:00]   gen_certs.sh sem ajuste (como o Makefile roda) -> exit 1
+==> Gerando CA local e certificado TLS para cluster Redpanda (rp-0, rp-1, rp-2, localhost)...
+==> Certificados TLS gerados com sucesso em /tmp/claude/683eb2a004db74af/29269afa-5307-4762-aae1-cacbd052e008/scratchpad/reteste/kit/certs/redpanda!
+[08:33:01]   AJUSTE DE AMBIENTE (Git Bash no Windows converte -subj /CN=... em caminho): gen_certs.sh com MSYS2_ARG_CONV_EXCL=/CN -> exit 0
+[08:33:01] AJUSTE DE AMBIENTE: porta do pg-primary no host 5432 -> 15432 (5432 ocupada por PostgreSQL instalado no Windows). Não afeta a rede interna do Compose.
+[08:33:01] AJUSTE DE AMBIENTE: imagens locais reconstruídas a partir do kit (equivale a um clone novo, sem imagem antiga em cache)
+ Image portal-b2b/health-aggregator:1.0.0 Building 
+ Image portal-b2b/gateway:1.0.0 Building 
+ Image portal-b2b/frontends:1.0.0 Building 
+#1 [internal] load local bake definitions
+#1 reading from stdin 2.17kB 0.0s done
+#1 DONE 0.0s
+
+#2 [gateway internal] load build definition from Dockerfile
+#2 transferring dockerfile: 1.60kB done
+#2 DONE 0.0s
+
+#3 [frontends internal] load build definition from Dockerfile
+#3 transferring dockerfile: 572B done
+#3 DONE 0.0s
+
+#4 [gateway internal] load metadata for docker.io/library/nginx:1.30-alpine
+#4 ...
+
+#5 [health-aggregator internal] load build definition from Dockerfile
+#5 transferring dockerfile: 1.13kB 0.1s done
+#5 DONE 0.1s
+
+#6 [health-aggregator internal] load metadata for docker.io/library/python:3.12-slim
+#6 ...
+
+#7 [gateway internal] load metadata for docker.io/library/alpine:3.24
+#7 DONE 0.7s
+
+#4 [frontends internal] load metadata for docker.io/library/nginx:1.30-alpine
+#4 DONE 0.7s
+
+#8 [gateway internal] load .dockerignore
+#8 transferring context: 2B done
+#8 DONE 0.0s
+
+#9 [frontends internal] load .dockerignore
+#9 transferring context: 2B done
+#9 DONE 0.0s
+
+#10 [gateway certgen 1/2] FROM docker.io/library/alpine:3.24@sha256:f59abe656b692d901e184be3445e084786602108599d2a51d229c0f5a48c71bf
+#10 resolve docker.io/library/alpine:3.24@sha256:f59abe656b692d901e184be3445e084786602108599d2a51d229c0f5a48c71bf 0.0s done
+#10 DONE 0.0s
+
+#11 [gateway internal] load build context
+#11 transferring context: 12.32kB 0.0s done
+#11 DONE 0.0s
+
+#12 [gateway runner 1/7] FROM docker.io/library/nginx:1.30-alpine@sha256:8eb04fe3b385090e9aa02961f77398ad09b6bf33ab07f6669a5bb7acce22c0d3
+#12 resolve docker.io/library/nginx:1.30-alpine@sha256:8eb04fe3b385090e9aa02961f77398ad09b6bf33ab07f6669a5bb7acce22c0d3 0.0s done
+#12 DONE 0.0s
+
+#13 [gateway runner 2/7] RUN apk upgrade --no-cache &&     mkdir -p /etc/nginx/certs /etc/nginx/upstreams &&     touch /var/run/nginx.pid &&     chown -R nginx:nginx /var/run/nginx.pid /var/cache/nginx /var/log/nginx /etc/nginx
+#13 CACHED
+
+#14 [gateway runner 4/7] COPY --from=certgen --chown=nginx:nginx /certs/selfsigned.key /etc/nginx/certs/selfsigned.key
+#14 CACHED
+
+#15 [gateway runner 3/7] COPY --from=certgen --chown=nginx:nginx /certs/selfsigned.crt /etc/nginx/certs/selfsigned.crt
+#15 CACHED
+
+#16 [gateway runner 5/7] COPY --chown=nginx:nginx nginx.conf /etc/nginx/nginx.conf
+#16 CACHED
+
+#17 [gateway runner 6/7] COPY --chown=nginx:nginx common_routes.conf /etc/nginx/common_routes.conf
+#17 CACHED
+
+#18 [gateway certgen 2/2] RUN apk add --no-cache openssl &&     mkdir -p /certs &&     openssl req -x509 -nodes -days 365 -newkey rsa:2048       -keyout /certs/selfsigned.key       -out /certs/selfsigned.crt       -subj "/CN=localhost/O=Portal B2B PoC"
+#18 CACHED
+
+#19 [gateway runner 7/7] COPY --chown=nginx:nginx upstreams/default.conf /etc/nginx/upstreams/default.conf
+#19 CACHED
+
+#20 [gateway] exporting to image
+#20 exporting layers
+#20 ...
+
+#6 [health-aggregator internal] load metadata for docker.io/library/python:3.12-slim
+#6 DONE 0.6s
+
+#20 [gateway] exporting to image
+#20 exporting layers done
+#20 exporting manifest sha256:00c03f8616f5d8affb2a835663ca76d1f31f7720d710d98f899166a1046fde71 done
+#20 exporting config sha256:85a0ada583909ccfd318d7a1f3f1e402fb75ed28579866cabbd5a4bbddb917f6 done
+#20 exporting attestation manifest sha256:f2184fb5c2261142f15f8c76fca2d72a74a5a0732683c100640d5e83d61a2f3a 0.0s done
+#20 exporting manifest list sha256:f25a68a9af3b67b5de85eb3084f9b63c9ed12312c9c805c80fc62f8fa77e64af 0.0s done
+#20 naming to docker.io/portal-b2b/gateway:1.0.0 done
+#20 unpacking to docker.io/portal-b2b/gateway:1.0.0 0.0s done
+#20 DONE 0.2s
+
+#21 [health-aggregator internal] load .dockerignore
+#21 transferring context: 2B 0.1s done
+#21 DONE 0.1s
+
+#22 [frontends internal] load build context
+#22 transferring context: 178.74kB 0.2s done
+#22 DONE 0.3s
+
+#23 [frontends 3/4] COPY nginx.conf /etc/nginx/conf.d/default.conf
+#23 CACHED
+
+#24 [frontends 2/4] RUN apk upgrade --no-cache &&     touch /var/run/nginx.pid &&     chown -R nginx:nginx /var/run/nginx.pid /var/cache/nginx /var/log/nginx /etc/nginx/conf.d
+#24 CACHED
+
+#25 [frontends 4/4] COPY apps/ /usr/share/nginx/html/
+#25 CACHED
+
+#26 [health-aggregator internal] load build context
+#26 DONE 0.0s
+
+#27 [frontends] exporting to image
+#27 exporting layers done
+#27 exporting manifest sha256:a43ffee92be7adfd48e427aff369432e9ead896d37857281205b523bf9ff9c3c done
+#27 exporting config sha256:3c99120550af18d58f1ca586a0fc86721317fe5f2d268041589afeb421c4dd3c done
+#27 exporting attestation manifest sha256:d39475298b381757a0d17c719cb2d665feac2d40fa95856ceefc078085dd11a8
+#27 ...
+
+#28 [health-aggregator builder 1/4] FROM docker.io/library/python:3.12-slim@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016
+#28 resolve docker.io/library/python:3.12-slim@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016 0.1s done
+#28 DONE 0.1s
+
+#26 [health-aggregator internal] load build context
+#26 transferring context: 11.53kB 0.0s done
+#26 DONE 0.0s
+
+#29 [health-aggregator runner 3/4] RUN apt-get update &&     apt-get upgrade -y --no-install-recommends &&     rm -rf /var/lib/apt/lists/* &&     groupadd -g 1000 appuser &&     useradd -u 1000 -g appuser -s /bin/sh -m appuser
+#29 CACHED
+
+#30 [health-aggregator builder 2/4] WORKDIR /build
+#30 CACHED
+
+#31 [health-aggregator builder 3/4] COPY app.py /build/app.py
+#31 CACHED
+
+#32 [health-aggregator runner 2/4] WORKDIR /app
+#32 CACHED
+
+#33 [health-aggregator builder 4/4] RUN python3 -m py_compile /build/app.py
+#33 CACHED
+
+#34 [health-aggregator runner 4/4] COPY --from=builder --chown=appuser:appuser /build/app.py /app/app.py
+#34 CACHED
+
+#27 [frontends] exporting to image
+#27 exporting attestation manifest sha256:d39475298b381757a0d17c719cb2d665feac2d40fa95856ceefc078085dd11a8 0.0s done
+#27 exporting manifest list sha256:76d95b93402f5789f67bcb6a4a7e3bc7176ab47c98a53f02bc7f181ef89becae 0.0s done
+#27 naming to docker.io/portal-b2b/frontends:1.0.0 done
+#27 unpacking to docker.io/portal-b2b/frontends:1.0.0 0.0s done
+#27 DONE 0.3s
+
+#35 [health-aggregator] exporting to image
+#35 exporting layers done
+#35 exporting manifest sha256:598250d8118ded3727e3e9d458e7e73229df2ab8954da2698572de8206ad042a 0.0s done
+#35 exporting config sha256:73e0f9034ba9ebbf591f1a4a2dd54900fd2b788fafb2a68bda9bde93065d975d done
+#35 exporting attestation manifest sha256:4000db61e917ef7693ab6ca5e69146c47be427d1799c91b5dd5cc9bb48b58345 0.0s done
+#35 exporting manifest list sha256:8be457cda6479c7e1071226b7f97c43b4672be948c399ef6ad4efcd6a3a7b261 0.1s done
+#35 naming to docker.io/portal-b2b/health-aggregator:1.0.0
+#35 naming to docker.io/portal-b2b/health-aggregator:1.0.0 0.0s done
+#35 unpacking to docker.io/portal-b2b/health-aggregator:1.0.0 0.0s done
+#35 DONE 0.2s
+
+#36 [gateway] resolving provenance for metadata file
+#36 DONE 0.0s
+
+#37 [frontends] resolving provenance for metadata file
+#37 DONE 0.1s
+
+#38 [health-aggregator] resolving provenance for metadata file
+#38 DONE 0.0s
+ Image portal-b2b/gateway:1.0.0 Built 
+ Image portal-b2b/frontends:1.0.0 Built 
+ Image portal-b2b/health-aggregator:1.0.0 Built 
+[08:33:04]   build -> exit 0
+[08:33:04] === ETAPA 2: make infra-up (comandos do Makefile)
+[08:33:04] $ docker compose up -d pg-primary pg-replica rp-0 rp-1 rp-2 redis health-aggregator gateway pgadmin kafka-ui uptime-kuma frontends
+time="2026-12-04T08:33:05-03:00" level=warning msg="a network with name portal-net exists but was not created for project \"qa-reteste\".\nSet `external: true` to use an existing network"
+ Container portal-b2b-uptime-kuma Creating 
+ Volume qa-reteste_rp_0_data Creating 
+ Volume qa-reteste_pg_replica_data_v17 Creating 
+ Volume qa-reteste_rp_2_data Creating 
+ Container portal_b2b_redis Creating 
+ Container portal-b2b-pgadmin Creating 
+ Volume qa-reteste_rp_1_data Creating 
+ Container portal-b2b-frontends Creating 
+ Container portal-b2b-kafka-ui Creating 
+ Container portal-b2b-health-aggregator Creating 
+ Volume qa-reteste_pg_primary_data_v17 Creating 
+ Volume qa-reteste_pg_replica_data_v17 Created 
+ Volume qa-reteste_rp_0_data Created 
+ Container portal-b2b-rp-0 Creating 
+ Volume qa-reteste_rp_2_data Created 
+ Volume qa-reteste_pg_primary_data_v17 Created 
+ Container portal-b2b-pg-primary Creating 
+ Volume qa-reteste_rp_1_data Created 
+ Container portal-b2b-pgadmin Created 
+ Container portal-b2b-uptime-kuma Created 
+ Container portal_b2b_redis Created 
+ Container portal-b2b-frontends Created 
+ Container portal-b2b-health-aggregator Created 
+ Container portal-b2b-gateway Creating 
+ Container portal-b2b-rp-0 Created 
+ Container portal-b2b-rp-2 Creating 
+ Container portal-b2b-rp-1 Creating 
+ Container portal-b2b-kafka-ui Created 
+ Container portal-b2b-pg-primary Created 
+ Container portal-b2b-pg-replica Creating 
+ Container portal-b2b-rp-2 Created 
+ Container portal-b2b-gateway Created 
+ Container portal-b2b-pg-replica Created 
+ Container portal-b2b-rp-1 Created 
+ Container portal-b2b-health-aggregator Starting 
+ Container portal-b2b-frontends Starting 
+ Container portal-b2b-uptime-kuma Starting 
+ Container portal-b2b-kafka-ui Starting 
+ Container portal-b2b-pg-primary Starting 
+ Container portal-b2b-pgadmin Starting 
+ Container portal_b2b_redis Starting 
+ Container portal-b2b-rp-0 Starting 
+ Container portal-b2b-health-aggregator Started 
+ Container portal-b2b-frontends Started 
+ Container portal-b2b-gateway Starting 
+ Container portal-b2b-uptime-kuma Started 
+ Container portal-b2b-kafka-ui Started 
+ Container portal-b2b-pg-primary Started 
+ Container portal-b2b-pg-primary Waiting 
+ Container portal-b2b-pgadmin Started 
+ Container portal_b2b_redis Started 
+ Container portal-b2b-rp-0 Started 
+ Container portal-b2b-rp-0 Waiting 
+ Container portal-b2b-gateway Started 
+ Container portal-b2b-pg-primary Healthy 
+ Container portal-b2b-pg-replica Starting 
+ Container portal-b2b-pg-replica Started 
+ Container portal-b2b-rp-0 Error dependency rp-0 failed to start
+ Container portal-b2b-rp-1 not started: condition "service_healthy" of service "rp-0" not met 
+ Container portal-b2b-rp-2 not started: condition "service_healthy" of service "rp-0" not met 
+dependency failed to start: container portal-b2b-rp-0 is unhealthy
+[08:33:18]   -> exit 1
+==> Garantindo usuário SASL/SCRAM-SHA-256 'admin' no Redpanda (RNF-20)...
+==> Inicializando 27 tópicos oficiais no Redpanda (partições=3, réplicas=3, min.isr=2, retenção=7d, max.bytes=262144)...
+--> Tópico: empresa_cadastrada
+--> Tópico: produto_cadastrado
+--> Tópico: fornecimento_criado
+--> Tópico: estoque_atualizado
+--> Tópico: demanda_criada
+--> Tópico: demanda_recorrente_gerada
+--> Tópico: modo_negociacao_definido
+--> Tópico: leilao_iniciado
+--> Tópico: lance_realizado
+--> Tópico: negociacao_fechada
+--> Tópico: pedido_criado
+--> Tópico: pedido_atualizado
+--> Tópico: solicitacao_frete_criada
+--> Tópico: cotacao_recebida
+--> Tópico: frete_selecionado
+--> Tópico: tenant_bloqueado
+--> Tópico: usuario_bloqueado
+--> Tópico: sessao_comprometida
+--> Tópico: rastreio_atualizado
+--> Tópico: entrega_concluida
+--> Tópico: frete_indisponivel
+--> Tópico: relogio_ajustado
+--> Tópico: produto_atualizado
+--> Tópico: produto_excluido
+--> Tópico: fornecimento_atualizado
+--> Tópico: reserva_estoque_recusada
+--> Tópico: demanda_cancelada
+==> Inicializando 9 tópicos DLT (retenção=14d)...
+==> Configurando política global de compatibilidade BACKWARD no Schema Registry (http://rp-0:18081)...
+curl: (7) Failed to connect to 127.0.0.1 port 18081 after 2028 ms: Couldn't connect to server
+    [AVISO] Não foi possível contatar o Schema Registry em http://127.0.0.1:18081.
+==> Tópicos, DLTs e Schema Registry inicializados com sucesso!
+[08:34:34] init_topics.sh -> exit 0
+[08:35:04] contêineres:
+portal-b2b-frontends	running	Up About a minute (healthy)
+portal-b2b-gateway	restarting	Restarting (1) 21 seconds ago
+portal-b2b-health-aggregator	running	Up About a minute (healthy)
+portal-b2b-kafka-ui	running	Up About a minute
+portal-b2b-pg-primary	running	Up About a minute (healthy)
+portal-b2b-pg-replica	running	Up About a minute (healthy)
+portal-b2b-pgadmin	running	Up About a minute
+portal-b2b-rp-0	restarting	Restarting (1) 20 seconds ago
+portal-b2b-rp-1	created	Created
+portal-b2b-rp-2	created	Created
+portal-b2b-uptime-kuma	running	Up About a minute (healthy)
+portal_b2b_redis	running	Up About a minute (healthy)
+[08:35:05] === ETAPA 3: BANCO
+[08:35:05] portal_b2b existe? 1 
+[08:35:06] sessões presas em SyncRep: 0 
+[08:35:06] synchronous_standby_names = ' ' | synchronous_commit = on 
+[08:35:07] pg_stat_replication (app/estado/sync_state): walreceiver/streaming/async 
+[08:35:07] réplica: running restarts=0 | em recuperação (standby)? t
+[08:35:08] réplica (últimas 4 linhas):
+2026-12-04 11:34:34.929 UTC [76] FATAL:  role "root" does not exist
+2026-12-04 11:34:44.968 UTC [83] FATAL:  role "root" does not exist
+2026-12-04 11:34:55.069 UTC [90] FATAL:  role "root" does not exist
+2026-12-04 11:35:05.136 UTC [97] FATAL:  role "root" does not exist
+CREATE TABLE
+INSERT 0 1
+[08:35:08] escrita no primário: exit 0 em 0s
+[08:35:12] valor replicado na réplica: 42
+[08:35:12] === ETAPA 4: GATEWAY no infra-up (sem os 18 serviços)
+[08:35:13] gateway: running restarts=9
+[08:35:14]   HTTP  8080/health -> 000 
+[08:35:14]   HTTPS 8443/health -> 000
+[08:35:14]   erros emerg distintos:
+      9 emerg] host not found in upstream "app1-usuarios:8101" in /etc/nginx/upstreams/default.conf:5
+      9 host not found in upstream "app1-usuarios:8101" in /etc/nginx/upstreams/default.conf:5
+[08:35:14] === ETAPA 5: controle — make up (todos os serviços) e gateway recriado
+time="2026-12-04T08:35:15-03:00" level=warning msg="a network with name portal-net exists but was not created for project \"qa-reteste\".\nSet `external: true` to use an existing network"
+ Container portal-b2b-pg-replica Running 
+ Container portal_b2b_redis Running 
+ Container portal-b2b-frontends Running 
+ Container portal-b2b-gateway Running 
+ Container portal-b2b-health-aggregator Running 
+ Container portal-b2b-pgadmin Running 
+ Container portal-b2b-pg-primary Running 
+ Container portal-b2b-uptime-kuma Running 
+ Container portal-b2b-kafka-ui Running 
+ Container portal-b2b-kafka-exporter Creating 
+ Container app2-mercado Creating 
+ Volume qa-reteste_grafana_data Creating 
+ Volume qa-reteste_prometheus_data Creating 
+ Container portal-b2b-node-exporter Creating 
+ Container portal-b2b-jaeger Creating 
+ Container portal-b2b-loki Creating 
+ Container app1-demanda Creating 
+ Container app2-transportadoras Creating 
+ Container app1-fornecimentos Creating 
+ Container app2-negociacao Creating 
+ Container app1-logistica Creating 
+ Container app2-pedidos Creating 
+ Container app2-usuarios Creating 
+ Container app1-mercado Creating 
+ Container app2-produtos Creating 
+ Container portal-b2b-cadvisor Creating 
+ Container app1-negociacao Creating 
+ Container app2-fornecimentos Creating 
+ Container app2-logistica Creating 
+ Container app1-usuarios Creating 
+ Container app1-pedidos Creating 
+ Container app2-demanda Creating 
+ Container portal-b2b-postgres-exporter Creating 
+ Container app1-produtos Creating 
+ Container app1-transportadoras Creating 
+ Container portal-b2b-alertmanager Creating 
+ Volume qa-reteste_grafana_data Created 
+ Container portal-b2b-grafana Creating 
+ Volume qa-reteste_prometheus_data Created 
+ Container portal-b2b-prometheus Creating 
+ Container app1-negociacao Created 
+ Container portal-b2b-cadvisor Created 
+ Container portal-b2b-kafka-exporter Created 
+ Container portal-b2b-jaeger Created 
+ Container portal-b2b-loki Created 
+ Container portal-b2b-promtail Creating 
+ Container app1-logistica Created 
+ Container portal-b2b-postgres-exporter Created 
+ Container portal-b2b-node-exporter Created 
+ Container app1-demanda Created 
+ Container portal-b2b-prometheus Created 
+ Container portal-b2b-alertmanager Created 
+ Container app2-negociacao Created 
+ Container app2-transportadoras Created 
+ Container portal-b2b-grafana Created 
+ Container app2-fornecimentos Created 
+ Container app2-usuarios Created 
+ Container app2-pedidos Created 
+ Container app1-usuarios Created 
+ Container app2-mercado Created 
+ Container app2-produtos Created 
+ Container app1-produtos Created 
+ Container portal-b2b-promtail Created 
+ Container app2-logistica Created 
+ Container app1-pedidos Created 
+ Container app1-transportadoras Created 
+ Container app2-demanda Created 
+ Container app1-fornecimentos Created 
+ Container app1-mercado Created 
+ Container app2-negociacao Starting 
+ Container portal-b2b-jaeger Starting 
+ Container portal-b2b-loki Starting 
+ Container portal-b2b-pg-primary Waiting 
+ Container portal-b2b-rp-0 Starting 
+ Container portal-b2b-prometheus Starting 
+ Container portal-b2b-alertmanager Starting 
+ Container app1-demanda Starting 
+ Container app1-fornecimentos Starting 
+ Container app1-logistica Starting 
+ Container app1-mercado Starting 
+ Container app1-negociacao Starting 
+ Container app1-pedidos Starting 
+ Container app1-produtos Starting 
+ Container app1-transportadoras Starting 
+ Container app1-usuarios Starting 
+ Container app2-demanda Starting 
+ Container app2-fornecimentos Starting 
+ Container app2-logistica Starting 
+ Container portal-b2b-node-exporter Starting 
+ Container app2-pedidos Starting 
+ Container app2-produtos Starting 
+ Container app2-transportadoras Starting 
+ Container app2-usuarios Starting 
+ Container portal-b2b-cadvisor Starting 
+ Container portal-b2b-grafana Starting 
+ Container app2-mercado Starting 
+ Container portal-b2b-pg-primary Healthy 
+ Container portal-b2b-postgres-exporter Starting 
+ Container app2-negociacao Started 
+ Container portal-b2b-jaeger Started 
+ Container portal-b2b-loki Started 
+ Container portal-b2b-promtail Starting 
+ Container portal-b2b-rp-0 Started 
+ Container portal-b2b-rp-0 Waiting 
+ Container portal-b2b-rp-0 Error dependency rp-0 failed to start
+ Container portal-b2b-kafka-exporter not started: condition "service_healthy" of service "rp-0" not met 
+ Container portal-b2b-rp-1 not started: condition "service_healthy" of service "rp-0" not met 
+ Container portal-b2b-rp-2 not started: condition "service_healthy" of service "rp-0" not met 
+ Container portal-b2b-prometheus interrupted by the unmet condition "service_healthy" of service "rp-0" 
+ Container portal-b2b-alertmanager interrupted by the unmet condition "service_healthy" of service "rp-0" 
+ Container app1-demanda interrupted by the unmet condition "service_healthy" of service "rp-0" 
+ Container app1-fornecimentos interrupted by the unmet condition "service_healthy" of service "rp-0" 
+ Container app1-logistica interrupted by the unmet condition "service_healthy" of service "rp-0" 
+ Container app1-mercado interrupted by the unmet condition "service_healthy" of service "rp-0" 
+ Container app1-negociacao interrupted by the unmet condition "service_healthy" of service "rp-0" 
+ Container app1-pedidos interrupted by the unmet condition "service_healthy" of service "rp-0" 
+ Container app1-produtos interrupted by the unmet condition "service_healthy" of service "rp-0" 
+ Container app1-transportadoras interrupted by the unmet condition "service_healthy" of service "rp-0" 
+ Container app1-usuarios interrupted by the unmet condition "service_healthy" of service "rp-0" 
+ Container app2-demanda interrupted by the unmet condition "service_healthy" of service "rp-0" 
+ Container app2-fornecimentos interrupted by the unmet condition "service_healthy" of service "rp-0" 
+ Container app2-produtos interrupted by the unmet condition "service_healthy" of service "rp-0" 
+ Container app2-logistica interrupted by the unmet condition "service_healthy" of service "rp-0" 
+ Container portal-b2b-node-exporter interrupted by the unmet condition "service_healthy" of service "rp-0" 
+ Container app2-pedidos interrupted by the unmet condition "service_healthy" of service "rp-0" 
+ Container app2-transportadoras interrupted by the unmet condition "service_healthy" of service "rp-0" 
+ Container app2-usuarios interrupted by the unmet condition "service_healthy" of service "rp-0" 
+ Container portal-b2b-cadvisor interrupted by the unmet condition "service_healthy" of service "rp-0" 
+ Container portal-b2b-grafana interrupted by the unmet condition "service_healthy" of service "rp-0" 
+ Container app2-mercado interrupted by the unmet condition "service_healthy" of service "rp-0" 
+ Container portal-b2b-postgres-exporter interrupted by the unmet condition "service_healthy" of service "rp-0" 
+ Container portal-b2b-promtail interrupted by the unmet condition "service_healthy" of service "rp-0" 
+dependency failed to start: container portal-b2b-rp-0 is unhealthy
+[08:35:28]   up -d -> exit 1
+time="2026-12-04T08:36:29-03:00" level=warning msg="a network with name portal-net exists but was not created for project \"qa-reteste\".\nSet `external: true` to use an existing network"
+ Container portal-b2b-frontends Running 
+ Container portal-b2b-health-aggregator Running 
+ Container portal-b2b-gateway Recreate 
+ Container portal-b2b-gateway Recreated 
+ Container portal-b2b-gateway Starting 
+ Container portal-b2b-gateway Started 
+[08:37:02] gateway: restarting restarts=2
+[08:37:03]   HTTP  8080/health -> 000 
+[08:37:03]   HTTPS 8443/health -> 000
+[08:37:03]   erros emerg distintos:
+      2 emerg] host not found in upstream "app1-usuarios:8101" in /etc/nginx/upstreams/default.conf:5
+      2 host not found in upstream "app1-usuarios:8101" in /etc/nginx/upstreams/default.conf:5
+[08:37:07] serviços app reiniciando: 0
+[08:37:07] === FIM
+
+=== DIAGNÓSTICO COMPLEMENTAR
+rp-0 (últimas linhas):
+Starting redpanda...
+Running:
+/opt/redpanda/bin/redpanda redpanda --redpanda-cfg /etc/redpanda/redpanda.yaml --unsafe-bypass-fsync=true --set=redpanda.kafka_api_tls=[{name:internal,enabled:true,cert_file:/etc/redpanda/certs/node.crt,key_file:/etc/redpanda/certs/node.key,truststore_file:/etc/redpanda/certs/ca.crt},{name:external,enabled:true,cert_file:/etc/redpanda/certs/node.crt,key_file:/etc/redpanda/certs/node.key,truststore
+serviços de usuários:
+app1-usuarios Created
+app2-usuarios Created
+
+=== CONCLUSÃO DO RETESTE (kit afa8bf3)
+CORRIGIDOS em relação ao 76f863b:
+ - Banco: portal_b2b é criado num volume vazio; nenhuma sessão em SyncRep (defeito 1 resolvido).
+ - Réplica: conecta (pg_hba com usuário replicator), está em recuperação e recebe os dados (valor 42 replicado) (defeito 2 resolvido).
+ - common_routes.conf: não aparece mais erro com a imagem reconstruída (defeito 4 resolvido).
+MUDANÇA A VALIDAR: synchronous_standby_names vazio e pg_stat_replication = walreceiver/streaming/ASYNC.
+   A replicação deixou de ser síncrona (RFI-08.1 previa réplica síncrona).
+CONTINUA: gateway aborta no infra-up e no make up: host not found in upstream "app1-usuarios:8101"
+   (/etc/nginx/upstreams/default.conf:5) (defeito 3).
+NOVOS:
+ - Redpanda rp-0 não inicia: "unrecognised option '--set=redpanda.kafka_api_tls=...'"; rp-1 e rp-2 ficam
+   em Created; os serviços que dependem dele (ex.: app1-usuarios) não são criados.
+ - gen_certs.sh falha no Git Bash do Windows (exit 1): o -subj "/CN=..." vira caminho. Funciona com
+   MSYS2_ARG_CONV_EXCL=/CN. Afeta só Windows com Git Bash.
+ - Imagens com a mesma tag (portal-b2b/gateway:1.0.0): quem já tinha a imagem antiga continua com o gateway
+   antigo, porque o infra-up não reconstrói.
+ - Healthcheck da réplica gera "FATAL: role root does not exist" a cada 10s (pg_isready sem -U). Ruído, não impede.
+AJUSTES DE AMBIENTE deste teste (não alteram o comportamento do kit): porta do host 5432->15432 (PostgreSQL do
+   Windows na 5432); certificados com MSYS2_ARG_CONV_EXCL=/CN; imagens reconstruídas.
