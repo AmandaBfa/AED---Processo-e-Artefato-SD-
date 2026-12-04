@@ -1,0 +1,11 @@
+믯⎿䔠楶敤据慩›敒牧獥慳⁯敄敦瑩⁯′倨獥⁯ⰰ〰‱杫攠㌠挠獡獡 ‭潒慤慤搠慩湧獯楴慣⠠瑯汥ㄠ㐮⸵⤳਍‣慄慴䠯牯㩡㈠㈰ⴶ㈱〭‴㘱ㄺ㨵ㄴⴠ㌰〺ര⌊䌠浯業⁴癡污慩潤›㍡㉣愵㈲收㠱户㌴戹㔲㔵搱㕥㙤攰㕣戲㤱㑡愸਍‣潃慭摮㩯⸠⹜敶癮卜牣灩獴灜瑹潨⹮硥⁥洭瀠瑹獥⁴整瑳獥楟瑮来慲慣⽯整瑳灟獥彯慤损牡慧瀮⁹瘭਍਍============================= test session starts =============================
+platform win32 -- Python 3.13.4, pytest-9.2.0, pluggy-1.7.0
+rootdir: C:\Users\Cleide\.gemini\antigravity\scratch\qa-logistica-a3c25a2
+configfile: pytest.ini
+plugins: anyio-4.16.0, asyncio-1.5.0
+asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=function, asyncio_default_test_loop_scope=function
+collected 2 items
+
+testes_integracao\test_peso_da_carga.py ..                               [100%]
+
+============================== 2 passed in 3.35s ==============================
