@@ -1,0 +1,3436 @@
+믯⎿䔠楶敤据慩›畓瑩⁥慰牤潡瀠瑹獥⁴‭潌楧瑳捩⁡⁥牔湡灳牯整਍‣慄慴䠯牯㩡㈠㈰ⴶ㈱〭‴㘱〺㨰㈰ⴠ㌰〺ര⌊䌠浯業⁴癡污慩潤⠠牯杩浥㨩愠挳㔲㉡㘲ㅥ㜸㑢㤳㉢㔵ㄵ敤搵〶捥㈵ㅢ愹㠴ൡ⌊䈠慲据⁨䅑搠⁥敲敦敲据慩›牯杩湩焯⽡楳据潲楮慺慣ⵯ昱㍣愴搰㤰㝥㤰㠴昰ㄱ㜴〴㕢ㄵ㌲戹㈹㈳㤷㘱⠠昳收ㅣ⤵਍‣体›楍牣獯景⁴楗摮睯⁳呎ㄠ⸰⸰㘲〲⸰ര⌊倠瑹潨㩮倠瑹潨⁮⸳㌱㐮਍‣祐整瑳›祰整瑳㤠㈮〮਍‣潃慭摮㩯⸠⹜敶癮卜牣灩獴灜瑹潨⹮硥⁥洭瀠瑹獥⁴瘭਍਍============================= test session starts =============================
+platform win32 -- Python 3.13.4, pytest-9.2.0, pluggy-1.7.0
+rootdir: C:\Users\Cleide\.gemini\antigravity\scratch\qa-logistica-a3c25a2
+configfile: pytest.ini
+testpaths: comum/tests, services/logistica-service/tests, services/transportadoras-service/tests
+plugins: anyio-4.16.0, asyncio-1.5.0
+asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=function, asyncio_default_test_loop_scope=function
+collected 213 items
+
+comum\tests\test_auth.py ...................................             [ 16%]
+comum\tests\test_consumidor.py .....                                     [ 18%]
+comum\tests\test_eventos.py ...............                              [ 25%]
+comum\tests\test_formatos_e_contratos.py .......                         [ 29%]
+comum\tests\test_geo.py .......                                          [ 32%]
+comum\tests\test_gerar_ddl_bdsd.py ...                                   [ 33%]
+comum\tests\test_kafka.py ........                                       [ 37%]
+comum\tests\test_pedidos_falso.py FFFFFFFFFFFFF                          [ 43%]
+comum\tests\test_relogio.py ....                                         [ 45%]
+comum\tests\test_usuarios_falso.py FFFFFF                                [ 48%]
+services\logistica-service\tests\test_comparacao_e_documentos.py ....... [ 51%]
+....                                                                     [ 53%]
+services\logistica-service\tests\test_escolha_e_notificacoes.py ........ [ 57%]
+...............                                                          [ 64%]
+services\logistica-service\tests\test_pedidos.py ......                  [ 67%]
+services\logistica-service\tests\test_regras.py ..................       [ 75%]
+services\transportadoras-service\tests\test_cargas_disponiveis.py ...... [ 78%]
+...........                                                              [ 83%]
+services\transportadoras-service\tests\test_cotacao.py .....             [ 85%]
+services\transportadoras-service\tests\test_empresas.py ........         [ 89%]
+services\transportadoras-service\tests\test_simulacao.py ............... [ 96%]
+.......                                                                  [100%]
+
+================================== FAILURES ===================================
+_________ test_admin_cria_pedido_e_publica_pedido_criado_no_contrato __________
+
+produtor = <comum.tests.test_pedidos_falso.ProdutorFalso object at 0x00000215D8EA3230>
+cliente = <starlette.testclient.TestClient object at 0x00000215D8EA2E40>
+
+    def test_admin_cria_pedido_e_publica_pedido_criado_no_contrato(produtor, cliente):
+>       r = cliente.post("/api/v1/pedidos-falso/pedidos", headers=ADMIN, json={
+            "origem": {"cidade": "sorriso", "uf": "mt"}, "destino": {"cidade": "SANTOS", "uf": "SP"},
+            "tipoTransporte": "GRANEL", "pesoKg": 24000, "produtoNome": "Soja em grão", "valorTotal": 192000})
+
+comum\tests\test_pedidos_falso.py:64: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+.venv\Lib\site-packages\httpx\_client.py:1144: in post
+    return self.request(
+.venv\Lib\site-packages\starlette\testclient.py:518: in request
+    return super().request(
+.venv\Lib\site-packages\httpx\_client.py:825: in request
+    return self.send(request, auth=auth, follow_redirects=follow_redirects)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv\Lib\site-packages\httpx\_client.py:914: in send
+    response = self._send_handling_auth(
+.venv\Lib\site-packages\httpx\_client.py:942: in _send_handling_auth
+    response = self._send_handling_redirects(
+.venv\Lib\site-packages\httpx\_client.py:979: in _send_handling_redirects
+    response = self._send_single_request(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv\Lib\site-packages\httpx\_client.py:1014: in _send_single_request
+    response = transport.handle_request(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv\Lib\site-packages\starlette\testclient.py:419: in handle_request
+    stack.close()
+..\..\..\..\AppData\Local\Programs\Python\Python313\Lib\contextlib.py:627: in close
+    self.__exit__(None, None, None)
+..\..\..\..\AppData\Local\Programs\Python\Python313\Lib\contextlib.py:619: in __exit__
+    raise exc
+..\..\..\..\AppData\Local\Programs\Python\Python313\Lib\contextlib.py:604: in __exit__
+    if cb(*exc_details):
+       ^^^^^^^^^^^^^^^^
+.venv\Lib\site-packages\starlette\testclient.py:399: in close_app
+    raise exception
+.venv\Lib\site-packages\anyio\from_thread.py:272: in _call_func
+    retval = await retval_or_awaitable
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv\Lib\site-packages\starlette\testclient.py:366: in run_app
+    await self.app(scope, receive, send)
+.venv\Lib\site-packages\fastapi\applications.py:1229: in __call__
+    await self._native_telemetry(
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = <fastapi.telemetry._asgi.NativeTelemetry object at 0x00000215D82A1A90>
+app = <bound method Starlette.__call__ of <fastapi.applications.FastAPI object at 0x00000215D7F1E660>>
+scope = {'type': 'http', 'http_version': '1.1', 'method': 'POST', 'path': '/api/v1/pedidos-falso/pedidos', ...}
+receive = <function _TestClientTransport.handle_request.<locals>.receive at 0x00000215DA334540>
+send = <function _TestClientTransport.handle_request.<locals>.send at 0x00000215DA334180>
+legacy_otel = False
+
+    async def __call__(
+        self,
+        *,
+        app: ASGIApp,
+        scope: Scope,
+        receive: Receive,
+        send: Send,
+        legacy_otel: bool = False,
+    ) -> None:
+        config = self.config
+        if config["exclude"] is not None and config["exclude"](scope):
+            # Keep mounted FastAPI apps from observing this excluded request.
+            scope["fastapi.telemetry"] = None
+            # An in-process request can inherit another request's telemetry.
+            token = otel_context.attach(
+                otel_context.set_value(_REQUEST_TELEMETRY_KEY, None)
+            )
+            try:
+                await app(scope, receive, send)
+            finally:
+                otel_context.detach(token)
+                scope.pop("fastapi.telemetry", None)
+            return
+        tracing = config["tracing"] and not legacy_otel
+        logging = config["logs"] and not legacy_otel
+        if logging:
+            logger_provider = config["logger_provider"] or _logs.get_logger_provider()
+            logging = not (
+                (config["logger_provider"] is None and _unconfigured(logger_provider))
+                or isinstance(logger_provider, _logs.NoOpLoggerProvider)
+            )
+        is_websocket = scope["type"] == "websocket"
+        metering = config["metrics"] and not legacy_otel and not is_websocket
+        if tracing:
+            provider = config["tracer_provider"] or trace.get_tracer_provider()
+            tracing = not (
+                (config["tracer_provider"] is None and _unconfigured(provider))
+                or isinstance(provider, trace.NoOpTracerProvider)
+            )
+        if metering:
+            meter_provider = config["meter_provider"] or metrics.get_meter_provider()
+            metering = not (
+                (config["meter_provider"] is None and _unconfigured(meter_provider))
+                or isinstance(meter_provider, metrics.NoOpMeterProvider)
+            )
+        if not tracing and not metering and not logging:
+            await app(scope, receive, send)
+            return
+        original_method = scope.get("method", "")
+        method = original_method if original_method in self._known_methods else "_OTHER"
+        span_method = "WS" if is_websocket else "HTTP" if method == "_OTHER" else method
+        attributes: dict[str, Any] = {
+            "url.scheme": scope.get("scheme", "ws" if is_websocket else "http"),
+        }
+        if is_websocket:
+            attributes["network.protocol.name"] = "websocket"
+        else:
+            attributes["http.request.method"] = method
+            if scope.get("http_version"):
+                attributes["network.protocol.version"] = scope["http_version"]
+        duration, active = self._instruments() if metering else (None, None)
+        active_attributes = {
+            k: v for k, v in attributes.items() if k != "network.protocol.version"
+        }
+        if active is not None:
+            active.add(1, active_attributes)
+        started = perf_counter()
+        span = None
+        tracer = None
+        parent_token = None
+        if tracing:
+            parent = propagate.extract(Headers(scope=scope), getter=_HEADERS_GETTER)
+            parent_token = otel_context.attach(parent)
+            tracer = self._get_tracer(provider=provider)
+            span_attributes = {**attributes, **_server_attributes(scope)}
+            if not is_websocket:
+                span_attributes["url.path"] = scope["path"]
+                if scope.get("query_string"):
+                    span_attributes["url.query"] = urlencode(
+                        [
+                            (
+                                key,
+                                "REDACTED"
+                                if key in _SENSITIVE_QUERY_PARAMETERS
+                                else value,
+                            )
+                            for key, value in parse_qsl(
+                                scope["query_string"].decode("latin-1"),
+                                keep_blank_values=True,
+                            )
+                        ]
+                    )
+                if original_method != method:
+                    span_attributes["http.request.method_original"] = original_method
+            span = tracer.start_span(
+                span_method,
+                context=parent,
+                kind=SpanKind.SERVER,
+                attributes=span_attributes,
+            )
+        request_telemetry = _RequestTelemetry(
+            span=span,
+            span_method=span_method,
+            tracer=tracer if config["operation_spans"] else None,
+>           logger=_logs.get_logger(
+                "fastapi",
+                __version__,
+                config["logger_provider"],
+                schema_url=_SCHEMA_URL,
+            )
+            if logging
+            else None,
+            _mount_prefix=scope.get("app_root_path", scope.get("root_path", "")).rstrip(
+                "/"
+            ),
+        )
+E       TypeError: get_logger() takes 1 positional argument but 3 positional arguments (and 1 keyword-only argument) were given
+
+.venv\Lib\site-packages\fastapi\telemetry\_asgi.py:332: TypeError
+_____________ test_correlation_id_da_requisicao_vai_para_o_evento _____________
+
+produtor = <comum.tests.test_pedidos_falso.ProdutorFalso object at 0x00000215D8E93ED0>
+cliente = <starlette.testclient.TestClient object at 0x00000215DA0CC550>
+
+    def test_correlation_id_da_requisicao_vai_para_o_evento(produtor, cliente):
+>       r = cliente.post("/api/v1/pedidos-falso/pedidos", headers=ADMIN | {"X-Correlation-Id": "cid-tela-1"},
+                         json={"origem": {"cidade": "Rio Verde", "uf": "GO"}, "destino": {"cidade": "Paranaguá", "uf": "PR"}})
+
+comum\tests\test_pedidos_falso.py:80: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+.venv\Lib\site-packages\httpx\_client.py:1144: in post
+    return self.request(
+.venv\Lib\site-packages\starlette\testclient.py:518: in request
+    return super().request(
+.venv\Lib\site-packages\httpx\_client.py:825: in request
+    return self.send(request, auth=auth, follow_redirects=follow_redirects)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv\Lib\site-packages\httpx\_client.py:914: in send
+    response = self._send_handling_auth(
+.venv\Lib\site-packages\httpx\_client.py:942: in _send_handling_auth
+    response = self._send_handling_redirects(
+.venv\Lib\site-packages\httpx\_client.py:979: in _send_handling_redirects
+    response = self._send_single_request(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv\Lib\site-packages\httpx\_client.py:1014: in _send_single_request
+    response = transport.handle_request(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv\Lib\site-packages\starlette\testclient.py:419: in handle_request
+    stack.close()
+..\..\..\..\AppData\Local\Programs\Python\Python313\Lib\contextlib.py:627: in close
+    self.__exit__(None, None, None)
+..\..\..\..\AppData\Local\Programs\Python\Python313\Lib\contextlib.py:619: in __exit__
+    raise exc
+..\..\..\..\AppData\Local\Programs\Python\Python313\Lib\contextlib.py:604: in __exit__
+    if cb(*exc_details):
+       ^^^^^^^^^^^^^^^^
+.venv\Lib\site-packages\starlette\testclient.py:399: in close_app
+    raise exception
+.venv\Lib\site-packages\anyio\from_thread.py:272: in _call_func
+    retval = await retval_or_awaitable
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv\Lib\site-packages\starlette\testclient.py:366: in run_app
+    await self.app(scope, receive, send)
+.venv\Lib\site-packages\fastapi\applications.py:1229: in __call__
+    await self._native_telemetry(
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = <fastapi.telemetry._asgi.NativeTelemetry object at 0x00000215D82A1A90>
+app = <bound method Starlette.__call__ of <fastapi.applications.FastAPI object at 0x00000215D7F1E660>>
+scope = {'type': 'http', 'http_version': '1.1', 'method': 'POST', 'path': '/api/v1/pedidos-falso/pedidos', ...}
+receive = <function _TestClientTransport.handle_request.<locals>.receive at 0x00000215DA38CE00>
+send = <function _TestClientTransport.handle_request.<locals>.send at 0x00000215DA38D080>
+legacy_otel = False
+
+    async def __call__(
+        self,
+        *,
+        app: ASGIApp,
+        scope: Scope,
+        receive: Receive,
+        send: Send,
+        legacy_otel: bool = False,
+    ) -> None:
+        config = self.config
+        if config["exclude"] is not None and config["exclude"](scope):
+            # Keep mounted FastAPI apps from observing this excluded request.
+            scope["fastapi.telemetry"] = None
+            # An in-process request can inherit another request's telemetry.
+            token = otel_context.attach(
+                otel_context.set_value(_REQUEST_TELEMETRY_KEY, None)
+            )
+            try:
+                await app(scope, receive, send)
+            finally:
+                otel_context.detach(token)
+                scope.pop("fastapi.telemetry", None)
+            return
+        tracing = config["tracing"] and not legacy_otel
+        logging = config["logs"] and not legacy_otel
+        if logging:
+            logger_provider = config["logger_provider"] or _logs.get_logger_provider()
+            logging = not (
+                (config["logger_provider"] is None and _unconfigured(logger_provider))
+                or isinstance(logger_provider, _logs.NoOpLoggerProvider)
+            )
+        is_websocket = scope["type"] == "websocket"
+        metering = config["metrics"] and not legacy_otel and not is_websocket
+        if tracing:
+            provider = config["tracer_provider"] or trace.get_tracer_provider()
+            tracing = not (
+                (config["tracer_provider"] is None and _unconfigured(provider))
+                or isinstance(provider, trace.NoOpTracerProvider)
+            )
+        if metering:
+            meter_provider = config["meter_provider"] or metrics.get_meter_provider()
+            metering = not (
+                (config["meter_provider"] is None and _unconfigured(meter_provider))
+                or isinstance(meter_provider, metrics.NoOpMeterProvider)
+            )
+        if not tracing and not metering and not logging:
+            await app(scope, receive, send)
+            return
+        original_method = scope.get("method", "")
+        method = original_method if original_method in self._known_methods else "_OTHER"
+        span_method = "WS" if is_websocket else "HTTP" if method == "_OTHER" else method
+        attributes: dict[str, Any] = {
+            "url.scheme": scope.get("scheme", "ws" if is_websocket else "http"),
+        }
+        if is_websocket:
+            attributes["network.protocol.name"] = "websocket"
+        else:
+            attributes["http.request.method"] = method
+            if scope.get("http_version"):
+                attributes["network.protocol.version"] = scope["http_version"]
+        duration, active = self._instruments() if metering else (None, None)
+        active_attributes = {
+            k: v for k, v in attributes.items() if k != "network.protocol.version"
+        }
+        if active is not None:
+            active.add(1, active_attributes)
+        started = perf_counter()
+        span = None
+        tracer = None
+        parent_token = None
+        if tracing:
+            parent = propagate.extract(Headers(scope=scope), getter=_HEADERS_GETTER)
+            parent_token = otel_context.attach(parent)
+            tracer = self._get_tracer(provider=provider)
+            span_attributes = {**attributes, **_server_attributes(scope)}
+            if not is_websocket:
+                span_attributes["url.path"] = scope["path"]
+                if scope.get("query_string"):
+                    span_attributes["url.query"] = urlencode(
+                        [
+                            (
+                                key,
+                                "REDACTED"
+                                if key in _SENSITIVE_QUERY_PARAMETERS
+                                else value,
+                            )
+                            for key, value in parse_qsl(
+                                scope["query_string"].decode("latin-1"),
+                                keep_blank_values=True,
+                            )
+                        ]
+                    )
+                if original_method != method:
+                    span_attributes["http.request.method_original"] = original_method
+            span = tracer.start_span(
+                span_method,
+                context=parent,
+                kind=SpanKind.SERVER,
+                attributes=span_attributes,
+            )
+        request_telemetry = _RequestTelemetry(
+            span=span,
+            span_method=span_method,
+            tracer=tracer if config["operation_spans"] else None,
+>           logger=_logs.get_logger(
+                "fastapi",
+                __version__,
+                config["logger_provider"],
+                schema_url=_SCHEMA_URL,
+            )
+            if logging
+            else None,
+            _mount_prefix=scope.get("app_root_path", scope.get("root_path", "")).rstrip(
+                "/"
+            ),
+        )
+E       TypeError: get_logger() takes 1 positional argument but 3 positional arguments (and 1 keyword-only argument) were given
+
+.venv\Lib\site-packages\fastapi\telemetry\_asgi.py:332: TypeError
+_________________________ test_so_o_admin_cria_pedido _________________________
+
+produtor = <comum.tests.test_pedidos_falso.ProdutorFalso object at 0x00000215DA0CDD10>
+cliente = <starlette.testclient.TestClient object at 0x00000215DA0CF250>
+
+    def test_so_o_admin_cria_pedido(produtor, cliente):
+        corpo = {"origem": {"cidade": "Sorriso", "uf": "MT"}, "destino": {"cidade": "Santos", "uf": "SP"}}
+>       assert cliente.post("/api/v1/pedidos-falso/pedidos", json=corpo).status_code == 401
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+comum\tests\test_pedidos_falso.py:88: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+.venv\Lib\site-packages\httpx\_client.py:1144: in post
+    return self.request(
+.venv\Lib\site-packages\starlette\testclient.py:518: in request
+    return super().request(
+.venv\Lib\site-packages\httpx\_client.py:825: in request
+    return self.send(request, auth=auth, follow_redirects=follow_redirects)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv\Lib\site-packages\httpx\_client.py:914: in send
+    response = self._send_handling_auth(
+.venv\Lib\site-packages\httpx\_client.py:942: in _send_handling_auth
+    response = self._send_handling_redirects(
+.venv\Lib\site-packages\httpx\_client.py:979: in _send_handling_redirects
+    response = self._send_single_request(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv\Lib\site-packages\httpx\_client.py:1014: in _send_single_request
+    response = transport.handle_request(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv\Lib\site-packages\starlette\testclient.py:419: in handle_request
+    stack.close()
+..\..\..\..\AppData\Local\Programs\Python\Python313\Lib\contextlib.py:627: in close
+    self.__exit__(None, None, None)
+..\..\..\..\AppData\Local\Programs\Python\Python313\Lib\contextlib.py:619: in __exit__
+    raise exc
+..\..\..\..\AppData\Local\Programs\Python\Python313\Lib\contextlib.py:604: in __exit__
+    if cb(*exc_details):
+       ^^^^^^^^^^^^^^^^
+.venv\Lib\site-packages\starlette\testclient.py:399: in close_app
+    raise exception
+.venv\Lib\site-packages\anyio\from_thread.py:272: in _call_func
+    retval = await retval_or_awaitable
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv\Lib\site-packages\starlette\testclient.py:366: in run_app
+    await self.app(scope, receive, send)
+.venv\Lib\site-packages\fastapi\applications.py:1229: in __call__
+    await self._native_telemetry(
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = <fastapi.telemetry._asgi.NativeTelemetry object at 0x00000215D82A1A90>
+app = <bound method Starlette.__call__ of <fastapi.applications.FastAPI object at 0x00000215D7F1E660>>
+scope = {'type': 'http', 'http_version': '1.1', 'method': 'POST', 'path': '/api/v1/pedidos-falso/pedidos', ...}
+receive = <function _TestClientTransport.handle_request.<locals>.receive at 0x00000215DA38EDE0>
+send = <function _TestClientTransport.handle_request.<locals>.send at 0x00000215DA38CCC0>
+legacy_otel = False
+
+    async def __call__(
+        self,
+        *,
+        app: ASGIApp,
+        scope: Scope,
+        receive: Receive,
+        send: Send,
+        legacy_otel: bool = False,
+    ) -> None:
+        config = self.config
+        if config["exclude"] is not None and config["exclude"](scope):
+            # Keep mounted FastAPI apps from observing this excluded request.
+            scope["fastapi.telemetry"] = None
+            # An in-process request can inherit another request's telemetry.
+            token = otel_context.attach(
+                otel_context.set_value(_REQUEST_TELEMETRY_KEY, None)
+            )
+            try:
+                await app(scope, receive, send)
+            finally:
+                otel_context.detach(token)
+                scope.pop("fastapi.telemetry", None)
+            return
+        tracing = config["tracing"] and not legacy_otel
+        logging = config["logs"] and not legacy_otel
+        if logging:
+            logger_provider = config["logger_provider"] or _logs.get_logger_provider()
+            logging = not (
+                (config["logger_provider"] is None and _unconfigured(logger_provider))
+                or isinstance(logger_provider, _logs.NoOpLoggerProvider)
+            )
+        is_websocket = scope["type"] == "websocket"
+        metering = config["metrics"] and not legacy_otel and not is_websocket
+        if tracing:
+            provider = config["tracer_provider"] or trace.get_tracer_provider()
+            tracing = not (
+                (config["tracer_provider"] is None and _unconfigured(provider))
+                or isinstance(provider, trace.NoOpTracerProvider)
+            )
+        if metering:
+            meter_provider = config["meter_provider"] or metrics.get_meter_provider()
+            metering = not (
+                (config["meter_provider"] is None and _unconfigured(meter_provider))
+                or isinstance(meter_provider, metrics.NoOpMeterProvider)
+            )
+        if not tracing and not metering and not logging:
+            await app(scope, receive, send)
+            return
+        original_method = scope.get("method", "")
+        method = original_method if original_method in self._known_methods else "_OTHER"
+        span_method = "WS" if is_websocket else "HTTP" if method == "_OTHER" else method
+        attributes: dict[str, Any] = {
+            "url.scheme": scope.get("scheme", "ws" if is_websocket else "http"),
+        }
+        if is_websocket:
+            attributes["network.protocol.name"] = "websocket"
+        else:
+            attributes["http.request.method"] = method
+            if scope.get("http_version"):
+                attributes["network.protocol.version"] = scope["http_version"]
+        duration, active = self._instruments() if metering else (None, None)
+        active_attributes = {
+            k: v for k, v in attributes.items() if k != "network.protocol.version"
+        }
+        if active is not None:
+            active.add(1, active_attributes)
+        started = perf_counter()
+        span = None
+        tracer = None
+        parent_token = None
+        if tracing:
+            parent = propagate.extract(Headers(scope=scope), getter=_HEADERS_GETTER)
+            parent_token = otel_context.attach(parent)
+            tracer = self._get_tracer(provider=provider)
+            span_attributes = {**attributes, **_server_attributes(scope)}
+            if not is_websocket:
+                span_attributes["url.path"] = scope["path"]
+                if scope.get("query_string"):
+                    span_attributes["url.query"] = urlencode(
+                        [
+                            (
+                                key,
+                                "REDACTED"
+                                if key in _SENSITIVE_QUERY_PARAMETERS
+                                else value,
+                            )
+                            for key, value in parse_qsl(
+                                scope["query_string"].decode("latin-1"),
+                                keep_blank_values=True,
+                            )
+                        ]
+                    )
+                if original_method != method:
+                    span_attributes["http.request.method_original"] = original_method
+            span = tracer.start_span(
+                span_method,
+                context=parent,
+                kind=SpanKind.SERVER,
+                attributes=span_attributes,
+            )
+        request_telemetry = _RequestTelemetry(
+            span=span,
+            span_method=span_method,
+            tracer=tracer if config["operation_spans"] else None,
+>           logger=_logs.get_logger(
+                "fastapi",
+                __version__,
+                config["logger_provider"],
+                schema_url=_SCHEMA_URL,
+            )
+            if logging
+            else None,
+            _mount_prefix=scope.get("app_root_path", scope.get("root_path", "")).rstrip(
+                "/"
+            ),
+        )
+E       TypeError: get_logger() takes 1 positional argument but 3 positional arguments (and 1 keyword-only argument) were given
+
+.venv\Lib\site-packages\fastapi\telemetry\_asgi.py:332: TypeError
+______ test_pedido_invalido_nao_e_publicado[corpo0-CIDADE_DESCONHECIDA] _______
+
+produtor = <comum.tests.test_pedidos_falso.ProdutorFalso object at 0x00000215D9F5F950>
+cliente = <starlette.testclient.TestClient object at 0x00000215D9F5F490>
+corpo = {'origem': {'cidade': 'Atlântida', 'uf': 'MT'}, 'destino': {'cidade': 'Santos', 'uf': 'SP'}}
+codigo = 'CIDADE_DESCONHECIDA'
+
+    @pytest.mark.parametrize("corpo, codigo", [
+        ({"origem": {"cidade": "Atlântida", "uf": "MT"}, "destino": {"cidade": "Santos", "uf": "SP"}}, "CIDADE_DESCONHECIDA"),
+        ({"origem": {"cidade": "Santos", "uf": "SP"}, "destino": {"cidade": "santos", "uf": "sp"}}, "ORIGEM_IGUAL_AO_DESTINO"),
+        ({"origem": {"cidade": "Sorriso", "uf": "MT"}, "destino": {"cidade": "Santos", "uf": "SP"}, "pesoKg": 0}, "DADOS_INVALIDOS"),
+        ({"origem": {"cidade": "Sorriso", "uf": "MT"}, "destino": {"cidade": "Santos", "uf": "SP"}, "tipoTransporte": "VIVO"},
+         "DADOS_INVALIDOS"),
+    ])
+    def test_pedido_invalido_nao_e_publicado(produtor, cliente, corpo, codigo):
+>       r = cliente.post("/api/v1/pedidos-falso/pedidos", headers=ADMIN, json=corpo)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+comum\tests\test_pedidos_falso.py:102: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+.venv\Lib\site-packages\httpx\_client.py:1144: in post
+    return self.request(
+.venv\Lib\site-packages\starlette\testclient.py:518: in request
+    return super().request(
+.venv\Lib\site-packages\httpx\_client.py:825: in request
+    return self.send(request, auth=auth, follow_redirects=follow_redirects)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv\Lib\site-packages\httpx\_client.py:914: in send
+    response = self._send_handling_auth(
+.venv\Lib\site-packages\httpx\_client.py:942: in _send_handling_auth
+    response = self._send_handling_redirects(
+.venv\Lib\site-packages\httpx\_client.py:979: in _send_handling_redirects
+    response = self._send_single_request(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv\Lib\site-packages\httpx\_client.py:1014: in _send_single_request
+    response = transport.handle_request(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv\Lib\site-packages\starlette\testclient.py:419: in handle_request
+    stack.close()
+..\..\..\..\AppData\Local\Programs\Python\Python313\Lib\contextlib.py:627: in close
+    self.__exit__(None, None, None)
+..\..\..\..\AppData\Local\Programs\Python\Python313\Lib\contextlib.py:619: in __exit__
+    raise exc
+..\..\..\..\AppData\Local\Programs\Python\Python313\Lib\contextlib.py:604: in __exit__
+    if cb(*exc_details):
+       ^^^^^^^^^^^^^^^^
+.venv\Lib\site-packages\starlette\testclient.py:399: in close_app
+    raise exception
+.venv\Lib\site-packages\anyio\from_thread.py:272: in _call_func
+    retval = await retval_or_awaitable
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv\Lib\site-packages\starlette\testclient.py:366: in run_app
+    await self.app(scope, receive, send)
+.venv\Lib\site-packages\fastapi\applications.py:1229: in __call__
+    await self._native_telemetry(
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = <fastapi.telemetry._asgi.NativeTelemetry object at 0x00000215D82A1A90>
+app = <bound method Starlette.__call__ of <fastapi.applications.FastAPI object at 0x00000215D7F1E660>>
+scope = {'type': 'http', 'http_version': '1.1', 'method': 'POST', 'path': '/api/v1/pedidos-falso/pedidos', ...}
+receive = <function _TestClientTransport.handle_request.<locals>.receive at 0x00000215DA38D120>
+send = <function _TestClientTransport.handle_request.<locals>.send at 0x00000215DA38F4C0>
+legacy_otel = False
+
+    async def __call__(
+        self,
+        *,
+        app: ASGIApp,
+        scope: Scope,
+        receive: Receive,
+        send: Send,
+        legacy_otel: bool = False,
+    ) -> None:
+        config = self.config
+        if config["exclude"] is not None and config["exclude"](scope):
+            # Keep mounted FastAPI apps from observing this excluded request.
+            scope["fastapi.telemetry"] = None
+            # An in-process request can inherit another request's telemetry.
+            token = otel_context.attach(
+                otel_context.set_value(_REQUEST_TELEMETRY_KEY, None)
+            )
+            try:
+                await app(scope, receive, send)
+            finally:
+                otel_context.detach(token)
+                scope.pop("fastapi.telemetry", None)
+            return
+        tracing = config["tracing"] and not legacy_otel
+        logging = config["logs"] and not legacy_otel
+        if logging:
+            logger_provider = config["logger_provider"] or _logs.get_logger_provider()
+            logging = not (
+                (config["logger_provider"] is None and _unconfigured(logger_provider))
+                or isinstance(logger_provider, _logs.NoOpLoggerProvider)
+            )
+        is_websocket = scope["type"] == "websocket"
+        metering = config["metrics"] and not legacy_otel and not is_websocket
+        if tracing:
+            provider = config["tracer_provider"] or trace.get_tracer_provider()
+            tracing = not (
+                (config["tracer_provider"] is None and _unconfigured(provider))
+                or isinstance(provider, trace.NoOpTracerProvider)
+            )
+        if metering:
+            meter_provider = config["meter_provider"] or metrics.get_meter_provider()
+            metering = not (
+                (config["meter_provider"] is None and _unconfigured(meter_provider))
+                or isinstance(meter_provider, metrics.NoOpMeterProvider)
+            )
+        if not tracing and not metering and not logging:
+            await app(scope, receive, send)
+            return
+        original_method = scope.get("method", "")
+        method = original_method if original_method in self._known_methods else "_OTHER"
+        span_method = "WS" if is_websocket else "HTTP" if method == "_OTHER" else method
+        attributes: dict[str, Any] = {
+            "url.scheme": scope.get("scheme", "ws" if is_websocket else "http"),
+        }
+        if is_websocket:
+            attributes["network.protocol.name"] = "websocket"
+        else:
+            attributes["http.request.method"] = method
+            if scope.get("http_version"):
+                attributes["network.protocol.version"] = scope["http_version"]
+        duration, active = self._instruments() if metering else (None, None)
+        active_attributes = {
+            k: v for k, v in attributes.items() if k != "network.protocol.version"
+        }
+        if active is not None:
+            active.add(1, active_attributes)
+        started = perf_counter()
+        span = None
+        tracer = None
+        parent_token = None
+        if tracing:
+            parent = propagate.extract(Headers(scope=scope), getter=_HEADERS_GETTER)
+            parent_token = otel_context.attach(parent)
+            tracer = self._get_tracer(provider=provider)
+            span_attributes = {**attributes, **_server_attributes(scope)}
+            if not is_websocket:
+                span_attributes["url.path"] = scope["path"]
+                if scope.get("query_string"):
+                    span_attributes["url.query"] = urlencode(
+                        [
+                            (
+                                key,
+                                "REDACTED"
+                                if key in _SENSITIVE_QUERY_PARAMETERS
+                                else value,
+                            )
+                            for key, value in parse_qsl(
+                                scope["query_string"].decode("latin-1"),
+                                keep_blank_values=True,
+                            )
+                        ]
+                    )
+                if original_method != method:
+                    span_attributes["http.request.method_original"] = original_method
+            span = tracer.start_span(
+                span_method,
+                context=parent,
+                kind=SpanKind.SERVER,
+                attributes=span_attributes,
+            )
+        request_telemetry = _RequestTelemetry(
+            span=span,
+            span_method=span_method,
+            tracer=tracer if config["operation_spans"] else None,
+>           logger=_logs.get_logger(
+                "fastapi",
+                __version__,
+                config["logger_provider"],
+                schema_url=_SCHEMA_URL,
+            )
+            if logging
+            else None,
+            _mount_prefix=scope.get("app_root_path", scope.get("root_path", "")).rstrip(
+                "/"
+            ),
+        )
+E       TypeError: get_logger() takes 1 positional argument but 3 positional arguments (and 1 keyword-only argument) were given
+
+.venv\Lib\site-packages\fastapi\telemetry\_asgi.py:332: TypeError
+____ test_pedido_invalido_nao_e_publicado[corpo1-ORIGEM_IGUAL_AO_DESTINO] _____
+
+produtor = <comum.tests.test_pedidos_falso.ProdutorFalso object at 0x00000215DA016190>
+cliente = <starlette.testclient.TestClient object at 0x00000215DA0163F0>
+corpo = {'origem': {'cidade': 'Santos', 'uf': 'SP'}, 'destino': {'cidade': 'santos', 'uf': 'sp'}}
+codigo = 'ORIGEM_IGUAL_AO_DESTINO'
+
+    @pytest.mark.parametrize("corpo, codigo", [
+        ({"origem": {"cidade": "Atlântida", "uf": "MT"}, "destino": {"cidade": "Santos", "uf": "SP"}}, "CIDADE_DESCONHECIDA"),
+        ({"origem": {"cidade": "Santos", "uf": "SP"}, "destino": {"cidade": "santos", "uf": "sp"}}, "ORIGEM_IGUAL_AO_DESTINO"),
+        ({"origem": {"cidade": "Sorriso", "uf": "MT"}, "destino": {"cidade": "Santos", "uf": "SP"}, "pesoKg": 0}, "DADOS_INVALIDOS"),
+        ({"origem": {"cidade": "Sorriso", "uf": "MT"}, "destino": {"cidade": "Santos", "uf": "SP"}, "tipoTransporte": "VIVO"},
+         "DADOS_INVALIDOS"),
+    ])
+    def test_pedido_invalido_nao_e_publicado(produtor, cliente, corpo, codigo):
+>       r = cliente.post("/api/v1/pedidos-falso/pedidos", headers=ADMIN, json=corpo)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+comum\tests\test_pedidos_falso.py:102: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+.venv\Lib\site-packages\httpx\_client.py:1144: in post
+    return self.request(
+.venv\Lib\site-packages\starlette\testclient.py:518: in request
+    return super().request(
+.venv\Lib\site-packages\httpx\_client.py:825: in request
+    return self.send(request, auth=auth, follow_redirects=follow_redirects)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv\Lib\site-packages\httpx\_client.py:914: in send
+    response = self._send_handling_auth(
+.venv\Lib\site-packages\httpx\_client.py:942: in _send_handling_auth
+    response = self._send_handling_redirects(
+.venv\Lib\site-packages\httpx\_client.py:979: in _send_handling_redirects
+    response = self._send_single_request(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv\Lib\site-packages\httpx\_client.py:1014: in _send_single_request
+    response = transport.handle_request(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv\Lib\site-packages\starlette\testclient.py:419: in handle_request
+    stack.close()
+..\..\..\..\AppData\Local\Programs\Python\Python313\Lib\contextlib.py:627: in close
+    self.__exit__(None, None, None)
+..\..\..\..\AppData\Local\Programs\Python\Python313\Lib\contextlib.py:619: in __exit__
+    raise exc
+..\..\..\..\AppData\Local\Programs\Python\Python313\Lib\contextlib.py:604: in __exit__
+    if cb(*exc_details):
+       ^^^^^^^^^^^^^^^^
+.venv\Lib\site-packages\starlette\testclient.py:399: in close_app
+    raise exception
+.venv\Lib\site-packages\anyio\from_thread.py:272: in _call_func
+    retval = await retval_or_awaitable
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv\Lib\site-packages\starlette\testclient.py:366: in run_app
+    await self.app(scope, receive, send)
+.venv\Lib\site-packages\fastapi\applications.py:1229: in __call__
+    await self._native_telemetry(
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = <fastapi.telemetry._asgi.NativeTelemetry object at 0x00000215D82A1A90>
+app = <bound method Starlette.__call__ of <fastapi.applications.FastAPI object at 0x00000215D7F1E660>>
+scope = {'type': 'http', 'http_version': '1.1', 'method': 'POST', 'path': '/api/v1/pedidos-falso/pedidos', ...}
+receive = <function _TestClientTransport.handle_request.<locals>.receive at 0x00000215DA3345E0>
+send = <function _TestClientTransport.handle_request.<locals>.send at 0x00000215DA3A3740>
+legacy_otel = False
+
+    async def __call__(
+        self,
+        *,
+        app: ASGIApp,
+        scope: Scope,
+        receive: Receive,
+        send: Send,
+        legacy_otel: bool = False,
+    ) -> None:
+        config = self.config
+        if config["exclude"] is not None and config["exclude"](scope):
+            # Keep mounted FastAPI apps from observing this excluded request.
+            scope["fastapi.telemetry"] = None
+            # An in-process request can inherit another request's telemetry.
+            token = otel_context.attach(
+                otel_context.set_value(_REQUEST_TELEMETRY_KEY, None)
+            )
+            try:
+                await app(scope, receive, send)
+            finally:
+                otel_context.detach(token)
+                scope.pop("fastapi.telemetry", None)
+            return
+        tracing = config["tracing"] and not legacy_otel
+        logging = config["logs"] and not legacy_otel
+        if logging:
+            logger_provider = config["logger_provider"] or _logs.get_logger_provider()
+            logging = not (
+                (config["logger_provider"] is None and _unconfigured(logger_provider))
+                or isinstance(logger_provider, _logs.NoOpLoggerProvider)
+            )
+        is_websocket = scope["type"] == "websocket"
+        metering = config["metrics"] and not legacy_otel and not is_websocket
+        if tracing:
+            provider = config["tracer_provider"] or trace.get_tracer_provider()
+            tracing = not (
+                (config["tracer_provider"] is None and _unconfigured(provider))
+                or isinstance(provider, trace.NoOpTracerProvider)
+            )
+        if metering:
+            meter_provider = config["meter_provider"] or metrics.get_meter_provider()
+            metering = not (
+                (config["meter_provider"] is None and _unconfigured(meter_provider))
+                or isinstance(meter_provider, metrics.NoOpMeterProvider)
+            )
+        if not tracing and not metering and not logging:
+            await app(scope, receive, send)
+            return
+        original_method = scope.get("method", "")
+        method = original_method if original_method in self._known_methods else "_OTHER"
+        span_method = "WS" if is_websocket else "HTTP" if method == "_OTHER" else method
+        attributes: dict[str, Any] = {
+            "url.scheme": scope.get("scheme", "ws" if is_websocket else "http"),
+        }
+        if is_websocket:
+            attributes["network.protocol.name"] = "websocket"
+        else:
+            attributes["http.request.method"] = method
+            if scope.get("http_version"):
+                attributes["network.protocol.version"] = scope["http_version"]
+        duration, active = self._instruments() if metering else (None, None)
+        active_attributes = {
+            k: v for k, v in attributes.items() if k != "network.protocol.version"
+        }
+        if active is not None:
+            active.add(1, active_attributes)
+        started = perf_counter()
+        span = None
+        tracer = None
+        parent_token = None
+        if tracing:
+            parent = propagate.extract(Headers(scope=scope), getter=_HEADERS_GETTER)
+            parent_token = otel_context.attach(parent)
+            tracer = self._get_tracer(provider=provider)
+            span_attributes = {**attributes, **_server_attributes(scope)}
+            if not is_websocket:
+                span_attributes["url.path"] = scope["path"]
+                if scope.get("query_string"):
+                    span_attributes["url.query"] = urlencode(
+                        [
+                            (
+                                key,
+                                "REDACTED"
+                                if key in _SENSITIVE_QUERY_PARAMETERS
+                                else value,
+                            )
+                            for key, value in parse_qsl(
+                                scope["query_string"].decode("latin-1"),
+                                keep_blank_values=True,
+                            )
+                        ]
+                    )
+                if original_method != method:
+                    span_attributes["http.request.method_original"] = original_method
+            span = tracer.start_span(
+                span_method,
+                context=parent,
+                kind=SpanKind.SERVER,
+                attributes=span_attributes,
+            )
+        request_telemetry = _RequestTelemetry(
+            span=span,
+            span_method=span_method,
+            tracer=tracer if config["operation_spans"] else None,
+>           logger=_logs.get_logger(
+                "fastapi",
+                __version__,
+                config["logger_provider"],
+                schema_url=_SCHEMA_URL,
+            )
+            if logging
+            else None,
+            _mount_prefix=scope.get("app_root_path", scope.get("root_path", "")).rstrip(
+                "/"
+            ),
+        )
+E       TypeError: get_logger() takes 1 positional argument but 3 positional arguments (and 1 keyword-only argument) were given
+
+.venv\Lib\site-packages\fastapi\telemetry\_asgi.py:332: TypeError
+________ test_pedido_invalido_nao_e_publicado[corpo2-DADOS_INVALIDOS] _________
+
+produtor = <comum.tests.test_pedidos_falso.ProdutorFalso object at 0x00000215D9FE7BF0>
+cliente = <starlette.testclient.TestClient object at 0x00000215D9FE7E30>
+corpo = {'origem': {'cidade': 'Sorriso', 'uf': 'MT'}, 'destino': {'cidade': 'Santos', 'uf': 'SP'}, 'pesoKg': 0}
+codigo = 'DADOS_INVALIDOS'
+
+    @pytest.mark.parametrize("corpo, codigo", [
+        ({"origem": {"cidade": "Atlântida", "uf": "MT"}, "destino": {"cidade": "Santos", "uf": "SP"}}, "CIDADE_DESCONHECIDA"),
+        ({"origem": {"cidade": "Santos", "uf": "SP"}, "destino": {"cidade": "santos", "uf": "sp"}}, "ORIGEM_IGUAL_AO_DESTINO"),
+        ({"origem": {"cidade": "Sorriso", "uf": "MT"}, "destino": {"cidade": "Santos", "uf": "SP"}, "pesoKg": 0}, "DADOS_INVALIDOS"),
+        ({"origem": {"cidade": "Sorriso", "uf": "MT"}, "destino": {"cidade": "Santos", "uf": "SP"}, "tipoTransporte": "VIVO"},
+         "DADOS_INVALIDOS"),
+    ])
+    def test_pedido_invalido_nao_e_publicado(produtor, cliente, corpo, codigo):
+>       r = cliente.post("/api/v1/pedidos-falso/pedidos", headers=ADMIN, json=corpo)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+comum\tests\test_pedidos_falso.py:102: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+.venv\Lib\site-packages\httpx\_client.py:1144: in post
+    return self.request(
+.venv\Lib\site-packages\starlette\testclient.py:518: in request
+    return super().request(
+.venv\Lib\site-packages\httpx\_client.py:825: in request
+    return self.send(request, auth=auth, follow_redirects=follow_redirects)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv\Lib\site-packages\httpx\_client.py:914: in send
+    response = self._send_handling_auth(
+.venv\Lib\site-packages\httpx\_client.py:942: in _send_handling_auth
+    response = self._send_handling_redirects(
+.venv\Lib\site-packages\httpx\_client.py:979: in _send_handling_redirects
+    response = self._send_single_request(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv\Lib\site-packages\httpx\_client.py:1014: in _send_single_request
+    response = transport.handle_request(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv\Lib\site-packages\starlette\testclient.py:419: in handle_request
+    stack.close()
+..\..\..\..\AppData\Local\Programs\Python\Python313\Lib\contextlib.py:627: in close
+    self.__exit__(None, None, None)
+..\..\..\..\AppData\Local\Programs\Python\Python313\Lib\contextlib.py:619: in __exit__
+    raise exc
+..\..\..\..\AppData\Local\Programs\Python\Python313\Lib\contextlib.py:604: in __exit__
+    if cb(*exc_details):
+       ^^^^^^^^^^^^^^^^
+.venv\Lib\site-packages\starlette\testclient.py:399: in close_app
+    raise exception
+.venv\Lib\site-packages\anyio\from_thread.py:272: in _call_func
+    retval = await retval_or_awaitable
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv\Lib\site-packages\starlette\testclient.py:366: in run_app
+    await self.app(scope, receive, send)
+.venv\Lib\site-packages\fastapi\applications.py:1229: in __call__
+    await self._native_telemetry(
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = <fastapi.telemetry._asgi.NativeTelemetry object at 0x00000215D82A1A90>
+app = <bound method Starlette.__call__ of <fastapi.applications.FastAPI object at 0x00000215D7F1E660>>
+scope = {'type': 'http', 'http_version': '1.1', 'method': 'POST', 'path': '/api/v1/pedidos-falso/pedidos', ...}
+receive = <function _TestClientTransport.handle_request.<locals>.receive at 0x00000215DA38F240>
+send = <function _TestClientTransport.handle_request.<locals>.send at 0x00000215DA38D120>
+legacy_otel = False
+
+    async def __call__(
+        self,
+        *,
+        app: ASGIApp,
+        scope: Scope,
+        receive: Receive,
+        send: Send,
+        legacy_otel: bool = False,
+    ) -> None:
+        config = self.config
+        if config["exclude"] is not None and config["exclude"](scope):
+            # Keep mounted FastAPI apps from observing this excluded request.
+            scope["fastapi.telemetry"] = None
+            # An in-process request can inherit another request's telemetry.
+            token = otel_context.attach(
+                otel_context.set_value(_REQUEST_TELEMETRY_KEY, None)
+            )
+            try:
+                await app(scope, receive, send)
+            finally:
+                otel_context.detach(token)
+                scope.pop("fastapi.telemetry", None)
+            return
+        tracing = config["tracing"] and not legacy_otel
+        logging = config["logs"] and not legacy_otel
+        if logging:
+            logger_provider = config["logger_provider"] or _logs.get_logger_provider()
+            logging = not (
+                (config["logger_provider"] is None and _unconfigured(logger_provider))
+                or isinstance(logger_provider, _logs.NoOpLoggerProvider)
+            )
+        is_websocket = scope["type"] == "websocket"
+        metering = config["metrics"] and not legacy_otel and not is_websocket
+        if tracing:
+            provider = config["tracer_provider"] or trace.get_tracer_provider()
+            tracing = not (
+                (config["tracer_provider"] is None and _unconfigured(provider))
+                or isinstance(provider, trace.NoOpTracerProvider)
+            )
+        if metering:
+            meter_provider = config["meter_provider"] or metrics.get_meter_provider()
+            metering = not (
+                (config["meter_provider"] is None and _unconfigured(meter_provider))
+                or isinstance(meter_provider, metrics.NoOpMeterProvider)
+            )
+        if not tracing and not metering and not logging:
+            await app(scope, receive, send)
+            return
+        original_method = scope.get("method", "")
+        method = original_method if original_method in self._known_methods else "_OTHER"
+        span_method = "WS" if is_websocket else "HTTP" if method == "_OTHER" else method
+        attributes: dict[str, Any] = {
+            "url.scheme": scope.get("scheme", "ws" if is_websocket else "http"),
+        }
+        if is_websocket:
+            attributes["network.protocol.name"] = "websocket"
+        else:
+            attributes["http.request.method"] = method
+            if scope.get("http_version"):
+                attributes["network.protocol.version"] = scope["http_version"]
+        duration, active = self._instruments() if metering else (None, None)
+        active_attributes = {
+            k: v for k, v in attributes.items() if k != "network.protocol.version"
+        }
+        if active is not None:
+            active.add(1, active_attributes)
+        started = perf_counter()
+        span = None
+        tracer = None
+        parent_token = None
+        if tracing:
+            parent = propagate.extract(Headers(scope=scope), getter=_HEADERS_GETTER)
+            parent_token = otel_context.attach(parent)
+            tracer = self._get_tracer(provider=provider)
+            span_attributes = {**attributes, **_server_attributes(scope)}
+            if not is_websocket:
+                span_attributes["url.path"] = scope["path"]
+                if scope.get("query_string"):
+                    span_attributes["url.query"] = urlencode(
+                        [
+                            (
+                                key,
+                                "REDACTED"
+                                if key in _SENSITIVE_QUERY_PARAMETERS
+                                else value,
+                            )
+                            for key, value in parse_qsl(
+                                scope["query_string"].decode("latin-1"),
+                                keep_blank_values=True,
+                            )
+                        ]
+                    )
+                if original_method != method:
+                    span_attributes["http.request.method_original"] = original_method
+            span = tracer.start_span(
+                span_method,
+                context=parent,
+                kind=SpanKind.SERVER,
+                attributes=span_attributes,
+            )
+        request_telemetry = _RequestTelemetry(
+            span=span,
+            span_method=span_method,
+            tracer=tracer if config["operation_spans"] else None,
+>           logger=_logs.get_logger(
+                "fastapi",
+                __version__,
+                config["logger_provider"],
+                schema_url=_SCHEMA_URL,
+            )
+            if logging
+            else None,
+            _mount_prefix=scope.get("app_root_path", scope.get("root_path", "")).rstrip(
+                "/"
+            ),
+        )
+E       TypeError: get_logger() takes 1 positional argument but 3 positional arguments (and 1 keyword-only argument) were given
+
+.venv\Lib\site-packages\fastapi\telemetry\_asgi.py:332: TypeError
+________ test_pedido_invalido_nao_e_publicado[corpo3-DADOS_INVALIDOS] _________
+
+produtor = <comum.tests.test_pedidos_falso.ProdutorFalso object at 0x00000215DA3B1260>
+cliente = <starlette.testclient.TestClient object at 0x00000215DA3B0F30>
+corpo = {'origem': {'cidade': 'Sorriso', 'uf': 'MT'}, 'destino': {'cidade': 'Santos', 'uf': 'SP'}, 'tipoTransporte': 'VIVO'}
+codigo = 'DADOS_INVALIDOS'
+
+    @pytest.mark.parametrize("corpo, codigo", [
+        ({"origem": {"cidade": "Atlântida", "uf": "MT"}, "destino": {"cidade": "Santos", "uf": "SP"}}, "CIDADE_DESCONHECIDA"),
+        ({"origem": {"cidade": "Santos", "uf": "SP"}, "destino": {"cidade": "santos", "uf": "sp"}}, "ORIGEM_IGUAL_AO_DESTINO"),
+        ({"origem": {"cidade": "Sorriso", "uf": "MT"}, "destino": {"cidade": "Santos", "uf": "SP"}, "pesoKg": 0}, "DADOS_INVALIDOS"),
+        ({"origem": {"cidade": "Sorriso", "uf": "MT"}, "destino": {"cidade": "Santos", "uf": "SP"}, "tipoTransporte": "VIVO"},
+         "DADOS_INVALIDOS"),
+    ])
+    def test_pedido_invalido_nao_e_publicado(produtor, cliente, corpo, codigo):
+>       r = cliente.post("/api/v1/pedidos-falso/pedidos", headers=ADMIN, json=corpo)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+comum\tests\test_pedidos_falso.py:102: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+.venv\Lib\site-packages\httpx\_client.py:1144: in post
+    return self.request(
+.venv\Lib\site-packages\starlette\testclient.py:518: in request
+    return super().request(
+.venv\Lib\site-packages\httpx\_client.py:825: in request
+    return self.send(request, auth=auth, follow_redirects=follow_redirects)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv\Lib\site-packages\httpx\_client.py:914: in send
+    response = self._send_handling_auth(
+.venv\Lib\site-packages\httpx\_client.py:942: in _send_handling_auth
+    response = self._send_handling_redirects(
+.venv\Lib\site-packages\httpx\_client.py:979: in _send_handling_redirects
+    response = self._send_single_request(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv\Lib\site-packages\httpx\_client.py:1014: in _send_single_request
+    response = transport.handle_request(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv\Lib\site-packages\starlette\testclient.py:419: in handle_request
+    stack.close()
+..\..\..\..\AppData\Local\Programs\Python\Python313\Lib\contextlib.py:627: in close
+    self.__exit__(None, None, None)
+..\..\..\..\AppData\Local\Programs\Python\Python313\Lib\contextlib.py:619: in __exit__
+    raise exc
+..\..\..\..\AppData\Local\Programs\Python\Python313\Lib\contextlib.py:604: in __exit__
+    if cb(*exc_details):
+       ^^^^^^^^^^^^^^^^
+.venv\Lib\site-packages\starlette\testclient.py:399: in close_app
+    raise exception
+.venv\Lib\site-packages\anyio\from_thread.py:272: in _call_func
+    retval = await retval_or_awaitable
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv\Lib\site-packages\starlette\testclient.py:366: in run_app
+    await self.app(scope, receive, send)
+.venv\Lib\site-packages\fastapi\applications.py:1229: in __call__
+    await self._native_telemetry(
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = <fastapi.telemetry._asgi.NativeTelemetry object at 0x00000215D82A1A90>
+app = <bound method Starlette.__call__ of <fastapi.applications.FastAPI object at 0x00000215D7F1E660>>
+scope = {'type': 'http', 'http_version': '1.1', 'method': 'POST', 'path': '/api/v1/pedidos-falso/pedidos', ...}
+receive = <function _TestClientTransport.handle_request.<locals>.receive at 0x00000215DA3A2D40>
+send = <function _TestClientTransport.handle_request.<locals>.send at 0x00000215DA3A2CA0>
+legacy_otel = False
+
+    async def __call__(
+        self,
+        *,
+        app: ASGIApp,
+        scope: Scope,
+        receive: Receive,
+        send: Send,
+        legacy_otel: bool = False,
+    ) -> None:
+        config = self.config
+        if config["exclude"] is not None and config["exclude"](scope):
+            # Keep mounted FastAPI apps from observing this excluded request.
+            scope["fastapi.telemetry"] = None
+            # An in-process request can inherit another request's telemetry.
+            token = otel_context.attach(
+                otel_context.set_value(_REQUEST_TELEMETRY_KEY, None)
+            )
+            try:
+                await app(scope, receive, send)
+            finally:
+                otel_context.detach(token)
+                scope.pop("fastapi.telemetry", None)
+            return
+        tracing = config["tracing"] and not legacy_otel
+        logging = config["logs"] and not legacy_otel
+        if logging:
+            logger_provider = config["logger_provider"] or _logs.get_logger_provider()
+            logging = not (
+                (config["logger_provider"] is None and _unconfigured(logger_provider))
+                or isinstance(logger_provider, _logs.NoOpLoggerProvider)
+            )
+        is_websocket = scope["type"] == "websocket"
+        metering = config["metrics"] and not legacy_otel and not is_websocket
+        if tracing:
+            provider = config["tracer_provider"] or trace.get_tracer_provider()
+            tracing = not (
+                (config["tracer_provider"] is None and _unconfigured(provider))
+                or isinstance(provider, trace.NoOpTracerProvider)
+            )
+        if metering:
+            meter_provider = config["meter_provider"] or metrics.get_meter_provider()
+            metering = not (
+                (config["meter_provider"] is None and _unconfigured(meter_provider))
+                or isinstance(meter_provider, metrics.NoOpMeterProvider)
+            )
+        if not tracing and not metering and not logging:
+            await app(scope, receive, send)
+            return
+        original_method = scope.get("method", "")
+        method = original_method if original_method in self._known_methods else "_OTHER"
+        span_method = "WS" if is_websocket else "HTTP" if method == "_OTHER" else method
+        attributes: dict[str, Any] = {
+            "url.scheme": scope.get("scheme", "ws" if is_websocket else "http"),
+        }
+        if is_websocket:
+            attributes["network.protocol.name"] = "websocket"
+        else:
+            attributes["http.request.method"] = method
+            if scope.get("http_version"):
+                attributes["network.protocol.version"] = scope["http_version"]
+        duration, active = self._instruments() if metering else (None, None)
+        active_attributes = {
+            k: v for k, v in attributes.items() if k != "network.protocol.version"
+        }
+        if active is not None:
+            active.add(1, active_attributes)
+        started = perf_counter()
+        span = None
+        tracer = None
+        parent_token = None
+        if tracing:
+            parent = propagate.extract(Headers(scope=scope), getter=_HEADERS_GETTER)
+            parent_token = otel_context.attach(parent)
+            tracer = self._get_tracer(provider=provider)
+            span_attributes = {**attributes, **_server_attributes(scope)}
+            if not is_websocket:
+                span_attributes["url.path"] = scope["path"]
+                if scope.get("query_string"):
+                    span_attributes["url.query"] = urlencode(
+                        [
+                            (
+                                key,
+                                "REDACTED"
+                                if key in _SENSITIVE_QUERY_PARAMETERS
+                                else value,
+                            )
+                            for key, value in parse_qsl(
+                                scope["query_string"].decode("latin-1"),
+                                keep_blank_values=True,
+                            )
+                        ]
+                    )
+                if original_method != method:
+                    span_attributes["http.request.method_original"] = original_method
+            span = tracer.start_span(
+                span_method,
+                context=parent,
+                kind=SpanKind.SERVER,
+                attributes=span_attributes,
+            )
+        request_telemetry = _RequestTelemetry(
+            span=span,
+            span_method=span_method,
+            tracer=tracer if config["operation_spans"] else None,
+>           logger=_logs.get_logger(
+                "fastapi",
+                __version__,
+                config["logger_provider"],
+                schema_url=_SCHEMA_URL,
+            )
+            if logging
+            else None,
+            _mount_prefix=scope.get("app_root_path", scope.get("root_path", "")).rstrip(
+                "/"
+            ),
+        )
+E       TypeError: get_logger() takes 1 positional argument but 3 positional arguments (and 1 keyword-only argument) were given
+
+.venv\Lib\site-packages\fastapi\telemetry\_asgi.py:332: TypeError
+_____________________ test_pedido_id_repetido_e_recusado ______________________
+
+produtor = <comum.tests.test_pedidos_falso.ProdutorFalso object at 0x00000215DA3B28B0>
+cliente = <starlette.testclient.TestClient object at 0x00000215DA3B2E00>
+
+    def test_pedido_id_repetido_e_recusado(produtor, cliente):
+        corpo = {"origem": {"cidade": "Sorriso", "uf": "MT"}, "destino": {"cidade": "Santos", "uf": "SP"}, "pedidoId": "ped-k6-1"}
+>       assert cliente.post("/api/v1/pedidos-falso/pedidos", headers=ADMIN, json=corpo).status_code == 202
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+comum\tests\test_pedidos_falso.py:109: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+.venv\Lib\site-packages\httpx\_client.py:1144: in post
+    return self.request(
+.venv\Lib\site-packages\starlette\testclient.py:518: in request
+    return super().request(
+.venv\Lib\site-packages\httpx\_client.py:825: in request
+    return self.send(request, auth=auth, follow_redirects=follow_redirects)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv\Lib\site-packages\httpx\_client.py:914: in send
+    response = self._send_handling_auth(
+.venv\Lib\site-packages\httpx\_client.py:942: in _send_handling_auth
+    response = self._send_handling_redirects(
+.venv\Lib\site-packages\httpx\_client.py:979: in _send_handling_redirects
+    response = self._send_single_request(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv\Lib\site-packages\httpx\_client.py:1014: in _send_single_request
+    response = transport.handle_request(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv\Lib\site-packages\starlette\testclient.py:419: in handle_request
+    stack.close()
+..\..\..\..\AppData\Local\Programs\Python\Python313\Lib\contextlib.py:627: in close
+    self.__exit__(None, None, None)
+..\..\..\..\AppData\Local\Programs\Python\Python313\Lib\contextlib.py:619: in __exit__
+    raise exc
+..\..\..\..\AppData\Local\Programs\Python\Python313\Lib\contextlib.py:604: in __exit__
+    if cb(*exc_details):
+       ^^^^^^^^^^^^^^^^
+.venv\Lib\site-packages\starlette\testclient.py:399: in close_app
+    raise exception
+.venv\Lib\site-packages\anyio\from_thread.py:272: in _call_func
+    retval = await retval_or_awaitable
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv\Lib\site-packages\starlette\testclient.py:366: in run_app
+    await self.app(scope, receive, send)
+.venv\Lib\site-packages\fastapi\applications.py:1229: in __call__
+    await self._native_telemetry(
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = <fastapi.telemetry._asgi.NativeTelemetry object at 0x00000215D82A1A90>
+app = <bound method Starlette.__call__ of <fastapi.applications.FastAPI object at 0x00000215D7F1E660>>
+scope = {'type': 'http', 'http_version': '1.1', 'method': 'POST', 'path': '/api/v1/pedidos-falso/pedidos', ...}
+receive = <function _TestClientTransport.handle_request.<locals>.receive at 0x00000215DA38F880>
+send = <function _TestClientTransport.handle_request.<locals>.send at 0x00000215DA3A3B00>
+legacy_otel = False
+
+    async def __call__(
+        self,
+        *,
+        app: ASGIApp,
+        scope: Scope,
+        receive: Receive,
+        send: Send,
+        legacy_otel: bool = False,
+    ) -> None:
+        config = self.config
+        if config["exclude"] is not None and config["exclude"](scope):
+            # Keep mounted FastAPI apps from observing this excluded request.
+            scope["fastapi.telemetry"] = None
+            # An in-process request can inherit another request's telemetry.
+            token = otel_context.attach(
+                otel_context.set_value(_REQUEST_TELEMETRY_KEY, None)
+            )
+            try:
+                await app(scope, receive, send)
+            finally:
+                otel_context.detach(token)
+                scope.pop("fastapi.telemetry", None)
+            return
+        tracing = config["tracing"] and not legacy_otel
+        logging = config["logs"] and not legacy_otel
+        if logging:
+            logger_provider = config["logger_provider"] or _logs.get_logger_provider()
+            logging = not (
+                (config["logger_provider"] is None and _unconfigured(logger_provider))
+                or isinstance(logger_provider, _logs.NoOpLoggerProvider)
+            )
+        is_websocket = scope["type"] == "websocket"
+        metering = config["metrics"] and not legacy_otel and not is_websocket
+        if tracing:
+            provider = config["tracer_provider"] or trace.get_tracer_provider()
+            tracing = not (
+                (config["tracer_provider"] is None and _unconfigured(provider))
+                or isinstance(provider, trace.NoOpTracerProvider)
+            )
+        if metering:
+            meter_provider = config["meter_provider"] or metrics.get_meter_provider()
+            metering = not (
+                (config["meter_provider"] is None and _unconfigured(meter_provider))
+                or isinstance(meter_provider, metrics.NoOpMeterProvider)
+            )
+        if not tracing and not metering and not logging:
+            await app(scope, receive, send)
+            return
+        original_method = scope.get("method", "")
+        method = original_method if original_method in self._known_methods else "_OTHER"
+        span_method = "WS" if is_websocket else "HTTP" if method == "_OTHER" else method
+        attributes: dict[str, Any] = {
+            "url.scheme": scope.get("scheme", "ws" if is_websocket else "http"),
+        }
+        if is_websocket:
+            attributes["network.protocol.name"] = "websocket"
+        else:
+            attributes["http.request.method"] = method
+            if scope.get("http_version"):
+                attributes["network.protocol.version"] = scope["http_version"]
+        duration, active = self._instruments() if metering else (None, None)
+        active_attributes = {
+            k: v for k, v in attributes.items() if k != "network.protocol.version"
+        }
+        if active is not None:
+            active.add(1, active_attributes)
+        started = perf_counter()
+        span = None
+        tracer = None
+        parent_token = None
+        if tracing:
+            parent = propagate.extract(Headers(scope=scope), getter=_HEADERS_GETTER)
+            parent_token = otel_context.attach(parent)
+            tracer = self._get_tracer(provider=provider)
+            span_attributes = {**attributes, **_server_attributes(scope)}
+            if not is_websocket:
+                span_attributes["url.path"] = scope["path"]
+                if scope.get("query_string"):
+                    span_attributes["url.query"] = urlencode(
+                        [
+                            (
+                                key,
+                                "REDACTED"
+                                if key in _SENSITIVE_QUERY_PARAMETERS
+                                else value,
+                            )
+                            for key, value in parse_qsl(
+                                scope["query_string"].decode("latin-1"),
+                                keep_blank_values=True,
+                            )
+                        ]
+                    )
+                if original_method != method:
+                    span_attributes["http.request.method_original"] = original_method
+            span = tracer.start_span(
+                span_method,
+                context=parent,
+                kind=SpanKind.SERVER,
+                attributes=span_attributes,
+            )
+        request_telemetry = _RequestTelemetry(
+            span=span,
+            span_method=span_method,
+            tracer=tracer if config["operation_spans"] else None,
+>           logger=_logs.get_logger(
+                "fastapi",
+                __version__,
+                config["logger_provider"],
+                schema_url=_SCHEMA_URL,
+            )
+            if logging
+            else None,
+            _mount_prefix=scope.get("app_root_path", scope.get("root_path", "")).rstrip(
+                "/"
+            ),
+        )
+E       TypeError: get_logger() takes 1 positional argument but 3 positional arguments (and 1 keyword-only argument) were given
+
+.venv\Lib\site-packages\fastapi\telemetry\_asgi.py:332: TypeError
+_____________________ test_kafka_fora_do_ar_responde_503 ______________________
+
+produtor = <comum.tests.test_pedidos_falso.ProdutorFalso object at 0x00000215DA144750>
+cliente = <starlette.testclient.TestClient object at 0x00000215DA144950>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x00000215DAB41C50>
+
+    def test_kafka_fora_do_ar_responde_503(produtor, cliente, monkeypatch):
+        monkeypatch.setitem(pedidos_falso.kafka, "produtor", ProdutorFalso(falhar=True))
+>       r = cliente.post("/api/v1/pedidos-falso/pedidos", headers=ADMIN,
+                         json={"origem": {"cidade": "Sorriso", "uf": "MT"}, "destino": {"cidade": "Santos", "uf": "SP"}})
+
+comum\tests\test_pedidos_falso.py:117: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+.venv\Lib\site-packages\httpx\_client.py:1144: in post
+    return self.request(
+.venv\Lib\site-packages\starlette\testclient.py:518: in request
+    return super().request(
+.venv\Lib\site-packages\httpx\_client.py:825: in request
+    return self.send(request, auth=auth, follow_redirects=follow_redirects)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv\Lib\site-packages\httpx\_client.py:914: in send
+    response = self._send_handling_auth(
+.venv\Lib\site-packages\httpx\_client.py:942: in _send_handling_auth
+    response = self._send_handling_redirects(
+.venv\Lib\site-packages\httpx\_client.py:979: in _send_handling_redirects
+    response = self._send_single_request(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv\Lib\site-packages\httpx\_client.py:1014: in _send_single_request
+    response = transport.handle_request(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv\Lib\site-packages\starlette\testclient.py:419: in handle_request
+    stack.close()
+..\..\..\..\AppData\Local\Programs\Python\Python313\Lib\contextlib.py:627: in close
+    self.__exit__(None, None, None)
+..\..\..\..\AppData\Local\Programs\Python\Python313\Lib\contextlib.py:619: in __exit__
+    raise exc
+..\..\..\..\AppData\Local\Programs\Python\Python313\Lib\contextlib.py:604: in __exit__
+    if cb(*exc_details):
+       ^^^^^^^^^^^^^^^^
+.venv\Lib\site-packages\starlette\testclient.py:399: in close_app
+    raise exception
+.venv\Lib\site-packages\anyio\from_thread.py:272: in _call_func
+    retval = await retval_or_awaitable
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv\Lib\site-packages\starlette\testclient.py:366: in run_app
+    await self.app(scope, receive, send)
+.venv\Lib\site-packages\fastapi\applications.py:1229: in __call__
+    await self._native_telemetry(
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = <fastapi.telemetry._asgi.NativeTelemetry object at 0x00000215D82A1A90>
+app = <bound method Starlette.__call__ of <fastapi.applications.FastAPI object at 0x00000215D7F1E660>>
+scope = {'type': 'http', 'http_version': '1.1', 'method': 'POST', 'path': '/api/v1/pedidos-falso/pedidos', ...}
+receive = <function _TestClientTransport.handle_request.<locals>.receive at 0x00000215DA3A28E0>
+send = <function _TestClientTransport.handle_request.<locals>.send at 0x00000215DA3A0FE0>
+legacy_otel = False
+
+    async def __call__(
+        self,
+        *,
+        app: ASGIApp,
+        scope: Scope,
+        receive: Receive,
+        send: Send,
+        legacy_otel: bool = False,
+    ) -> None:
+        config = self.config
+        if config["exclude"] is not None and config["exclude"](scope):
+            # Keep mounted FastAPI apps from observing this excluded request.
+            scope["fastapi.telemetry"] = None
+            # An in-process request can inherit another request's telemetry.
+            token = otel_context.attach(
+                otel_context.set_value(_REQUEST_TELEMETRY_KEY, None)
+            )
+            try:
+                await app(scope, receive, send)
+            finally:
+                otel_context.detach(token)
+                scope.pop("fastapi.telemetry", None)
+            return
+        tracing = config["tracing"] and not legacy_otel
+        logging = config["logs"] and not legacy_otel
+        if logging:
+            logger_provider = config["logger_provider"] or _logs.get_logger_provider()
+            logging = not (
+                (config["logger_provider"] is None and _unconfigured(logger_provider))
+                or isinstance(logger_provider, _logs.NoOpLoggerProvider)
+            )
+        is_websocket = scope["type"] == "websocket"
+        metering = config["metrics"] and not legacy_otel and not is_websocket
+        if tracing:
+            provider = config["tracer_provider"] or trace.get_tracer_provider()
+            tracing = not (
+                (config["tracer_provider"] is None and _unconfigured(provider))
+                or isinstance(provider, trace.NoOpTracerProvider)
+            )
+        if metering:
+            meter_provider = config["meter_provider"] or metrics.get_meter_provider()
+            metering = not (
+                (config["meter_provider"] is None and _unconfigured(meter_provider))
+                or isinstance(meter_provider, metrics.NoOpMeterProvider)
+            )
+        if not tracing and not metering and not logging:
+            await app(scope, receive, send)
+            return
+        original_method = scope.get("method", "")
+        method = original_method if original_method in self._known_methods else "_OTHER"
+        span_method = "WS" if is_websocket else "HTTP" if method == "_OTHER" else method
+        attributes: dict[str, Any] = {
+            "url.scheme": scope.get("scheme", "ws" if is_websocket else "http"),
+        }
+        if is_websocket:
+            attributes["network.protocol.name"] = "websocket"
+        else:
+            attributes["http.request.method"] = method
+            if scope.get("http_version"):
+                attributes["network.protocol.version"] = scope["http_version"]
+        duration, active = self._instruments() if metering else (None, None)
+        active_attributes = {
+            k: v for k, v in attributes.items() if k != "network.protocol.version"
+        }
+        if active is not None:
+            active.add(1, active_attributes)
+        started = perf_counter()
+        span = None
+        tracer = None
+        parent_token = None
+        if tracing:
+            parent = propagate.extract(Headers(scope=scope), getter=_HEADERS_GETTER)
+            parent_token = otel_context.attach(parent)
+            tracer = self._get_tracer(provider=provider)
+            span_attributes = {**attributes, **_server_attributes(scope)}
+            if not is_websocket:
+                span_attributes["url.path"] = scope["path"]
+                if scope.get("query_string"):
+                    span_attributes["url.query"] = urlencode(
+                        [
+                            (
+                                key,
+                                "REDACTED"
+                                if key in _SENSITIVE_QUERY_PARAMETERS
+                                else value,
+                            )
+                            for key, value in parse_qsl(
+                                scope["query_string"].decode("latin-1"),
+                                keep_blank_values=True,
+                            )
+                        ]
+                    )
+                if original_method != method:
+                    span_attributes["http.request.method_original"] = original_method
+            span = tracer.start_span(
+                span_method,
+                context=parent,
+                kind=SpanKind.SERVER,
+                attributes=span_attributes,
+            )
+        request_telemetry = _RequestTelemetry(
+            span=span,
+            span_method=span_method,
+            tracer=tracer if config["operation_spans"] else None,
+>           logger=_logs.get_logger(
+                "fastapi",
+                __version__,
+                config["logger_provider"],
+                schema_url=_SCHEMA_URL,
+            )
+            if logging
+            else None,
+            _mount_prefix=scope.get("app_root_path", scope.get("root_path", "")).rstrip(
+                "/"
+            ),
+        )
+E       TypeError: get_logger() takes 1 positional argument but 3 positional arguments (and 1 keyword-only argument) were given
+
+.venv\Lib\site-packages\fastapi\telemetry\_asgi.py:332: TypeError
+_________________ test_cancelamento_publica_pedido_atualizado _________________
+
+produtor = <comum.tests.test_pedidos_falso.ProdutorFalso object at 0x00000215DA3ACF50>
+cliente = <starlette.testclient.TestClient object at 0x00000215DA146850>
+
+    def test_cancelamento_publica_pedido_atualizado(produtor, cliente):
+>       r = cliente.post("/api/v1/pedidos-falso/pedidos/ped-k6-2/cancelamento", headers=ADMIN)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+comum\tests\test_pedidos_falso.py:124: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+.venv\Lib\site-packages\httpx\_client.py:1144: in post
+    return self.request(
+.venv\Lib\site-packages\starlette\testclient.py:518: in request
+    return super().request(
+.venv\Lib\site-packages\httpx\_client.py:825: in request
+    return self.send(request, auth=auth, follow_redirects=follow_redirects)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv\Lib\site-packages\httpx\_client.py:914: in send
+    response = self._send_handling_auth(
+.venv\Lib\site-packages\httpx\_client.py:942: in _send_handling_auth
+    response = self._send_handling_redirects(
+.venv\Lib\site-packages\httpx\_client.py:979: in _send_handling_redirects
+    response = self._send_single_request(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv\Lib\site-packages\httpx\_client.py:1014: in _send_single_request
+    response = transport.handle_request(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv\Lib\site-packages\starlette\testclient.py:419: in handle_request
+    stack.close()
+..\..\..\..\AppData\Local\Programs\Python\Python313\Lib\contextlib.py:627: in close
+    self.__exit__(None, None, None)
+..\..\..\..\AppData\Local\Programs\Python\Python313\Lib\contextlib.py:619: in __exit__
+    raise exc
+..\..\..\..\AppData\Local\Programs\Python\Python313\Lib\contextlib.py:604: in __exit__
+    if cb(*exc_details):
+       ^^^^^^^^^^^^^^^^
+.venv\Lib\site-packages\starlette\testclient.py:399: in close_app
+    raise exception
+.venv\Lib\site-packages\anyio\from_thread.py:272: in _call_func
+    retval = await retval_or_awaitable
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv\Lib\site-packages\starlette\testclient.py:366: in run_app
+    await self.app(scope, receive, send)
+.venv\Lib\site-packages\fastapi\applications.py:1229: in __call__
+    await self._native_telemetry(
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = <fastapi.telemetry._asgi.NativeTelemetry object at 0x00000215D82A1A90>
+app = <bound method Starlette.__call__ of <fastapi.applications.FastAPI object at 0x00000215D7F1E660>>
+scope = {'type': 'http', 'http_version': '1.1', 'method': 'POST', 'path': '/api/v1/pedidos-falso/pedidos/ped-k6-2/cancelamento', ...}
+receive = <function _TestClientTransport.handle_request.<locals>.receive at 0x00000215DA3A2020>
+send = <function _TestClientTransport.handle_request.<locals>.send at 0x00000215DA3A3240>
+legacy_otel = False
+
+    async def __call__(
+        self,
+        *,
+        app: ASGIApp,
+        scope: Scope,
+        receive: Receive,
+        send: Send,
+        legacy_otel: bool = False,
+    ) -> None:
+        config = self.config
+        if config["exclude"] is not None and config["exclude"](scope):
+            # Keep mounted FastAPI apps from observing this excluded request.
+            scope["fastapi.telemetry"] = None
+            # An in-process request can inherit another request's telemetry.
+            token = otel_context.attach(
+                otel_context.set_value(_REQUEST_TELEMETRY_KEY, None)
+            )
+            try:
+                await app(scope, receive, send)
+            finally:
+                otel_context.detach(token)
+                scope.pop("fastapi.telemetry", None)
+            return
+        tracing = config["tracing"] and not legacy_otel
+        logging = config["logs"] and not legacy_otel
+        if logging:
+            logger_provider = config["logger_provider"] or _logs.get_logger_provider()
+            logging = not (
+                (config["logger_provider"] is None and _unconfigured(logger_provider))
+                or isinstance(logger_provider, _logs.NoOpLoggerProvider)
+            )
+        is_websocket = scope["type"] == "websocket"
+        metering = config["metrics"] and not legacy_otel and not is_websocket
+        if tracing:
+            provider = config["tracer_provider"] or trace.get_tracer_provider()
+            tracing = not (
+                (config["tracer_provider"] is None and _unconfigured(provider))
+                or isinstance(provider, trace.NoOpTracerProvider)
+            )
+        if metering:
+            meter_provider = config["meter_provider"] or metrics.get_meter_provider()
+            metering = not (
+                (config["meter_provider"] is None and _unconfigured(meter_provider))
+                or isinstance(meter_provider, metrics.NoOpMeterProvider)
+            )
+        if not tracing and not metering and not logging:
+            await app(scope, receive, send)
+            return
+        original_method = scope.get("method", "")
+        method = original_method if original_method in self._known_methods else "_OTHER"
+        span_method = "WS" if is_websocket else "HTTP" if method == "_OTHER" else method
+        attributes: dict[str, Any] = {
+            "url.scheme": scope.get("scheme", "ws" if is_websocket else "http"),
+        }
+        if is_websocket:
+            attributes["network.protocol.name"] = "websocket"
+        else:
+            attributes["http.request.method"] = method
+            if scope.get("http_version"):
+                attributes["network.protocol.version"] = scope["http_version"]
+        duration, active = self._instruments() if metering else (None, None)
+        active_attributes = {
+            k: v for k, v in attributes.items() if k != "network.protocol.version"
+        }
+        if active is not None:
+            active.add(1, active_attributes)
+        started = perf_counter()
+        span = None
+        tracer = None
+        parent_token = None
+        if tracing:
+            parent = propagate.extract(Headers(scope=scope), getter=_HEADERS_GETTER)
+            parent_token = otel_context.attach(parent)
+            tracer = self._get_tracer(provider=provider)
+            span_attributes = {**attributes, **_server_attributes(scope)}
+            if not is_websocket:
+                span_attributes["url.path"] = scope["path"]
+                if scope.get("query_string"):
+                    span_attributes["url.query"] = urlencode(
+                        [
+                            (
+                                key,
+                                "REDACTED"
+                                if key in _SENSITIVE_QUERY_PARAMETERS
+                                else value,
+                            )
+                            for key, value in parse_qsl(
+                                scope["query_string"].decode("latin-1"),
+                                keep_blank_values=True,
+                            )
+                        ]
+                    )
+                if original_method != method:
+                    span_attributes["http.request.method_original"] = original_method
+            span = tracer.start_span(
+                span_method,
+                context=parent,
+                kind=SpanKind.SERVER,
+                attributes=span_attributes,
+            )
+        request_telemetry = _RequestTelemetry(
+            span=span,
+            span_method=span_method,
+            tracer=tracer if config["operation_spans"] else None,
+>           logger=_logs.get_logger(
+                "fastapi",
+                __version__,
+                config["logger_provider"],
+                schema_url=_SCHEMA_URL,
+            )
+            if logging
+            else None,
+            _mount_prefix=scope.get("app_root_path", scope.get("root_path", "")).rstrip(
+                "/"
+            ),
+        )
+E       TypeError: get_logger() takes 1 positional argument but 3 positional arguments (and 1 keyword-only argument) were given
+
+.venv\Lib\site-packages\fastapi\telemetry\_asgi.py:332: TypeError
+_______ test_pedido_de_leilao_nasce_sem_comprador_e_agenda_o_fechamento _______
+
+produtor = <comum.tests.test_pedidos_falso.ProdutorFalso object at 0x00000215DA3AE7B0>
+cliente = <starlette.testclient.TestClient object at 0x00000215DA3AF2F0>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x00000215DAAA0D70>
+
+    def test_pedido_de_leilao_nasce_sem_comprador_e_agenda_o_fechamento(produtor, cliente, monkeypatch):
+        agendados = []
+    
+        async def fechar_depois(pedido_id, fechamento, segundos, correlation_id):
+            agendados.append((pedido_id, fechamento, segundos, correlation_id))
+    
+        monkeypatch.setattr(pedidos_falso, "_fechar_depois", fechar_depois)
+>       r = cliente.post("/api/v1/pedidos-falso/pedidos", headers=ADMIN, json={
+            "origem": {"cidade": "Sorriso", "uf": "MT"}, "destino": {"cidade": "Santos", "uf": "SP"},
+            "pedidoId": "ped-leilao-1", "leilao": True, "fechamentoEmSegundos": 3})
+
+comum\tests\test_pedidos_falso.py:139: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+.venv\Lib\site-packages\httpx\_client.py:1144: in post
+    return self.request(
+.venv\Lib\site-packages\starlette\testclient.py:518: in request
+    return super().request(
+.venv\Lib\site-packages\httpx\_client.py:825: in request
+    return self.send(request, auth=auth, follow_redirects=follow_redirects)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv\Lib\site-packages\httpx\_client.py:914: in send
+    response = self._send_handling_auth(
+.venv\Lib\site-packages\httpx\_client.py:942: in _send_handling_auth
+    response = self._send_handling_redirects(
+.venv\Lib\site-packages\httpx\_client.py:979: in _send_handling_redirects
+    response = self._send_single_request(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv\Lib\site-packages\httpx\_client.py:1014: in _send_single_request
+    response = transport.handle_request(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv\Lib\site-packages\starlette\testclient.py:419: in handle_request
+    stack.close()
+..\..\..\..\AppData\Local\Programs\Python\Python313\Lib\contextlib.py:627: in close
+    self.__exit__(None, None, None)
+..\..\..\..\AppData\Local\Programs\Python\Python313\Lib\contextlib.py:619: in __exit__
+    raise exc
+..\..\..\..\AppData\Local\Programs\Python\Python313\Lib\contextlib.py:604: in __exit__
+    if cb(*exc_details):
+       ^^^^^^^^^^^^^^^^
+.venv\Lib\site-packages\starlette\testclient.py:399: in close_app
+    raise exception
+.venv\Lib\site-packages\anyio\from_thread.py:272: in _call_func
+    retval = await retval_or_awaitable
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv\Lib\site-packages\starlette\testclient.py:366: in run_app
+    await self.app(scope, receive, send)
+.venv\Lib\site-packages\fastapi\applications.py:1229: in __call__
+    await self._native_telemetry(
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = <fastapi.telemetry._asgi.NativeTelemetry object at 0x00000215D82A1A90>
+app = <bound method Starlette.__call__ of <fastapi.applications.FastAPI object at 0x00000215D7F1E660>>
+scope = {'type': 'http', 'http_version': '1.1', 'method': 'POST', 'path': '/api/v1/pedidos-falso/pedidos', ...}
+receive = <function _TestClientTransport.handle_request.<locals>.receive at 0x00000215DA3A0F40>
+send = <function _TestClientTransport.handle_request.<locals>.send at 0x00000215DA3A0680>
+legacy_otel = False
+
+    async def __call__(
+        self,
+        *,
+        app: ASGIApp,
+        scope: Scope,
+        receive: Receive,
+        send: Send,
+        legacy_otel: bool = False,
+    ) -> None:
+        config = self.config
+        if config["exclude"] is not None and config["exclude"](scope):
+            # Keep mounted FastAPI apps from observing this excluded request.
+            scope["fastapi.telemetry"] = None
+            # An in-process request can inherit another request's telemetry.
+            token = otel_context.attach(
+                otel_context.set_value(_REQUEST_TELEMETRY_KEY, None)
+            )
+            try:
+                await app(scope, receive, send)
+            finally:
+                otel_context.detach(token)
+                scope.pop("fastapi.telemetry", None)
+            return
+        tracing = config["tracing"] and not legacy_otel
+        logging = config["logs"] and not legacy_otel
+        if logging:
+            logger_provider = config["logger_provider"] or _logs.get_logger_provider()
+            logging = not (
+                (config["logger_provider"] is None and _unconfigured(logger_provider))
+                or isinstance(logger_provider, _logs.NoOpLoggerProvider)
+            )
+        is_websocket = scope["type"] == "websocket"
+        metering = config["metrics"] and not legacy_otel and not is_websocket
+        if tracing:
+            provider = config["tracer_provider"] or trace.get_tracer_provider()
+            tracing = not (
+                (config["tracer_provider"] is None and _unconfigured(provider))
+                or isinstance(provider, trace.NoOpTracerProvider)
+            )
+        if metering:
+            meter_provider = config["meter_provider"] or metrics.get_meter_provider()
+            metering = not (
+                (config["meter_provider"] is None and _unconfigured(meter_provider))
+                or isinstance(meter_provider, metrics.NoOpMeterProvider)
+            )
+        if not tracing and not metering and not logging:
+            await app(scope, receive, send)
+            return
+        original_method = scope.get("method", "")
+        method = original_method if original_method in self._known_methods else "_OTHER"
+        span_method = "WS" if is_websocket else "HTTP" if method == "_OTHER" else method
+        attributes: dict[str, Any] = {
+            "url.scheme": scope.get("scheme", "ws" if is_websocket else "http"),
+        }
+        if is_websocket:
+            attributes["network.protocol.name"] = "websocket"
+        else:
+            attributes["http.request.method"] = method
+            if scope.get("http_version"):
+                attributes["network.protocol.version"] = scope["http_version"]
+        duration, active = self._instruments() if metering else (None, None)
+        active_attributes = {
+            k: v for k, v in attributes.items() if k != "network.protocol.version"
+        }
+        if active is not None:
+            active.add(1, active_attributes)
+        started = perf_counter()
+        span = None
+        tracer = None
+        parent_token = None
+        if tracing:
+            parent = propagate.extract(Headers(scope=scope), getter=_HEADERS_GETTER)
+            parent_token = otel_context.attach(parent)
+            tracer = self._get_tracer(provider=provider)
+            span_attributes = {**attributes, **_server_attributes(scope)}
+            if not is_websocket:
+                span_attributes["url.path"] = scope["path"]
+                if scope.get("query_string"):
+                    span_attributes["url.query"] = urlencode(
+                        [
+                            (
+                                key,
+                                "REDACTED"
+                                if key in _SENSITIVE_QUERY_PARAMETERS
+                                else value,
+                            )
+                            for key, value in parse_qsl(
+                                scope["query_string"].decode("latin-1"),
+                                keep_blank_values=True,
+                            )
+                        ]
+                    )
+                if original_method != method:
+                    span_attributes["http.request.method_original"] = original_method
+            span = tracer.start_span(
+                span_method,
+                context=parent,
+                kind=SpanKind.SERVER,
+                attributes=span_attributes,
+            )
+        request_telemetry = _RequestTelemetry(
+            span=span,
+            span_method=span_method,
+            tracer=tracer if config["operation_spans"] else None,
+>           logger=_logs.get_logger(
+                "fastapi",
+                __version__,
+                config["logger_provider"],
+                schema_url=_SCHEMA_URL,
+            )
+            if logging
+            else None,
+            _mount_prefix=scope.get("app_root_path", scope.get("root_path", "")).rstrip(
+                "/"
+            ),
+        )
+E       TypeError: get_logger() takes 1 positional argument but 3 positional arguments (and 1 keyword-only argument) were given
+
+.venv\Lib\site-packages\fastapi\telemetry\_asgi.py:332: TypeError
+____________ test_fechamento_do_leilao_publica_comprador_e_destino ____________
+
+produtor = <comum.tests.test_pedidos_falso.ProdutorFalso object at 0x00000215DA394BB0>
+cliente = <starlette.testclient.TestClient object at 0x00000215DA3A6030>
+
+    def test_fechamento_do_leilao_publica_comprador_e_destino(produtor, cliente):
+>       r = cliente.post("/api/v1/pedidos-falso/pedidos/ped-leilao-2/fechamento", headers=ADMIN,
+                         json={"compradorId": "emp-comprador-1", "destino": {"cidade": "santos", "uf": "sp"},
+                               "valorTotal": 195000})
+
+comum\tests\test_pedidos_falso.py:151: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+.venv\Lib\site-packages\httpx\_client.py:1144: in post
+    return self.request(
+.venv\Lib\site-packages\starlette\testclient.py:518: in request
+    return super().request(
+.venv\Lib\site-packages\httpx\_client.py:825: in request
+    return self.send(request, auth=auth, follow_redirects=follow_redirects)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv\Lib\site-packages\httpx\_client.py:914: in send
+    response = self._send_handling_auth(
+.venv\Lib\site-packages\httpx\_client.py:942: in _send_handling_auth
+    response = self._send_handling_redirects(
+.venv\Lib\site-packages\httpx\_client.py:979: in _send_handling_redirects
+    response = self._send_single_request(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv\Lib\site-packages\httpx\_client.py:1014: in _send_single_request
+    response = transport.handle_request(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv\Lib\site-packages\starlette\testclient.py:419: in handle_request
+    stack.close()
+..\..\..\..\AppData\Local\Programs\Python\Python313\Lib\contextlib.py:627: in close
+    self.__exit__(None, None, None)
+..\..\..\..\AppData\Local\Programs\Python\Python313\Lib\contextlib.py:619: in __exit__
+    raise exc
+..\..\..\..\AppData\Local\Programs\Python\Python313\Lib\contextlib.py:604: in __exit__
+    if cb(*exc_details):
+       ^^^^^^^^^^^^^^^^
+.venv\Lib\site-packages\starlette\testclient.py:399: in close_app
+    raise exception
+.venv\Lib\site-packages\anyio\from_thread.py:272: in _call_func
+    retval = await retval_or_awaitable
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv\Lib\site-packages\starlette\testclient.py:366: in run_app
+    await self.app(scope, receive, send)
+.venv\Lib\site-packages\fastapi\applications.py:1229: in __call__
+    await self._native_telemetry(
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = <fastapi.telemetry._asgi.NativeTelemetry object at 0x00000215D82A1A90>
+app = <bound method Starlette.__call__ of <fastapi.applications.FastAPI object at 0x00000215D7F1E660>>
+scope = {'type': 'http', 'http_version': '1.1', 'method': 'POST', 'path': '/api/v1/pedidos-falso/pedidos/ped-leilao-2/fechamento', ...}
+receive = <function _TestClientTransport.handle_request.<locals>.receive at 0x00000215DA3FD800>
+send = <function _TestClientTransport.handle_request.<locals>.send at 0x00000215DA3FDA80>
+legacy_otel = False
+
+    async def __call__(
+        self,
+        *,
+        app: ASGIApp,
+        scope: Scope,
+        receive: Receive,
+        send: Send,
+        legacy_otel: bool = False,
+    ) -> None:
+        config = self.config
+        if config["exclude"] is not None and config["exclude"](scope):
+            # Keep mounted FastAPI apps from observing this excluded request.
+            scope["fastapi.telemetry"] = None
+            # An in-process request can inherit another request's telemetry.
+            token = otel_context.attach(
+                otel_context.set_value(_REQUEST_TELEMETRY_KEY, None)
+            )
+            try:
+                await app(scope, receive, send)
+            finally:
+                otel_context.detach(token)
+                scope.pop("fastapi.telemetry", None)
+            return
+        tracing = config["tracing"] and not legacy_otel
+        logging = config["logs"] and not legacy_otel
+        if logging:
+            logger_provider = config["logger_provider"] or _logs.get_logger_provider()
+            logging = not (
+                (config["logger_provider"] is None and _unconfigured(logger_provider))
+                or isinstance(logger_provider, _logs.NoOpLoggerProvider)
+            )
+        is_websocket = scope["type"] == "websocket"
+        metering = config["metrics"] and not legacy_otel and not is_websocket
+        if tracing:
+            provider = config["tracer_provider"] or trace.get_tracer_provider()
+            tracing = not (
+                (config["tracer_provider"] is None and _unconfigured(provider))
+                or isinstance(provider, trace.NoOpTracerProvider)
+            )
+        if metering:
+            meter_provider = config["meter_provider"] or metrics.get_meter_provider()
+            metering = not (
+                (config["meter_provider"] is None and _unconfigured(meter_provider))
+                or isinstance(meter_provider, metrics.NoOpMeterProvider)
+            )
+        if not tracing and not metering and not logging:
+            await app(scope, receive, send)
+            return
+        original_method = scope.get("method", "")
+        method = original_method if original_method in self._known_methods else "_OTHER"
+        span_method = "WS" if is_websocket else "HTTP" if method == "_OTHER" else method
+        attributes: dict[str, Any] = {
+            "url.scheme": scope.get("scheme", "ws" if is_websocket else "http"),
+        }
+        if is_websocket:
+            attributes["network.protocol.name"] = "websocket"
+        else:
+            attributes["http.request.method"] = method
+            if scope.get("http_version"):
+                attributes["network.protocol.version"] = scope["http_version"]
+        duration, active = self._instruments() if metering else (None, None)
+        active_attributes = {
+            k: v for k, v in attributes.items() if k != "network.protocol.version"
+        }
+        if active is not None:
+            active.add(1, active_attributes)
+        started = perf_counter()
+        span = None
+        tracer = None
+        parent_token = None
+        if tracing:
+            parent = propagate.extract(Headers(scope=scope), getter=_HEADERS_GETTER)
+            parent_token = otel_context.attach(parent)
+            tracer = self._get_tracer(provider=provider)
+            span_attributes = {**attributes, **_server_attributes(scope)}
+            if not is_websocket:
+                span_attributes["url.path"] = scope["path"]
+                if scope.get("query_string"):
+                    span_attributes["url.query"] = urlencode(
+                        [
+                            (
+                                key,
+                                "REDACTED"
+                                if key in _SENSITIVE_QUERY_PARAMETERS
+                                else value,
+                            )
+                            for key, value in parse_qsl(
+                                scope["query_string"].decode("latin-1"),
+                                keep_blank_values=True,
+                            )
+                        ]
+                    )
+                if original_method != method:
+                    span_attributes["http.request.method_original"] = original_method
+            span = tracer.start_span(
+                span_method,
+                context=parent,
+                kind=SpanKind.SERVER,
+                attributes=span_attributes,
+            )
+        request_telemetry = _RequestTelemetry(
+            span=span,
+            span_method=span_method,
+            tracer=tracer if config["operation_spans"] else None,
+>           logger=_logs.get_logger(
+                "fastapi",
+                __version__,
+                config["logger_provider"],
+                schema_url=_SCHEMA_URL,
+            )
+            if logging
+            else None,
+            _mount_prefix=scope.get("app_root_path", scope.get("root_path", "")).rstrip(
+                "/"
+            ),
+        )
+E       TypeError: get_logger() takes 1 positional argument but 3 positional arguments (and 1 keyword-only argument) were given
+
+.venv\Lib\site-packages\fastapi\telemetry\_asgi.py:332: TypeError
+___________________ test_lista_de_cidades_e_a_da_simulacao ____________________
+
+produtor = <comum.tests.test_pedidos_falso.ProdutorFalso object at 0x00000215DA396270>
+cliente = <starlette.testclient.TestClient object at 0x00000215DA3960B0>
+
+    def test_lista_de_cidades_e_a_da_simulacao(produtor, cliente):
+>       r = cliente.get("/api/v1/pedidos-falso/cidades", headers=ADMIN)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+comum\tests\test_pedidos_falso.py:166: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+.venv\Lib\site-packages\httpx\_client.py:1053: in get
+    return self.request(
+.venv\Lib\site-packages\starlette\testclient.py:518: in request
+    return super().request(
+.venv\Lib\site-packages\httpx\_client.py:825: in request
+    return self.send(request, auth=auth, follow_redirects=follow_redirects)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv\Lib\site-packages\httpx\_client.py:914: in send
+    response = self._send_handling_auth(
+.venv\Lib\site-packages\httpx\_client.py:942: in _send_handling_auth
+    response = self._send_handling_redirects(
+.venv\Lib\site-packages\httpx\_client.py:979: in _send_handling_redirects
+    response = self._send_single_request(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv\Lib\site-packages\httpx\_client.py:1014: in _send_single_request
+    response = transport.handle_request(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv\Lib\site-packages\starlette\testclient.py:419: in handle_request
+    stack.close()
+..\..\..\..\AppData\Local\Programs\Python\Python313\Lib\contextlib.py:627: in close
+    self.__exit__(None, None, None)
+..\..\..\..\AppData\Local\Programs\Python\Python313\Lib\contextlib.py:619: in __exit__
+    raise exc
+..\..\..\..\AppData\Local\Programs\Python\Python313\Lib\contextlib.py:604: in __exit__
+    if cb(*exc_details):
+       ^^^^^^^^^^^^^^^^
+.venv\Lib\site-packages\starlette\testclient.py:399: in close_app
+    raise exception
+.venv\Lib\site-packages\anyio\from_thread.py:272: in _call_func
+    retval = await retval_or_awaitable
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv\Lib\site-packages\starlette\testclient.py:366: in run_app
+    await self.app(scope, receive, send)
+.venv\Lib\site-packages\fastapi\applications.py:1229: in __call__
+    await self._native_telemetry(
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = <fastapi.telemetry._asgi.NativeTelemetry object at 0x00000215D82A1A90>
+app = <bound method Starlette.__call__ of <fastapi.applications.FastAPI object at 0x00000215D7F1E660>>
+scope = {'type': 'http', 'http_version': '1.1', 'method': 'GET', 'path': '/api/v1/pedidos-falso/cidades', ...}
+receive = <function _TestClientTransport.handle_request.<locals>.receive at 0x00000215DA3FFEC0>
+send = <function _TestClientTransport.handle_request.<locals>.send at 0x00000215DA3FEE80>
+legacy_otel = False
+
+    async def __call__(
+        self,
+        *,
+        app: ASGIApp,
+        scope: Scope,
+        receive: Receive,
+        send: Send,
+        legacy_otel: bool = False,
+    ) -> None:
+        config = self.config
+        if config["exclude"] is not None and config["exclude"](scope):
+            # Keep mounted FastAPI apps from observing this excluded request.
+            scope["fastapi.telemetry"] = None
+            # An in-process request can inherit another request's telemetry.
+            token = otel_context.attach(
+                otel_context.set_value(_REQUEST_TELEMETRY_KEY, None)
+            )
+            try:
+                await app(scope, receive, send)
+            finally:
+                otel_context.detach(token)
+                scope.pop("fastapi.telemetry", None)
+            return
+        tracing = config["tracing"] and not legacy_otel
+        logging = config["logs"] and not legacy_otel
+        if logging:
+            logger_provider = config["logger_provider"] or _logs.get_logger_provider()
+            logging = not (
+                (config["logger_provider"] is None and _unconfigured(logger_provider))
+                or isinstance(logger_provider, _logs.NoOpLoggerProvider)
+            )
+        is_websocket = scope["type"] == "websocket"
+        metering = config["metrics"] and not legacy_otel and not is_websocket
+        if tracing:
+            provider = config["tracer_provider"] or trace.get_tracer_provider()
+            tracing = not (
+                (config["tracer_provider"] is None and _unconfigured(provider))
+                or isinstance(provider, trace.NoOpTracerProvider)
+            )
+        if metering:
+            meter_provider = config["meter_provider"] or metrics.get_meter_provider()
+            metering = not (
+                (config["meter_provider"] is None and _unconfigured(meter_provider))
+                or isinstance(meter_provider, metrics.NoOpMeterProvider)
+            )
+        if not tracing and not metering and not logging:
+            await app(scope, receive, send)
+            return
+        original_method = scope.get("method", "")
+        method = original_method if original_method in self._known_methods else "_OTHER"
+        span_method = "WS" if is_websocket else "HTTP" if method == "_OTHER" else method
+        attributes: dict[str, Any] = {
+            "url.scheme": scope.get("scheme", "ws" if is_websocket else "http"),
+        }
+        if is_websocket:
+            attributes["network.protocol.name"] = "websocket"
+        else:
+            attributes["http.request.method"] = method
+            if scope.get("http_version"):
+                attributes["network.protocol.version"] = scope["http_version"]
+        duration, active = self._instruments() if metering else (None, None)
+        active_attributes = {
+            k: v for k, v in attributes.items() if k != "network.protocol.version"
+        }
+        if active is not None:
+            active.add(1, active_attributes)
+        started = perf_counter()
+        span = None
+        tracer = None
+        parent_token = None
+        if tracing:
+            parent = propagate.extract(Headers(scope=scope), getter=_HEADERS_GETTER)
+            parent_token = otel_context.attach(parent)
+            tracer = self._get_tracer(provider=provider)
+            span_attributes = {**attributes, **_server_attributes(scope)}
+            if not is_websocket:
+                span_attributes["url.path"] = scope["path"]
+                if scope.get("query_string"):
+                    span_attributes["url.query"] = urlencode(
+                        [
+                            (
+                                key,
+                                "REDACTED"
+                                if key in _SENSITIVE_QUERY_PARAMETERS
+                                else value,
+                            )
+                            for key, value in parse_qsl(
+                                scope["query_string"].decode("latin-1"),
+                                keep_blank_values=True,
+                            )
+                        ]
+                    )
+                if original_method != method:
+                    span_attributes["http.request.method_original"] = original_method
+            span = tracer.start_span(
+                span_method,
+                context=parent,
+                kind=SpanKind.SERVER,
+                attributes=span_attributes,
+            )
+        request_telemetry = _RequestTelemetry(
+            span=span,
+            span_method=span_method,
+            tracer=tracer if config["operation_spans"] else None,
+>           logger=_logs.get_logger(
+                "fastapi",
+                __version__,
+                config["logger_provider"],
+                schema_url=_SCHEMA_URL,
+            )
+            if logging
+            else None,
+            _mount_prefix=scope.get("app_root_path", scope.get("root_path", "")).rstrip(
+                "/"
+            ),
+        )
+E       TypeError: get_logger() takes 1 positional argument but 3 positional arguments (and 1 keyword-only argument) were given
+
+.venv\Lib\site-packages\fastapi\telemetry\_asgi.py:332: TypeError
+___________ test_login_e_troca_de_contexto_dao_o_token_do_comprador ___________
+
+cliente = <starlette.testclient.TestClient object at 0x00000215DA395A90>
+
+    def test_login_e_troca_de_contexto_dao_o_token_do_comprador(cliente):
+>       login = entrar(cliente, "comprador@demo.grupo5")
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+comum\tests\test_usuarios_falso.py:31: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+comum\tests\test_usuarios_falso.py:27: in entrar
+    return cliente.post("/api/v1/auth/login", json={"email": email, "password": senha})
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv\Lib\site-packages\httpx\_client.py:1144: in post
+    return self.request(
+.venv\Lib\site-packages\starlette\testclient.py:518: in request
+    return super().request(
+.venv\Lib\site-packages\httpx\_client.py:825: in request
+    return self.send(request, auth=auth, follow_redirects=follow_redirects)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv\Lib\site-packages\httpx\_client.py:914: in send
+    response = self._send_handling_auth(
+.venv\Lib\site-packages\httpx\_client.py:942: in _send_handling_auth
+    response = self._send_handling_redirects(
+.venv\Lib\site-packages\httpx\_client.py:979: in _send_handling_redirects
+    response = self._send_single_request(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv\Lib\site-packages\httpx\_client.py:1014: in _send_single_request
+    response = transport.handle_request(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv\Lib\site-packages\starlette\testclient.py:419: in handle_request
+    stack.close()
+..\..\..\..\AppData\Local\Programs\Python\Python313\Lib\contextlib.py:627: in close
+    self.__exit__(None, None, None)
+..\..\..\..\AppData\Local\Programs\Python\Python313\Lib\contextlib.py:619: in __exit__
+    raise exc
+..\..\..\..\AppData\Local\Programs\Python\Python313\Lib\contextlib.py:604: in __exit__
+    if cb(*exc_details):
+       ^^^^^^^^^^^^^^^^
+.venv\Lib\site-packages\starlette\testclient.py:399: in close_app
+    raise exception
+.venv\Lib\site-packages\anyio\from_thread.py:272: in _call_func
+    retval = await retval_or_awaitable
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv\Lib\site-packages\starlette\testclient.py:366: in run_app
+    await self.app(scope, receive, send)
+.venv\Lib\site-packages\fastapi\applications.py:1229: in __call__
+    await self._native_telemetry(
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = <fastapi.telemetry._asgi.NativeTelemetry object at 0x00000215D8391810>
+app = <bound method Starlette.__call__ of <fastapi.applications.FastAPI object at 0x00000215D83911D0>>
+scope = {'type': 'http', 'http_version': '1.1', 'method': 'POST', 'path': '/api/v1/auth/login', ...}
+receive = <function _TestClientTransport.handle_request.<locals>.receive at 0x00000215DA3FDB20>
+send = <function _TestClientTransport.handle_request.<locals>.send at 0x00000215DA3FFB00>
+legacy_otel = False
+
+    async def __call__(
+        self,
+        *,
+        app: ASGIApp,
+        scope: Scope,
+        receive: Receive,
+        send: Send,
+        legacy_otel: bool = False,
+    ) -> None:
+        config = self.config
+        if config["exclude"] is not None and config["exclude"](scope):
+            # Keep mounted FastAPI apps from observing this excluded request.
+            scope["fastapi.telemetry"] = None
+            # An in-process request can inherit another request's telemetry.
+            token = otel_context.attach(
+                otel_context.set_value(_REQUEST_TELEMETRY_KEY, None)
+            )
+            try:
+                await app(scope, receive, send)
+            finally:
+                otel_context.detach(token)
+                scope.pop("fastapi.telemetry", None)
+            return
+        tracing = config["tracing"] and not legacy_otel
+        logging = config["logs"] and not legacy_otel
+        if logging:
+            logger_provider = config["logger_provider"] or _logs.get_logger_provider()
+            logging = not (
+                (config["logger_provider"] is None and _unconfigured(logger_provider))
+                or isinstance(logger_provider, _logs.NoOpLoggerProvider)
+            )
+        is_websocket = scope["type"] == "websocket"
+        metering = config["metrics"] and not legacy_otel and not is_websocket
+        if tracing:
+            provider = config["tracer_provider"] or trace.get_tracer_provider()
+            tracing = not (
+                (config["tracer_provider"] is None and _unconfigured(provider))
+                or isinstance(provider, trace.NoOpTracerProvider)
+            )
+        if metering:
+            meter_provider = config["meter_provider"] or metrics.get_meter_provider()
+            metering = not (
+                (config["meter_provider"] is None and _unconfigured(meter_provider))
+                or isinstance(meter_provider, metrics.NoOpMeterProvider)
+            )
+        if not tracing and not metering and not logging:
+            await app(scope, receive, send)
+            return
+        original_method = scope.get("method", "")
+        method = original_method if original_method in self._known_methods else "_OTHER"
+        span_method = "WS" if is_websocket else "HTTP" if method == "_OTHER" else method
+        attributes: dict[str, Any] = {
+            "url.scheme": scope.get("scheme", "ws" if is_websocket else "http"),
+        }
+        if is_websocket:
+            attributes["network.protocol.name"] = "websocket"
+        else:
+            attributes["http.request.method"] = method
+            if scope.get("http_version"):
+                attributes["network.protocol.version"] = scope["http_version"]
+        duration, active = self._instruments() if metering else (None, None)
+        active_attributes = {
+            k: v for k, v in attributes.items() if k != "network.protocol.version"
+        }
+        if active is not None:
+            active.add(1, active_attributes)
+        started = perf_counter()
+        span = None
+        tracer = None
+        parent_token = None
+        if tracing:
+            parent = propagate.extract(Headers(scope=scope), getter=_HEADERS_GETTER)
+            parent_token = otel_context.attach(parent)
+            tracer = self._get_tracer(provider=provider)
+            span_attributes = {**attributes, **_server_attributes(scope)}
+            if not is_websocket:
+                span_attributes["url.path"] = scope["path"]
+                if scope.get("query_string"):
+                    span_attributes["url.query"] = urlencode(
+                        [
+                            (
+                                key,
+                                "REDACTED"
+                                if key in _SENSITIVE_QUERY_PARAMETERS
+                                else value,
+                            )
+                            for key, value in parse_qsl(
+                                scope["query_string"].decode("latin-1"),
+                                keep_blank_values=True,
+                            )
+                        ]
+                    )
+                if original_method != method:
+                    span_attributes["http.request.method_original"] = original_method
+            span = tracer.start_span(
+                span_method,
+                context=parent,
+                kind=SpanKind.SERVER,
+                attributes=span_attributes,
+            )
+        request_telemetry = _RequestTelemetry(
+            span=span,
+            span_method=span_method,
+            tracer=tracer if config["operation_spans"] else None,
+>           logger=_logs.get_logger(
+                "fastapi",
+                __version__,
+                config["logger_provider"],
+                schema_url=_SCHEMA_URL,
+            )
+            if logging
+            else None,
+            _mount_prefix=scope.get("app_root_path", scope.get("root_path", "")).rstrip(
+                "/"
+            ),
+        )
+E       TypeError: get_logger() takes 1 positional argument but 3 positional arguments (and 1 keyword-only argument) were given
+
+.venv\Lib\site-packages\fastapi\telemetry\_asgi.py:332: TypeError
+____________ test_refresh_mantem_o_contexto_e_gira_o_refresh_token ____________
+
+cliente = <starlette.testclient.TestClient object at 0x00000215DA404050>
+
+    def test_refresh_mantem_o_contexto_e_gira_o_refresh_token(cliente):
+>       login = entrar(cliente, "rodovia@demo.grupo5").json()
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+comum\tests\test_usuarios_falso.py:52: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+comum\tests\test_usuarios_falso.py:27: in entrar
+    return cliente.post("/api/v1/auth/login", json={"email": email, "password": senha})
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv\Lib\site-packages\httpx\_client.py:1144: in post
+    return self.request(
+.venv\Lib\site-packages\starlette\testclient.py:518: in request
+    return super().request(
+.venv\Lib\site-packages\httpx\_client.py:825: in request
+    return self.send(request, auth=auth, follow_redirects=follow_redirects)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv\Lib\site-packages\httpx\_client.py:914: in send
+    response = self._send_handling_auth(
+.venv\Lib\site-packages\httpx\_client.py:942: in _send_handling_auth
+    response = self._send_handling_redirects(
+.venv\Lib\site-packages\httpx\_client.py:979: in _send_handling_redirects
+    response = self._send_single_request(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv\Lib\site-packages\httpx\_client.py:1014: in _send_single_request
+    response = transport.handle_request(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv\Lib\site-packages\starlette\testclient.py:419: in handle_request
+    stack.close()
+..\..\..\..\AppData\Local\Programs\Python\Python313\Lib\contextlib.py:627: in close
+    self.__exit__(None, None, None)
+..\..\..\..\AppData\Local\Programs\Python\Python313\Lib\contextlib.py:619: in __exit__
+    raise exc
+..\..\..\..\AppData\Local\Programs\Python\Python313\Lib\contextlib.py:604: in __exit__
+    if cb(*exc_details):
+       ^^^^^^^^^^^^^^^^
+.venv\Lib\site-packages\starlette\testclient.py:399: in close_app
+    raise exception
+.venv\Lib\site-packages\anyio\from_thread.py:272: in _call_func
+    retval = await retval_or_awaitable
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv\Lib\site-packages\starlette\testclient.py:366: in run_app
+    await self.app(scope, receive, send)
+.venv\Lib\site-packages\fastapi\applications.py:1229: in __call__
+    await self._native_telemetry(
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = <fastapi.telemetry._asgi.NativeTelemetry object at 0x00000215D8391810>
+app = <bound method Starlette.__call__ of <fastapi.applications.FastAPI object at 0x00000215D83911D0>>
+scope = {'type': 'http', 'http_version': '1.1', 'method': 'POST', 'path': '/api/v1/auth/login', ...}
+receive = <function _TestClientTransport.handle_request.<locals>.receive at 0x00000215DA38F240>
+send = <function _TestClientTransport.handle_request.<locals>.send at 0x00000215DA38D120>
+legacy_otel = False
+
+    async def __call__(
+        self,
+        *,
+        app: ASGIApp,
+        scope: Scope,
+        receive: Receive,
+        send: Send,
+        legacy_otel: bool = False,
+    ) -> None:
+        config = self.config
+        if config["exclude"] is not None and config["exclude"](scope):
+            # Keep mounted FastAPI apps from observing this excluded request.
+            scope["fastapi.telemetry"] = None
+            # An in-process request can inherit another request's telemetry.
+            token = otel_context.attach(
+                otel_context.set_value(_REQUEST_TELEMETRY_KEY, None)
+            )
+            try:
+                await app(scope, receive, send)
+            finally:
+                otel_context.detach(token)
+                scope.pop("fastapi.telemetry", None)
+            return
+        tracing = config["tracing"] and not legacy_otel
+        logging = config["logs"] and not legacy_otel
+        if logging:
+            logger_provider = config["logger_provider"] or _logs.get_logger_provider()
+            logging = not (
+                (config["logger_provider"] is None and _unconfigured(logger_provider))
+                or isinstance(logger_provider, _logs.NoOpLoggerProvider)
+            )
+        is_websocket = scope["type"] == "websocket"
+        metering = config["metrics"] and not legacy_otel and not is_websocket
+        if tracing:
+            provider = config["tracer_provider"] or trace.get_tracer_provider()
+            tracing = not (
+                (config["tracer_provider"] is None and _unconfigured(provider))
+                or isinstance(provider, trace.NoOpTracerProvider)
+            )
+        if metering:
+            meter_provider = config["meter_provider"] or metrics.get_meter_provider()
+            metering = not (
+                (config["meter_provider"] is None and _unconfigured(meter_provider))
+                or isinstance(meter_provider, metrics.NoOpMeterProvider)
+            )
+        if not tracing and not metering and not logging:
+            await app(scope, receive, send)
+            return
+        original_method = scope.get("method", "")
+        method = original_method if original_method in self._known_methods else "_OTHER"
+        span_method = "WS" if is_websocket else "HTTP" if method == "_OTHER" else method
+        attributes: dict[str, Any] = {
+            "url.scheme": scope.get("scheme", "ws" if is_websocket else "http"),
+        }
+        if is_websocket:
+            attributes["network.protocol.name"] = "websocket"
+        else:
+            attributes["http.request.method"] = method
+            if scope.get("http_version"):
+                attributes["network.protocol.version"] = scope["http_version"]
+        duration, active = self._instruments() if metering else (None, None)
+        active_attributes = {
+            k: v for k, v in attributes.items() if k != "network.protocol.version"
+        }
+        if active is not None:
+            active.add(1, active_attributes)
+        started = perf_counter()
+        span = None
+        tracer = None
+        parent_token = None
+        if tracing:
+            parent = propagate.extract(Headers(scope=scope), getter=_HEADERS_GETTER)
+            parent_token = otel_context.attach(parent)
+            tracer = self._get_tracer(provider=provider)
+            span_attributes = {**attributes, **_server_attributes(scope)}
+            if not is_websocket:
+                span_attributes["url.path"] = scope["path"]
+                if scope.get("query_string"):
+                    span_attributes["url.query"] = urlencode(
+                        [
+                            (
+                                key,
+                                "REDACTED"
+                                if key in _SENSITIVE_QUERY_PARAMETERS
+                                else value,
+                            )
+                            for key, value in parse_qsl(
+                                scope["query_string"].decode("latin-1"),
+                                keep_blank_values=True,
+                            )
+                        ]
+                    )
+                if original_method != method:
+                    span_attributes["http.request.method_original"] = original_method
+            span = tracer.start_span(
+                span_method,
+                context=parent,
+                kind=SpanKind.SERVER,
+                attributes=span_attributes,
+            )
+        request_telemetry = _RequestTelemetry(
+            span=span,
+            span_method=span_method,
+            tracer=tracer if config["operation_spans"] else None,
+>           logger=_logs.get_logger(
+                "fastapi",
+                __version__,
+                config["logger_provider"],
+                schema_url=_SCHEMA_URL,
+            )
+            if logging
+            else None,
+            _mount_prefix=scope.get("app_root_path", scope.get("root_path", "")).rstrip(
+                "/"
+            ),
+        )
+E       TypeError: get_logger() takes 1 positional argument but 3 positional arguments (and 1 keyword-only argument) were given
+
+.venv\Lib\site-packages\fastapi\telemetry\_asgi.py:332: TypeError
+_____________ test_admin_da_plataforma_entra_sem_escolher_empresa _____________
+
+cliente = <starlette.testclient.TestClient object at 0x00000215DA407AF0>
+
+    def test_admin_da_plataforma_entra_sem_escolher_empresa(cliente):
+>       corpo = entrar(cliente, "admin@demo.grupo5").json()
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+comum\tests\test_usuarios_falso.py:64: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+comum\tests\test_usuarios_falso.py:27: in entrar
+    return cliente.post("/api/v1/auth/login", json={"email": email, "password": senha})
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv\Lib\site-packages\httpx\_client.py:1144: in post
+    return self.request(
+.venv\Lib\site-packages\starlette\testclient.py:518: in request
+    return super().request(
+.venv\Lib\site-packages\httpx\_client.py:825: in request
+    return self.send(request, auth=auth, follow_redirects=follow_redirects)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv\Lib\site-packages\httpx\_client.py:914: in send
+    response = self._send_handling_auth(
+.venv\Lib\site-packages\httpx\_client.py:942: in _send_handling_auth
+    response = self._send_handling_redirects(
+.venv\Lib\site-packages\httpx\_client.py:979: in _send_handling_redirects
+    response = self._send_single_request(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv\Lib\site-packages\httpx\_client.py:1014: in _send_single_request
+    response = transport.handle_request(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv\Lib\site-packages\starlette\testclient.py:419: in handle_request
+    stack.close()
+..\..\..\..\AppData\Local\Programs\Python\Python313\Lib\contextlib.py:627: in close
+    self.__exit__(None, None, None)
+..\..\..\..\AppData\Local\Programs\Python\Python313\Lib\contextlib.py:619: in __exit__
+    raise exc
+..\..\..\..\AppData\Local\Programs\Python\Python313\Lib\contextlib.py:604: in __exit__
+    if cb(*exc_details):
+       ^^^^^^^^^^^^^^^^
+.venv\Lib\site-packages\starlette\testclient.py:399: in close_app
+    raise exception
+.venv\Lib\site-packages\anyio\from_thread.py:272: in _call_func
+    retval = await retval_or_awaitable
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv\Lib\site-packages\starlette\testclient.py:366: in run_app
+    await self.app(scope, receive, send)
+.venv\Lib\site-packages\fastapi\applications.py:1229: in __call__
+    await self._native_telemetry(
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = <fastapi.telemetry._asgi.NativeTelemetry object at 0x00000215D8391810>
+app = <bound method Starlette.__call__ of <fastapi.applications.FastAPI object at 0x00000215D83911D0>>
+scope = {'type': 'http', 'http_version': '1.1', 'method': 'POST', 'path': '/api/v1/auth/login', ...}
+receive = <function _TestClientTransport.handle_request.<locals>.receive at 0x00000215DA38F6A0>
+send = <function _TestClientTransport.handle_request.<locals>.send at 0x00000215DA38F740>
+legacy_otel = False
+
+    async def __call__(
+        self,
+        *,
+        app: ASGIApp,
+        scope: Scope,
+        receive: Receive,
+        send: Send,
+        legacy_otel: bool = False,
+    ) -> None:
+        config = self.config
+        if config["exclude"] is not None and config["exclude"](scope):
+            # Keep mounted FastAPI apps from observing this excluded request.
+            scope["fastapi.telemetry"] = None
+            # An in-process request can inherit another request's telemetry.
+            token = otel_context.attach(
+                otel_context.set_value(_REQUEST_TELEMETRY_KEY, None)
+            )
+            try:
+                await app(scope, receive, send)
+            finally:
+                otel_context.detach(token)
+                scope.pop("fastapi.telemetry", None)
+            return
+        tracing = config["tracing"] and not legacy_otel
+        logging = config["logs"] and not legacy_otel
+        if logging:
+            logger_provider = config["logger_provider"] or _logs.get_logger_provider()
+            logging = not (
+                (config["logger_provider"] is None and _unconfigured(logger_provider))
+                or isinstance(logger_provider, _logs.NoOpLoggerProvider)
+            )
+        is_websocket = scope["type"] == "websocket"
+        metering = config["metrics"] and not legacy_otel and not is_websocket
+        if tracing:
+            provider = config["tracer_provider"] or trace.get_tracer_provider()
+            tracing = not (
+                (config["tracer_provider"] is None and _unconfigured(provider))
+                or isinstance(provider, trace.NoOpTracerProvider)
+            )
+        if metering:
+            meter_provider = config["meter_provider"] or metrics.get_meter_provider()
+            metering = not (
+                (config["meter_provider"] is None and _unconfigured(meter_provider))
+                or isinstance(meter_provider, metrics.NoOpMeterProvider)
+            )
+        if not tracing and not metering and not logging:
+            await app(scope, receive, send)
+            return
+        original_method = scope.get("method", "")
+        method = original_method if original_method in self._known_methods else "_OTHER"
+        span_method = "WS" if is_websocket else "HTTP" if method == "_OTHER" else method
+        attributes: dict[str, Any] = {
+            "url.scheme": scope.get("scheme", "ws" if is_websocket else "http"),
+        }
+        if is_websocket:
+            attributes["network.protocol.name"] = "websocket"
+        else:
+            attributes["http.request.method"] = method
+            if scope.get("http_version"):
+                attributes["network.protocol.version"] = scope["http_version"]
+        duration, active = self._instruments() if metering else (None, None)
+        active_attributes = {
+            k: v for k, v in attributes.items() if k != "network.protocol.version"
+        }
+        if active is not None:
+            active.add(1, active_attributes)
+        started = perf_counter()
+        span = None
+        tracer = None
+        parent_token = None
+        if tracing:
+            parent = propagate.extract(Headers(scope=scope), getter=_HEADERS_GETTER)
+            parent_token = otel_context.attach(parent)
+            tracer = self._get_tracer(provider=provider)
+            span_attributes = {**attributes, **_server_attributes(scope)}
+            if not is_websocket:
+                span_attributes["url.path"] = scope["path"]
+                if scope.get("query_string"):
+                    span_attributes["url.query"] = urlencode(
+                        [
+                            (
+                                key,
+                                "REDACTED"
+                                if key in _SENSITIVE_QUERY_PARAMETERS
+                                else value,
+                            )
+                            for key, value in parse_qsl(
+                                scope["query_string"].decode("latin-1"),
+                                keep_blank_values=True,
+                            )
+                        ]
+                    )
+                if original_method != method:
+                    span_attributes["http.request.method_original"] = original_method
+            span = tracer.start_span(
+                span_method,
+                context=parent,
+                kind=SpanKind.SERVER,
+                attributes=span_attributes,
+            )
+        request_telemetry = _RequestTelemetry(
+            span=span,
+            span_method=span_method,
+            tracer=tracer if config["operation_spans"] else None,
+>           logger=_logs.get_logger(
+                "fastapi",
+                __version__,
+                config["logger_provider"],
+                schema_url=_SCHEMA_URL,
+            )
+            if logging
+            else None,
+            _mount_prefix=scope.get("app_root_path", scope.get("root_path", "")).rstrip(
+                "/"
+            ),
+        )
+E       TypeError: get_logger() takes 1 positional argument but 3 positional arguments (and 1 keyword-only argument) were given
+
+.venv\Lib\site-packages\fastapi\telemetry\_asgi.py:332: TypeError
+______________ test_login_invalido[comprador@demo.grupo5-errada] ______________
+
+cliente = <starlette.testclient.TestClient object at 0x00000215DA4057F0>
+email = 'comprador@demo.grupo5', senha = 'errada'
+
+    @pytest.mark.parametrize("email, senha", [("comprador@demo.grupo5", "errada"), ("ninguem@demo.grupo5", "demo")])
+    def test_login_invalido(cliente, email, senha):
+>       assert entrar(cliente, email, senha).status_code == 401
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+comum\tests\test_usuarios_falso.py:71: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+comum\tests\test_usuarios_falso.py:27: in entrar
+    return cliente.post("/api/v1/auth/login", json={"email": email, "password": senha})
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv\Lib\site-packages\httpx\_client.py:1144: in post
+    return self.request(
+.venv\Lib\site-packages\starlette\testclient.py:518: in request
+    return super().request(
+.venv\Lib\site-packages\httpx\_client.py:825: in request
+    return self.send(request, auth=auth, follow_redirects=follow_redirects)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv\Lib\site-packages\httpx\_client.py:914: in send
+    response = self._send_handling_auth(
+.venv\Lib\site-packages\httpx\_client.py:942: in _send_handling_auth
+    response = self._send_handling_redirects(
+.venv\Lib\site-packages\httpx\_client.py:979: in _send_handling_redirects
+    response = self._send_single_request(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv\Lib\site-packages\httpx\_client.py:1014: in _send_single_request
+    response = transport.handle_request(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv\Lib\site-packages\starlette\testclient.py:419: in handle_request
+    stack.close()
+..\..\..\..\AppData\Local\Programs\Python\Python313\Lib\contextlib.py:627: in close
+    self.__exit__(None, None, None)
+..\..\..\..\AppData\Local\Programs\Python\Python313\Lib\contextlib.py:619: in __exit__
+    raise exc
+..\..\..\..\AppData\Local\Programs\Python\Python313\Lib\contextlib.py:604: in __exit__
+    if cb(*exc_details):
+       ^^^^^^^^^^^^^^^^
+.venv\Lib\site-packages\starlette\testclient.py:399: in close_app
+    raise exception
+.venv\Lib\site-packages\anyio\from_thread.py:272: in _call_func
+    retval = await retval_or_awaitable
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv\Lib\site-packages\starlette\testclient.py:366: in run_app
+    await self.app(scope, receive, send)
+.venv\Lib\site-packages\fastapi\applications.py:1229: in __call__
+    await self._native_telemetry(
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = <fastapi.telemetry._asgi.NativeTelemetry object at 0x00000215D8391810>
+app = <bound method Starlette.__call__ of <fastapi.applications.FastAPI object at 0x00000215D83911D0>>
+scope = {'type': 'http', 'http_version': '1.1', 'method': 'POST', 'path': '/api/v1/auth/login', ...}
+receive = <function _TestClientTransport.handle_request.<locals>.receive at 0x00000215DA3FF9C0>
+send = <function _TestClientTransport.handle_request.<locals>.send at 0x00000215DA3FD8A0>
+legacy_otel = False
+
+    async def __call__(
+        self,
+        *,
+        app: ASGIApp,
+        scope: Scope,
+        receive: Receive,
+        send: Send,
+        legacy_otel: bool = False,
+    ) -> None:
+        config = self.config
+        if config["exclude"] is not None and config["exclude"](scope):
+            # Keep mounted FastAPI apps from observing this excluded request.
+            scope["fastapi.telemetry"] = None
+            # An in-process request can inherit another request's telemetry.
+            token = otel_context.attach(
+                otel_context.set_value(_REQUEST_TELEMETRY_KEY, None)
+            )
+            try:
+                await app(scope, receive, send)
+            finally:
+                otel_context.detach(token)
+                scope.pop("fastapi.telemetry", None)
+            return
+        tracing = config["tracing"] and not legacy_otel
+        logging = config["logs"] and not legacy_otel
+        if logging:
+            logger_provider = config["logger_provider"] or _logs.get_logger_provider()
+            logging = not (
+                (config["logger_provider"] is None and _unconfigured(logger_provider))
+                or isinstance(logger_provider, _logs.NoOpLoggerProvider)
+            )
+        is_websocket = scope["type"] == "websocket"
+        metering = config["metrics"] and not legacy_otel and not is_websocket
+        if tracing:
+            provider = config["tracer_provider"] or trace.get_tracer_provider()
+            tracing = not (
+                (config["tracer_provider"] is None and _unconfigured(provider))
+                or isinstance(provider, trace.NoOpTracerProvider)
+            )
+        if metering:
+            meter_provider = config["meter_provider"] or metrics.get_meter_provider()
+            metering = not (
+                (config["meter_provider"] is None and _unconfigured(meter_provider))
+                or isinstance(meter_provider, metrics.NoOpMeterProvider)
+            )
+        if not tracing and not metering and not logging:
+            await app(scope, receive, send)
+            return
+        original_method = scope.get("method", "")
+        method = original_method if original_method in self._known_methods else "_OTHER"
+        span_method = "WS" if is_websocket else "HTTP" if method == "_OTHER" else method
+        attributes: dict[str, Any] = {
+            "url.scheme": scope.get("scheme", "ws" if is_websocket else "http"),
+        }
+        if is_websocket:
+            attributes["network.protocol.name"] = "websocket"
+        else:
+            attributes["http.request.method"] = method
+            if scope.get("http_version"):
+                attributes["network.protocol.version"] = scope["http_version"]
+        duration, active = self._instruments() if metering else (None, None)
+        active_attributes = {
+            k: v for k, v in attributes.items() if k != "network.protocol.version"
+        }
+        if active is not None:
+            active.add(1, active_attributes)
+        started = perf_counter()
+        span = None
+        tracer = None
+        parent_token = None
+        if tracing:
+            parent = propagate.extract(Headers(scope=scope), getter=_HEADERS_GETTER)
+            parent_token = otel_context.attach(parent)
+            tracer = self._get_tracer(provider=provider)
+            span_attributes = {**attributes, **_server_attributes(scope)}
+            if not is_websocket:
+                span_attributes["url.path"] = scope["path"]
+                if scope.get("query_string"):
+                    span_attributes["url.query"] = urlencode(
+                        [
+                            (
+                                key,
+                                "REDACTED"
+                                if key in _SENSITIVE_QUERY_PARAMETERS
+                                else value,
+                            )
+                            for key, value in parse_qsl(
+                                scope["query_string"].decode("latin-1"),
+                                keep_blank_values=True,
+                            )
+                        ]
+                    )
+                if original_method != method:
+                    span_attributes["http.request.method_original"] = original_method
+            span = tracer.start_span(
+                span_method,
+                context=parent,
+                kind=SpanKind.SERVER,
+                attributes=span_attributes,
+            )
+        request_telemetry = _RequestTelemetry(
+            span=span,
+            span_method=span_method,
+            tracer=tracer if config["operation_spans"] else None,
+>           logger=_logs.get_logger(
+                "fastapi",
+                __version__,
+                config["logger_provider"],
+                schema_url=_SCHEMA_URL,
+            )
+            if logging
+            else None,
+            _mount_prefix=scope.get("app_root_path", scope.get("root_path", "")).rstrip(
+                "/"
+            ),
+        )
+E       TypeError: get_logger() takes 1 positional argument but 3 positional arguments (and 1 keyword-only argument) were given
+
+.venv\Lib\site-packages\fastapi\telemetry\_asgi.py:332: TypeError
+________________ test_login_invalido[ninguem@demo.grupo5-demo] ________________
+
+cliente = <starlette.testclient.TestClient object at 0x00000215DA396510>
+email = 'ninguem@demo.grupo5', senha = 'demo'
+
+    @pytest.mark.parametrize("email, senha", [("comprador@demo.grupo5", "errada"), ("ninguem@demo.grupo5", "demo")])
+    def test_login_invalido(cliente, email, senha):
+>       assert entrar(cliente, email, senha).status_code == 401
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+comum\tests\test_usuarios_falso.py:71: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+comum\tests\test_usuarios_falso.py:27: in entrar
+    return cliente.post("/api/v1/auth/login", json={"email": email, "password": senha})
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv\Lib\site-packages\httpx\_client.py:1144: in post
+    return self.request(
+.venv\Lib\site-packages\starlette\testclient.py:518: in request
+    return super().request(
+.venv\Lib\site-packages\httpx\_client.py:825: in request
+    return self.send(request, auth=auth, follow_redirects=follow_redirects)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv\Lib\site-packages\httpx\_client.py:914: in send
+    response = self._send_handling_auth(
+.venv\Lib\site-packages\httpx\_client.py:942: in _send_handling_auth
+    response = self._send_handling_redirects(
+.venv\Lib\site-packages\httpx\_client.py:979: in _send_handling_redirects
+    response = self._send_single_request(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv\Lib\site-packages\httpx\_client.py:1014: in _send_single_request
+    response = transport.handle_request(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv\Lib\site-packages\starlette\testclient.py:419: in handle_request
+    stack.close()
+..\..\..\..\AppData\Local\Programs\Python\Python313\Lib\contextlib.py:627: in close
+    self.__exit__(None, None, None)
+..\..\..\..\AppData\Local\Programs\Python\Python313\Lib\contextlib.py:619: in __exit__
+    raise exc
+..\..\..\..\AppData\Local\Programs\Python\Python313\Lib\contextlib.py:604: in __exit__
+    if cb(*exc_details):
+       ^^^^^^^^^^^^^^^^
+.venv\Lib\site-packages\starlette\testclient.py:399: in close_app
+    raise exception
+.venv\Lib\site-packages\anyio\from_thread.py:272: in _call_func
+    retval = await retval_or_awaitable
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv\Lib\site-packages\starlette\testclient.py:366: in run_app
+    await self.app(scope, receive, send)
+.venv\Lib\site-packages\fastapi\applications.py:1229: in __call__
+    await self._native_telemetry(
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = <fastapi.telemetry._asgi.NativeTelemetry object at 0x00000215D8391810>
+app = <bound method Starlette.__call__ of <fastapi.applications.FastAPI object at 0x00000215D83911D0>>
+scope = {'type': 'http', 'http_version': '1.1', 'method': 'POST', 'path': '/api/v1/auth/login', ...}
+receive = <function _TestClientTransport.handle_request.<locals>.receive at 0x00000215DA3FF7E0>
+send = <function _TestClientTransport.handle_request.<locals>.send at 0x00000215DA3FE700>
+legacy_otel = False
+
+    async def __call__(
+        self,
+        *,
+        app: ASGIApp,
+        scope: Scope,
+        receive: Receive,
+        send: Send,
+        legacy_otel: bool = False,
+    ) -> None:
+        config = self.config
+        if config["exclude"] is not None and config["exclude"](scope):
+            # Keep mounted FastAPI apps from observing this excluded request.
+            scope["fastapi.telemetry"] = None
+            # An in-process request can inherit another request's telemetry.
+            token = otel_context.attach(
+                otel_context.set_value(_REQUEST_TELEMETRY_KEY, None)
+            )
+            try:
+                await app(scope, receive, send)
+            finally:
+                otel_context.detach(token)
+                scope.pop("fastapi.telemetry", None)
+            return
+        tracing = config["tracing"] and not legacy_otel
+        logging = config["logs"] and not legacy_otel
+        if logging:
+            logger_provider = config["logger_provider"] or _logs.get_logger_provider()
+            logging = not (
+                (config["logger_provider"] is None and _unconfigured(logger_provider))
+                or isinstance(logger_provider, _logs.NoOpLoggerProvider)
+            )
+        is_websocket = scope["type"] == "websocket"
+        metering = config["metrics"] and not legacy_otel and not is_websocket
+        if tracing:
+            provider = config["tracer_provider"] or trace.get_tracer_provider()
+            tracing = not (
+                (config["tracer_provider"] is None and _unconfigured(provider))
+                or isinstance(provider, trace.NoOpTracerProvider)
+            )
+        if metering:
+            meter_provider = config["meter_provider"] or metrics.get_meter_provider()
+            metering = not (
+                (config["meter_provider"] is None and _unconfigured(meter_provider))
+                or isinstance(meter_provider, metrics.NoOpMeterProvider)
+            )
+        if not tracing and not metering and not logging:
+            await app(scope, receive, send)
+            return
+        original_method = scope.get("method", "")
+        method = original_method if original_method in self._known_methods else "_OTHER"
+        span_method = "WS" if is_websocket else "HTTP" if method == "_OTHER" else method
+        attributes: dict[str, Any] = {
+            "url.scheme": scope.get("scheme", "ws" if is_websocket else "http"),
+        }
+        if is_websocket:
+            attributes["network.protocol.name"] = "websocket"
+        else:
+            attributes["http.request.method"] = method
+            if scope.get("http_version"):
+                attributes["network.protocol.version"] = scope["http_version"]
+        duration, active = self._instruments() if metering else (None, None)
+        active_attributes = {
+            k: v for k, v in attributes.items() if k != "network.protocol.version"
+        }
+        if active is not None:
+            active.add(1, active_attributes)
+        started = perf_counter()
+        span = None
+        tracer = None
+        parent_token = None
+        if tracing:
+            parent = propagate.extract(Headers(scope=scope), getter=_HEADERS_GETTER)
+            parent_token = otel_context.attach(parent)
+            tracer = self._get_tracer(provider=provider)
+            span_attributes = {**attributes, **_server_attributes(scope)}
+            if not is_websocket:
+                span_attributes["url.path"] = scope["path"]
+                if scope.get("query_string"):
+                    span_attributes["url.query"] = urlencode(
+                        [
+                            (
+                                key,
+                                "REDACTED"
+                                if key in _SENSITIVE_QUERY_PARAMETERS
+                                else value,
+                            )
+                            for key, value in parse_qsl(
+                                scope["query_string"].decode("latin-1"),
+                                keep_blank_values=True,
+                            )
+                        ]
+                    )
+                if original_method != method:
+                    span_attributes["http.request.method_original"] = original_method
+            span = tracer.start_span(
+                span_method,
+                context=parent,
+                kind=SpanKind.SERVER,
+                attributes=span_attributes,
+            )
+        request_telemetry = _RequestTelemetry(
+            span=span,
+            span_method=span_method,
+            tracer=tracer if config["operation_spans"] else None,
+>           logger=_logs.get_logger(
+                "fastapi",
+                __version__,
+                config["logger_provider"],
+                schema_url=_SCHEMA_URL,
+            )
+            if logging
+            else None,
+            _mount_prefix=scope.get("app_root_path", scope.get("root_path", "")).rstrip(
+                "/"
+            ),
+        )
+E       TypeError: get_logger() takes 1 positional argument but 3 positional arguments (and 1 keyword-only argument) were given
+
+.venv\Lib\site-packages\fastapi\telemetry\_asgi.py:332: TypeError
+___________ test_troca_para_empresa_ou_escopo_que_o_usuario_nao_tem ___________
+
+cliente = <starlette.testclient.TestClient object at 0x00000215D9FD2350>
+
+    def test_troca_para_empresa_ou_escopo_que_o_usuario_nao_tem(cliente):
+>       token = entrar(cliente, "comprador@demo.grupo5").json()["access_token"]
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+comum\tests\test_usuarios_falso.py:75: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+comum\tests\test_usuarios_falso.py:27: in entrar
+    return cliente.post("/api/v1/auth/login", json={"email": email, "password": senha})
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv\Lib\site-packages\httpx\_client.py:1144: in post
+    return self.request(
+.venv\Lib\site-packages\starlette\testclient.py:518: in request
+    return super().request(
+.venv\Lib\site-packages\httpx\_client.py:825: in request
+    return self.send(request, auth=auth, follow_redirects=follow_redirects)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv\Lib\site-packages\httpx\_client.py:914: in send
+    response = self._send_handling_auth(
+.venv\Lib\site-packages\httpx\_client.py:942: in _send_handling_auth
+    response = self._send_handling_redirects(
+.venv\Lib\site-packages\httpx\_client.py:979: in _send_handling_redirects
+    response = self._send_single_request(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv\Lib\site-packages\httpx\_client.py:1014: in _send_single_request
+    response = transport.handle_request(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv\Lib\site-packages\starlette\testclient.py:419: in handle_request
+    stack.close()
+..\..\..\..\AppData\Local\Programs\Python\Python313\Lib\contextlib.py:627: in close
+    self.__exit__(None, None, None)
+..\..\..\..\AppData\Local\Programs\Python\Python313\Lib\contextlib.py:619: in __exit__
+    raise exc
+..\..\..\..\AppData\Local\Programs\Python\Python313\Lib\contextlib.py:604: in __exit__
+    if cb(*exc_details):
+       ^^^^^^^^^^^^^^^^
+.venv\Lib\site-packages\starlette\testclient.py:399: in close_app
+    raise exception
+.venv\Lib\site-packages\anyio\from_thread.py:272: in _call_func
+    retval = await retval_or_awaitable
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv\Lib\site-packages\starlette\testclient.py:366: in run_app
+    await self.app(scope, receive, send)
+.venv\Lib\site-packages\fastapi\applications.py:1229: in __call__
+    await self._native_telemetry(
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = <fastapi.telemetry._asgi.NativeTelemetry object at 0x00000215D8391810>
+app = <bound method Starlette.__call__ of <fastapi.applications.FastAPI object at 0x00000215D83911D0>>
+scope = {'type': 'http', 'http_version': '1.1', 'method': 'POST', 'path': '/api/v1/auth/login', ...}
+receive = <function _TestClientTransport.handle_request.<locals>.receive at 0x00000215DA3FD4E0>
+send = <function _TestClientTransport.handle_request.<locals>.send at 0x00000215DA3FD800>
+legacy_otel = False
+
+    async def __call__(
+        self,
+        *,
+        app: ASGIApp,
+        scope: Scope,
+        receive: Receive,
+        send: Send,
+        legacy_otel: bool = False,
+    ) -> None:
+        config = self.config
+        if config["exclude"] is not None and config["exclude"](scope):
+            # Keep mounted FastAPI apps from observing this excluded request.
+            scope["fastapi.telemetry"] = None
+            # An in-process request can inherit another request's telemetry.
+            token = otel_context.attach(
+                otel_context.set_value(_REQUEST_TELEMETRY_KEY, None)
+            )
+            try:
+                await app(scope, receive, send)
+            finally:
+                otel_context.detach(token)
+                scope.pop("fastapi.telemetry", None)
+            return
+        tracing = config["tracing"] and not legacy_otel
+        logging = config["logs"] and not legacy_otel
+        if logging:
+            logger_provider = config["logger_provider"] or _logs.get_logger_provider()
+            logging = not (
+                (config["logger_provider"] is None and _unconfigured(logger_provider))
+                or isinstance(logger_provider, _logs.NoOpLoggerProvider)
+            )
+        is_websocket = scope["type"] == "websocket"
+        metering = config["metrics"] and not legacy_otel and not is_websocket
+        if tracing:
+            provider = config["tracer_provider"] or trace.get_tracer_provider()
+            tracing = not (
+                (config["tracer_provider"] is None and _unconfigured(provider))
+                or isinstance(provider, trace.NoOpTracerProvider)
+            )
+        if metering:
+            meter_provider = config["meter_provider"] or metrics.get_meter_provider()
+            metering = not (
+                (config["meter_provider"] is None and _unconfigured(meter_provider))
+                or isinstance(meter_provider, metrics.NoOpMeterProvider)
+            )
+        if not tracing and not metering and not logging:
+            await app(scope, receive, send)
+            return
+        original_method = scope.get("method", "")
+        method = original_method if original_method in self._known_methods else "_OTHER"
+        span_method = "WS" if is_websocket else "HTTP" if method == "_OTHER" else method
+        attributes: dict[str, Any] = {
+            "url.scheme": scope.get("scheme", "ws" if is_websocket else "http"),
+        }
+        if is_websocket:
+            attributes["network.protocol.name"] = "websocket"
+        else:
+            attributes["http.request.method"] = method
+            if scope.get("http_version"):
+                attributes["network.protocol.version"] = scope["http_version"]
+        duration, active = self._instruments() if metering else (None, None)
+        active_attributes = {
+            k: v for k, v in attributes.items() if k != "network.protocol.version"
+        }
+        if active is not None:
+            active.add(1, active_attributes)
+        started = perf_counter()
+        span = None
+        tracer = None
+        parent_token = None
+        if tracing:
+            parent = propagate.extract(Headers(scope=scope), getter=_HEADERS_GETTER)
+            parent_token = otel_context.attach(parent)
+            tracer = self._get_tracer(provider=provider)
+            span_attributes = {**attributes, **_server_attributes(scope)}
+            if not is_websocket:
+                span_attributes["url.path"] = scope["path"]
+                if scope.get("query_string"):
+                    span_attributes["url.query"] = urlencode(
+                        [
+                            (
+                                key,
+                                "REDACTED"
+                                if key in _SENSITIVE_QUERY_PARAMETERS
+                                else value,
+                            )
+                            for key, value in parse_qsl(
+                                scope["query_string"].decode("latin-1"),
+                                keep_blank_values=True,
+                            )
+                        ]
+                    )
+                if original_method != method:
+                    span_attributes["http.request.method_original"] = original_method
+            span = tracer.start_span(
+                span_method,
+                context=parent,
+                kind=SpanKind.SERVER,
+                attributes=span_attributes,
+            )
+        request_telemetry = _RequestTelemetry(
+            span=span,
+            span_method=span_method,
+            tracer=tracer if config["operation_spans"] else None,
+>           logger=_logs.get_logger(
+                "fastapi",
+                __version__,
+                config["logger_provider"],
+                schema_url=_SCHEMA_URL,
+            )
+            if logging
+            else None,
+            _mount_prefix=scope.get("app_root_path", scope.get("root_path", "")).rstrip(
+                "/"
+            ),
+        )
+E       TypeError: get_logger() takes 1 positional argument but 3 positional arguments (and 1 keyword-only argument) were given
+
+.venv\Lib\site-packages\fastapi\telemetry\_asgi.py:332: TypeError
+============================== warnings summary ===============================
+.venv\Lib\site-packages\fastapi\telemetry\_api.py:10
+  C:\Users\Cleide\.gemini\antigravity\scratch\qa-logistica-a3c25a2\.venv\Lib\site-packages\fastapi\telemetry\_api.py:10: DeprecationWarning: The opentelemetry._logs module is deprecated since version 1.46.0 and will be removed in a future release. Use opentelemetry.logs instead.
+    from opentelemetry._logs import Logger, LoggerProvider, SeverityNumber
+
+.venv\Lib\site-packages\fastapi\testclient.py:1
+  C:\Users\Cleide\.gemini\antigravity\scratch\qa-logistica-a3c25a2\.venv\Lib\site-packages\fastapi\testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ===========================
+FAILED comum/tests/test_pedidos_falso.py::test_admin_cria_pedido_e_publica_pedido_criado_no_contrato
+FAILED comum/tests/test_pedidos_falso.py::test_correlation_id_da_requisicao_vai_para_o_evento
+FAILED comum/tests/test_pedidos_falso.py::test_so_o_admin_cria_pedido - TypeE...
+FAILED comum/tests/test_pedidos_falso.py::test_pedido_invalido_nao_e_publicado[corpo0-CIDADE_DESCONHECIDA]
+FAILED comum/tests/test_pedidos_falso.py::test_pedido_invalido_nao_e_publicado[corpo1-ORIGEM_IGUAL_AO_DESTINO]
+FAILED comum/tests/test_pedidos_falso.py::test_pedido_invalido_nao_e_publicado[corpo2-DADOS_INVALIDOS]
+FAILED comum/tests/test_pedidos_falso.py::test_pedido_invalido_nao_e_publicado[corpo3-DADOS_INVALIDOS]
+FAILED comum/tests/test_pedidos_falso.py::test_pedido_id_repetido_e_recusado
+FAILED comum/tests/test_pedidos_falso.py::test_kafka_fora_do_ar_responde_503
+FAILED comum/tests/test_pedidos_falso.py::test_cancelamento_publica_pedido_atualizado
+FAILED comum/tests/test_pedidos_falso.py::test_pedido_de_leilao_nasce_sem_comprador_e_agenda_o_fechamento
+FAILED comum/tests/test_pedidos_falso.py::test_fechamento_do_leilao_publica_comprador_e_destino
+FAILED comum/tests/test_pedidos_falso.py::test_lista_de_cidades_e_a_da_simulacao
+FAILED comum/tests/test_usuarios_falso.py::test_login_e_troca_de_contexto_dao_o_token_do_comprador
+FAILED comum/tests/test_usuarios_falso.py::test_refresh_mantem_o_contexto_e_gira_o_refresh_token
+FAILED comum/tests/test_usuarios_falso.py::test_admin_da_plataforma_entra_sem_escolher_empresa
+FAILED comum/tests/test_usuarios_falso.py::test_login_invalido[comprador@demo.grupo5-errada]
+FAILED comum/tests/test_usuarios_falso.py::test_login_invalido[ninguem@demo.grupo5-demo]
+FAILED comum/tests/test_usuarios_falso.py::test_troca_para_empresa_ou_escopo_que_o_usuario_nao_tem
+================= 19 failed, 194 passed, 2 warnings in 12.60s =================

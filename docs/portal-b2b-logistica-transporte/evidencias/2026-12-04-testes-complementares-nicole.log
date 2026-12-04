@@ -1,0 +1,16 @@
+﻿# Evidencia: Testes complementares de QA (9 casos) - Rodada diagnostica (otel 1.45.3)
+# Data/Hora: 2026-12-04 16:22:35 -03:00
+# Commit avaliado: a3c25a226e187b439b25551de5d60ec52b19a48a
+# Comando: .\.venv\Scripts\python.exe -m pytest -c pytest.ini "C:\Users\Cleide\Desktop\Nicole PUC\6 periodo\SD\AED-Processo-e-Artefato-SD\docs\portal-b2b-logistica-transporte\testes\test_complementares_qa.py" -v
+
+============================= test session starts =============================
+platform win32 -- Python 3.13.4, pytest-9.2.0, pluggy-1.7.0
+rootdir: C:\Users\Cleide\.gemini\antigravity\scratch\qa-logistica-a3c25a2
+configfile: pytest.ini
+plugins: anyio-4.16.0, asyncio-1.5.0
+asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=function, asyncio_default_test_loop_scope=function
+collected 9 items
+
+. .........                                                              [100%]
+
+============================== 9 passed in 6.43s ==============================
