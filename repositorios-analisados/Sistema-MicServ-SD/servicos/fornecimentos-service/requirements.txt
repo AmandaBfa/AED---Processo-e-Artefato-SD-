@@ -1,6 +1,12 @@
 fastapi==0.115.6
 uvicorn==0.32.1
-PyJWT==2.10.1
-cryptography==44.0.0
+PyJWT==2.14.0
+cryptography==50.0.2
 psycopg2-binary==2.9.10
 confluent-kafka==2.6.1
+opentelemetry-api==1.29.0
+opentelemetry-sdk==1.29.0
+opentelemetry-exporter-otlp-proto-http==1.29.0
+opentelemetry-instrumentation-fastapi==0.50b0
+opentelemetry-instrumentation-requests==0.50b0
+opentelemetry-sdk-extension-aws==2.0.1

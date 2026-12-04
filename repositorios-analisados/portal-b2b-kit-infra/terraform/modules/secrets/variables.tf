@@ -23,8 +23,44 @@ variable "db_ddl_password" {
 
 variable "jwt_secret_key" {
   type        = string
-  description = "Chave secreta ou privada para emissão de JWT"
+  description = "Chave secreta (HS256) ou chave privada PEM (RS256 — D-12/PA-05) para emissão de JWT"
   sensitive   = true
+}
+
+variable "jwt_algorithm" {
+  type        = string
+  description = "Algoritmo JWT no segredo (padrão HS256 em transição; alterar para RS256 quando Equipe A concluir migração D-12)"
+  default     = "HS256"
+}
+
+variable "enable_rds_rotation" {
+  type        = bool
+  description = "Habilita rotação automática <= 90 dias das credenciais do RDS via AWS Secrets Manager (RNF-25)"
+  default     = false
+}
+
+variable "rds_rotation_days" {
+  type        = number
+  description = "Intervalo em dias para rotação automática de credenciais do RDS (RNF-25: <= 90 dias)"
+  default     = 90
+}
+
+variable "rds_host" {
+  type        = string
+  description = "Host/endpoint do RDS PostgreSQL (sem porta) para metadados de rotação"
+  default     = ""
+}
+
+variable "rotation_subnet_ids" {
+  type        = list(string)
+  description = "Sub-redes privadas onde a Lambda de rotação do RDS executa"
+  default     = []
+}
+
+variable "rotation_security_group_ids" {
+  type        = list(string)
+  description = "Security Groups associados à Lambda de rotação do RDS (ex: app_sg)"
+  default     = []
 }
 
 variable "tags" {

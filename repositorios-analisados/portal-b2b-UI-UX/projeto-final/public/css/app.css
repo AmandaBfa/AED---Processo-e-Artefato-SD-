@@ -144,14 +144,15 @@ fieldset { border: 1px solid var(--border); border-radius: var(--r); padding: va
 .filters { display: grid; grid-template-columns: 2fr 1fr 1fr auto; gap: var(--s3); align-items: end; }
 #frt-filters { grid-template-columns: repeat(4, minmax(0, 1fr)) auto; }
 .field-btn { flex-direction: row; gap: var(--s2); }
-.field.inline { flex-direction: row; align-items: center; margin: 0; }
-.field.inline select { width: auto; }
+.field.inline { flex-direction: row; flex-wrap: wrap; align-items: center; margin: 0; min-width: 0; }
+.field.inline select { width: auto; max-width: 100%; }
 .radio-cards { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s3); }
 .radio-cards legend { margin-bottom: var(--s2); }
 .radio-card { display: flex; gap: var(--s3); align-items: flex-start; border: 1px solid #C5CCD6; border-radius: var(--r); padding: var(--s3); cursor: pointer; }
 .radio-card input { width: 20px; min-height: 20px; margin-top: 2px; accent-color: var(--brand-strong); flex: none; }
 .radio-card:has(input:checked) { border: 2px solid var(--brand-strong); background: var(--brand-soft); }
 .radio-card small { display: block; color: var(--text-2); }
+.radio-card:has(input:checked) small { color: #4B5563; } /* --text-2 sobre --brand-soft dá 4,37:1; precisa de 4,5:1 */
 .radio-cards .field-error { grid-column: 1 / -1; }
 .check { display: flex; gap: var(--s2); align-items: center; min-height: 40px; }
 .check input { width: 20px; min-height: 20px; }
@@ -280,6 +281,7 @@ dialog.dialog-drawer { margin: 0 0 0 auto; height: 100vh; max-height: 100vh; wid
 @media (max-width: 360px) {
   .proposal-data { grid-template-columns: minmax(0, 1fr); }
   .profile-switch { flex-wrap: wrap; }
+  .tag { white-space: normal; } /* tag longa ("Proposta válida até ...") não cabe em 320 px numa linha só */
 }
 
 /* Mapa real do rastreamento (Leaflet) */
@@ -290,3 +292,17 @@ dialog.dialog-drawer { margin: 0 0 0 auto; height: 100vh; max-height: 100vh; wid
 .map-pin { width: 16px; height: 16px; border-radius: 50%; background: #fff; border: 4px solid #0E703C; box-sizing: border-box; }
 .map-pin.is-dest { border-color: #475467; }
 .map-truck { width: 34px; height: 34px; border-radius: 50%; background: #0E703C; color: #fff; display: grid; place-items: center; font-size: 15px; box-shadow: 0 0 0 5px rgba(14, 112, 60, .25); }
+
+/* Tela de acesso (modo identity): mesmo vocabulário visual do app — fundo, card, campos, botão primário e marca. */
+body.auth-mode .topbar, body.auth-mode .layout, body.auth-mode .skip-link { display: none; }
+.auth-root { min-height: 100vh; display: grid; place-items: center; padding: var(--s5); background: var(--bg); }
+.auth-root[hidden] { display: none; }
+.auth-card { width: 100%; max-width: 420px; margin: 0; padding: var(--s6) 28px; }
+.auth-card .brand { display: flex; width: auto; justify-content: center; margin-bottom: var(--s5); }
+.auth-card h1 { font-size: 22px; margin: 0 0 var(--s1); text-align: center; }
+.auth-sub { text-align: center; color: var(--text-2); margin: 0 0 var(--s5); }
+.auth-options { display: flex; flex-direction: column; gap: var(--s2); }
+.auth-options .btn { width: 100%; white-space: normal; }
+.auth-card .state { margin: 0 0 var(--s3); }
+.auth-foot { margin: var(--s4) 0 0; text-align: center; font-size: 13px; color: var(--text-2); }
+.btn[hidden] { display: none; } /* .btn força inline-flex e anularia o atributo hidden (botão Sair aparecia no modo demo) */

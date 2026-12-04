@@ -46,22 +46,29 @@ module "network" {
 
 # 2. Módulo de Segurança (Security Groups & IAM)
 module "security" {
-  source       = "../../modules/security"
-  environment  = local.environment
-  project_name = var.project_name
-  vpc_id       = module.network.vpc_id
-  tags         = local.standard_tags
-}
-
-# 3. Módulo de Segredos
-module "secrets" {
-  source            = "../../modules/secrets"
+  source            = "../../modules/security"
   environment       = local.environment
   project_name      = var.project_name
-  db_admin_password = var.db_admin_password
-  db_ddl_password   = var.db_ddl_password
-  jwt_secret_key    = var.jwt_secret_key
+  vpc_id            = module.network.vpc_id
+  enable_dba_access = true
+  dba_usernames     = var.dba_usernames
   tags              = local.standard_tags
+}
+
+# 3. Módulo de Segredos (RNF-19, RNF-25)
+module "secrets" {
+  source                      = "../../modules/secrets"
+  environment                 = local.environment
+  project_name                = var.project_name
+  db_admin_password           = var.db_admin_password
+  db_ddl_password             = var.db_ddl_password
+  jwt_secret_key              = var.jwt_secret_key
+  enable_rds_rotation         = false # Economia/continuidade em integracao; trocar para true na entrega/producao (RNF-25)
+  rds_rotation_days           = 90
+  rds_host                    = split(":", module.rds.endpoint)[0]
+  rotation_subnet_ids         = module.network.private_app_subnet_ids
+  rotation_security_group_ids = [module.security.app_security_group_id]
+  tags                        = local.standard_tags
 }
 
 # 4. Módulo de Banco de Dados RDS Multi-AZ
@@ -98,6 +105,8 @@ module "alb" {
   public_subnet_ids = module.network.public_subnet_ids
   security_group_id = module.security.alb_security_group_id
   domain_name       = var.domain_name
+  route53_zone_id   = var.route53_zone_id
+  certificate_arn   = var.certificate_arn
   tags              = local.standard_tags
 }
 

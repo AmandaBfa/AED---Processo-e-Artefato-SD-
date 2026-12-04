@@ -1,0 +1,98 @@
+Pager usage is off.
+[C1] Roles do laboratorio: nenhuma e superuser nem tem BYPASSRLS
+       rolname        | rolcanlogin | rolsuper | rolbypassrls | rolcreatedb | rolcreaterole 
+----------------------+-------------+----------+--------------+-------------+---------------
+ auditor_lab          | t           | f        | f            | f           | f
+ comprador_a          | t           | f        | f            | f           | f
+ comprador_b          | t           | f        | f            | f           | f
+ leitor_lab           | t           | f        | f            | f           | f
+ portal_auditor       | f           | f        | f            | f           | f
+ portal_comprador     | f           | f        | f            | f           | f
+ portal_leitor        | f           | f        | f            | f           | f
+ servico_pool         | t           | f        | f            | f           | f
+ servico_sem_politica | t           | f        | f            | f           | f
+(9 rows)
+
+[C2] RLS ligada e forcada em public.demanda
+ relname | rls_ligada | rls_forcada 
+---------+------------+-------------
+ demanda | t          | t
+(1 row)
+
+[C3] Politicas de public.demanda
+        policyname        |  cmd   |       roles        |                        using_expr                         |                        with_check                         
+--------------------------+--------+--------------------+-----------------------------------------------------------+-----------------------------------------------------------
+ demanda_comprador_delete | DELETE | {portal_comprador} | (comprador_id = seguranca.empresa_do_papel(CURRENT_USER)) | 
+ demanda_comprador_insert | INSERT | {portal_comprador} |                                                           | (comprador_id = seguranca.empresa_do_papel(CURRENT_USER))
+ demanda_comprador_select | SELECT | {portal_comprador} | (comprador_id = seguranca.empresa_do_papel(CURRENT_USER)) | 
+ demanda_comprador_update | UPDATE | {portal_comprador} | (comprador_id = seguranca.empresa_do_papel(CURRENT_USER)) | (comprador_id = seguranca.empresa_do_papel(CURRENT_USER))
+(4 rows)
+
+[C4] Privilegios efetivos do comprador_b em cada tabela do public
+      tablename      | le | insere | altera | apaga 
+---------------------+----+--------+--------+-------
+ categoria_produto   | f  | f      | f      | f
+ cotacao_frete       | f  | f      | f      | f
+ demanda             | t  | t      | t      | t
+ empresa             | f  | f      | f      | f
+ empresa_perfil      | f  | f      | f      | f
+ endereco            | f  | f      | f      | f
+ fornecimento        | f  | f      | f      | f
+ pedido              | f  | f      | f      | f
+ perfil              | f  | f      | f      | f
+ processo_negociacao | f  | f      | f      | f
+ produto             | f  | f      | f      | f
+ solicitacao_frete   | f  | f      | f      | f
+ transportadora      | f  | f      | f      | f
+(13 rows)
+
+[C5] Privilegios do comprador_b nos schemas e na tabela de vinculo
+ public_usage | public_create | seguranca_usage | seguranca_create | le_vinculo | executa_funcao 
+--------------+---------------+-----------------+------------------+------------+----------------
+ t            | f             | t               | f                | f          | t
+(1 row)
+
+[C6] Funcao SECURITY DEFINER com search_path fixo
+     proname      | security_definer |              proconfig              
+------------------+------------------+-------------------------------------
+ empresa_do_papel | t                | {"search_path=pg_catalog, pg_temp"}
+(1 row)
+
+[C7] O public continua com 13 tabelas, sem trigger de usuario e sem FK vinda de outro schema
+ tabelas_public | triggers_de_usuario | triggers_no_total | fks_de_fora_para_o_public 
+----------------+---------------------+-------------------+---------------------------
+             13 |                   0 |               100 |                         0
+(1 row)
+
+[C8] Quem pode assumir o papel de cada comprador (esperado: cada comprador so o proprio; servico_pool os dois)
+    login     | papel_de_comprador |              empresa_id              
+--------------+--------------------+--------------------------------------
+ comprador_a  | comprador_a        | 10000000-0000-4000-8000-000000000001
+ comprador_b  | comprador_b        | 10000000-0000-4000-8000-0000000000b0
+ servico_pool | comprador_a        | 10000000-0000-4000-8000-000000000001
+ servico_pool | comprador_b        | 10000000-0000-4000-8000-0000000000b0
+(4 rows)
+
+[C9] O login do pool assume, mas nao herda (esperado: herda = f, assume = t nas 2 linhas)
+    papel    |    membro    | herda | assume 
+-------------+--------------+-------+--------
+ comprador_a | servico_pool | f     | t
+ comprador_b | servico_pool | f     | t
+(2 rows)
+
+[C10] View dos compradores com security_invoker (esperado: security_invoker=true)
+      view       |   dono   |         opcoes          
+-----------------+----------+-------------------------
+ minhas_demandas | postgres | {security_invoker=true}
+(1 row)
+
+[C11] O que depende de public.demanda fora do public (views e politicas que travariam uma mudanca de coluna)
+   tipo   |          objeto           
+----------+---------------------------
+ politica | demanda_comprador_delete
+ politica | demanda_comprador_insert
+ politica | demanda_comprador_select
+ politica | demanda_comprador_update
+ view     | seguranca.minhas_demandas
+(5 rows)
+

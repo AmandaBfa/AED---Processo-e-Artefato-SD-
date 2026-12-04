@@ -1,0 +1,20 @@
+[E1] Auditor consulta pg_stat_activity com a sessão do comprador_a aberta. Esperado: vê o usuário, a aplicação e a consulta
+Pager usage is off.
+ quem_consulta | usuario_da_sessao |    aplicacao     | estado |      consulta      
+---------------+-------------------+------------------+--------+--------------------
+ auditor_lab   | comprador_a       | lab_sessao_longa | active | SELECT pg_sleep(6)
+(1 row)
+
+[E2] comprador_b faz a MESMA consulta no mesmo instante. Esperado: vê que a sessão existe (usuário e aplicação), mas não o estado nem a consulta
+Pager usage is off.
+ quem_consulta | usuario_da_sessao |    aplicacao     | estado |         consulta         
+---------------+-------------------+------------------+--------+--------------------------
+ comprador_b   | comprador_a       | lab_sessao_longa |        | <insufficient privilege>
+(1 row)
+
+[E3] Auditor repete a consulta depois que a sessão fechou. Esperado: 0 linhas (pg_stat_activity não guarda histórico)
+Pager usage is off.
+ quem_consulta | usuario_da_sessao | aplicacao | estado | consulta 
+---------------+-------------------+-----------+--------+----------
+(0 rows)
+

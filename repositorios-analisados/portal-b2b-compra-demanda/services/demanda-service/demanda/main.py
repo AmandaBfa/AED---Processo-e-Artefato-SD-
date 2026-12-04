@@ -1,11 +1,77 @@
+import asyncio
+import logging
 import os
+import time
+from contextlib import asynccontextmanager
 from datetime import datetime, timezone
 
-from fastapi import FastAPI, Query
+from fastapi import FastAPI, Request
+from fastapi.responses import JSONResponse
+
+from . import correlacao, metricas, problemas
+from .api import router as rotas_demandas
+from .armazenamento import ArmazenamentoMemoria
+from .armazenamento_pg import ArmazenamentoPostgres
+from .kafka_config import broker_alcancavel
+from .consumidor import consumir_produto_excluido
+from .publicador import laco_publicador
+from .recorrencia import rodar_agendador
 
 SERVICE_NAME = os.getenv("SERVICE_NAME", "demanda-service")
 
-app = FastAPI(title="demanda-service", version="0.1.0")
+correlacao.instalar_no_logging()
+logging.basicConfig(
+    level=os.getenv("LOG_LEVEL", "INFO"),
+    format="%(asctime)s %(levelname)s [%(correlation_id)s] %(name)s: %(message)s",
+)
+log = logging.getLogger("demanda.http")
+
+@asynccontextmanager
+async def lifespan(app: FastAPI):
+    """Sobe o agendador e, se configurado, o publicador da outbox e o consumidor do Kafka."""
+    arm = app.state.armazenamento
+    tarefas = [asyncio.create_task(rodar_agendador(
+        arm, float(os.getenv("AGENDADOR_INTERVALO_SEGUNDOS", "30"))))]
+    bootstrap = os.getenv("KAFKA_BOOTSTRAP")
+    if bootstrap and isinstance(arm, ArmazenamentoPostgres):
+        tarefas.append(asyncio.create_task(laco_publicador(arm, bootstrap)))
+        tarefas.append(asyncio.create_task(consumir_produto_excluido(arm, bootstrap)))
+    try:
+        yield
+    finally:
+        for t in tarefas:
+            t.cancel()
+        await asyncio.gather(*tarefas, return_exceptions=True)
+        if isinstance(arm, ArmazenamentoPostgres):
+            arm.fechar()
+
+
+app = FastAPI(title="demanda-service", version="0.1.0", lifespan=lifespan)
+# Com DATABASE_URL, as demandas ficam no Postgres (compartilhado entre réplicas).
+# Sem ela, usa memória (desenvolvimento e testes).
+_dsn = os.getenv("DATABASE_URL")
+app.state.armazenamento = ArmazenamentoPostgres(_dsn) if _dsn else ArmazenamentoMemoria()
+
+problemas.instalar(app)
+app.include_router(rotas_demandas)
+
+
+@app.middleware("http")
+async def correlacao_e_metricas(request: Request, call_next):
+    cid = correlacao.resolver(request.headers.get(correlacao.CABECALHO))
+    token = correlacao.definir(cid)
+    inicio = time.perf_counter()
+    status = 500
+    try:
+        resposta = await call_next(request)
+        status = resposta.status_code
+        resposta.headers[correlacao.CABECALHO] = cid
+        return resposta
+    finally:
+        duracao = time.perf_counter() - inicio
+        metricas.registrar(request, status, duracao)
+        log.info("%s %s -> %s (%.1f ms)", request.method, request.url.path, status, duracao * 1000)
+        correlacao.restaurar(token)
 
 
 def _agora() -> str:
@@ -21,19 +87,16 @@ def health():
 
 @app.get("/health/ready")
 def ready():
-    # PROVISÓRIO: ainda sem banco/Kafka em uso, então não há dependência a conferir.
-    # Quando o Postgres entrar, devolver 503 se o banco ou o Kafka estiverem fora.
+    # Confere o banco e, quando configurado, o Kafka (pelo menos um broker alcançável).
+    bootstrap = os.getenv("KAFKA_BOOTSTRAP")
+    kafka_ok = broker_alcancavel(bootstrap) if bootstrap else True
+    if not app.state.armazenamento.ping() or not kafka_ok:
+        return JSONResponse(status_code=503, content={
+            "status": "DOWN", "codigo": "DEPENDENCIA_INDISPONIVEL",
+            "service": SERVICE_NAME, "timestamp": _agora()})
     return {"status": "UP", "service": SERVICE_NAME, "timestamp": _agora()}
 
 
-@app.get("/api/v1/demandas")
-def listar_demandas(page: int = Query(1, ge=1), size: int = Query(10, ge=1, le=100)):
-    # PROVISÓRIO: rota só para o gateway chegar no serviço. A API real (com JWT e banco)
-    # substitui esta função. size > 100 devolve 422, como exige a infra.
-    return {"items": [], "page": page, "size": size, "total": 0}
-
-
-# TODO (ver docs/04-plano-de-trabalho.md):
-# - POST   /api/v1/demandas        criar (comprador vem do token JWT)
-# - GET    /api/v1/demandas/{id}   consultar
-# - DELETE /api/v1/demandas/{id}   cancelar
+@app.get("/metrics", include_in_schema=False)
+def metrics():
+    return metricas.endpoint()

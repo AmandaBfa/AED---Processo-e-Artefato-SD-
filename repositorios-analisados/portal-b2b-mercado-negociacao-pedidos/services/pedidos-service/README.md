@@ -135,7 +135,7 @@ Para parar o ambiente, use `docker compose -f compose.demo.yml stop`. Para apaga
 
 O [override do Compose](compose.pedidos.yml) aponta `app1-pedidos` e `app2-pedidos` para este projeto. Use as variáveis de [.env.example](.env.example), o schema `pedidos`, a role de aplicação `svc_pedidos` e a role de migração fornecida pela Infra.
 
-A inicialização `0001` substitui as tabelas de exemplo do kit. A revisão `0002` verifica a estrutura v2.2 e permite atualizar um banco v2.2 já marcado como `0001`, preservando seus registros. Um schema legado incompatível interrompe a migração com diagnóstico e exige backup e conversão acordada com Infra.
+Antes da primeira inicialização, `migracoes/env.py` trava e inspeciona as tabelas legadas que `0001` substitui. Havendo registros ou falta de permissão para inspecionar, a migração interrompe sem apagar os dados. Tabelas de exemplo vazias podem ser substituídas. Migração offline (`--sql`) é recusada, pois não permite essa inspeção. A revisão `0002` verifica a estrutura v2.2 e permite atualizar um banco v2.2 já marcado como `0001`, preservando seus registros. Um schema legado incompatível interrompe a migração com diagnóstico e exige backup e conversão acordada com Infra.
 
 ## Deploy na AWS (ambiente de integração do kit)
 
@@ -152,3 +152,17 @@ O container lê as variáveis que o `docker-compose.aws.yml` do kit injeta: `DAT
 Quando `MIGRATION_DATABASE_URL` existe, o container roda `alembic upgrade head` antes de subir. Uma trava no banco serializa as duas réplicas.
 
 O `/health/ready` exige o schema na revisão `0002` e os 14 tópicos do Pedidos criados no broker. O workflow executa a suíte em PostgreSQL e Redpanda antes de publicar a imagem.
+
+## Integração com o modelo do BDSD
+
+`PEDIDOS_BDSD_HIBRIDO=1` ativa o adaptador do [DR-BD-002](https://github.com/zzMaverick/BDSD). O pedido temporário e o histórico ficam em `pedidos`. A partir da venda, o adaptador usa o mesmo `pedidoId` em `public.pedido.id` e acompanha os estados até `ENTREGUE`. O endereço oficial e a comissão pertencem às integrações que gerenciam esses dados. O adaptador preserva esses campos e os dados de uma venda já existente com outro conteúdo.
+
+Use o modo híbrido com o baseline do Banco, `pedidos` na revisão `0002` e `svc_pedidos` com `USAGE` em `public`, `SELECT` e `INSERT` em `public.pedido` e `UPDATE` na coluna `status`. A prontidão verifica acesso às colunas e esses privilégios. Empresa, produto e negociação precisam existir no modelo oficial com os UUIDs dos eventos. O produtor de Negociação e o Banco precisam definir como seus IDs passam do schema `negociacao` para `public.processo_negociacao`.
+
+O serviço tenta sincronizar na mesma transação da atualização do pedido. Se faltar uma referência no `public` ou uma aquisição de lock da operação passar de 250 ms, preserva a atualização e a outbox em `pedidos`, registra o motivo nos logs e tenta novamente durante a reconciliação. Quantidades fracionárias ou acima do limite do `INT` ficam exatas no pedido técnico e geram `BDSD_QUANTIDADE_INCOMPATIVEL` até que a representação oficial seja definida.
+
+Os testes de integração usam PostgreSQL real. Para executá-los com o DDL completo do Banco, disponibilize o `01_estrutura.sql` em um caminho legível pelo processo de teste e use `PEDIDOS_BDSD_BASELINE` com esse caminho. Cada teste provisiona um banco descartável.
+
+## Cliente para UX e contratos verificados
+
+O [adaptador HTTP e patch para a base de UX](integracoes/ux/README.md) permitem conectar as telas de Pedidos à API via gateway e token contextualizado. O pipeline executa os testes Node do adaptador e os testes Python com PostgreSQL/Redpanda, incluindo sincronização dos exemplos publicados com os contratos de produtores e consumidores.

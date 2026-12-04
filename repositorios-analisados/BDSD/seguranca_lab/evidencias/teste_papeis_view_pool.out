@@ -1,0 +1,269 @@
+-- ==============================================================================
+-- BDSD - Laboratório de segurança (Aula 09, slides 7, 16, 19 e 24)
+-- 09_teste_papeis_view_pool.sql: GRANT amplo, view, leitor, auditor e pool
+--
+-- Rodar SEM ON_ERROR_STOP: vários comandos aqui devem falhar, e a falha é a prova.
+-- Cada bloco diz o resultado esperado. Onde está "observado", o teste registra
+-- o comportamento em vez de prever.
+-- ==============================================================================
+\set ON_ERROR_STOP off
+\pset pager off
+Pager usage is off.
+\echo
+
+\echo '===== GRANT AMPLO DO KIT DA INFRA: login svc_logistica ====='
+===== GRANT AMPLO DO KIT DA INFRA: login svc_logistica =====
+\connect - svc_logistica
+You are now connected to database "lab_seguranca" as user "svc_logistica".
+\echo '[G1] O servico de logistica le o hash de senha de todas as empresas (esperado: 4 linhas)'
+[G1] O servico de logistica le o hash de senha de todas as empresas (esperado: 4 linhas)
+SELECT razao_social, left(senha_hash, 12) AS inicio_do_hash FROM public.empresa ORDER BY razao_social;
+        razao_social        | inicio_do_hash 
+----------------------------+----------------
+ Compradora B Laboratorio   | HASH-FICTICI
+ Compradora Exemplo B2B     | FICTICIO_NAO
+ Fornecedora Exemplo B2B    | FICTICIO_NAO
+ Transportadora Exemplo B2B | FICTICIO_NAO
+(4 rows)
+
+\echo '[G2] O servico de logistica altera pedidos, que nao sao do seu dominio (esperado: UPDATE 1; desfeito)'
+[G2] O servico de logistica altera pedidos, que nao sao do seu dominio (esperado: UPDATE 1; desfeito)
+BEGIN;
+BEGIN
+UPDATE public.pedido SET valor_total = 0;
+UPDATE 1
+ROLLBACK;
+ROLLBACK
+\echo
+
+\echo '===== EFEITO DA RLS NOS SERVICOS: login svc_demanda ====='
+===== EFEITO DA RLS NOS SERVICOS: login svc_demanda =====
+\connect - svc_demanda
+You are now connected to database "lab_seguranca" as user "svc_demanda".
+\echo '[G3] O servico de demanda tem GRANT, mas nenhuma politica (esperado: 0 linhas)'
+[G3] O servico de demanda tem GRANT, mas nenhuma politica (esperado: 0 linhas)
+SELECT count(*) AS linhas_visiveis FROM public.demanda;
+ linhas_visiveis 
+-----------------
+               0
+(1 row)
+
+\echo
+
+\echo '===== VIEW COM security_invoker (slide 19) ====='
+===== VIEW COM security_invoker (slide 19) =====
+\connect - comprador_a
+You are now connected to database "lab_seguranca" as user "comprador_a".
+\echo '[V1] comprador_a consulta a view (esperado: 1 linha, quantidade 5)'
+[V1] comprador_a consulta a view (esperado: 1 linha, quantidade 5)
+SELECT id, quantidade_desejada FROM seguranca.minhas_demandas ORDER BY id;
+                  id                  | quantidade_desejada 
+--------------------------------------+---------------------
+ 70000000-0000-4000-8000-000000000001 |                   5
+(1 row)
+
+\connect - comprador_b
+You are now connected to database "lab_seguranca" as user "comprador_b".
+\echo '[V2] comprador_b consulta a MESMA view (esperado: 1 linha, quantidade 7)'
+[V2] comprador_b consulta a MESMA view (esperado: 1 linha, quantidade 7)
+SELECT id, quantidade_desejada FROM seguranca.minhas_demandas ORDER BY id;
+                  id                  | quantidade_desejada 
+--------------------------------------+---------------------
+ 70000000-0000-4000-8000-0000000000b0 |                   7
+(1 row)
+
+\echo
+
+\echo '----- Contraste: a mesma consulta em views SEM security_invoker (criadas e apagadas aqui) -----'
+----- Contraste: a mesma consulta em views SEM security_invoker (criadas e apagadas aqui) -----
+\connect - postgres
+You are now connected to database "lab_seguranca" as user "postgres".
+CREATE VIEW seguranca.contraste_dono_superusuario AS
+    SELECT id, comprador_id, quantidade_desejada FROM public.demanda;
+CREATE VIEW
+CREATE VIEW seguranca.contraste_dono_comum AS
+    SELECT id, comprador_id, quantidade_desejada FROM public.demanda;
+CREATE VIEW
+ALTER VIEW seguranca.contraste_dono_comum OWNER TO servico_sem_politica;
+ALTER VIEW
+GRANT SELECT ON seguranca.contraste_dono_superusuario, seguranca.contraste_dono_comum TO portal_comprador;
+GRANT
+\connect - comprador_b
+You are now connected to database "lab_seguranca" as user "comprador_b".
+\echo '[V3] View tradicional cujo dono e superusuario (esperado: VAZAMENTO, B ve as 2 demandas)'
+[V3] View tradicional cujo dono e superusuario (esperado: VAZAMENTO, B ve as 2 demandas)
+SELECT id, comprador_id, quantidade_desejada FROM seguranca.contraste_dono_superusuario ORDER BY id;
+                  id                  |             comprador_id             | quantidade_desejada 
+--------------------------------------+--------------------------------------+---------------------
+ 70000000-0000-4000-8000-000000000001 | 10000000-0000-4000-8000-000000000001 |                   5
+ 70000000-0000-4000-8000-0000000000b0 | 10000000-0000-4000-8000-0000000000b0 |                   7
+(2 rows)
+
+\echo '[V4] View tradicional cujo dono e um login comum sem politica (observado)'
+[V4] View tradicional cujo dono e um login comum sem politica (observado)
+SELECT id, comprador_id, quantidade_desejada FROM seguranca.contraste_dono_comum ORDER BY id;
+ id | comprador_id | quantidade_desejada 
+----+--------------+---------------------
+(0 rows)
+
+\connect - postgres
+You are now connected to database "lab_seguranca" as user "postgres".
+DROP VIEW seguranca.contraste_dono_superusuario, seguranca.contraste_dono_comum;
+DROP VIEW
+\echo
+
+\echo '===== LEITOR (slide 7): login leitor_lab ====='
+===== LEITOR (slide 7): login leitor_lab =====
+\connect - leitor_lab
+You are now connected to database "lab_seguranca" as user "leitor_lab".
+\echo '[L1] Ler o catalogo de produtos (esperado: 1 linha)'
+[L1] Ler o catalogo de produtos (esperado: 1 linha)
+SELECT nome FROM public.produto ORDER BY nome;
+          nome           
+-------------------------
+ Produto de demonstração
+(1 row)
+
+\echo '[L2] Ler empresa (esperado: ERRO de permissao)'
+[L2] Ler empresa (esperado: ERRO de permissao)
+SELECT razao_social FROM public.empresa;
+ERROR:  permission denied for table empresa
+\echo '[L3] Ler demanda (esperado: ERRO de permissao)'
+[L3] Ler demanda (esperado: ERRO de permissao)
+SELECT count(*) FROM public.demanda;
+ERROR:  permission denied for table demanda
+\echo '[L4] Gravar no catalogo (esperado: ERRO de permissao)'
+[L4] Gravar no catalogo (esperado: ERRO de permissao)
+INSERT INTO public.categoria_produto (nome) VALUES ('Indevida');
+ERROR:  permission denied for table categoria_produto
+\echo '[L5] Usar a view dos compradores (esperado: ERRO de permissao)'
+[L5] Usar a view dos compradores (esperado: ERRO de permissao)
+SELECT count(*) FROM seguranca.minhas_demandas;
+ERROR:  permission denied for schema seguranca
+LINE 1: SELECT count(*) FROM seguranca.minhas_demandas;
+                             ^
+\echo
+
+\echo '===== AUDITOR (slides 7 e 22): login auditor_lab ====='
+===== AUDITOR (slides 7 e 22): login auditor_lab =====
+\connect - auditor_lab
+You are now connected to database "lab_seguranca" as user "auditor_lab".
+\echo '[U1] Ler o vinculo papel -> empresa (esperado: 2 linhas)'
+[U1] Ler o vinculo papel -> empresa (esperado: 2 linhas)
+SELECT papel, empresa_id FROM seguranca.papel_empresa ORDER BY papel;
+    papel    |              empresa_id              
+-------------+--------------------------------------
+ comprador_a | 10000000-0000-4000-8000-000000000001
+ comprador_b | 10000000-0000-4000-8000-0000000000b0
+(2 rows)
+
+\echo '[U2] Ler as politicas de RLS pelo catalogo (esperado: 4 linhas)'
+[U2] Ler as politicas de RLS pelo catalogo (esperado: 4 linhas)
+SELECT policyname, cmd FROM pg_policies WHERE schemaname = 'public' AND tablename = 'demanda' ORDER BY policyname;
+        policyname        |  cmd   
+--------------------------+--------
+ demanda_comprador_delete | DELETE
+ demanda_comprador_insert | INSERT
+ demanda_comprador_select | SELECT
+ demanda_comprador_update | UPDATE
+(4 rows)
+
+\echo '[U3] Ler demanda (esperado: ERRO de permissao: o auditor ve evidencias, nao dados de negocio)'
+[U3] Ler demanda (esperado: ERRO de permissao: o auditor ve evidencias, nao dados de negocio)
+SELECT count(*) FROM public.demanda;
+ERROR:  permission denied for table demanda
+\echo '[U4] Ler empresa (esperado: ERRO de permissao)'
+[U4] Ler empresa (esperado: ERRO de permissao)
+SELECT count(*) FROM public.empresa;
+ERROR:  permission denied for table empresa
+\echo '[U5] Alterar o vinculo (esperado: ERRO de permissao)'
+[U5] Alterar o vinculo (esperado: ERRO de permissao)
+UPDATE seguranca.papel_empresa SET empresa_id = '10000000-0000-4000-8000-000000000001' WHERE papel = 'comprador_b';
+ERROR:  permission denied for table papel_empresa
+\echo
+
+\echo '===== POOL DE CONEXOES (slide 16): login servico_pool, UMA conexao, varias requisicoes ====='
+===== POOL DE CONEXOES (slide 16): login servico_pool, UMA conexao, varias requisicoes =====
+\connect - servico_pool
+You are now connected to database "lab_seguranca" as user "servico_pool".
+\echo '[K1] Sem contexto, o login do pool nao acessa demanda (esperado: ERRO de permissao)'
+[K1] Sem contexto, o login do pool nao acessa demanda (esperado: ERRO de permissao)
+SELECT count(*) FROM public.demanda;
+ERROR:  permission denied for table demanda
+\echo '[K2] Requisicao da empresa A: contexto so dentro da transacao (esperado: 1 linha, da empresa ...0001)'
+[K2] Requisicao da empresa A: contexto so dentro da transacao (esperado: 1 linha, da empresa ...0001)
+BEGIN;
+BEGIN
+SET LOCAL ROLE comprador_a;
+SET
+SET LOCAL application_name = 'pool:comprador_a';
+SET
+SELECT session_user, current_user, seguranca.empresa_do_papel(current_user) AS empresa;
+ session_user | current_user |               empresa                
+--------------+--------------+--------------------------------------
+ servico_pool | comprador_a  | 10000000-0000-4000-8000-000000000001
+(1 row)
+
+SELECT id, comprador_id FROM public.demanda ORDER BY id;
+                  id                  |             comprador_id             
+--------------------------------------+--------------------------------------
+ 70000000-0000-4000-8000-000000000001 | 10000000-0000-4000-8000-000000000001
+(1 row)
+
+COMMIT;
+COMMIT
+\echo '[K3] Depois do COMMIT o contexto acabou (esperado: current_user = servico_pool e ERRO de permissao)'
+[K3] Depois do COMMIT o contexto acabou (esperado: current_user = servico_pool e ERRO de permissao)
+SELECT current_user;
+ current_user 
+--------------
+ servico_pool
+(1 row)
+
+SELECT count(*) FROM public.demanda;
+ERROR:  permission denied for table demanda
+\echo '[K4] Requisicao da empresa B na MESMA conexao, com tentativas indevidas'
+[K4] Requisicao da empresa B na MESMA conexao, com tentativas indevidas
+\echo '     (esperado: 1 linha da ...00b0; UPDATE 0 na demanda de A; ERRO de row-level security no INSERT para A)'
+     (esperado: 1 linha da ...00b0; UPDATE 0 na demanda de A; ERRO de row-level security no INSERT para A)
+BEGIN;
+BEGIN
+SET LOCAL ROLE comprador_b;
+SET
+SET LOCAL application_name = 'pool:comprador_b';
+SET
+SELECT id, comprador_id FROM public.demanda ORDER BY id;
+                  id                  |             comprador_id             
+--------------------------------------+--------------------------------------
+ 70000000-0000-4000-8000-0000000000b0 | 10000000-0000-4000-8000-0000000000b0
+(1 row)
+
+UPDATE public.demanda SET quantidade_desejada = 999 WHERE id = '70000000-0000-4000-8000-000000000001';
+UPDATE 0
+INSERT INTO public.demanda (comprador_id, produto_id, quantidade_desejada)
+VALUES ('10000000-0000-4000-8000-000000000001', '40000000-0000-4000-8000-000000000001', 1);
+ERROR:  new row violates row-level security policy for table "demanda"
+ROLLBACK;
+ROLLBACK
+\echo '[K5] O JEITO ERRADO: SET ROLE de sessao, sem RESET, vaza para a requisicao seguinte'
+[K5] O JEITO ERRADO: SET ROLE de sessao, sem RESET, vaza para a requisicao seguinte
+\echo '     (esperado: a segunda consulta, que nao definiu contexto, ainda ve a demanda de A)'
+     (esperado: a segunda consulta, que nao definiu contexto, ainda ve a demanda de A)
+SET ROLE comprador_a;
+SET
+SELECT id, comprador_id FROM public.demanda ORDER BY id;
+                  id                  |             comprador_id             
+--------------------------------------+--------------------------------------
+ 70000000-0000-4000-8000-000000000001 | 10000000-0000-4000-8000-000000000001
+(1 row)
+
+\echo '     ... a conexao volta ao pool e atende outra requisicao, que esqueceu o contexto:'
+     ... a conexao volta ao pool e atende outra requisicao, que esqueceu o contexto:
+SELECT current_user, count(*) AS demandas_de_a_visiveis FROM public.demanda GROUP BY 1;
+ current_user | demandas_de_a_visiveis 
+--------------+------------------------
+ comprador_a  |                      1
+(1 row)
+
+RESET ROLE;
+RESET

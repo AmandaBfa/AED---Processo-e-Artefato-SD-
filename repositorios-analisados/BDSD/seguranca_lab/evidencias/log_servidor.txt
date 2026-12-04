@@ -1,0 +1,158 @@
+2026-12-03 15:39:51.761 UTC [331] user=[unknown] db=[unknown] app=[unknown] LOG:  connection received: host=[local]
+2026-12-03 15:39:51.762 UTC [331] user=postgres db=lab_seguranca app=[unknown] LOG:  connection authenticated: user="postgres" method=trust (/var/lib/postgresql/data/pg_hba.conf:117)
+2026-12-03 15:39:51.762 UTC [331] user=postgres db=lab_seguranca app=[unknown] LOG:  connection authorized: user=postgres database=lab_seguranca application_name=psql
+2026-12-03 15:39:51.763 UTC [332] user=[unknown] db=[unknown] app=[unknown] LOG:  connection received: host=[local]
+2026-12-03 15:39:51.763 UTC [332] user=comprador_a db=lab_seguranca app=[unknown] LOG:  connection authenticated: user="comprador_a" method=trust (/var/lib/postgresql/data/pg_hba.conf:117)
+2026-12-03 15:39:51.763 UTC [332] user=comprador_a db=lab_seguranca app=[unknown] LOG:  connection authorized: user=comprador_a database=lab_seguranca application_name=psql
+2026-12-03 15:39:51.764 UTC [331] user=postgres db=lab_seguranca app=psql LOG:  disconnection: session time: 0:00:00.003 user=postgres database=lab_seguranca host=[local]
+2026-12-03 15:39:51.769 UTC [333] user=[unknown] db=[unknown] app=[unknown] LOG:  connection received: host=[local]
+2026-12-03 15:39:51.770 UTC [333] user=comprador_b db=lab_seguranca app=[unknown] LOG:  connection authenticated: user="comprador_b" method=trust (/var/lib/postgresql/data/pg_hba.conf:117)
+2026-12-03 15:39:51.770 UTC [333] user=comprador_b db=lab_seguranca app=[unknown] LOG:  connection authorized: user=comprador_b database=lab_seguranca application_name=psql
+2026-12-03 15:39:51.770 UTC [332] user=comprador_a db=lab_seguranca app=psql LOG:  disconnection: session time: 0:00:00.007 user=comprador_a database=lab_seguranca host=[local]
+2026-12-03 15:39:51.774 UTC [333] user=comprador_b db=lab_seguranca app=psql LOG:  statement: INSERT INTO public.demanda (comprador_id, produto_id, quantidade_desejada)
+	VALUES ('10000000-0000-4000-8000-000000000001', '40000000-0000-4000-8000-000000000001', 1);
+2026-12-03 15:39:51.775 UTC [333] user=comprador_b db=lab_seguranca app=psql ERROR:  new row violates row-level security policy for table "demanda"
+2026-12-03 15:39:51.775 UTC [333] user=comprador_b db=lab_seguranca app=psql STATEMENT:  INSERT INTO public.demanda (comprador_id, produto_id, quantidade_desejada)
+	VALUES ('10000000-0000-4000-8000-000000000001', '40000000-0000-4000-8000-000000000001', 1);
+2026-12-03 15:39:51.775 UTC [333] user=comprador_b db=lab_seguranca app=psql LOG:  statement: UPDATE public.demanda SET comprador_id = '10000000-0000-4000-8000-000000000001'
+	 WHERE id = '70000000-0000-4000-8000-0000000000b0';
+2026-12-03 15:39:51.775 UTC [333] user=comprador_b db=lab_seguranca app=psql ERROR:  new row violates row-level security policy for table "demanda"
+2026-12-03 15:39:51.775 UTC [333] user=comprador_b db=lab_seguranca app=psql STATEMENT:  UPDATE public.demanda SET comprador_id = '10000000-0000-4000-8000-000000000001'
+	 WHERE id = '70000000-0000-4000-8000-0000000000b0';
+2026-12-03 15:39:51.775 UTC [333] user=comprador_b db=lab_seguranca app=psql LOG:  statement: UPDATE public.demanda SET quantidade_desejada = 999
+	 WHERE id = '70000000-0000-4000-8000-000000000001';
+2026-12-03 15:39:51.776 UTC [333] user=comprador_b db=lab_seguranca app=psql LOG:  statement: DELETE FROM public.demanda WHERE id = '70000000-0000-4000-8000-000000000001';
+2026-12-03 15:39:51.776 UTC [333] user=comprador_b db=lab_seguranca app=psql ERROR:  query would be affected by row-level security policy for table "demanda"
+2026-12-03 15:39:51.776 UTC [333] user=comprador_b db=lab_seguranca app=psql STATEMENT:  SELECT count(*) FROM public.demanda;
+2026-12-03 15:39:51.776 UTC [333] user=comprador_b db=lab_seguranca app=psql LOG:  statement: ALTER TABLE public.demanda DISABLE ROW LEVEL SECURITY;
+2026-12-03 15:39:51.776 UTC [333] user=comprador_b db=lab_seguranca app=psql ERROR:  must be owner of table demanda
+2026-12-03 15:39:51.776 UTC [333] user=comprador_b db=lab_seguranca app=psql STATEMENT:  ALTER TABLE public.demanda DISABLE ROW LEVEL SECURITY;
+2026-12-03 15:39:51.776 UTC [333] user=comprador_b db=lab_seguranca app=psql ERROR:  permission denied for table papel_empresa
+2026-12-03 15:39:51.776 UTC [333] user=comprador_b db=lab_seguranca app=psql STATEMENT:  SELECT * FROM seguranca.papel_empresa;
+2026-12-03 15:39:51.777 UTC [333] user=comprador_b db=lab_seguranca app=psql ERROR:  permission denied for table pedido
+2026-12-03 15:39:51.777 UTC [333] user=comprador_b db=lab_seguranca app=psql STATEMENT:  SELECT count(*) FROM public.pedido;
+2026-12-03 15:39:51.777 UTC [333] user=comprador_b db=lab_seguranca app=psql LOG:  statement: CREATE TABLE public.tabela_indevida (id int);
+2026-12-03 15:39:51.777 UTC [333] user=comprador_b db=lab_seguranca app=psql ERROR:  permission denied for schema public at character 14
+2026-12-03 15:39:51.777 UTC [333] user=comprador_b db=lab_seguranca app=psql STATEMENT:  CREATE TABLE public.tabela_indevida (id int);
+2026-12-03 15:39:51.778 UTC [333] user=comprador_b db=lab_seguranca app=psql ERROR:  permission denied to set role "comprador_a"
+2026-12-03 15:39:51.778 UTC [333] user=comprador_b db=lab_seguranca app=psql STATEMENT:  SET ROLE comprador_a;
+2026-12-03 15:39:51.778 UTC [333] user=comprador_b db=lab_seguranca app=psql LOG:  statement: INSERT INTO public.demanda (id, comprador_id, produto_id, quantidade_desejada)
+	VALUES ('70000000-0000-4000-8000-0000000000b1', '10000000-0000-4000-8000-0000000000b0',
+	        '40000000-0000-4000-8000-000000000001', 3);
+2026-12-03 15:39:51.779 UTC [333] user=comprador_b db=lab_seguranca app=psql LOG:  statement: UPDATE public.demanda SET quantidade_desejada = 4 WHERE id = '70000000-0000-4000-8000-0000000000b1';
+2026-12-03 15:39:51.781 UTC [334] user=[unknown] db=[unknown] app=[unknown] LOG:  connection received: host=[local]
+2026-12-03 15:39:51.782 UTC [334] user=comprador_a db=lab_seguranca app=[unknown] LOG:  connection authenticated: user="comprador_a" method=trust (/var/lib/postgresql/data/pg_hba.conf:117)
+2026-12-03 15:39:51.782 UTC [334] user=comprador_a db=lab_seguranca app=[unknown] LOG:  connection authorized: user=comprador_a database=lab_seguranca application_name=psql
+2026-12-03 15:39:51.783 UTC [333] user=comprador_b db=lab_seguranca app=psql LOG:  disconnection: session time: 0:00:00.013 user=comprador_b database=lab_seguranca host=[local]
+2026-12-03 15:39:51.787 UTC [335] user=[unknown] db=[unknown] app=[unknown] LOG:  connection received: host=[local]
+2026-12-03 15:39:51.788 UTC [335] user=servico_sem_politica db=lab_seguranca app=[unknown] LOG:  connection authenticated: user="servico_sem_politica" method=trust (/var/lib/postgresql/data/pg_hba.conf:117)
+2026-12-03 15:39:51.788 UTC [335] user=servico_sem_politica db=lab_seguranca app=[unknown] LOG:  connection authorized: user=servico_sem_politica database=lab_seguranca application_name=psql
+2026-12-03 15:39:51.788 UTC [334] user=comprador_a db=lab_seguranca app=psql LOG:  disconnection: session time: 0:00:00.007 user=comprador_a database=lab_seguranca host=[local]
+2026-12-03 15:39:51.790 UTC [335] user=servico_sem_politica db=lab_seguranca app=psql LOG:  statement: INSERT INTO public.demanda (comprador_id, produto_id, quantidade_desejada)
+	VALUES ('10000000-0000-4000-8000-000000000001', '40000000-0000-4000-8000-000000000001', 1);
+2026-12-03 15:39:51.790 UTC [335] user=servico_sem_politica db=lab_seguranca app=psql ERROR:  new row violates row-level security policy for table "demanda"
+2026-12-03 15:39:51.790 UTC [335] user=servico_sem_politica db=lab_seguranca app=psql STATEMENT:  INSERT INTO public.demanda (comprador_id, produto_id, quantidade_desejada)
+	VALUES ('10000000-0000-4000-8000-000000000001', '40000000-0000-4000-8000-000000000001', 1);
+2026-12-03 15:39:51.790 UTC [335] user=servico_sem_politica db=lab_seguranca app=psql LOG:  disconnection: session time: 0:00:00.003 user=servico_sem_politica database=lab_seguranca host=[local]
+2026-12-03 15:39:51.834 UTC [342] user=[unknown] db=[unknown] app=[unknown] LOG:  connection received: host=[local]
+2026-12-03 15:39:51.834 UTC [342] user=postgres db=lab_seguranca app=[unknown] LOG:  connection authenticated: user="postgres" method=trust (/var/lib/postgresql/data/pg_hba.conf:117)
+2026-12-03 15:39:51.834 UTC [342] user=postgres db=lab_seguranca app=[unknown] LOG:  connection authorized: user=postgres database=lab_seguranca application_name=psql
+2026-12-03 15:39:51.836 UTC [343] user=[unknown] db=[unknown] app=[unknown] LOG:  connection received: host=[local]
+2026-12-03 15:39:51.837 UTC [343] user=svc_logistica db=lab_seguranca app=[unknown] LOG:  connection authenticated: user="svc_logistica" method=trust (/var/lib/postgresql/data/pg_hba.conf:117)
+2026-12-03 15:39:51.837 UTC [343] user=svc_logistica db=lab_seguranca app=[unknown] LOG:  connection authorized: user=svc_logistica database=lab_seguranca application_name=psql
+2026-12-03 15:39:51.837 UTC [342] user=postgres db=lab_seguranca app=psql LOG:  disconnection: session time: 0:00:00.003 user=postgres database=lab_seguranca host=[local]
+2026-12-03 15:39:51.839 UTC [343] user=svc_logistica db=lab_seguranca app=psql LOG:  statement: UPDATE public.pedido SET valor_total = 0;
+2026-12-03 15:39:51.841 UTC [344] user=[unknown] db=[unknown] app=[unknown] LOG:  connection received: host=[local]
+2026-12-03 15:39:51.841 UTC [344] user=svc_demanda db=lab_seguranca app=[unknown] LOG:  connection authenticated: user="svc_demanda" method=trust (/var/lib/postgresql/data/pg_hba.conf:117)
+2026-12-03 15:39:51.841 UTC [344] user=svc_demanda db=lab_seguranca app=[unknown] LOG:  connection authorized: user=svc_demanda database=lab_seguranca application_name=psql
+2026-12-03 15:39:51.842 UTC [343] user=svc_logistica db=lab_seguranca app=psql LOG:  disconnection: session time: 0:00:00.006 user=svc_logistica database=lab_seguranca host=[local]
+2026-12-03 15:39:51.844 UTC [345] user=[unknown] db=[unknown] app=[unknown] LOG:  connection received: host=[local]
+2026-12-03 15:39:51.845 UTC [345] user=comprador_a db=lab_seguranca app=[unknown] LOG:  connection authenticated: user="comprador_a" method=trust (/var/lib/postgresql/data/pg_hba.conf:117)
+2026-12-03 15:39:51.845 UTC [345] user=comprador_a db=lab_seguranca app=[unknown] LOG:  connection authorized: user=comprador_a database=lab_seguranca application_name=psql
+2026-12-03 15:39:51.846 UTC [344] user=svc_demanda db=lab_seguranca app=psql LOG:  disconnection: session time: 0:00:00.004 user=svc_demanda database=lab_seguranca host=[local]
+2026-12-03 15:39:51.850 UTC [346] user=[unknown] db=[unknown] app=[unknown] LOG:  connection received: host=[local]
+2026-12-03 15:39:51.851 UTC [346] user=comprador_b db=lab_seguranca app=[unknown] LOG:  connection authenticated: user="comprador_b" method=trust (/var/lib/postgresql/data/pg_hba.conf:117)
+2026-12-03 15:39:51.851 UTC [346] user=comprador_b db=lab_seguranca app=[unknown] LOG:  connection authorized: user=comprador_b database=lab_seguranca application_name=psql
+2026-12-03 15:39:51.852 UTC [345] user=comprador_a db=lab_seguranca app=psql LOG:  disconnection: session time: 0:00:00.007 user=comprador_a database=lab_seguranca host=[local]
+2026-12-03 15:39:51.856 UTC [347] user=[unknown] db=[unknown] app=[unknown] LOG:  connection received: host=[local]
+2026-12-03 15:39:51.856 UTC [347] user=postgres db=lab_seguranca app=[unknown] LOG:  connection authenticated: user="postgres" method=trust (/var/lib/postgresql/data/pg_hba.conf:117)
+2026-12-03 15:39:51.856 UTC [347] user=postgres db=lab_seguranca app=[unknown] LOG:  connection authorized: user=postgres database=lab_seguranca application_name=psql
+2026-12-03 15:39:51.857 UTC [346] user=comprador_b db=lab_seguranca app=psql LOG:  disconnection: session time: 0:00:00.007 user=comprador_b database=lab_seguranca host=[local]
+2026-12-03 15:39:51.857 UTC [347] user=postgres db=lab_seguranca app=psql LOG:  statement: CREATE VIEW seguranca.contraste_dono_superusuario AS
+	    SELECT id, comprador_id, quantidade_desejada FROM public.demanda;
+2026-12-03 15:39:51.863 UTC [347] user=postgres db=lab_seguranca app=psql LOG:  statement: CREATE VIEW seguranca.contraste_dono_comum AS
+	    SELECT id, comprador_id, quantidade_desejada FROM public.demanda;
+2026-12-03 15:39:51.867 UTC [347] user=postgres db=lab_seguranca app=psql LOG:  statement: ALTER VIEW seguranca.contraste_dono_comum OWNER TO servico_sem_politica;
+2026-12-03 15:39:51.870 UTC [347] user=postgres db=lab_seguranca app=psql LOG:  statement: GRANT SELECT ON seguranca.contraste_dono_superusuario, seguranca.contraste_dono_comum TO portal_comprador;
+2026-12-03 15:39:51.874 UTC [348] user=[unknown] db=[unknown] app=[unknown] LOG:  connection received: host=[local]
+2026-12-03 15:39:51.874 UTC [348] user=comprador_b db=lab_seguranca app=[unknown] LOG:  connection authenticated: user="comprador_b" method=trust (/var/lib/postgresql/data/pg_hba.conf:117)
+2026-12-03 15:39:51.874 UTC [348] user=comprador_b db=lab_seguranca app=[unknown] LOG:  connection authorized: user=comprador_b database=lab_seguranca application_name=psql
+2026-12-03 15:39:51.875 UTC [347] user=postgres db=lab_seguranca app=psql LOG:  disconnection: session time: 0:00:00.019 user=postgres database=lab_seguranca host=[local]
+2026-12-03 15:39:51.878 UTC [349] user=[unknown] db=[unknown] app=[unknown] LOG:  connection received: host=[local]
+2026-12-03 15:39:51.879 UTC [349] user=postgres db=lab_seguranca app=[unknown] LOG:  connection authenticated: user="postgres" method=trust (/var/lib/postgresql/data/pg_hba.conf:117)
+2026-12-03 15:39:51.879 UTC [349] user=postgres db=lab_seguranca app=[unknown] LOG:  connection authorized: user=postgres database=lab_seguranca application_name=psql
+2026-12-03 15:39:51.880 UTC [348] user=comprador_b db=lab_seguranca app=psql LOG:  disconnection: session time: 0:00:00.005 user=comprador_b database=lab_seguranca host=[local]
+2026-12-03 15:39:51.880 UTC [349] user=postgres db=lab_seguranca app=psql LOG:  statement: DROP VIEW seguranca.contraste_dono_superusuario, seguranca.contraste_dono_comum;
+2026-12-03 15:39:51.886 UTC [350] user=[unknown] db=[unknown] app=[unknown] LOG:  connection received: host=[local]
+2026-12-03 15:39:51.886 UTC [350] user=leitor_lab db=lab_seguranca app=[unknown] LOG:  connection authenticated: user="leitor_lab" method=trust (/var/lib/postgresql/data/pg_hba.conf:117)
+2026-12-03 15:39:51.886 UTC [350] user=leitor_lab db=lab_seguranca app=[unknown] LOG:  connection authorized: user=leitor_lab database=lab_seguranca application_name=psql
+2026-12-03 15:39:51.887 UTC [349] user=postgres db=lab_seguranca app=psql LOG:  disconnection: session time: 0:00:00.008 user=postgres database=lab_seguranca host=[local]
+2026-12-03 15:39:51.889 UTC [350] user=leitor_lab db=lab_seguranca app=psql ERROR:  permission denied for table empresa
+2026-12-03 15:39:51.889 UTC [350] user=leitor_lab db=lab_seguranca app=psql STATEMENT:  SELECT razao_social FROM public.empresa;
+2026-12-03 15:39:51.890 UTC [350] user=leitor_lab db=lab_seguranca app=psql ERROR:  permission denied for table demanda
+2026-12-03 15:39:51.890 UTC [350] user=leitor_lab db=lab_seguranca app=psql STATEMENT:  SELECT count(*) FROM public.demanda;
+2026-12-03 15:39:51.890 UTC [350] user=leitor_lab db=lab_seguranca app=psql LOG:  statement: INSERT INTO public.categoria_produto (nome) VALUES ('Indevida');
+2026-12-03 15:39:51.891 UTC [350] user=leitor_lab db=lab_seguranca app=psql ERROR:  permission denied for table categoria_produto
+2026-12-03 15:39:51.891 UTC [350] user=leitor_lab db=lab_seguranca app=psql STATEMENT:  INSERT INTO public.categoria_produto (nome) VALUES ('Indevida');
+2026-12-03 15:39:51.891 UTC [350] user=leitor_lab db=lab_seguranca app=psql ERROR:  permission denied for schema seguranca at character 22
+2026-12-03 15:39:51.891 UTC [350] user=leitor_lab db=lab_seguranca app=psql STATEMENT:  SELECT count(*) FROM seguranca.minhas_demandas;
+2026-12-03 15:39:51.891 UTC [351] user=[unknown] db=[unknown] app=[unknown] LOG:  connection received: host=[local]
+2026-12-03 15:39:51.892 UTC [351] user=auditor_lab db=lab_seguranca app=[unknown] LOG:  connection authenticated: user="auditor_lab" method=trust (/var/lib/postgresql/data/pg_hba.conf:117)
+2026-12-03 15:39:51.892 UTC [351] user=auditor_lab db=lab_seguranca app=[unknown] LOG:  connection authorized: user=auditor_lab database=lab_seguranca application_name=psql
+2026-12-03 15:39:51.892 UTC [350] user=leitor_lab db=lab_seguranca app=psql LOG:  disconnection: session time: 0:00:00.006 user=leitor_lab database=lab_seguranca host=[local]
+2026-12-03 15:39:51.897 UTC [351] user=auditor_lab db=lab_seguranca app=psql ERROR:  permission denied for table demanda
+2026-12-03 15:39:51.897 UTC [351] user=auditor_lab db=lab_seguranca app=psql STATEMENT:  SELECT count(*) FROM public.demanda;
+2026-12-03 15:39:51.898 UTC [351] user=auditor_lab db=lab_seguranca app=psql ERROR:  permission denied for table empresa
+2026-12-03 15:39:51.898 UTC [351] user=auditor_lab db=lab_seguranca app=psql STATEMENT:  SELECT count(*) FROM public.empresa;
+2026-12-03 15:39:51.898 UTC [351] user=auditor_lab db=lab_seguranca app=psql LOG:  statement: UPDATE seguranca.papel_empresa SET empresa_id = '10000000-0000-4000-8000-000000000001' WHERE papel = 'comprador_b';
+2026-12-03 15:39:51.898 UTC [351] user=auditor_lab db=lab_seguranca app=psql ERROR:  permission denied for table papel_empresa
+2026-12-03 15:39:51.898 UTC [351] user=auditor_lab db=lab_seguranca app=psql STATEMENT:  UPDATE seguranca.papel_empresa SET empresa_id = '10000000-0000-4000-8000-000000000001' WHERE papel = 'comprador_b';
+2026-12-03 15:39:51.898 UTC [352] user=[unknown] db=[unknown] app=[unknown] LOG:  connection received: host=[local]
+2026-12-03 15:39:51.899 UTC [352] user=servico_pool db=lab_seguranca app=[unknown] LOG:  connection authenticated: user="servico_pool" method=trust (/var/lib/postgresql/data/pg_hba.conf:117)
+2026-12-03 15:39:51.899 UTC [352] user=servico_pool db=lab_seguranca app=[unknown] LOG:  connection authorized: user=servico_pool database=lab_seguranca application_name=psql
+2026-12-03 15:39:51.900 UTC [351] user=auditor_lab db=lab_seguranca app=psql LOG:  disconnection: session time: 0:00:00.008 user=auditor_lab database=lab_seguranca host=[local]
+2026-12-03 15:39:51.901 UTC [352] user=servico_pool db=lab_seguranca app=psql ERROR:  permission denied for table demanda
+2026-12-03 15:39:51.901 UTC [352] user=servico_pool db=lab_seguranca app=psql STATEMENT:  SELECT count(*) FROM public.demanda;
+2026-12-03 15:39:51.904 UTC [352] user=servico_pool db=lab_seguranca app=psql ERROR:  permission denied for table demanda
+2026-12-03 15:39:51.904 UTC [352] user=servico_pool db=lab_seguranca app=psql STATEMENT:  SELECT count(*) FROM public.demanda;
+2026-12-03 15:39:51.905 UTC [352] user=servico_pool db=lab_seguranca app=pool:comprador_b LOG:  statement: UPDATE public.demanda SET quantidade_desejada = 999 WHERE id = '70000000-0000-4000-8000-000000000001';
+2026-12-03 15:39:51.905 UTC [352] user=servico_pool db=lab_seguranca app=pool:comprador_b LOG:  statement: INSERT INTO public.demanda (comprador_id, produto_id, quantidade_desejada)
+	VALUES ('10000000-0000-4000-8000-000000000001', '40000000-0000-4000-8000-000000000001', 1);
+2026-12-03 15:39:51.906 UTC [352] user=servico_pool db=lab_seguranca app=pool:comprador_b ERROR:  new row violates row-level security policy for table "demanda"
+2026-12-03 15:39:51.906 UTC [352] user=servico_pool db=lab_seguranca app=pool:comprador_b STATEMENT:  INSERT INTO public.demanda (comprador_id, produto_id, quantidade_desejada)
+	VALUES ('10000000-0000-4000-8000-000000000001', '40000000-0000-4000-8000-000000000001', 1);
+2026-12-03 15:39:51.907 UTC [352] user=servico_pool db=lab_seguranca app=psql LOG:  disconnection: session time: 0:00:00.008 user=servico_pool database=lab_seguranca host=[local]
+2026-12-03 15:39:51.951 UTC [365] user=[unknown] db=[unknown] app=[unknown] LOG:  connection received: host=[local]
+2026-12-03 15:39:51.951 UTC [366] user=[unknown] db=[unknown] app=[unknown] LOG:  connection received: host=[local]
+2026-12-03 15:39:51.951 UTC [365] user=postgres db=lab_seguranca app=[unknown] LOG:  connection authenticated: user="postgres" method=trust (/var/lib/postgresql/data/pg_hba.conf:117)
+2026-12-03 15:39:51.951 UTC [365] user=postgres db=lab_seguranca app=[unknown] LOG:  connection authorized: user=postgres database=lab_seguranca application_name=psql
+2026-12-03 15:39:51.951 UTC [366] user=comprador_a db=lab_seguranca app=[unknown] LOG:  connection authenticated: user="comprador_a" method=trust (/var/lib/postgresql/data/pg_hba.conf:117)
+2026-12-03 15:39:51.951 UTC [366] user=comprador_a db=lab_seguranca app=[unknown] LOG:  connection authorized: user=comprador_a database=lab_seguranca application_name=lab_sessao_longa
+2026-12-03 15:39:51.955 UTC [365] user=postgres db=lab_seguranca app=psql LOG:  disconnection: session time: 0:00:00.004 user=postgres database=lab_seguranca host=[local]
+2026-12-03 15:39:51.996 UTC [373] user=[unknown] db=[unknown] app=[unknown] LOG:  connection received: host=[local]
+2026-12-03 15:39:51.997 UTC [373] user=auditor_lab db=lab_seguranca app=[unknown] LOG:  connection authenticated: user="auditor_lab" method=trust (/var/lib/postgresql/data/pg_hba.conf:117)
+2026-12-03 15:39:51.997 UTC [373] user=auditor_lab db=lab_seguranca app=[unknown] LOG:  connection authorized: user=auditor_lab database=lab_seguranca application_name=psql
+2026-12-03 15:39:52.002 UTC [373] user=auditor_lab db=lab_seguranca app=psql LOG:  disconnection: session time: 0:00:00.005 user=auditor_lab database=lab_seguranca host=[local]
+2026-12-03 15:39:52.045 UTC [380] user=[unknown] db=[unknown] app=[unknown] LOG:  connection received: host=[local]
+2026-12-03 15:39:52.045 UTC [380] user=comprador_b db=lab_seguranca app=[unknown] LOG:  connection authenticated: user="comprador_b" method=trust (/var/lib/postgresql/data/pg_hba.conf:117)
+2026-12-03 15:39:52.045 UTC [380] user=comprador_b db=lab_seguranca app=[unknown] LOG:  connection authorized: user=comprador_b database=lab_seguranca application_name=psql
+2026-12-03 15:39:52.050 UTC [380] user=comprador_b db=lab_seguranca app=psql LOG:  disconnection: session time: 0:00:00.005 user=comprador_b database=lab_seguranca host=[local]
+2026-12-03 15:39:57.959 UTC [366] user=comprador_a db=lab_seguranca app=lab_sessao_longa LOG:  disconnection: session time: 0:00:06.008 user=comprador_a database=lab_seguranca host=[local]
+2026-12-03 15:39:58.003 UTC [387] user=[unknown] db=[unknown] app=[unknown] LOG:  connection received: host=[local]
+2026-12-03 15:39:58.004 UTC [387] user=postgres db=lab_seguranca app=[unknown] LOG:  connection authenticated: user="postgres" method=trust (/var/lib/postgresql/data/pg_hba.conf:117)
+2026-12-03 15:39:58.004 UTC [387] user=postgres db=lab_seguranca app=[unknown] LOG:  connection authorized: user=postgres database=lab_seguranca application_name=psql
+2026-12-03 15:39:58.008 UTC [387] user=postgres db=lab_seguranca app=psql LOG:  disconnection: session time: 0:00:00.004 user=postgres database=lab_seguranca host=[local]
+2026-12-03 15:39:58.051 UTC [394] user=[unknown] db=[unknown] app=[unknown] LOG:  connection received: host=[local]
+2026-12-03 15:39:58.052 UTC [394] user=auditor_lab db=lab_seguranca app=[unknown] LOG:  connection authenticated: user="auditor_lab" method=trust (/var/lib/postgresql/data/pg_hba.conf:117)
+2026-12-03 15:39:58.052 UTC [394] user=auditor_lab db=lab_seguranca app=[unknown] LOG:  connection authorized: user=auditor_lab database=lab_seguranca application_name=psql
+2026-12-03 15:39:58.056 UTC [394] user=auditor_lab db=lab_seguranca app=psql LOG:  disconnection: session time: 0:00:00.005 user=auditor_lab database=lab_seguranca host=[local]

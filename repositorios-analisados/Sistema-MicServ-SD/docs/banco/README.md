@@ -1,4 +1,44 @@
-# Proposta de DDL: schemas `produtos` e `fornecimentos`
+# Banco dos serviços de Produtos e Fornecimentos
+
+## Situação atual (04/12/2026): tabelas do `public` do grupo de BD
+
+O grupo de Banco de Dados decidiu manter o modelo único do `public` ([zzMaverick/BDSD](https://github.com/zzMaverick/BDSD)) e pediu que os serviços se adaptem a ele (DR-BD-002, 02/12/2026). Desde 04/12/2026 os dois serviços usam só essas tabelas, sem schemas próprios (issue #52). As propostas mais abaixo ficam como histórico.
+
+| Dado do serviço | Onde fica no `public` | Observação |
+|---|---|---|
+| Produto: nome, unidade, tipo de transporte | `produto` (`nome`, `unidade_medida`, `tipo_transporte_necessario`) | Nome com até 150 caracteres (`VARCHAR(150)`) |
+| Categoria do produto | `categoria_produto`, pelo nome | O produtos-service cria as 8 categorias que faltarem ao subir |
+| Peso unitário, autor e datas do produto | não existem | Voltam `null` na leitura; o evento de cadastro ainda leva o autor |
+| Produto "com movimentação" | calculado | Produto referenciado em `fornecimento`, `demanda`, `pedido` ou `processo_negociacao` |
+| Fornecimento: preço e quantidade disponível | `fornecimento` (`preco_unitario`, `quantidade_disponivel`) | Quantidade inteira (`INT`) |
+| Unidade do fornecimento | `produto.unidade_medida` | |
+| Origem do fornecimento | `endereco` principal da empresa fornecedora (`cidade`, `estado`) | Sem endereço principal, o cadastro responde 422 `EMPRESA_SEM_ENDERECO` |
+| Reserva de estoque | desconto direto em `quantidade_disponivel` | `quantidade_reservada` volta sempre 0 |
+| Eventos já processados (CT-E04) e registro das reservas | `processed_events`, ainda não existe | Pedido em [zzMaverick/BDSD#7](https://github.com/zzMaverick/BDSD/issues/7); enquanto não existir, não há deduplicação |
+| Outbox | não existe | Os eventos vão direto ao Kafka depois do commit |
+
+**O que ainda depende do grupo de BD ([zzMaverick/BDSD#7](https://github.com/zzMaverick/BDSD/issues/7)):**
+
+1. `fornecimento.negociacao_id` aceitar nulo. Hoje o cadastro de fornecimento responde 503 `CADASTRO_INDISPONIVEL`, porque o fornecedor publica a oferta antes de existir negociação.
+2. Criar `processed_events (servico, event_id)`. O serviço procura a tabela e passa a usá-la sozinho quando ela existir.
+
+**Dependência do serviço de Autenticação:** `fornecimento.fornecedor_id` aponta para `public.empresa`. A empresa do token (`tenant_id`) precisa existir lá, com endereço principal em `public.endereco`.
+
+**Testes:** os testes de banco criam o `public` com o `01_estrutura.sql` e o `02_carga_perfis.sql` do BDSD (commit `a547975`) num PostgreSQL 17.6. No fornecimentos-service, cada cenário roda no banco como está e no banco com o ajuste da BDSD#7.
+
+---
+
+## Histórico: proposta de DDL dos schemas `produtos` e `fornecimentos`
+
+> **Banco da AWS (01/12/2026).** Pela decisão do professor, o RDS usa só o SQL do repositório do grupo de Banco de Dados ([`zzMaverick/BDSD`](https://github.com/zzMaverick/BDSD)) e só muda por migração publicada lá. Para esse banco, use a migração [`02-migracao-produtos-fornecimentos.sql`](02-migracao-produtos-fornecimentos.sql): ela cria os schemas `produtos` e `fornecimentos`, as 9 tabelas e as permissões de `svc_produtos` e `svc_fornecimentos`, sem depender do `01-init.sql` do kit nem da role `portal_ddl` e sem tocar no `public`.
+>
+> **Pipeline do BDSD (01/12/2026).** A Infraestrutura zerou o RDS (PostgreSQL 17) e o recriou só com o `01_estrutura.sql` e o `02_carga_perfis.sql` do BDSD, o que apagou os nossos schemas. Toda mudança nova entra como arquivo numerado em `migrations/` do BDSD: o GitHub Actions valida num PostgreSQL 17.6 limpo, sem as roles `svc_*`, e depois aplica no RDS com o usuário administrador (guia `docs/GUIA-DEPLOY-BANCO.md` do kit). Esta migração vai para lá com o número que o grupo de Banco escolher (ex.: `migrations/001_schemas_produtos_fornecimentos.sql`).
+>
+> **Roles:** desde a versão 1.1, as permissões só são concedidas às roles `svc_produtos` e `svc_fornecimentos` que existirem. No CI do BDSD a migração cria os schemas e as tabelas e só avisa (NOTICE) que pulou as permissões; no RDS, onde as roles existem, concede. Pode ser executada mais de uma vez.
+>
+> **Como foi testada (01/12/2026):** versão 1.0 em PostgreSQL 16, na ordem do BDSD seguida das permissões do kit, com `pg_dump` dos schemas idêntico ao do `01-init.sql` do kit (commit `0db9f36`) com a proposta abaixo. Versão 1.1 em PostgreSQL 17.6 reproduzindo os dois jobs do pipeline: CI sem roles (passa, com o NOTICE) e RDS com administrador sem superusuário, as 9 roles `svc_*`, baseline, migração, permissões do kit e a migração de novo (sem erro; cada serviço só faz DML no próprio schema e não cria tabelas). A suíte completa dos dois serviços passou sobre esse banco: 68 testes no Produtos e 120 no Fornecimentos.
+>
+> A proposta abaixo (`01-proposta-ddl-produtos-fornecimentos.sql`) continua valendo para o kit local até o commit `0db9f36`.
 
 **De:** grupo de Fornecimento e Produtos
 **Para:** grupo de Banco de Dados (com cópia ao grupo de Infraestrutura)

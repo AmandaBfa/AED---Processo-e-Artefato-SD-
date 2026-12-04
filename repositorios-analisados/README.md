@@ -4,14 +4,14 @@ Cada pasta contém os arquivos rastreados no commit indicado da branch `main` do
 
 | Grupo | Cópia local | Origem e commit |
 | --- | --- | --- |
-| Infraestrutura | [portal-b2b-kit-infra](./portal-b2b-kit-infra/) | [`76f863b`](https://github.com/Printf-PedroCardoso/portal-b2b-kit-infra/tree/76f863bef264483b3c1a09f2951e483e4db84e81) |
-| Fornecimento e Produtos | [Sistema-MicServ-SD](./Sistema-MicServ-SD/) | [`96a7a8c`](https://github.com/davicalvarenga/Sistema-MicServ-SD/tree/96a7a8cfe93696dddfb69f938a203503e101b0f2) |
-| Autenticação (Equipe A) | [Identity-Service](./Identity-Service/) | [`5e43fcb`](https://github.com/Matheus-Allvz/Identity-Service/tree/5e43fcbc7a4c5fda9ef8268efd00a5fa6c75837a) |
-| UX/UI | [portal-b2b-UI-UX](./portal-b2b-UI-UX/) | [`aa19b77`](https://github.com/HugoParzival007/portal-b2b-UI-UX/tree/aa19b77c3689a635911b0cb789e8ab1cb12f2c74) |
-| Logística/Transporte | [portal-b2b-logistica-transporte](./portal-b2b-logistica-transporte/) | [`82a6e8f`](https://github.com/ArrozbR/portal-b2b-logistica-transporte/tree/82a6e8f2b11317fb6c236174d2afd935cc82aaf3) |
-| Compra e Demanda | [portal-b2b-compra-demanda](./portal-b2b-compra-demanda/) | [`d0b96c6`](https://github.com/LuccaStuart/portal-b2b-compra-demanda/tree/d0b96c6c985071f42ba14a6862d33fe27de58077) |
-| Mercado, Negociação/Leilão e Pedidos | [portal-b2b-mercado-negociacao-pedidos](./portal-b2b-mercado-negociacao-pedidos/) | [`e21df5f`](https://github.com/brunnoalexcson/portal-b2b-mercado-negociacao-pedidos/tree/e21df5f9628e0f578da7e2dae26e5a1320f2feb5) |
-| Banco de Dados | [BDSD](./BDSD/) | [`c07e0e3`](https://github.com/zzMaverick/BDSD/tree/c07e0e30fe1db32a1bdbac9a5a886779d75d7842) |
+| Infraestrutura | [portal-b2b-kit-infra](./portal-b2b-kit-infra/) | [`afa8bf3`](https://github.com/Printf-PedroCardoso/portal-b2b-kit-infra/tree/afa8bf3c945575284eee1eb29f7cb2527878518c) |
+| Fornecimento e Produtos | [Sistema-MicServ-SD](./Sistema-MicServ-SD/) | [`b70b3ec`](https://github.com/davicalvarenga/Sistema-MicServ-SD/tree/b70b3ec8f10f55cc9d826c5acea18cdb686021f0) |
+| Autenticação (Equipe A) | [Identity-Service](./Identity-Service/) | [`9a18fa8`](https://github.com/Matheus-Allvz/Identity-Service/tree/9a18fa80aa9956c997a0f17fd771028cf863b727) |
+| UX/UI | [portal-b2b-UI-UX](./portal-b2b-UI-UX/) | [`2273610`](https://github.com/HugoParzival007/portal-b2b-UI-UX/tree/227361096ee7ffdd3d9814c02aab52183263302d) |
+| Logística/Transporte | [portal-b2b-logistica-transporte](./portal-b2b-logistica-transporte/) | [`107b6aa`](https://github.com/ArrozbR/portal-b2b-logistica-transporte/tree/107b6aa57e8f918b2d7777e36ca242a02f574c26) |
+| Compra e Demanda | [portal-b2b-compra-demanda](./portal-b2b-compra-demanda/) | [`8fc61ba`](https://github.com/LuccaStuart/portal-b2b-compra-demanda/tree/8fc61baf58014e92fe09012b0588d063b23edf85) |
+| Mercado, Negociação/Leilão e Pedidos | [portal-b2b-mercado-negociacao-pedidos](./portal-b2b-mercado-negociacao-pedidos/) | [`ee4dc1d`](https://github.com/brunnoalexcson/portal-b2b-mercado-negociacao-pedidos/tree/ee4dc1d186bf8cae642d17e6ef79df67d7b6ad71) |
+| Banco de Dados | [BDSD](./BDSD/) | [`a547975`](https://github.com/zzMaverick/BDSD/tree/a547975188707517ef68bc4df4fa25acf4d6974e) |
 
 A entrega do grupo de **Teste/QA** está neste repositório, em [Entrega_QA_ERS-LLM](../Entrega_QA_ERS-LLM/).
 

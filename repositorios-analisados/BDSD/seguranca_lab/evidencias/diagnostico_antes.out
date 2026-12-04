@@ -1,0 +1,141 @@
+Pager usage is off.
+[D1] IDENTIDADES: quem tem LOGIN, SUPERUSER, BYPASSRLS, CREATEROLE, CREATEDB, REPLICATION
+       rolname       | login | superuser | bypassrls | createrole | createdb | replication | herda | limite_conexoes | senha_vale_ate 
+---------------------+-------+-----------+-----------+------------+----------+-------------+-------+-----------------+----------------
+ postgres            | t     | t         | t         | t          | t        | t           | t     |              -1 | 
+ svc_demanda         | t     | f         | f         | f          | f        | f           | t     |              -1 | 
+ svc_fornecimentos   | t     | f         | f         | f          | f        | f           | t     |              -1 | 
+ svc_logistica       | t     | f         | f         | f          | f        | f           | t     |              -1 | 
+ svc_mercado         | t     | f         | f         | f          | f        | f           | t     |              -1 | 
+ svc_negociacao      | t     | f         | f         | f          | f        | f           | t     |              -1 | 
+ svc_pedidos         | t     | f         | f         | f          | f        | f           | t     |              -1 | 
+ svc_produtos        | t     | f         | f         | f          | f        | f           | t     |              -1 | 
+ svc_transportadoras | t     | f         | f         | f          | f        | f           | t     |              -1 | 
+ svc_usuarios        | t     | f         | f         | f          | f        | f           | t     |              -1 | 
+ portal_admin        | f     | f         | f         | f          | f        | f           | t     |              -1 | 
+(11 rows)
+
+[D2] IDENTIDADES: quem e membro de quem (herda = usa os privilegios sem SET ROLE; assume = pode dar SET ROLE)
+ papel | membro | herda | assume | administra 
+-------+--------+-------+--------+------------
+(0 rows)
+
+[D3] PRIVILEGIOS: o que PUBLIC (qualquer role) pode fazer no banco e no schema public
+ public_conecta | public_cria_temp | public_usa_schema_public | public_cria_no_schema_public 
+----------------+------------------+--------------------------+------------------------------
+ t              | t                | t                        | f
+(1 row)
+
+[D4] PRIVILEGIOS: GRANTs diretos por role nas tabelas do public (amplo = DML completo em todas as tabelas)
+        role         | tabelas_select | tabelas_insert | tabelas_update | tabelas_delete | total_tabelas | amplo 
+---------------------+----------------+----------------+----------------+----------------+---------------+-------
+ svc_demanda         |             13 |             13 |             13 |             13 |            13 | t
+ svc_fornecimentos   |             13 |             13 |             13 |             13 |            13 | t
+ svc_logistica       |             13 |             13 |             13 |             13 |            13 | t
+ svc_mercado         |             13 |             13 |             13 |             13 |            13 | t
+ svc_negociacao      |             13 |             13 |             13 |             13 |            13 | t
+ svc_pedidos         |             13 |             13 |             13 |             13 |            13 | t
+ svc_produtos        |             13 |             13 |             13 |             13 |            13 | t
+ svc_transportadoras |             13 |             13 |             13 |             13 |            13 | t
+ svc_usuarios        |             13 |             13 |             13 |             13 |            13 | t
+(9 rows)
+
+[D5] PRIVILEGIOS: GRANTs por coluna nas tabelas do public
+ tabela | coluna | role | privilegio 
+--------+--------+------+------------
+(0 rows)
+
+[D6] PRIVILEGIOS: privilegios padrao para objetos futuros (ALTER DEFAULT PRIVILEGES)
+   criador    | schema |  objeto   |        role         |          privilegios           
+--------------+--------+-----------+---------------------+--------------------------------
+ portal_admin | public | sequences | svc_usuarios        | SELECT, USAGE
+ portal_admin | public | sequences | svc_produtos        | SELECT, USAGE
+ portal_admin | public | sequences | svc_fornecimentos   | SELECT, USAGE
+ portal_admin | public | sequences | svc_demanda         | SELECT, USAGE
+ portal_admin | public | sequences | svc_mercado         | SELECT, USAGE
+ portal_admin | public | sequences | svc_negociacao      | SELECT, USAGE
+ portal_admin | public | sequences | svc_pedidos         | SELECT, USAGE
+ portal_admin | public | sequences | svc_logistica       | SELECT, USAGE
+ portal_admin | public | sequences | svc_transportadoras | SELECT, USAGE
+ portal_admin | public | tabelas   | svc_usuarios        | DELETE, INSERT, SELECT, UPDATE
+ portal_admin | public | tabelas   | svc_produtos        | DELETE, INSERT, SELECT, UPDATE
+ portal_admin | public | tabelas   | svc_fornecimentos   | DELETE, INSERT, SELECT, UPDATE
+ portal_admin | public | tabelas   | svc_demanda         | DELETE, INSERT, SELECT, UPDATE
+ portal_admin | public | tabelas   | svc_mercado         | DELETE, INSERT, SELECT, UPDATE
+ portal_admin | public | tabelas   | svc_negociacao      | DELETE, INSERT, SELECT, UPDATE
+ portal_admin | public | tabelas   | svc_pedidos         | DELETE, INSERT, SELECT, UPDATE
+ portal_admin | public | tabelas   | svc_logistica       | DELETE, INSERT, SELECT, UPDATE
+ portal_admin | public | tabelas   | svc_transportadoras | DELETE, INSERT, SELECT, UPDATE
+(18 rows)
+
+[D7] ISOLAMENTO: dono, RLS e politicas de cada tabela do public
+       tabela        |   dono   | dono_ignora_rls | rls_ligada | rls_forcada | politicas 
+---------------------+----------+-----------------+------------+-------------+-----------
+ categoria_produto   | postgres | t               | f          | f           |         0
+ cotacao_frete       | postgres | t               | f          | f           |         0
+ demanda             | postgres | t               | f          | f           |         0
+ empresa             | postgres | t               | f          | f           |         0
+ empresa_perfil      | postgres | t               | f          | f           |         0
+ endereco            | postgres | t               | f          | f           |         0
+ fornecimento        | postgres | t               | f          | f           |         0
+ pedido              | postgres | t               | f          | f           |         0
+ perfil              | postgres | t               | f          | f           |         0
+ processo_negociacao | postgres | t               | f          | f           |         0
+ produto             | postgres | t               | f          | f           |         0
+ solicitacao_frete   | postgres | t               | f          | f           |         0
+ transportadora      | postgres | t               | f          | f           |         0
+(13 rows)
+
+[D8] ISOLAMENTO: funcoes SECURITY DEFINER fora dos schemas do sistema
+ schema | funcao | dono | configuracao | search_path_fixo | public_executa 
+--------+--------+------+--------------+------------------+----------------
+(0 rows)
+
+[D9] ISOLAMENTO: views fora dos schemas do sistema e a opcao security_invoker
+ schema | view | dono | security_invoker 
+--------+------+------+------------------
+(0 rows)
+
+[D10] EVIDENCIAS E CONEXAO: parametros que decidem o que fica registrado e como se conecta
+         parametro          |     valor     
+----------------------------+---------------
+ log_connections            | off
+ log_disconnections         | off
+ log_line_prefix            | %m [%p] 
+ log_min_duration_statement | -1
+ log_min_error_statement    | error
+ log_statement              | none
+ password_encryption        | scram-sha-256
+ row_security               | on
+ shared_preload_libraries   | 
+ ssl                        | off
+ ssl_min_protocol_version   | TLSv1.2
+(11 rows)
+
+[D11] CONEXAO: regras do pg_hba.conf em vigor (lidas de cima para baixo; vale a primeira que casa)
+ regra | tipo  |     banco     | usuario |     origem     |    metodo     
+-------+-------+---------------+---------+----------------+---------------
+     1 | local | {all}         | {all}   | (socket local) | trust
+     2 | host  | {all}         | {all}   | 127.0.0.1      | trust
+     3 | host  | {all}         | {all}   | ::1            | trust
+     4 | local | {replication} | {all}   | (socket local) | trust
+     5 | host  | {replication} | {all}   | 127.0.0.1      | trust
+     6 | host  | {replication} | {all}   | ::1            | trust
+     7 | host  | {all}         | {all}   | all            | scram-sha-256
+(7 rows)
+
+[D12] IDENTIDADES: como a senha de cada login esta guardada (so o formato, nunca o valor)
+       rolname       | formato_da_senha 
+---------------------+------------------
+ postgres            | SCRAM-SHA-256
+ svc_demanda         | sem senha
+ svc_fornecimentos   | sem senha
+ svc_logistica       | sem senha
+ svc_mercado         | sem senha
+ svc_negociacao      | sem senha
+ svc_pedidos         | sem senha
+ svc_produtos        | sem senha
+ svc_transportadoras | sem senha
+ svc_usuarios        | sem senha
+(10 rows)
+

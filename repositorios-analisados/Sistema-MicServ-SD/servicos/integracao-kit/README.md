@@ -2,9 +2,11 @@
 
 Como rodar o `produtos-service` e o `fornecimentos-service` dentro do kit de infraestrutura da turma ([`Printf-PedroCardoso/portal-b2b-kit-infra`](https://github.com/Printf-PedroCardoso/portal-b2b-kit-infra), commit `90085b3`; o passo a passo foi executado no `b23af3b`), com duas instâncias de cada serviço, o PostgreSQL e o Redpanda do kit.
 
+> **Banco (04/12/2026):** os serviços passaram a usar as tabelas do `public` do grupo de Banco de Dados, o mesmo banco que o kit cria desde o commit `9d0f36c`. Não é mais preciso fixar o kit no `0db9f36` nem aplicar a nossa proposta de DDL.
+
 | Arquivo | Para que serve |
 |---|---|
-| [`docker-compose.override.yml`](docker-compose.override.yml) | Troca o build dos contêineres `app1-produtos`, `app2-produtos`, `app1-fornecimentos` e `app2-fornecimentos` do kit pelos nossos serviços, passa as variáveis de que eles precisam e aplica a [proposta de DDL](../../docs/banco/README.md) na primeira inicialização do banco. Não altera nenhum arquivo do kit |
+| [`docker-compose.override.yml`](docker-compose.override.yml) | Troca o build dos contêineres `app1-produtos`, `app2-produtos`, `app1-fornecimentos` e `app2-fornecimentos` do kit pelos nossos serviços, passa as variáveis de que eles precisam Não altera nenhum arquivo do kit |
 | [`docker-compose.teste-local.yml`](docker-compose.teste-local.yml) | Contorno **opcional e só para teste local** do defeito K12 do kit (seção "Problemas encontrados no kit") |
 | [`teste_fumaca.py`](teste_fumaca.py) | Teste de ponta a ponta: HTTP nas quatro instâncias, Redpanda, PostgreSQL e token RS256 validado por JWKS |
 
@@ -44,7 +46,7 @@ EOF
 F="-f docker-compose.yml -f ../Sistema-MicServ-SD/servicos/integracao-kit/docker-compose.override.yml -f ../Sistema-MicServ-SD/servicos/integracao-kit/docker-compose.teste-local.yml"
 ```
 
-**3. Banco, Redpanda e tópicos.** O banco aplica o `01-init.sql` do kit e, depois, a nossa proposta de DDL. O script de tópicos do kit só funciona com os três brokers no ar (K15), por isso o `until` espera o `rp-2` aparecer. Mesmo assim, em 23/11/2026 os dois primeiros tópicos da lista (`empresa_cadastrada` e `produto_cadastrado`) não foram criados na primeira execução; por isso o script roda duas vezes, e a segunda cria o que faltou. Os tópicos `reserva_estoque_recusada`, `produto_atualizado`, `produto_excluido` e `fornecimento_atualizado` ainda não estão no script do kit (K14) e precisam ser criados à parte.
+**3. Banco, Redpanda e tópicos.** O banco é o do grupo de BD, criado pelo próprio kit. O script de tópicos do kit só funciona com os três brokers no ar (K15), por isso o `until` espera o `rp-2` aparecer. Mesmo assim, em 23/11/2026 os dois primeiros tópicos da lista (`empresa_cadastrada` e `produto_cadastrado`) não foram criados na primeira execução; por isso o script roda duas vezes, e a segunda cria o que faltou. Os tópicos `reserva_estoque_recusada`, `produto_atualizado`, `produto_excluido` e `fornecimento_atualizado` ainda não estão no script do kit (K14) e precisam ser criados à parte.
 
 ```bash
 docker compose $F up -d pg-primary rp-0 rp-1 rp-2
@@ -128,16 +130,18 @@ A Infraestrutura publicou o ambiente de integração na AWS em 27/11/2026 (guia 
 | [`deploy-produtos.yml`](../../.github/workflows/deploy-produtos.yml) | `produtos-service` | 8102 | `/api/v1/produtos` |
 | [`deploy-fornecimentos.yml`](../../.github/workflows/deploy-fornecimentos.yml) | `fornecimentos-service` | 8103 | `/api/v1/fornecimentos` |
 
-Os dois seguem o modelo `docs/templates/deploy-microservico.yml` do kit, com duas diferenças: o build usa a pasta de cada serviço (o modelo supõe um serviço por repositório, com o `Dockerfile` na raiz), e o deploy automático só roda quando muda algo na pasta do serviço. Também dá para rodar à mão em **Actions → Deploy ... → Run workflow**.
+Os dois seguem o modelo `docs/templates/deploy-microservico.yml` do kit (commit `b14d5ee`, de 03/12/2026), com três diferenças: o build usa a pasta de cada serviço (o modelo supõe um serviço por repositório, com o `Dockerfile` na raiz), o deploy automático só roda quando muda algo na pasta do serviço, e a suíte de testes roda antes do build. Também dá para rodar à mão em **Actions → Deploy ... → Run workflow**.
 
-O workflow constrói a imagem, envia ao Amazon ECR e manda o servidor da AWS (`app1`; o `app2` está parado para economizar créditos) baixar a imagem e recriar o contêiner. O log do passo "Disparar deploy" mostra o estado do contêiner e as últimas 40 linhas do log dele. Os servidores ficam desligados entre 00:00 e 10:00.
+O workflow roda os testes, constrói a imagem e a varre com o Trivy: qualquer vulnerabilidade crítica com correção disponível barra o deploy (RNF-26 do documento de requisitos do kit). Aprovada, a imagem vai ao Amazon ECR e o deploy é feito um servidor por vez: primeiro a `app1`; se falhar, a `app2` não é tocada (RFI-15). Servidor desligado é pulado. O log do passo "Rolling Update" mostra o estado do contêiner e as últimas linhas do log dele. Os servidores ficam desligados entre 00:00 e 10:00.
+
+**Varredura de 03/12/2026 (Trivy 0.58.1).** O PyJWT 2.10.1 tinha uma vulnerabilidade crítica (CVE-2026-102268) e foi atualizado para 2.14.0; o `cryptography` foi de 44.0.0 para 50.0.2 (quatro vulnerabilidades altas). Depois disso, as duas imagens têm 0 críticas. Ficam vulnerabilidades altas, que não barram o deploy: três no `starlette` (exigem atualizar o FastAPI) e duas em bibliotecas do sistema da imagem base (`libzstd1` e `zlib1g`).
 
 **Variáveis.** O `docker-compose.aws.yml` do kit injeta as que os nossos serviços leem: `DB_HOST`, `DB_PORT`, `DB_NAME`, `DB_USER`, `DB_PASSWORD`, `DB_POOL_MAX`, `KAFKA_BOOTSTRAP_SERVERS`, `PORT` e `SERVICE_NAME`. `JWT_SECRET_KEY` e `JWT_ALGORITHM` (HS256) não são usadas: o token é RS256, validado pelo JWKS. O `AUTH_JWKS_URL` não é injetado, e o padrão (`http://gateway:8080/.well-known/jwks.json`) vale na AWS, porque o gateway também se chama `gateway` no compose de lá.
 
 **O que depende da Infraestrutura antes do primeiro deploy:**
 
 1. Cadastrar os Secrets `AWS_ACCESS_KEY_ID` e `AWS_SECRET_ACCESS_KEY` neste repositório. Para isso, o dono do repositório adiciona `Printf-PedroCardoso` como colaborador.
-2. Aplicar no RDS, com a role `portal_ddl`, a nossa proposta de DDL ([`docs/banco/`](../../docs/banco/README.md)), depois do `01-init.sql` do kit. Os serviços usam só DML (`svc_produtos` e `svc_fornecimentos`) e não criam tabelas; sem o DDL, o `/health/ready` responde 200, mas o cadastro falha.
+2. Banco do RDS: os serviços usam as tabelas do `public` (adaptação de 04/12/2026, issue #52). O cadastro de fornecimento ainda depende do grupo de BD aceitar `negociacao_id` nulo e criar `processed_events` ([zzMaverick/BDSD#7](https://github.com/zzMaverick/BDSD/issues/7)); até lá ele responde 503 `CADASTRO_INDISPONIVEL`.
 3. Criar no Redpanda da AWS os tópicos `reserva_estoque_recusada`, `produto_atualizado`, `produto_excluido` e `fornecimento_atualizado` (K14), com 3 partições.
 
 **Autenticação.** Enquanto o serviço de Autenticação não estiver no ar na AWS, a rota do JWKS não responde, e as rotas autenticadas dos nossos serviços respondem 503 `DEPENDENCIA_INDISPONIVEL`. `/health` e `/health/ready` não exigem token.

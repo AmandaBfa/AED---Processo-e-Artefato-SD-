@@ -8,11 +8,29 @@ e mandam para a DLT as mensagens que não conseguem processar.
 
 import json
 import logging
+import os
 import threading
 
 from confluent_kafka import Consumer, KafkaException, Producer
 
+from adaptadores.telemetria import extrair_contexto_trace, iniciar_span, injetar_contexto_trace
+
 logger = logging.getLogger(__name__)
+
+
+def config_seguranca(env=os.environ) -> dict:
+    # Mesmas variáveis do kit. Sem KAFKA_SECURITY_PROTOCOL fica como antes (sem TLS).
+    protocolo = env.get("KAFKA_SECURITY_PROTOCOL", "").strip().upper()
+    if not protocolo or protocolo == "PLAINTEXT":
+        return {}
+    config = {"security.protocol": protocolo}
+    if "SASL" in protocolo:
+        config["sasl.mechanism"] = env.get("KAFKA_SASL_MECHANISM", "SCRAM-SHA-256")
+        config["sasl.username"] = env.get("KAFKA_SASL_USERNAME", "")
+        config["sasl.password"] = env.get("KAFKA_SASL_PASSWORD", "")
+    if "SSL" in protocolo and env.get("KAFKA_SSL_CAFILE"):
+        config["ssl.ca.location"] = env["KAFKA_SSL_CAFILE"]
+    return config
 
 
 class BarramentoKafka:
@@ -20,9 +38,10 @@ class BarramentoKafka:
         self._bootstrap = bootstrap_servers
         self._grupo = grupo_consumidor
         self._timeout = timeout_publicacao
+        self._seguranca = config_seguranca()
         # "logger": os logs da librdkafka passam pelo logging do Python (JSON, como o resto do serviço)
         self._produtor = Producer({"bootstrap.servers": bootstrap_servers, "acks": "all", "enable.idempotence": True,
-                                   "logger": logger})
+                                   "logger": logger, **self._seguranca})
         self._handlers: dict[str, list] = {}
         self._parar = threading.Event()
         self._thread: threading.Thread | None = None
@@ -34,8 +53,13 @@ class BarramentoKafka:
             if erro is not None:
                 falhas.append(erro)
 
+        rastro = injetar_contexto_trace()
+        cabecalhos = [(k, v.encode("utf-8")) for k, v in rastro.items()] if rastro else None
+        opcoes = {"on_delivery": ao_entregar}
+        if cabecalhos:
+            opcoes["headers"] = cabecalhos
         self._produtor.produce(topic, key=key.encode("utf-8"), value=json.dumps(message, ensure_ascii=False).encode("utf-8"),
-                               on_delivery=ao_entregar)
+                               **opcoes)
         pendentes = self._produtor.flush(self._timeout)
         if pendentes or falhas:
             raise KafkaException(f"Falha ao publicar em {topic}: {falhas or 'tempo esgotado'}")
@@ -69,6 +93,7 @@ class BarramentoKafka:
             "enable.auto.commit": False,
             "auto.offset.reset": "earliest",
             "logger": logger,
+            **self._seguranca,
         })
         consumidor.subscribe(list(self._handlers))
         try:
@@ -84,8 +109,20 @@ class BarramentoKafka:
                 except (ValueError, TypeError):
                     # Mensagem que não é JSON: o handler recebe o texto e a envia para a DLT.
                     mensagem = registro.value().decode("utf-8", errors="replace") if registro.value() else None
-                for handler in self._handlers.get(registro.topic(), []):
-                    handler(mensagem)
+                carrier: dict[str, str] = {}
+                for chave_h, valor_h in registro.headers() or ():
+                    if valor_h is None:
+                        continue
+                    texto_h = valor_h.decode("utf-8", errors="replace") if isinstance(valor_h, (bytes, bytearray)) else str(valor_h)
+                    carrier[chave_h.lower()] = texto_h
+                if "traceparent" not in carrier and isinstance(mensagem, dict) and isinstance(mensagem.get("traceparent"), str):
+                    carrier["traceparent"] = mensagem["traceparent"]
+                    if isinstance(mensagem.get("tracestate"), str):
+                        carrier["tracestate"] = mensagem["tracestate"]
+                contexto = extrair_contexto_trace(carrier)
+                with iniciar_span(f"kafka.consume {registro.topic()}", self._grupo, context=contexto):
+                    for handler in self._handlers.get(registro.topic(), []):
+                        handler(mensagem)
                 consumidor.commit(message=registro, asynchronous=False)
         finally:
             consumidor.close()
