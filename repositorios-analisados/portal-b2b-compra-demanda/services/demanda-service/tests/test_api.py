@@ -1,14 +1,12 @@
 import logging
-import time
 
-import jwt
 import pytest
 from fastapi.testclient import TestClient
 
 from demanda.armazenamento import ArmazenamentoMemoria
 from demanda.main import app
 
-from .helpers import validar_contrato
+from .helpers import token_teste, validar_contrato
 
 SEGREDO = "segredo-de-teste-com-pelo-menos-32-bytes!"
 URL = "/api/v1/demandas"
@@ -31,10 +29,8 @@ def c(arm):
     return TestClient(app)
 
 
-def auth(empresa="emp-12", usuario="usr-3", perfil="comprador", **extra):
-    claims = {"sub": usuario, "empresa_id": empresa, "perfil": perfil,
-              "exp": int(time.time()) + 300}
-    t = jwt.encode(claims, SEGREDO, algorithm="HS256")
+def auth(empresa="emp-12", usuario="usr-3", perfil="BUYER", **extra):
+    t = token_teste(empresa=empresa, usuario=usuario, escopo=perfil)
     return {"Authorization": f"Bearer {t}", **extra}
 
 
@@ -159,7 +155,7 @@ def test_sem_token_401(c, metodo, rota):
 ])
 def test_perfil_diferente_de_comprador_403(c, arm, metodo, rota):
     kwargs = {"json": corpo()} if metodo == "post" else {}
-    r = getattr(c, metodo)(rota, headers=auth(perfil="fornecedor"), **kwargs)
+    r = getattr(c, metodo)(rota, headers=auth(perfil="SUPPLIER"), **kwargs)
     assert_problema(r, 403)
     assert arm.demandas == {}
 
@@ -287,8 +283,13 @@ def test_metrics_prometheus(c):
     assert r.status_code == 200
     assert r.headers["content-type"].startswith("text/plain")
     texto = r.text
-    assert 'http_requests_total{method="POST",rota="/api/v1/demandas",status="201"}' in texto
+    from prometheus_client.parser import text_string_to_metric_families
+    amostras = [(s.name, s.labels) for f in text_string_to_metric_families(texto) for s in f.samples]
+    assert ("http_requests_total", {"service": "demanda-service", "method": "POST",
+                                    "path": "/api/v1/demandas", "status_code": "201"}) in amostras
     # rótulo com o template, não com o id concreto
-    assert 'rota="/api/v1/demandas/{demanda_id}",status="404"' in texto
+    assert ("http_requests_total", {"service": "demanda-service", "method": "GET",
+                                    "path": "/api/v1/demandas/{demanda_id}", "status_code": "404"}) in amostras
+    assert not any(l.get("path") == "/metrics" for _, l in amostras)
     assert 'demandas_criadas_total{tipo="UNICA"}' in texto
     assert "http_request_duration_seconds_bucket" in texto
