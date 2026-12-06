@@ -2,6 +2,8 @@
 
 **Grupo:** Testes / QA · **Entrega testada:** frontend do Portal B2B (grupo de UX/UI) · **Reteste:** 06/12/2026, sobre a versão de 03/12 (commit `2273610`)
 
+**Responsável pela auditoria:** Lavínia Maria Moreira Silva
+
 **Endereço avaliado:** https://portal-b2b-ui-ux-public.vercel.app/ (idêntico à versão atual do repositório)
 
 Versão em PDF: [`status-report-testes-frontend.pdf`](status-report-testes-frontend.pdf)
