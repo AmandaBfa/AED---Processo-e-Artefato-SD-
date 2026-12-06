@@ -4,7 +4,8 @@
   "description": "Testes do grupo de QA sobre o frontend do Portal B2B (UX/UI)",
   "scripts": {
     "complementares": "node casos-complementares.cjs",
-    "fornecimentos": "node checagem-fornecimentos.cjs"
+    "fornecimentos": "node checagem-fornecimentos.cjs",
+    "login": "node login-identity.cjs"
   },
   "dependencies": {
     "axe-core": "4.12.1",

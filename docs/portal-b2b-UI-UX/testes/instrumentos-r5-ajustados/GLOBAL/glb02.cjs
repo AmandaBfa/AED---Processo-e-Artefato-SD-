@@ -31,7 +31,7 @@ const ID = 'UX-GLB-02';
   await back('/dashboard', 'Visão geral');
   await step('Tabela do dashboard: Abrir NG-2048', () => page.locator('a[aria-label^="Abrir negociação NG-2048"]').click(), '/negociacoes/NG-2048', 'Negociação #NG-2048');
   await back('/dashboard', 'Visão geral');
-  await step('Menu Negociações', () => page.locator('#nav-list a', { hasText: 'Negociações' }).click(), '/negociacoes/NG-2048', 'Negociação #NG-2048');
+  await step('Menu Negociações', () => page.locator('#nav-list a', { hasText: 'Negociações' }).click(), '/negociacoes', 'Negociações'); /* ajuste QA 06/12: menu abre a lista */
   await step('Menu Visão geral', () => page.locator('#nav-list a', { hasText: 'Visão geral' }).click(), '/dashboard', 'Visão geral');
   await step('Atividade compatível: pedido #4578', () => page.locator('.activity a', { hasText: 'pedido #4578' }).click(), '/pedidos/PD-4578', 'Pedido #4578');
   await back('/dashboard', 'Visão geral');

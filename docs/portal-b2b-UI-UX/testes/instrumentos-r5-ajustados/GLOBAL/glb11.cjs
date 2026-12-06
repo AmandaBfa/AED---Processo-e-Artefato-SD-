@@ -24,7 +24,7 @@ const VPS = [
       const m = await page.evaluate(() => {
         const W = document.documentElement.clientWidth;
         const sw = document.documentElement.scrollWidth;
-        const clipped = [...document.querySelectorAll('#main-content *, header *')].filter((e) => {
+        const clipped = [...document.querySelectorAll('#main-content *, header *')].filter((e) => { if (e.closest('.leaflet-container')) return false; /* ajuste QA 06/12: o mapa recorta as próprias imagens de propósito */
           if (e.closest('.table-scroll') || e.closest('svg') || e.closest('[hidden]') || e.closest('.sr-only') || e.classList.contains('sr-only')) return false;
           const r = e.getBoundingClientRect();
           return r.width > 0 && r.height > 0 && (r.right > W + 1 || r.left < -1) && getComputedStyle(e).visibility !== 'hidden' && !e.closest('#sidebar');

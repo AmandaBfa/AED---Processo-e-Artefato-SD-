@@ -61,13 +61,13 @@ async function shell(page) {
   }
   // B: voltar no navegador (navegação in-app por cliques no menu)
   const page = await openAs(ctx, '/dashboard', 'comprador');
-  const seq = [['Negociações', '/negociacoes/NG-2048'], ['Pedidos', '/pedidos'], ['Fretes', '/fretes/entregas/FR-1084']];
+  const seq = [['Negociações', '/negociacoes'] /* ajuste QA 06/12: menu abre a lista (telas de Negociação de 30/11) */, ['Pedidos', '/pedidos'], ['Fretes', '/fretes/entregas/FR-1084']];
   for (const [label, url] of seq) {
     await page.locator('#nav-list a', { hasText: label }).click();
     await page.waitForURL('**' + url);
     await settle(page, 300);
   }
-  const back = [['/pedidos', 'Pedidos'], ['/negociacoes/NG-2048', 'Negociações'], ['/dashboard', 'Visão geral']];
+  const back = [['/pedidos', 'Pedidos'], ['/negociacoes', 'Negociações'], ['/dashboard', 'Visão geral']];
   for (const [url, label] of back) {
     await page.goBack();
     await page.waitForURL('**' + url);

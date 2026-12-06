@@ -1,72 +1,72 @@
 # Registro de falhas — Frontend do Portal B2B (UX/UI)
 
-Rodada de 29/11/2026. Endereço avaliado: https://portal-b2b-ui-ux-public.vercel.app/. Responsável pela correção: grupo de UX/UI. Situação de todas: **aberta**.
+Rodada de 29/11/2026 e reteste de 06/12/2026 (versão de 03/12, commit `2273610`). Endereço avaliado: https://portal-b2b-ui-ux-public.vercel.app/. Responsável pela correção: grupo de UX/UI.
 
-| ID | Prioridade | Falha | Critério ou caso |
-|---|---|---|---|
-| F-01 | Baixa | O endereço antigo do Vercel ainda mostra o protótipo | Publicação |
-| F-02 | Alta | Critérios de Fornecimentos descrevem a versão antiga da tela | UX-FOR-01, UX-FOR-02, UX-FOR-05 |
-| F-03 | Média | O administrador da empresa não acessa Fornecimentos | IMP-05 |
-| F-04 | Média | Contraste insuficiente no texto do card selecionado | UX-GLB-10 |
-| F-05 | Média | Rolagem lateral na negociação em celular de 320 px | UX-GLB-11 |
-| F-06 | Baixa | Oferta com preço zero não aparece como fora da vitrine | IMP-03 |
-| F-07 | Baixa | O mapa depende de um serviço de internet externo | Observação |
+| ID | Prioridade | Falha | Critério ou caso | Situação |
+|---|---|---|---|---|
+| F-01 | Baixa | O endereço antigo do Vercel mostrava o protótipo | Publicação | Corrigida (verificada em 06/12) |
+| F-02 | Alta | Critérios de Fornecimentos descreviam a versão antiga da tela | UX-FOR-01, 02, 05 | Corrigida em `df671f7` |
+| F-03 | Média | O administrador da empresa não acessava Fornecimentos | IMP-05 | Corrigida em `df671f7` |
+| F-04 | Média | Contraste insuficiente no texto do card selecionado | UX-GLB-10 | Corrigida em `df671f7` |
+| F-05 | Média | Rolagem lateral na negociação em celular de 320 px | UX-GLB-11 | Corrigida em `df671f7` |
+| F-06 | Baixa | Oferta com preço zero não aparecia como fora da vitrine | IMP-03 | Corrigida em `df671f7` |
+| F-07 | Baixa | O mapa depende de um serviço de internet externo | Observação | **Aberta** |
+| F-08 | Média | Mapa do rastreamento com botões que o leitor de tela não anuncia | UX-GLB-10 | **Nova, aberta** |
+| F-09 | Baixa | Login com campos vazios mostra só “E-mail ou senha inválidos” | LOG-03 | **Nova, aberta** |
+| F-10 | Média | Endereço público sem conta de teste | Publicação | Resolvida em 06/12 (contas de demonstração) |
+| F-11 | Média | Opções repetidas na escolha de empresa e papel | VP-02 | **Nova, aberta** |
 
 ---
 
-## F-01 — O endereço antigo do Vercel ainda mostra o protótipo
+## Falhas abertas
 
-- **Prioridade:** Baixa
-- **Situação:** a versão final está publicada em `https://portal-b2b-ui-ux-public.vercel.app/` e é idêntica à versão do repositório. O endereço antigo, `https://portal-b2b-ui-ux.vercel.app/`, continua no ar com o protótipo de nove telas, e as páginas novas dão 404 nele.
-- **Efeito:** quem abrir o link antigo avalia uma versão que não atende aos critérios.
-- **Sugestão:** desativar o endereço antigo ou redirecioná-lo para o `-public`, e divulgar só o endereço novo.
-
-## F-02 — Critérios de Fornecimentos descrevem a versão antiga da tela
-
-- **Prioridade:** Alta
-- **O que acontece:** a tela de Fornecimentos foi atualizada para seguir a API real, que não tem status de oferta e aceita duas casas decimais. Os critérios ainda pedem indicadores e coluna de status e quantidade com três casas.
-- **Efeito:** UX-FOR-01 e UX-FOR-02 ficam com nota 0 e UX-FOR-05 com 0,5, embora a tela esteja correta em relação à API. Resolver recupera 2,5 pontos (conformidade de 94,7% para 98,5%).
-- **Sugestão:** atualizar os critérios e os dados de demonstração aprovados para a versão atual da tela.
-
-## F-03 — O administrador da empresa não acessa Fornecimentos
-
-- **Prioridade:** Média
-- **Como reproduzir:** escolher o perfil "Administrador da empresa" e abrir Fornecimentos.
-- **Esperado:** pela regra nova do professor, o administrador pode tudo o que a empresa pode, inclusive cadastrar e alterar ofertas.
-- **Obtido:** a tela pede para trocar para o perfil Fornecedor, e Fornecimentos não aparece no menu do administrador.
-- **Evidência:** [`evidencias/F-03-administrador-sem-acesso-fornecimentos.png`](evidencias/F-03-administrador-sem-acesso-fornecimentos.png)
-- **Sugestão:** liberar a tela para o administrador ou registrar a decisão de não liberar.
-
-## F-04 — Contraste insuficiente no texto do card selecionado
-
-- **Prioridade:** Média
-- **Como reproduzir:** abrir Nova demanda e selecionar "Demanda recorrente".
-- **Esperado:** contraste mínimo de 4,5:1 entre texto e fundo (acessibilidade WCAG AA).
-- **Obtido:** 4,36:1 no texto "Entregas periódicas…". Surgiu com a troca da cor da marca.
-- **Evidência:** [`evidencias/F-04-contraste-card-selecionado.png`](evidencias/F-04-contraste-card-selecionado.png)
-- **Sugestão:** escurecer o texto secundário ou clarear o fundo do card selecionado.
-
-## F-05 — Rolagem lateral na negociação em celular de 320 px
-
-- **Prioridade:** Média
-- **Como reproduzir:** abrir a negociação NG-2048 numa tela de 320 px de largura.
-- **Esperado:** nenhum conteúdo ultrapassa a largura da tela.
-- **Obtido:** a página ultrapassa a largura em 15 px e cria rolagem lateral. O teste do próprio grupo de UX/UI acusa o mesmo problema.
-- **Evidência:** [`evidencias/F-05-negociacao-320px-rolagem-lateral.png`](evidencias/F-05-negociacao-320px-rolagem-lateral.png)
-- **Sugestão:** quebrar a linha ou dar rolagem própria ao bloco que ultrapassa a largura.
-
-## F-06 — Oferta com preço zero não aparece como fora da vitrine
-
-- **Prioridade:** Baixa
-- **Como reproduzir:** como Fornecedor, publicar uma oferta com preço 0.
-- **Esperado:** pela regra nova do professor, a oferta com preço zero não aparece para compradores; o painel do fornecedor deveria indicar isso.
-- **Obtido:** o indicador "Ofertas com estoque" sobe de 7 para 8 e a oferta não recebe nenhuma marca. O cadastro com preço zero e a vitrine dos compradores estão corretos.
-- **Evidência:** [`evidencias/F-06-oferta-preco-zero-com-estoque.png`](evidencias/F-06-oferta-preco-zero-com-estoque.png)
-- **Sugestão:** contar a oferta com preço zero como fora da vitrine e ajustar o texto do indicador.
-
-## F-07 — O mapa depende de um serviço de internet externo
+### F-07 — O mapa depende de um serviço de internet externo
 
 - **Prioridade:** Baixa (observação)
-- **O que acontece:** todas as páginas baixam a biblioteca do mapa de um servidor externo, e o mapa usa imagens de outro serviço na internet.
+- **O que acontece:** todas as páginas baixam a biblioteca do mapa de um servidor externo (unpkg.com), e o mapa usa imagens de outro serviço na internet (OpenStreetMap).
 - **Efeito:** sem conexão, o mapa do rastreamento não aparece. A tela mostra o aviso de mapa indisponível e mantém as informações em texto, como o critério exige.
+- **Reteste 06/12:** sem mudança.
 - **Sugestão:** guardar uma cópia local da biblioteca e carregá-la só na tela de rastreamento.
+
+### F-08 — Mapa do rastreamento com botões que o leitor de tela não anuncia
+
+- **Confirmado no endereço público (06/12):** com login de comprador, o mapa de FR-1084 tem `role="img"` e 3 elementos focáveis dentro.
+- **Prioridade:** Média (reduz o UX-GLB-10, crítico, para nota 0,5)
+- **Como reproduzir:** abrir `/fretes/entregas/FR-1084` e navegar com Tab até o mapa, ou rodar o axe na página.
+- **Esperado:** nenhuma violação séria de acessibilidade (WCAG A/AA).
+- **Obtido:** o contêiner do mapa (`#ras-leaflet`) está marcado como imagem (`role="img"`), mas tem elementos focáveis dentro (o próprio mapa e os controles de zoom). Quem usa teclado cai em elementos que o leitor de tela não anuncia. O axe aponta “nested-interactive” (sério).
+- **Observação:** o mapa existe desde 29/11, mas naquela rodada ele não carregou no roteiro de acessibilidade. Por isso a falha só apareceu agora.
+- **Sugestão:** tirar o `role="img"` do contêiner e deixar a descrição num texto associado (`aria-describedby`), ou desativar o foco dos controles do mapa e manter a descrição textual.
+
+### F-09 — Login com campos vazios mostra só “E-mail ou senha inválidos”
+
+- **Prioridade:** Baixa
+- **Como reproduzir:** na tela de acesso, clicar em Entrar sem preencher nada.
+- **Esperado:** a tela indica qual campo falta, junto do campo.
+- **Obtido:** o pedido vai ao Identity-Service mesmo vazio e volta a mensagem genérica “E-mail ou senha inválidos”. Não entra no portal, então não há risco, mas a mensagem não ajuda.
+- **Confirmação no endereço público (06/12):** o pedido vazio também vai ao Identity-Service, que responde “Formato de e-mail ou política de palavra-passe violada”. A mensagem é genérica e usa português de Portugal (“palavra-passe”). Nenhum campo é destacado.
+- **Evidência:** caso LOG-03 em [`testes/login-identity.cjs`](testes/login-identity.cjs).
+- **Sugestão:** validar e-mail e senha antes de enviar, com mensagem junto de cada campo.
+
+### F-11 — Opções repetidas na escolha de empresa e papel
+
+- **Prioridade:** Média
+- **Como reproduzir:** no endereço público, entrar com a conta de demonstração do administrador (`admin@agrobrasil.com.br`) e abrir a lista de empresa e papel.
+- **Esperado:** cada opção da lista é única e dá para saber qual empresa está sendo escolhida.
+- **Obtido:** a lista tem 9 opções, mas só 5 são diferentes. “AgroBrasil Armazéns e Silos S.A. — Administrador” aparece 4 vezes e “AgroBrasil Armazens e Silos SA — Administrador” aparece 2 vezes. Sem CNPJ ou outro identificador, o usuário não sabe qual escolher.
+- **Causa raiz:** os vínculos repetidos vêm do cadastro de demonstração do Identity-Service; a tela do portal mostra só nome e papel, então não ajuda a diferenciar.
+- **Sugestão:** limpar os vínculos repetidos no cadastro de demonstração e mostrar o CNPJ (ou parte do identificador) ao lado do nome da empresa.
+
+## Falhas corrigidas
+
+| ID | Corrigido em | Verificado por |
+|---|---|---|
+| F-10 | Contas de demonstração do Identity-Service (comprador, fornecedor, transportador e administrador da AgroBrasil) | Login real no Vercel com Fornecedor, Comprador e Administrador; casos VP-01 a VP-10 no relatório. Sugestão: indicar no README qual conta usar |
+| F-01 | Retirada do ar do endereço antigo (verificada em 06/12) | `https://portal-b2b-ui-ux.vercel.app/` responde 404 e não mostra mais o protótipo |
+| F-02 | `df671f7` (30/11): critérios UX-FOR-01, 02 e 05 revisados no README do `projeto-final` | `checagem-fornecimentos.cjs`: UX-FOR-01 a 08 com nota 1 |
+| F-03 | `df671f7` (30/11) | IMP-05 e LOG-05 aprovados. Evidência: [`evidencias/reteste-F-03-administrador-em-fornecimentos.png`](evidencias/reteste-F-03-administrador-em-fornecimentos.png) |
+| F-04 | `df671f7` (30/11) | Contraste medido de 6,63:1 (antes 4,36:1). Evidência: [`evidencias/reteste-F-04-contraste-corrigido.png`](evidencias/reteste-F-04-contraste-corrigido.png) |
+| F-05 | `df671f7` (30/11) | UX-GLB-11 sem falhas; largura da página igual à da tela em 320 px. Evidência: [`evidencias/reteste-F-05-negociacao-320px-sem-rolagem.png`](evidencias/reteste-F-05-negociacao-320px-sem-rolagem.png) |
+| F-06 | `df671f7` (30/11) | IMP-03 e UX-FOR-02/B aprovados: KPI “Ofertas sem preço” e marca “Fora da vitrine”. Evidência: [`evidencias/reteste-F-06-oferta-preco-zero-fora-da-vitrine.png`](evidencias/reteste-F-06-oferta-preco-zero-fora-da-vitrine.png) |
+
+As capturas `evidencias/F-0X-*.png` (sem o prefixo `reteste-`) mostram as falhas como estavam em 29/11.

@@ -77,11 +77,9 @@ const kpis = (page) => page.locator('#for-kpis .kpi').evaluateAll((ks) => Object
       await publicar(page, { produto: 'Milho', preco: '0', qtd: '50' });
       const depois = await kpis(page);
       const linha = await page.locator('#for-table tbody tr', { hasText: 'Milho' }).filter({ hasText: 'R$ 0,00' }).first().innerText().catch(() => '');
-      const zerAntes = Number(antes['Ofertas zeradas']), zerDepois = Number(depois['Ofertas zeradas']);
-      const comEstAntes = Number(antes['Ofertas com estoque']), comEstDepois = Number(depois['Ofertas com estoque']);
-      const sinalizada = zerDepois === zerAntes + 1 || /Zerada|fora da vitrine|não aparece/i.test(linha);
-      return { st: sinalizada ? 'PASSOU' : 'FALHOU',
-        obs: `“Ofertas com estoque” ${comEstAntes}→${comEstDepois}; “Ofertas zeradas” ${zerAntes}→${zerDepois}; linha: “${linha.replace(/\s+/g, ' ').slice(0, 90)}”. O card diz “Disponível zero: não aparecem para compradores”, mas a oferta de preço 0 também não aparece e não é sinalizada`, page };
+      const sinalizada = /Fora da vitrine|fora da vitrine|não aparece/i.test(linha) || Number(depois['Ofertas sem preço'] ?? -1) === Number(antes['Ofertas sem preço'] ?? -2) + 1;
+      const resumo = (o) => Object.entries(o).map(([k, v]) => `${k} ${v}`).join(', ');
+      return { st: sinalizada ? 'PASSOU' : 'FALHOU', obs: `antes: ${resumo(antes)}; depois: ${resumo(depois)}; linha: “${linha.replace(/\s+/g, ' ').slice(0, 110)}”`, page };
     }, browser);
 
     await caso('IMP-04', 'Alterar oferta para preço 0 é aceito (CA-63: PATCH preco 0 → 200)', 'CA-63', async (b) => {

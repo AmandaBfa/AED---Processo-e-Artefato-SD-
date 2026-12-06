@@ -1,6 +1,7 @@
-// Checagem própria do QA (29/11/2026) dos critérios UX-FOR-01 a 08 no projeto-final.
+// Checagem própria do QA dos critérios UX-FOR-01 a 08 no projeto-final.
 // Motivo: o instrumento DASH_FOR da R5 usa o formulário antigo (antes da issue #22) e não roda mais.
-// Cada critério: subaceite A e B pelo texto do inventário; nota pela rubrica da R5 (1 / 0,5 / 0).
+// UX-FOR-01, 02 e 05 seguem a revisão publicada pelo grupo de UX/UI no README do projeto-final
+// (reteste de 06/12/2026); os demais seguem o texto do inventário. Nota pela rubrica da R5 (1 / 0,5 / 0).
 const { chromium } = require('playwright');
 const { spawn } = require('child_process');
 const fs = require('fs');
@@ -27,24 +28,41 @@ const linhas = (page) => page.locator('#for-table tbody tr').count();
   await new Promise((r) => setTimeout(r, 800));
   const b = await chromium.launch({ executablePath: process.env.CHROME_PATH });
   try {
-    // FOR-01
+    // FOR-01 (revisado): 7 na vitrine, 0 sem preço, 1 zerada, 6.600 t; lista completa antes dos filtros; publicar recalcula
     let p = await abrir(b);
     const k0 = await kpis(p);
-    reg('UX-FOR-01', 'A', false, 'KPIs “cinco ativos, 6900 t, dois em negociação, três abaixo de 500 t”', `tela mostra: ${k0.join('; ')} (sem status “ativo/em negociação”: removido pela issue #22)`);
-    const txt = await p.locator('#for-kpis').innerText();
-    reg('UX-FOR-01', 'B', /antes de filtros/.test(txt), 'KPIs calculados sobre a lista completa antes de filtros', txt.split('\n').pop());
+    const kv = (lst, nome) => (lst.find((x) => x.startsWith(nome + '=')) || '').split('=')[1];
+    const okA = kv(k0, 'Ofertas na vitrine') === '7' && kv(k0, 'Ofertas sem preço') === '0' && kv(k0, 'Ofertas zeradas') === '1' && /6\.600/.test(kv(k0, 'Estoque disponível') || '');
+    reg('UX-FOR-01', 'A', okA, 'KPIs com FOR-A: 7 na vitrine, 0 sem preço, 1 zerada e 6.600 t', k0.join('; '));
+    await p.fill('#for-q', 'soja'); await p.waitForTimeout(300);
+    const kF = await kpis(p);
+    await p.click('#for-clear'); await p.waitForTimeout(300);
+    await p.click('#btn-novo-for');
+    const nf = p.locator('dialog[open] #for-form');
+    await nf.locator('[name=produto_id]').selectOption({ label: 'Milho' }); await nf.locator('[name=quantidade]').fill('5'); await nf.locator('[name=preco]').fill('80,00');
+    await nf.locator('[name=cidade]').fill('Jataí'); await nf.locator('[name=uf]').selectOption('GO');
+    await nf.locator('[data-submit]').click(); await p.waitForTimeout(1500);
+    const kP = await kpis(p);
+    reg('UX-FOR-01', 'B', kF.join() === k0.join() && kv(kP, 'Ofertas na vitrine') === '8', 'Contagens usam a lista completa antes dos filtros; publicar recalcula', `com filtro: ${kF.join('; ')}; após publicar: ${kP.join('; ')}`);
     await p.screenshot({ path: path.join(OUT, 'UX-FOR-01.png') }); await p.context().close();
 
-    // FOR-02
+    // FOR-02 (revisado): 8 linhas; produto, categoria, origem, disponível com unidade, preço por unidade, atualização, Alterar; tags Zerada e Fora da vitrine
     p = await abrir(b);
     const th = await p.locator('#for-table thead th').allInnerTexts();
     const n = await linhas(p);
-    const falta = ['Produto', 'Categoria', 'Origem', 'Quantidade', 'Preço', 'Status', 'Atualiza'].filter((c) => !th.some((h) => h.includes(c)));
-    reg('UX-FOR-02', 'A', n === 8 && falta.length === 0, 'Oito linhas com produto, categoria, origem, quantidade/unidade, preço, status e atualização', `${n} linhas; colunas: ${th.join(' | ')}; faltam: ${falta.join(', ') || 'nenhuma'}`);
-    const acoesNome = await p.locator('#for-table [data-acoes]').first().getAttribute('aria-label');
-    const ptbr = /R\$\s?\d/.test(await p.locator('#for-table tbody').innerText());
-    reg('UX-FOR-02', 'B', !!acoesNome && ptbr, 'Valores em pt-BR e ações com nome acessível', `ação: “${acoesNome}”`);
-    await p.context().close();
+    const corpo = await p.locator('#for-table tbody').innerText();
+    const falta = ['Produto', 'Categoria', 'Origem', 'Disponível', 'Preço', 'Atualiza'].filter((c) => !th.some((h) => h.includes(c)));
+    const alterar = await p.locator('#for-table tbody [data-acoes]').count();
+    reg('UX-FOR-02', 'A', n === 8 && falta.length === 0 && alterar === 8 && /R\$\s?[\d.,]+\/\w+/.test(corpo), 'Oito linhas com produto, categoria, origem, disponível com unidade, preço por unidade, atualização e ação Alterar', `${n} linhas; colunas: ${th.join(' | ')}; faltam: ${falta.join(', ') || 'nenhuma'}; ações: ${alterar}`);
+    const zerada = await p.locator('#for-table tbody tr', { hasText: 'Zerada' }).count();
+    await p.click('#btn-novo-for');
+    const z = p.locator('dialog[open] #for-form');
+    await z.locator('[name=produto_id]').selectOption({ label: 'Soja em grão' }); await z.locator('[name=quantidade]').fill('3'); await z.locator('[name=preco]').fill('0');
+    await z.locator('[name=cidade]').fill('Rio Verde'); await z.locator('[name=uf]').selectOption('GO');
+    await z.locator('[data-submit]').click(); await p.waitForTimeout(1500);
+    const fora = await p.locator('#for-table tbody tr', { hasText: 'Rio Verde' }).filter({ hasText: 'Fora da vitrine' }).count();
+    reg('UX-FOR-02', 'B', zerada >= 1 && fora === 1, 'Disponível 0 mostra “Zerada”; preço 0 mostra “Fora da vitrine”', `linhas Zerada: ${zerada}; oferta de preço 0 com “Fora da vitrine”: ${fora}`);
+    await p.screenshot({ path: path.join(OUT, 'UX-FOR-02.png'), fullPage: true }); await p.context().close();
 
     // FOR-03
     p = await abrir(b);
@@ -77,21 +95,23 @@ const linhas = (page) => page.locator('#for-table tbody tr').count();
     reg('UX-FOR-04', 'B', voltou === 'btn-novo-for' && /Descartar/.test(conf) && /Continuar editando/.test(conf), 'Escape devolve foco; com alterações pede Descartar ou Continuar editando', `foco após Escape: ${voltou}`);
     await p.context().close();
 
-    // FOR-05
+    // FOR-05 (revisado): obrigatórios com labels; unidade vem do produto e aparece junto do preço; quantidade e preço até 2 casas
     p = await abrir(b);
     await p.click('#btn-novo-for');
     const f = p.locator('dialog[open] #for-form');
     await f.locator('[data-submit]').click(); await p.waitForTimeout(300);
-    const erros = await f.locator('.field-error, [id$="-error"]').allInnerTexts();
+    const erros = (await f.locator('.field-error, [id$="-error"]').allInnerTexts()).filter(Boolean);
     const labels = await f.locator('label').allInnerTexts();
     await f.locator('[name=produto_id]').selectOption({ label: 'Soja em grão' });
     const info = await p.locator('#for-prod-info').innerText();
-    const temUnidade = /unidade.*t\b|TON|\bt\b/i.test(info);
-    reg('UX-FOR-05', 'A', erros.filter(Boolean).length >= 4 && temUnidade, 'Produto, quantidade, unidade, preço e origem obrigatórios com labels visíveis', `labels: ${labels.join(' | ')}; unidade vem do produto: “${info}”`);
-    await f.locator('[name=quantidade]').fill('2,555'); await f.locator('[name=preco]').fill('150,00'); await f.locator('[name=cidade]').fill('Sorriso'); await f.locator('[name=uf]').selectOption('MT');
-    await f.locator('[data-submit]').click(); await p.waitForTimeout(800);
-    const aceitou3 = (await p.locator('dialog[open] #for-form').count()) === 0;
-    reg('UX-FOR-05', 'B', aceitou3, 'Quantidade aceita até três casas decimais (2,555)', aceitou3 ? 'aceito' : 'recusado: o contrato da API (ESP-FRN) aceita só 2 casas');
+    const precoLbl = (await f.locator('label:has([name=preco]), label[for]').allInnerTexts()).join(' ');
+    reg('UX-FOR-05', 'A', erros.length >= 5 && ['Produto', 'Quantidade', 'Preço', 'Cidade', 'UF'].every((x) => labels.some((l) => l.includes(x))) && /\bt\b|ton/i.test(info + precoLbl), 'Produto, quantidade, preço e origem (cidade e UF) obrigatórios com labels; unidade junto do preço', `erros: ${erros.length}; labels: ${labels.join(' | ')}; produto: “${info}”`);
+    await f.locator('[name=quantidade]').fill('2,55'); await f.locator('[name=preco]').fill('150,25'); await f.locator('[name=cidade]').fill('Sorriso'); await f.locator('[name=uf]').selectOption('MT');
+    await f.locator('[name=quantidade]').fill('2,555'); await f.locator('[data-submit]').click(); await p.waitForTimeout(500);
+    const recusou3 = (await p.locator('dialog[open] #for-form').count()) === 1;
+    await f.locator('[name=quantidade]').fill('2,55'); await f.locator('[data-submit]').click(); await p.waitForTimeout(1200);
+    const aceitou2 = (await p.locator('dialog[open] #for-form').count()) === 0;
+    reg('UX-FOR-05', 'B', recusou3 && aceitou2, 'Quantidade e preço aceitam até 2 casas decimais', `2,555 recusado: ${recusou3}; 2,55 e 150,25 aceitos: ${aceitou2}`);
     await p.context().close();
 
     // FOR-06
