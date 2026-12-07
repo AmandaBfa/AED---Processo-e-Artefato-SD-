@@ -13,12 +13,13 @@ npm install
 
 Se o Chrome não estiver no caminho padrão, informe o executável em `CHROME_PATH`. Para testar outra cópia do frontend, informe a pasta em `PRODUTO_DIR`. Em Linux ou macOS, rode com `LANG=pt_BR.UTF-8` para o campo de data aceitar o formato brasileiro.
 
-## Casos complementares, Fornecimentos e login
+## Casos complementares, Fornecimentos, login e novidades
 
 ```bash
 npm run complementares   # 8 casos das regras novas do professor (porta 4310)
 npm run fornecimentos    # critérios UX-FOR-01 a UX-FOR-08 (porta 4311)
 npm run login            # 10 casos do login (portas 4330 a 4332 e Identity simulado na 4399)
+npm run novidades        # 23 casos de rastreamento real, repasse de demandas e servidor (portas 4340 a 4342 e simulados na 4398)
 ```
 
 O teste de login sobe o servidor do frontend com `AUTH_MODE=identity` ligado a um Identity-Service simulado, com contas de teste criadas no próprio script. Não usa nenhuma conta real.
@@ -35,8 +36,9 @@ Os roteiros de `testes/instrumentos-r5-ajustados/` são os instrumentos de avali
 
 ```bash
 cd docs/portal-b2b-UI-UX/testes
-mkdir -p resultados/logs
-export NODE_OPTIONS="--require ./cdn-local.cjs"   # mapa sem depender da internet
+mkdir -p resultados/logs resultados/instrumentos/DASH_FOR
+mkdir -p resultados/evidencias/UX-DASH-0{1..7} resultados/evidencias/UX-FOR-0{1..8}
+export NODE_OPTIONS="--require $PWD/cdn-local.cjs"   # mapa sem depender da internet
 
 # Blocos GLOBAL (precisam do frontend rodando na porta 4301)
 (cd ../../../repositorios-analisados/portal-b2b-UI-UX/projeto-final && PORT=4301 node server.js &)

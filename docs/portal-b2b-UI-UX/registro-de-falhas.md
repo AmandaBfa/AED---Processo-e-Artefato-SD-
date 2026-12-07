@@ -1,6 +1,6 @@
 # Registro de falhas — Frontend do Portal B2B (UX/UI)
 
-Rodada de 29/11/2026 e reteste de 06/12/2026 (versão de 03/12, commit `2273610`). Endereço avaliado: https://portal-b2b-ui-ux-public.vercel.app/. Responsável pela correção: grupo de UX/UI.
+Rodada de 29/11/2026, reteste de 06/12/2026 (commit `2273610`) e reteste de 07/12/2026 (commit `b0e76c0`). Endereço avaliado: https://portal-b2b-ui-ux-public.vercel.app/. Responsável pela correção: grupo de UX/UI.
 
 | ID | Prioridade | Falha | Critério ou caso | Situação |
 |---|---|---|---|---|
@@ -11,10 +11,11 @@ Rodada de 29/11/2026 e reteste de 06/12/2026 (versão de 03/12, commit `2273610`
 | F-05 | Média | Rolagem lateral na negociação em celular de 320 px | UX-GLB-11 | Corrigida em `df671f7` |
 | F-06 | Baixa | Oferta com preço zero não aparecia como fora da vitrine | IMP-03 | Corrigida em `df671f7` |
 | F-07 | Baixa | O mapa depende de um serviço de internet externo | Observação | **Aberta** |
-| F-08 | Média | Mapa do rastreamento com botões que o leitor de tela não anuncia | UX-GLB-10 | **Nova, aberta** |
-| F-09 | Baixa | Login com campos vazios mostra só “E-mail ou senha inválidos” | LOG-03 | **Nova, aberta** |
+| F-08 | Média | Mapa do rastreamento com botões que o leitor de tela não anuncia | UX-GLB-10, RTR-14 | **Aberta** |
+| F-09 | Baixa | Login com campos vazios mostra só “E-mail ou senha inválidos” | LOG-03 | **Aberta** |
 | F-10 | Média | Endereço público sem conta de teste | Publicação | Resolvida em 06/12 (contas de demonstração) |
-| F-11 | Média | Opções repetidas na escolha de empresa e papel | VP-02 | **Nova, aberta** |
+| F-11 | Média | Opções repetidas na escolha de empresa e papel | VP-02 | **Aberta** |
+| F-12 | Baixa | Faixa de aviso chama de fictícios os dados da entrega real | RTR-04 | **Nova, aberta** |
 
 ---
 
@@ -26,12 +27,14 @@ Rodada de 29/11/2026 e reteste de 06/12/2026 (versão de 03/12, commit `2273610`
 - **O que acontece:** todas as páginas baixam a biblioteca do mapa de um servidor externo (unpkg.com), e o mapa usa imagens de outro serviço na internet (OpenStreetMap).
 - **Efeito:** sem conexão, o mapa do rastreamento não aparece. A tela mostra o aviso de mapa indisponível e mantém as informações em texto, como o critério exige.
 - **Reteste 06/12:** sem mudança.
+- **Reteste 07/12:** sem mudança; a tela nova de entrega real usa o mesmo mapa.
 - **Sugestão:** guardar uma cópia local da biblioteca e carregá-la só na tela de rastreamento.
 
 ### F-08 — Mapa do rastreamento com botões que o leitor de tela não anuncia
 
 - **Confirmado no endereço público (06/12):** com login de comprador, o mapa de FR-1084 tem `role="img"` e 3 elementos focáveis dentro.
 - **Prioridade:** Média (reduz o UX-GLB-10, crítico, para nota 0,5)
+- **Reteste 07/12:** continua em FR-1084 e se repete na tela nova `/fretes/entregas/{id}` (caso RTR-14, axe “nested-interactive”).
 - **Como reproduzir:** abrir `/fretes/entregas/FR-1084` e navegar com Tab até o mapa, ou rodar o axe na página.
 - **Esperado:** nenhuma violação séria de acessibilidade (WCAG A/AA).
 - **Obtido:** o contêiner do mapa (`#ras-leaflet`) está marcado como imagem (`role="img"`), mas tem elementos focáveis dentro (o próprio mapa e os controles de zoom). Quem usa teclado cai em elementos que o leitor de tela não anuncia. O axe aponta “nested-interactive” (sério).
@@ -56,6 +59,16 @@ Rodada de 29/11/2026 e reteste de 06/12/2026 (versão de 03/12, commit `2273610`
 - **Obtido:** a lista tem 9 opções, mas só 5 são diferentes. “AgroBrasil Armazéns e Silos S.A. — Administrador” aparece 4 vezes e “AgroBrasil Armazens e Silos SA — Administrador” aparece 2 vezes. Sem CNPJ ou outro identificador, o usuário não sabe qual escolher.
 - **Causa raiz:** os vínculos repetidos vêm do cadastro de demonstração do Identity-Service; a tela do portal mostra só nome e papel, então não ajuda a diferenciar.
 - **Sugestão:** limpar os vínculos repetidos no cadastro de demonstração e mostrar o CNPJ (ou parte do identificador) ao lado do nome da empresa.
+
+### F-12 — Faixa de aviso chama de fictícios os dados da entrega real
+
+- **Prioridade:** Baixa
+- **Como reproduzir:** com login e a API de Logística ligada (testado com API simulada), abrir uma entrega em Fretes.
+- **Esperado:** o aviso do topo combina com a origem dos dados da tela.
+- **Obtido:** a faixa diz “Dados de negócio fictícios” e “Nenhuma transação, envio ou GPS real”, enquanto a tela diz “Dados reais do módulo de Logística (grupo 5)”.
+- **Efeito:** o usuário não sabe se a posição mostrada é real. No Vercel não aparece hoje, porque o rastreamento real está desligado.
+- **Evidência:** [`evidencias/F-12-faixa-dados-ficticios-na-entrega-real.png`](evidencias/F-12-faixa-dados-ficticios-na-entrega-real.png)
+- **Sugestão:** nas telas de entrega real, trocar o texto da faixa para separar o que é real do que é demonstração.
 
 ## Falhas corrigidas
 
