@@ -1,0 +1,11 @@
+  Determining projects to restore...
+  Restored /src/tests/IdentityService.Tests/IdentityService.Tests.csproj (in 8.8 sec).
+  Restored /src/src/IdentityService/IdentityService.csproj (in 8.8 sec).
+  IdentityService -> /src/src/IdentityService/bin/Release/net10.0/IdentityService.dll
+  IdentityService.Tests -> /src/tests/IdentityService.Tests/bin/Release/net10.0/IdentityService.Tests.dll
+Test run for /src/tests/IdentityService.Tests/bin/Release/net10.0/IdentityService.Tests.dll (.NETCoreApp,Version=v10.0)
+A total of 1 test files matched the specified pattern.
+Results File: /out/r3-reexec-kafka.trx
+
+Passed!  - Failed:     0, Passed:     9, Skipped:     0, Total:     9, Duration: 45 s - IdentityService.Tests.dll (net10.0)
+EXIT=0

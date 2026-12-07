@@ -1,0 +1,90 @@
+{
+ "base_url": "http://127.0.0.1:8081",
+ "executado_em": "2026-12-07T14:28:56-0300",
+ "resultados": [
+  {
+   "id": "DT-19",
+   "nome": "PLATFORM_ADMIN cria tenant e o evento empresa_cadastrada é publicado",
+   "criterio": "CA-07.2, CA-07.3, CA-14.1",
+   "status": "PASS",
+   "evidencia": "criar=201 Location=/api/v1/tenants/01a2518a-3add-7bb1-95cd-b85dc6e288cf; CNPJ repetido=409 ERR-CTX-005; evento no Kafka=sim; campos ausentes=[]"
+  },
+  {
+   "id": "DT-20",
+   "nome": "Vincular membro ao tenant novo e recusar vínculo duplicado",
+   "criterio": "CA-08.2, CA-08.3, CA-08.7",
+   "status": "PASS",
+   "evidencia": "vincular=201 papéis=['BUYER_OPERATOR']; duplicado=409 ERR-CTX-005; tenant inexistente=404 ERR-CTX-008"
+  },
+  {
+   "id": "DT-21",
+   "nome": "Suspensão de tenant invalida sessões nele e publica tenant_bloqueado; reativação libera",
+   "criterio": "CA-09.1, CA-12.1, CA-14.2",
+   "status": "PASS",
+   "evidencia": "token no tenant antes=200; suspender=200; mesmo token depois=403 ERR-CTX-002; refresh da família=401 ERR-AUTH-005; novo contexto no tenant suspenso=403 ERR-CTX-002; evento=sim (blocked_by correto=True); reativar=200; contexto após reativar=200"
+  },
+  {
+   "id": "DT-22",
+   "nome": "MACRO_GROUP: visão de grupo para quem pode e recusa para quem não pode",
+   "criterio": "CA-03.1, CA-03.2",
+   "status": "PASS",
+   "evidencia": "comprador (can_view_group)=200 allowed_tenants=['01900000-0000-7000-8000-000000000010', '01900000-0000-7000-8000-000000000020'] tenant_id=None; fornecedor (sem can_view_group)=403 ERR-CTX-004"
+  },
+  {
+   "id": "DT-23",
+   "nome": "Impersonation pelo PLATFORM_ADMIN: token com act, restrições e logout",
+   "criterio": "CA-06.1, CA-06.6, CA-02.2, CA-05.2, CA-11.6",
+   "status": "FAIL",
+   "evidencia": "impersonate=403 sub=alvo:False act=None fid ausente=True sem refresh=True; ticket minúsculo=422 ERR-VAL-004; /me=401; switch-context sob act=401 ERR-AUTH-002; impersonate encadeado=401 ERR-AUTH-002; logout=401; token após logout=401"
+  },
+  {
+   "id": "DT-24",
+   "nome": "Bloqueio por senha publica usuario_bloqueado; reuso de refresh publica sessao_comprometida",
+   "criterio": "CA-14.3, CA-14.5",
+   "status": "PASS",
+   "evidencia": "usuario_bloqueado novo=True status=LOCKED locked_until=2026-12-07T17:41:31.7070825+00:00; sessao_comprometida da família=sim campos=['aggregateId', 'correlationId', 'detectedAt', 'detected_at', 'eventId', 'eventType', 'eventVersion', 'event_id', 'familyId', 'family_id', 'ipAddress', 'ip_address', 'payload', 'reusedRefreshTokenId', 'reused_refresh_token_id', 'source', 'timestamp', 'userId', 'user_id']"
+  },
+  {
+   "id": "DT-25",
+   "nome": "RLS no PostgreSQL: papel da aplicação só lê e escreve nos tenants permitidos",
+   "criterio": "CA-16.4, CA-16.5, CA-19.5",
+   "status": "PASS",
+   "evidencia": "leitura com allowed=Matriz → tenants vistos=01900000-0000-7000-8000-000000000010; sem variáveis → linhas=0; INSERT na Filial com write=Matriz → rc=1 (ERROR:  new row violates row-level security policy for table \"tenant_member\"); UPDATE cruzado → UPDATE 0"
+  },
+  {
+   "id": "DT-26",
+   "nome": "Refresh simultâneo com o mesmo token: no máximo um sucesso e família revogada",
+   "criterio": "CA-04.6",
+   "status": "PASS",
+   "evidencia": "6 pedidos simultâneos → [200, 401, 401, 401, 401, 401]; refresh emitido na corrida usado depois → [401]"
+  },
+  {
+   "id": "DT-27",
+   "nome": "Logout simultâneo e tentativas de senha simultâneas mantêm estado consistente",
+   "criterio": "CA-05.6, CA-01.4",
+   "status": "FAIL",
+   "evidencia": "5 logouts simultâneos → [204, 204, 204, 204, 204]; token depois=401; 8 senhas erradas simultâneas → [401, 401, 401, 401, 401, 401, 401, 401]; estado na BD=ACTIVE|1; eventos usuario_bloqueado novos=0 (esperado 1)"
+  },
+  {
+   "id": "DT-28",
+   "nome": "Redis indisponível: 503 ERR-SYS-002 em até 15 s e recuperação",
+   "criterio": "CA-17.1",
+   "status": "PASS",
+   "evidencia": "/me sem Redis=503 ERR-SYS-002 em 5.1 s; login=503 ERR-SYS-002; ready=503; recuperou ready=True; /me após volta=True"
+  },
+  {
+   "id": "DT-29",
+   "nome": "PostgreSQL indisponível: 503 sem vazar detalhes e recuperação",
+   "criterio": "CA-17.1",
+   "status": "PASS",
+   "evidencia": "login sem BD=503 ERR-SYS-002 em 4.0 s; vaza detalhe=False; ready=503; recuperou=True; login após volta=True"
+  },
+  {
+   "id": "DT-30",
+   "nome": "Kafka indisponível: operação conclui, outbox retém e publica quando o broker volta",
+   "criterio": "CA-14.8, CA-14.7",
+   "status": "PASS",
+   "evidencia": "criar tenant com Kafka pausado=201 em 0.0 s; outbox após 8 s=PENDING|0; após voltar PUBLISHED=True; evento no tópico=sim"
+  }
+ ]
+}

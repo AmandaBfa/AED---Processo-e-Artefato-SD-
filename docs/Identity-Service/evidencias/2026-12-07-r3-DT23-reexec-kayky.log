@@ -1,0 +1,3 @@
+[PASS   ] DT-23 Impersonation pelo PLATFORM_ADMIN: token com act, restrições e logout :: impersonate=200 sub=alvo:True act={'sub': '01900000-0000-7000-8000-000000000105', 'ticket_id': 'SUP-123'} fid ausente=True sem refresh=True; ticket minúsculo=422 ERR-VAL-004; /me=200; switch-context sob act=403 ERR-CTX-007; impersonate encadeado=403 ERR-AUTH-010; logout=204; token após logout=401
+
+Resumo: {'PASS': 1, 'FAIL': 0, 'BLOCKED': 0} -> C:/Users/Kayky/AppData/Local/Temp/claude/7c1d7124df4faf57/18bd6595-d334-4894-86a7-a3e477644627/scratchpad/qa/evidencias/r3-dinamicos-r2-DT23-reexec.json

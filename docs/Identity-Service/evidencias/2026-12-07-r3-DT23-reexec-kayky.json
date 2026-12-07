@@ -1,0 +1,13 @@
+{
+ "base_url": "http://127.0.0.1:8081",
+ "executado_em": "2026-12-07T14:42:35-0300",
+ "resultados": [
+  {
+   "id": "DT-23",
+   "nome": "Impersonation pelo PLATFORM_ADMIN: token com act, restrições e logout",
+   "criterio": "CA-06.1, CA-06.6, CA-02.2, CA-05.2, CA-11.6",
+   "status": "PASS",
+   "evidencia": "impersonate=200 sub=alvo:True act={'sub': '01900000-0000-7000-8000-000000000105', 'ticket_id': 'SUP-123'} fid ausente=True sem refresh=True; ticket minúsculo=422 ERR-VAL-004; /me=200; switch-context sob act=403 ERR-CTX-007; impersonate encadeado=403 ERR-AUTH-010; logout=204; token após logout=401"
+  }
+ ]
+}

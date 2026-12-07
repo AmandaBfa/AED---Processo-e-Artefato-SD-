@@ -1,0 +1,132 @@
+{
+ "base_url": "http://127.0.0.1:8081",
+ "executado_em": "2026-12-07T14:25:38-0300",
+ "resultados": [
+  {
+   "id": "DT-01",
+   "nome": "Health live e ready respondem 200",
+   "criterio": "CA-15.2",
+   "status": "PASS",
+   "evidencia": "live=200 ready=200"
+  },
+  {
+   "id": "DT-02",
+   "nome": "JWKS público, RS256, ignora query",
+   "criterio": "CA-11.1",
+   "status": "PASS",
+   "evidencia": "status=200 chaves=1 kid=qa-local-2026-12 alg=RS256"
+  },
+  {
+   "id": "DT-03",
+   "nome": "Login com e-mail normalizado emite sessão e tokens corretos",
+   "criterio": "CA-01.1, RNF-03",
+   "status": "PASS",
+   "evidencia": "status=200; verificações falhas=nenhuma"
+  },
+  {
+   "id": "DT-04",
+   "nome": "Credencial errada e e-mail inexistente: mesma resposta 401",
+   "criterio": "CA-01.3",
+   "status": "PASS",
+   "evidencia": "senha errada=401 ERR-AUTH-001; e-mail inexistente=401 ERR-AUTH-001; corpo igual=True"
+  },
+  {
+   "id": "DT-05",
+   "nome": "Tempo de resposta não revela se o e-mail existe",
+   "criterio": "CA-01.3, RNF-01",
+   "status": "PASS",
+   "evidencia": "mediana aprox.: existente=197 ms, inexistente=195 ms, razão=1.01 (limite 1,5)"
+  },
+  {
+   "id": "DT-06",
+   "nome": "Validação de entrada do login (400/413/415/422)",
+   "criterio": "CA-01.2, CA-15.3",
+   "status": "PASS",
+   "evidencia": "10/10 ok"
+  },
+  {
+   "id": "DT-07",
+   "nome": "Rotas protegidas recusam token ausente, forjado ou adulterado",
+   "criterio": "CA-15.1",
+   "status": "PASS",
+   "evidencia": "5/5 recusados com 401 ERR-AUTH-002"
+  },
+  {
+   "id": "DT-08",
+   "nome": "Respostas de erro seguem RFC 9457 sem vazar detalhes internos",
+   "criterio": "40-contratos §1, RNF segurança",
+   "status": "PASS",
+   "evidencia": "content-type=application/problem+json; charset=utf-8; campos extras=[]; vaza exceção=False; detail[:160]='Token de acesso ausente, inválido, expirado ou revogado'"
+  },
+  {
+   "id": "DT-09",
+   "nome": "GET /auth/me devolve as claims do token (NONE)",
+   "criterio": "CA-QW02.2, CA-QW02.4",
+   "status": "PASS",
+   "evidencia": "status=200; claims iguais ao token=True; contexto vazio=True; sem token=401 ERR-AUTH-002"
+  },
+  {
+   "id": "DT-10",
+   "nome": "Troca de contexto SINGLE válida e recusa de tenant sem vínculo",
+   "criterio": "CA-02.1, CA-02.4",
+   "status": "PASS",
+   "evidencia": "válida=200 tenant=01900000-0000-7000-8000-000000000010; sem vínculo=403 ERR-CTX-001 (esperado 403 ERR-CTX-001)"
+  },
+  {
+   "id": "DT-11",
+   "nome": "Utilizador comum não cria tenant, não altera status nem faz impersonation",
+   "criterio": "CA-07.6, CA-10.3, CA-06.2",
+   "status": "PASS",
+   "evidencia": "criar tenant=403 ERR-CTX-007; status utilizador=403 ERR-CTX-007; impersonate=403 ERR-AUTH-010"
+  },
+  {
+   "id": "DT-12",
+   "nome": "Suspensão global bloqueia login com senha correta; reativação libera",
+   "criterio": "CA-10.1, CA-01.6, CA-13.1",
+   "status": "PASS",
+   "evidencia": "suspender=200 None; login suspenso=403 ERR-AUTH-004; reativar=200; login após=200"
+  },
+  {
+   "id": "DT-13",
+   "nome": "Bloqueio após 5 senhas erradas e desbloqueio administrativo",
+   "criterio": "CA-01.4, CA-13.1",
+   "status": "PASS",
+   "evidencia": "5 tentativas=[401, 401, 401, 401, 401]; senha correta com conta bloqueada=401 ERR-AUTH-001; reativar=200; login após=200"
+  },
+  {
+   "id": "DT-14",
+   "nome": "Logout revoga o token de acesso; corpo com propriedades é recusado",
+   "criterio": "CA-05.1, CA-05.3, CA-05.5",
+   "status": "PASS",
+   "evidencia": "logout com corpo=400 ERR-VAL-001; logout=204; token após logout=401 ERR-AUTH-002"
+  },
+  {
+   "id": "DT-15",
+   "nome": "Refresh roda o token; reuso revoga a família",
+   "criterio": "CA-04.1, CA-04.3",
+   "status": "PASS",
+   "evidencia": "1ª rotação=200; reuso do antigo=401 ERR-AUTH-006; novo após reuso=401 ERR-AUTH-005"
+  },
+  {
+   "id": "DT-16",
+   "nome": "Client credentials: emite token de serviço e recusa segredo errado",
+   "criterio": "CA-NEW06.1, CA-NEW06.3, CA-NEW06.4",
+   "status": "PASS",
+   "evidencia": "válido=200 token_use=service; segredo errado=401 ERR-AUTH-001; grant password=400 ERR-VAL-001. Obs.: o client_secret de demonstração é a mesma senha das personas"
+  },
+  {
+   "id": "DT-17",
+   "nome": "Token de serviço não é aceito pelo próprio Identity",
+   "criterio": "CA-NEW06.6",
+   "status": "PASS",
+   "evidencia": "401 ERR-AUTH-002"
+  },
+  {
+   "id": "DT-18",
+   "nome": "Introspect: token válido ativo, token inválido inativo",
+   "criterio": "CA-NEW06.7",
+   "status": "PASS",
+   "evidencia": "válido=200 active=True; inválido=200 active=False"
+  }
+ ]
+}

@@ -1,0 +1,38 @@
+[xUnit.net 00:00:19.53]     IdentityService.Tests.QaOutboxTests.A01_QuedaLonga_RetentaSemFailedPrematuroEEntregaUmaVezAoVoltar [FAIL]
+  Failed IdentityService.Tests.QaOutboxTests.A01_QuedaLonga_RetentaSemFailedPrematuroEEntregaUmaVezAoVoltar [121 ms]
+  Error Message:
+   System.ComponentModel.Win32Exception : An error occurred trying to start process 'docker' with working directory '/src/tests/IdentityService.Tests/bin/Release/net10.0'. No such file or directory
+  Stack Trace:
+     at System.Diagnostics.Process.ForkAndExecProcess(ProcessStartInfo startInfo, String resolvedFilename, String[] argv, String[] envp, String cwd, Boolean setCredentials, UInt32 userId, UInt32 groupId, UInt32[] groups, Int32& stdinFd, Int32& stdoutFd, Int32& stderrFd, Boolean usesTerminal, Boolean throwOnNoExec)
+   at System.Diagnostics.Process.StartCore(ProcessStartInfo startInfo)
+   at System.Diagnostics.Process.Start(ProcessStartInfo startInfo)
+   at IdentityService.Tests.QaOutboxTests.DockerAsync(String verb) in /src/tests/IdentityService.Tests/QaOutboxTests.cs:line 85
+   at IdentityService.Tests.QaOutboxTests.A01_QuedaLonga_RetentaSemFailedPrematuroEEntregaUmaVezAoVoltar() in /src/tests/IdentityService.Tests/QaOutboxTests.cs:line 173
+--- End of stack trace from previous location ---
+[xUnit.net 00:00:42.37]     IdentityService.Tests.M14EventosTests.CA_14_8_Borda_ResilienciaWorker_IndisponibilidadeBrokerKafka [FAIL]
+  Failed IdentityService.Tests.M14EventosTests.CA_14_8_Borda_ResilienciaWorker_IndisponibilidadeBrokerKafka [19 ms]
+  Error Message:
+   System.ComponentModel.Win32Exception : An error occurred trying to start process 'docker' with working directory '/src/tests/IdentityService.Tests/bin/Release/net10.0'. No such file or directory
+  Stack Trace:
+     at System.Diagnostics.Process.ForkAndExecProcess(ProcessStartInfo startInfo, String resolvedFilename, String[] argv, String[] envp, String cwd, Boolean setCredentials, UInt32 userId, UInt32 groupId, UInt32[] groups, Int32& stdinFd, Int32& stdoutFd, Int32& stderrFd, Boolean usesTerminal, Boolean throwOnNoExec)
+   at System.Diagnostics.Process.StartCore(ProcessStartInfo startInfo)
+   at System.Diagnostics.Process.Start(ProcessStartInfo startInfo)
+   at IdentityService.Tests.M14EventosTests.CA_14_8_Borda_ResilienciaWorker_IndisponibilidadeBrokerKafka() in /src/tests/IdentityService.Tests/M14EventosTests.cs:line 576
+--- End of stack trace from previous location ---
+Data collector 'Blame' message: All tests finished running, Sequence file will not be generated.
+Results File: /out/r3-IdentityService.Tests.trx
+
+Failed!  - Failed:     4, Passed:   389, Skipped:     0, Total:   393, Duration: 1 m 55 s - IdentityService.Tests.dll (net10.0)
+EXIT_UNIT=1
+  Determining projects to restore...
+  Restored /src/tests/IdentityService.Acceptance/IdentityService.Acceptance.csproj (in 392 ms).
+  1 of 2 projects are up-to-date for restore.
+  IdentityService -> /src/src/IdentityService/bin/Release/net10.0/IdentityService.dll
+  IdentityService.Acceptance -> /src/tests/IdentityService.Acceptance/bin/Release/net10.0/IdentityService.Acceptance.dll
+Test run for /src/tests/IdentityService.Acceptance/bin/Release/net10.0/IdentityService.Acceptance.dll (.NETCoreApp,Version=v10.0)
+A total of 1 test files matched the specified pattern.
+Data collector 'Blame' message: All tests finished running, Sequence file will not be generated.
+Results File: /out/r3-IdentityService.Acceptance.trx
+
+Passed!  - Failed:     0, Passed:   211, Skipped:     0, Total:   211, Duration: 46 s - IdentityService.Acceptance.dll (net10.0)
+EXIT_ACC=0
