@@ -1,0 +1,2 @@
+/.well-known/jwks.json: 600 requisições em 0.90s (665 req/s) -> {200: 137, 429: 463}
+/api/v1/auth/me: 600 requisições em 0.81s (742 req/s) -> {401: 130, 429: 470}

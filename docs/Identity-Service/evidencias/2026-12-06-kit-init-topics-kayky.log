@@ -1,0 +1,109 @@
+==> Garantindo usuário SASL/SCRAM-SHA-256 'admin' no Redpanda (RNF-20)...
+Created user "admin".
+==> Inicializando 28 tópicos oficiais no Redpanda (partições=3, réplicas=3, min.isr=2, retenção=7d, max.bytes=262144)...
+--> Tópico: empresa_cadastrada
+TOPIC               STATUS
+empresa_cadastrada  OK
+--> Tópico: produto_cadastrado
+TOPIC               STATUS
+produto_cadastrado  OK
+--> Tópico: fornecimento_criado
+TOPIC                STATUS
+fornecimento_criado  OK
+--> Tópico: estoque_atualizado
+TOPIC               STATUS
+estoque_atualizado  OK
+--> Tópico: demanda_criada
+TOPIC           STATUS
+demanda_criada  OK
+--> Tópico: demanda_recorrente_gerada
+TOPIC                      STATUS
+demanda_recorrente_gerada  OK
+--> Tópico: modo_negociacao_definido
+TOPIC                     STATUS
+modo_negociacao_definido  OK
+--> Tópico: leilao_iniciado
+TOPIC            STATUS
+leilao_iniciado  OK
+--> Tópico: lance_realizado
+TOPIC            STATUS
+lance_realizado  OK
+--> Tópico: negociacao_fechada
+TOPIC               STATUS
+negociacao_fechada  OK
+--> Tópico: pedido_criado
+TOPIC          STATUS
+pedido_criado  OK
+--> Tópico: pedido_atualizado
+TOPIC              STATUS
+pedido_atualizado  OK
+--> Tópico: solicitacao_frete_criada
+TOPIC                     STATUS
+solicitacao_frete_criada  OK
+--> Tópico: cotacao_recebida
+TOPIC             STATUS
+cotacao_recebida  OK
+--> Tópico: frete_selecionado
+TOPIC              STATUS
+frete_selecionado  OK
+--> Tópico: tenant_bloqueado
+TOPIC             STATUS
+tenant_bloqueado  OK
+--> Tópico: usuario_bloqueado
+TOPIC              STATUS
+usuario_bloqueado  OK
+--> Tópico: sessao_comprometida
+TOPIC                STATUS
+sessao_comprometida  OK
+--> Tópico: rastreio_atualizado
+TOPIC                STATUS
+rastreio_atualizado  OK
+--> Tópico: entrega_concluida
+TOPIC              STATUS
+entrega_concluida  OK
+--> Tópico: frete_indisponivel
+TOPIC               STATUS
+frete_indisponivel  OK
+--> Tópico: relogio_ajustado
+TOPIC             STATUS
+relogio_ajustado  OK
+--> Tópico: produto_atualizado
+TOPIC               STATUS
+produto_atualizado  OK
+--> Tópico: produto_excluido
+TOPIC             STATUS
+produto_excluido  OK
+--> Tópico: fornecimento_atualizado
+TOPIC                    STATUS
+fornecimento_atualizado  OK
+--> Tópico: reserva_estoque_recusada
+TOPIC                     STATUS
+reserva_estoque_recusada  OK
+--> Tópico: demanda_cancelada
+TOPIC              STATUS
+demanda_cancelada  OK
+--> Tópico: pedido_temporario_solicitado
+TOPIC                         STATUS
+pedido_temporario_solicitado  OK
+==> Inicializando 9 tópicos DLT (retenção=14d)...
+TOPIC         STATUS
+usuarios.dlt  OK
+TOPIC         STATUS
+produtos.dlt  OK
+TOPIC              STATUS
+fornecimentos.dlt  OK
+TOPIC        STATUS
+demanda.dlt  OK
+TOPIC        STATUS
+mercado.dlt  OK
+TOPIC           STATUS
+negociacao.dlt  OK
+TOPIC        STATUS
+pedidos.dlt  OK
+TOPIC          STATUS
+logistica.dlt  OK
+TOPIC                STATUS
+transportadoras.dlt  OK
+==> Configurando política global de compatibilidade BACKWARD no Schema Registry (http://rp-0:18081)...
+    Schema Registry configurado com compatibility=BACKWARD (CT-E07).
+==> Tópicos, DLTs e Schema Registry inicializados com sucesso!

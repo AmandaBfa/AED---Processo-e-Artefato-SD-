@@ -1,0 +1,32 @@
+Cannot load library libgssapi_krb5.so.2 
+Error: libgssapi_krb5.so.2: cannot open shared object file: No such file or directory
+{"timestamp":"2026-12-07T02:27:27.5767890\u002B00:00","level":"INFO","service":"usuarios-service","category":"IdentityService","message":"Aplicando 3 migra\u00E7\u00E3o(\u00F5es) pendente(s): 20261103011650_InitialCreate, 20261117001520_AddServiceAccount, 20261204004614_AddUserProvisioning. J\u00E1 aplicadas: 0."}
+{"timestamp":"2026-12-07T02:27:27.7772581\u002B00:00","level":"CRITICAL","service":"usuarios-service","category":"IdentityService.Startup","message":"Falha ao executar migra\u00E7\u00F5es: 42501: permission denied for schema public\n\nPOSITION: 28"}
+Cannot load library libgssapi_krb5.so.2 
+Error: libgssapi_krb5.so.2: cannot open shared object file: No such file or directory
+{"timestamp":"2026-12-07T02:27:29.6769862\u002B00:00","level":"INFO","service":"usuarios-service","category":"IdentityService","message":"Aplicando 3 migra\u00E7\u00E3o(\u00F5es) pendente(s): 20261103011650_InitialCreate, 20261117001520_AddServiceAccount, 20261204004614_AddUserProvisioning. J\u00E1 aplicadas: 0."}
+{"timestamp":"2026-12-07T02:27:29.8865898\u002B00:00","level":"CRITICAL","service":"usuarios-service","category":"IdentityService.Startup","message":"Falha ao executar migra\u00E7\u00F5es: 42501: permission denied for schema public\n\nPOSITION: 28"}
+Cannot load library libgssapi_krb5.so.2 
+Error: libgssapi_krb5.so.2: cannot open shared object file: No such file or directory
+{"timestamp":"2026-12-07T02:27:31.8367097\u002B00:00","level":"INFO","service":"usuarios-service","category":"IdentityService","message":"Aplicando 3 migra\u00E7\u00E3o(\u00F5es) pendente(s): 20261103011650_InitialCreate, 20261117001520_AddServiceAccount, 20261204004614_AddUserProvisioning. J\u00E1 aplicadas: 0."}
+{"timestamp":"2026-12-07T02:27:32.0420276\u002B00:00","level":"CRITICAL","service":"usuarios-service","category":"IdentityService.Startup","message":"Falha ao executar migra\u00E7\u00F5es: 42501: permission denied for schema public\n\nPOSITION: 28"}
+Cannot load library libgssapi_krb5.so.2 
+Error: libgssapi_krb5.so.2: cannot open shared object file: No such file or directory
+{"timestamp":"2026-12-07T02:27:34.1625639\u002B00:00","level":"INFO","service":"usuarios-service","category":"IdentityService","message":"Aplicando 3 migra\u00E7\u00E3o(\u00F5es) pendente(s): 20261103011650_InitialCreate, 20261117001520_AddServiceAccount, 20261204004614_AddUserProvisioning. J\u00E1 aplicadas: 0."}
+{"timestamp":"2026-12-07T02:27:34.3909521\u002B00:00","level":"CRITICAL","service":"usuarios-service","category":"IdentityService.Startup","message":"Falha ao executar migra\u00E7\u00F5es: 42501: permission denied for schema public\n\nPOSITION: 28"}
+Cannot load library libgssapi_krb5.so.2 
+Error: libgssapi_krb5.so.2: cannot open shared object file: No such file or directory
+{"timestamp":"2026-12-07T02:27:36.9315617\u002B00:00","level":"INFO","service":"usuarios-service","category":"IdentityService","message":"Aplicando 3 migra\u00E7\u00E3o(\u00F5es) pendente(s): 20261103011650_InitialCreate, 20261117001520_AddServiceAccount, 20261204004614_AddUserProvisioning. J\u00E1 aplicadas: 0."}
+{"timestamp":"2026-12-07T02:27:37.1481182\u002B00:00","level":"CRITICAL","service":"usuarios-service","category":"IdentityService.Startup","message":"Falha ao executar migra\u00E7\u00F5es: 42501: permission denied for schema public\n\nPOSITION: 28"}
+Cannot load library libgssapi_krb5.so.2 
+Error: libgssapi_krb5.so.2: cannot open shared object file: No such file or directory
+{"timestamp":"2026-12-07T02:27:40.4895201\u002B00:00","level":"INFO","service":"usuarios-service","category":"IdentityService","message":"Aplicando 3 migra\u00E7\u00E3o(\u00F5es) pendente(s): 20261103011650_InitialCreate, 20261117001520_AddServiceAccount, 20261204004614_AddUserProvisioning. J\u00E1 aplicadas: 0."}
+{"timestamp":"2026-12-07T02:27:40.7022722\u002B00:00","level":"CRITICAL","service":"usuarios-service","category":"IdentityService.Startup","message":"Falha ao executar migra\u00E7\u00F5es: 42501: permission denied for schema public\n\nPOSITION: 28"}
+Cannot load library libgssapi_krb5.so.2 
+Error: libgssapi_krb5.so.2: cannot open shared object file: No such file or directory
+{"timestamp":"2026-12-07T02:27:45.6526054\u002B00:00","level":"INFO","service":"usuarios-service","category":"IdentityService","message":"Aplicando 3 migra\u00E7\u00E3o(\u00F5es) pendente(s): 20261103011650_InitialCreate, 20261117001520_AddServiceAccount, 20261204004614_AddUserProvisioning. J\u00E1 aplicadas: 0."}
+{"timestamp":"2026-12-07T02:27:45.8595749\u002B00:00","level":"CRITICAL","service":"usuarios-service","category":"IdentityService.Startup","message":"Falha ao executar migra\u00E7\u00F5es: 42501: permission denied for schema public\n\nPOSITION: 28"}
+Cannot load library libgssapi_krb5.so.2 
+Error: libgssapi_krb5.so.2: cannot open shared object file: No such file or directory
+{"timestamp":"2026-12-07T02:27:53.9183510\u002B00:00","level":"INFO","service":"usuarios-service","category":"IdentityService","message":"Aplicando 3 migra\u00E7\u00E3o(\u00F5es) pendente(s): 20261103011650_InitialCreate, 20261117001520_AddServiceAccount, 20261204004614_AddUserProvisioning. J\u00E1 aplicadas: 0."}
+{"timestamp":"2026-12-07T02:27:54.1269563\u002B00:00","level":"CRITICAL","service":"usuarios-service","category":"IdentityService.Startup","message":"Falha ao executar migra\u00E7\u00F5es: 42501: permission denied for schema public\n\nPOSITION: 28"}

@@ -1,0 +1,4 @@
+[PASS   ] DT-25 RLS no PostgreSQL: papel da aplicação só lê e escreve nos tenants permitidos :: leitura com allowed=Matriz → tenants vistos=01900000-0000-7000-8000-000000000010; sem variáveis → linhas=0; INSERT na Filial com write=Matriz → rc=1 (ERROR:  new row violates row-level security policy for table "tenant_member"); UPDATE cruzado → UPDATE 0
+[FAIL   ] DT-27 Logout simultâneo e tentativas de senha simultâneas mantêm estado consistente :: 5 logouts simultâneos → [204, 204, 204, 401, 401]; token depois=401; 8 senhas erradas simultâneas → [401, 401, 401, 401, 401, 401, 401, 401]; estado na BD=ACTIVE|1; eventos usuario_bloqueado novos=0 (esperado 1)
+
+Resumo: {'PASS': 1, 'FAIL': 1, 'BLOCKED': 0} -> evidencias/dynamic-results-identity-r2-b.json

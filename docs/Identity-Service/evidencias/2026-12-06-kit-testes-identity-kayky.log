@@ -1,0 +1,36 @@
+Réplicas do Identity no kit: {'172.21.0.9': 'app1-usuarios', '172.21.0.8': 'app2-usuarios'}
+[PASS  ] KT-01 JWKS publicado pelo gateway com a chave do Identity
+         status=200; kids=['qa-kit-2026-12']; sem parte privada=True; X-Service-Name=usuarios-service; Cache-Control=public, max-age=3600, stale-while-revalidate=86400
+[PASS  ] KT-02 HTTP 8080 redireciona para HTTPS antes de chegar ao Identity
+         status=301; Location=https://127.0.0.1:8443/api/v1/auth/login (com POST, 301 faz o cliente repetir como GET; 308 preservaria o método)
+[PASS  ] KT-03 Login pelo gateway emite token RS256 com iss/aud do ecossistema
+         alg=RS256 kid=qa-kit-2026-12 iss=identity-service aud=b2b-platform expires_in=900; kit espera JWT_ISSUER=identity-service JWT_AUDIENCE=b2b-platform
+[PASS  ] KT-04 Balanceamento ativo-ativo: o gateway distribui entre as duas réplicas
+         20× /auth/me: status=[200]; réplicas={'app1-usuarios': 10, 'app2-usuarios': 10}
+[PASS  ] KT-05 Logout numa réplica revoga o token na outra (denylist no Redis do kit)
+         logout=204 em app2-usuarios; depois 10× /me: status=[401] ['ERR-AUTH-002']; réplicas={'app1-usuarios': 5, 'app2-usuarios': 5}
+[PASS  ] KT-06 Refresh: rotação e detecção de reuso valem entre réplicas
+         1º refresh=200 (app2-usuarios); reuso do antigo=401 ERR-AUTH-006 (app1-usuarios); novo depois do reuso=401 ERR-AUTH-005 (app2-usuarios)
+[PASS  ] KT-07 Troca de contexto SINGLE pelo gateway
+         view_mode=SINGLE tenant_id=01900000-0000-7000-8000-000000000010 active_scope=SUPPLIER
+[FAIL  ] KT-08 X-Correlation-Id: o mesmo identificador no gateway e no Identity
+         UUID enviado: corpo=True, cabeçalhos=['05399e17-ac10-4616-9e6e-df3e05dbd85c', '05399e17-ac10-4616-9e6e-df3e05dbd85c']; SEM cabeçalho: gateway devolve ['01a24e65-037b-729f-bb19-15c51386616b', '2eda4f1aa3b400f146f4a6dc7f544ab7'], Identity registra correlation_id=01a24e65-037b-729f-bb19-15c51386616b; valor não-UUID 'pedido-123': cabeçalhos=['01a24e65-0399-7f7d-89a0-9aa4aa9ad166', 'pedido-123'], corpo=01a24e65-0399-7f7d-89a0-9aa4aa9ad166
+[FAIL  ] KT-09 Rate limiting do gateway protege o login (429)
+         300 logins em paralelo: {401: 300}
+[PASS  ] KT-10 Limite de payload do gateway (1 MB → 413) antes do Identity
+         status=413
+[FAIL  ] KT-11 Cadastro de usuário publica usuario_cadastrado (tópico não provisionado no kit)
+         cadastro=201 ; outbox usuario_cadastrado=PENDING/1; tópico existe no Redpanda=False; auto_create_topics_enabled=false
+[PASS  ] KT-12 Suspensão de tenant publica tenant_bloqueado no Redpanda (TLS+SASL)
+         suspender=200 reativar=200; outbox=PUBLISHED; consumido do Redpanda com SASL_SSL: tenant=020 chaves=['aggregateId', 'blockedAt', 'blockedByUserId', 'blocked_at', 'blocked_by_user_id', 'cnpj', 'correlationId', 'eventId']
+[FAIL  ] KT-13 Boilerplate do kit (fornecimentos-service) diante do token do Identity
+         token Identity de fornecedor=401 Token Inválido; de comprador=401 Token Inválido; sem token=201 (services/common/auth.py valida HS256 com JWT_SECRET_KEY e lê 'perfil', não o RS256/JWKS do Identity)
+[FAIL  ] KT-14 Healthcheck e prontidão do kit para as réplicas do Identity
+         docker health={'app1-usuarios': 'unhealthy', 'app2-usuarios': 'unhealthy'} (saída: '/bin/sh: 1: python3: not found'); /health/ready=200 ['"usuarios": {"status": "up", "replicas": {"app2-usuarios:8101": {"status": "up", "detail": "app2-usuarios:8101 http 200"']
+[PASS  ] KT-15 Failover: queda de uma réplica não interrompe o login
+         20 logins com app1 parada: {200: 20} em 33.0s; app1 religada
+[PASS  ] KT-16 Redis do kit fora: o Identity recusa (fail-closed) e volta sozinho
+         com Redis parado: 503 ERR-SYS-002 em 11.2s; depois de religar: 200
+[FAIL  ] KT-17 Bloqueio após 5 senhas erradas com 2 réplicas e rajadas paralelas (D-02)
+         30 senhas erradas (3 rajadas de 10): respostas={401: 30}, réplicas={'app1-usuarios': 14, 'app2-usuarios': 16}; contador/estado no banco=3/ACTIVE; login com a senha certa depois=200
+Resumo: {'PASS': 11, 'FAIL': 6, 'BLOCKED': 0}

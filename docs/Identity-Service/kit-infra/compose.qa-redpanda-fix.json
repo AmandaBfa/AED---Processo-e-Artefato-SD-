@@ -1,0 +1,31 @@
+{
+ "services": {
+  "rp-0": {
+   "entrypoint": [
+    "/bin/bash",
+    "-c"
+   ],
+   "command": [
+    "printf 'enable_sasl: true\nsuperusers: [admin]\n' > /etc/redpanda/.bootstrap.yaml && rpk redpanda config set redpanda.kafka_api_tls '[{\"name\": \"internal\", \"enabled\": true, \"cert_file\": \"/etc/redpanda/certs/node.crt\", \"key_file\": \"/etc/redpanda/certs/node.key\", \"truststore_file\": \"/etc/redpanda/certs/ca.crt\"}, {\"name\": \"external\", \"enabled\": true, \"cert_file\": \"/etc/redpanda/certs/node.crt\", \"key_file\": \"/etc/redpanda/certs/node.key\", \"truststore_file\": \"/etc/redpanda/certs/ca.crt\"}]' && exec /entrypoint.sh redpanda start --node-id=0 --kafka-addr=internal://0.0.0.0:9092,external://0.0.0.0:19092 --advertise-kafka-addr=internal://rp-0:9092,external://localhost:19092 --schema-registry-addr=0.0.0.0:18081 --rpc-addr=0.0.0.0:33145 --advertise-rpc-addr=rp-0:33145 --mode=dev-container --smp=1 --memory=512M"
+   ]
+  },
+  "rp-1": {
+   "entrypoint": [
+    "/bin/bash",
+    "-c"
+   ],
+   "command": [
+    "printf 'enable_sasl: true\nsuperusers: [admin]\n' > /etc/redpanda/.bootstrap.yaml && rpk redpanda config set redpanda.kafka_api_tls '[{\"name\": \"internal\", \"enabled\": true, \"cert_file\": \"/etc/redpanda/certs/node.crt\", \"key_file\": \"/etc/redpanda/certs/node.key\", \"truststore_file\": \"/etc/redpanda/certs/ca.crt\"}, {\"name\": \"external\", \"enabled\": true, \"cert_file\": \"/etc/redpanda/certs/node.crt\", \"key_file\": \"/etc/redpanda/certs/node.key\", \"truststore_file\": \"/etc/redpanda/certs/ca.crt\"}]' && exec /entrypoint.sh redpanda start --node-id=1 --seeds=rp-0:33145 --kafka-addr=internal://0.0.0.0:9092,external://0.0.0.0:19093 --advertise-kafka-addr=internal://rp-1:9092,external://localhost:19093 --rpc-addr=0.0.0.0:33145 --advertise-rpc-addr=rp-1:33145 --mode=dev-container --smp=1 --memory=512M"
+   ]
+  },
+  "rp-2": {
+   "entrypoint": [
+    "/bin/bash",
+    "-c"
+   ],
+   "command": [
+    "printf 'enable_sasl: true\nsuperusers: [admin]\n' > /etc/redpanda/.bootstrap.yaml && rpk redpanda config set redpanda.kafka_api_tls '[{\"name\": \"internal\", \"enabled\": true, \"cert_file\": \"/etc/redpanda/certs/node.crt\", \"key_file\": \"/etc/redpanda/certs/node.key\", \"truststore_file\": \"/etc/redpanda/certs/ca.crt\"}, {\"name\": \"external\", \"enabled\": true, \"cert_file\": \"/etc/redpanda/certs/node.crt\", \"key_file\": \"/etc/redpanda/certs/node.key\", \"truststore_file\": \"/etc/redpanda/certs/ca.crt\"}]' && exec /entrypoint.sh redpanda start --node-id=2 --seeds=rp-0:33145 --kafka-addr=internal://0.0.0.0:9092,external://0.0.0.0:19094 --advertise-kafka-addr=internal://rp-2:9092,external://localhost:19094 --rpc-addr=0.0.0.0:33145 --advertise-rpc-addr=rp-2:33145 --mode=dev-container --smp=1 --memory=512M"
+   ]
+  }
+ }
+}

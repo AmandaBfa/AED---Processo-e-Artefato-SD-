@@ -1,0 +1,8 @@
+inicial: ACTIVE falhas=0
+rajada 1: 10 senhas erradas simultâneas -> [401, 401, 401, 401, 401, 401, 401, 401, 401, 401]; estado: ACTIVE falhas=1
+rajada 2: 10 senhas erradas simultâneas -> [401, 401, 401, 401, 401, 401, 401, 401, 401, 401]; estado: ACTIVE falhas=2
+rajada 3: 10 senhas erradas simultâneas -> [401, 401, 401, 401, 401, 401, 401, 401, 401, 401]; estado: ACTIVE falhas=3
+login com a senha correta após 30 tentativas erradas: 200 | estado: ACTIVE falhas=0
+seq: inicial ACTIVE falhas=0
+seq: após 5 sequenciais -> LOCKED falhas=5
+final: ACTIVE falhas=0

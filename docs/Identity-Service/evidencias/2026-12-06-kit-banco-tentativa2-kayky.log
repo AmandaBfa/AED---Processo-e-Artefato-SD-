@@ -1,0 +1,28 @@
+Cannot load library libgssapi_krb5.so.2 
+Error: libgssapi_krb5.so.2: cannot open shared object file: No such file or directory
+{"timestamp":"2026-12-07T02:28:06.9112262\u002B00:00","level":"ERROR","service":"usuarios-service","category":"IdentityService","message":"schema \u0027usuarios\u0027 n\u00E3o existe (DB_SCHEMA); aplicar o DDL dos DBAs. Nenhum DDL foi tentado."}
+{"timestamp":"2026-12-07T02:28:06.9202993\u002B00:00","level":"CRITICAL","service":"usuarios-service","category":"IdentityService.Startup","message":"Falha ao executar migra\u00E7\u00F5es: schema \u0027usuarios\u0027 n\u00E3o existe (DB_SCHEMA); aplicar o DDL dos DBAs. Nenhum DDL foi tentado."}
+Cannot load library libgssapi_krb5.so.2 
+Error: libgssapi_krb5.so.2: cannot open shared object file: No such file or directory
+{"timestamp":"2026-12-07T02:28:08.0297819\u002B00:00","level":"ERROR","service":"usuarios-service","category":"IdentityService","message":"schema \u0027usuarios\u0027 n\u00E3o existe (DB_SCHEMA); aplicar o DDL dos DBAs. Nenhum DDL foi tentado."}
+{"timestamp":"2026-12-07T02:28:08.0365961\u002B00:00","level":"CRITICAL","service":"usuarios-service","category":"IdentityService.Startup","message":"Falha ao executar migra\u00E7\u00F5es: schema \u0027usuarios\u0027 n\u00E3o existe (DB_SCHEMA); aplicar o DDL dos DBAs. Nenhum DDL foi tentado."}
+Cannot load library libgssapi_krb5.so.2 
+Error: libgssapi_krb5.so.2: cannot open shared object file: No such file or directory
+{"timestamp":"2026-12-07T02:28:09.2541119\u002B00:00","level":"ERROR","service":"usuarios-service","category":"IdentityService","message":"schema \u0027usuarios\u0027 n\u00E3o existe (DB_SCHEMA); aplicar o DDL dos DBAs. Nenhum DDL foi tentado."}
+{"timestamp":"2026-12-07T02:28:09.2606905\u002B00:00","level":"CRITICAL","service":"usuarios-service","category":"IdentityService.Startup","message":"Falha ao executar migra\u00E7\u00F5es: schema \u0027usuarios\u0027 n\u00E3o existe (DB_SCHEMA); aplicar o DDL dos DBAs. Nenhum DDL foi tentado."}
+Cannot load library libgssapi_krb5.so.2 
+Error: libgssapi_krb5.so.2: cannot open shared object file: No such file or directory
+{"timestamp":"2026-12-07T02:28:10.6257320\u002B00:00","level":"ERROR","service":"usuarios-service","category":"IdentityService","message":"schema \u0027usuarios\u0027 n\u00E3o existe (DB_SCHEMA); aplicar o DDL dos DBAs. Nenhum DDL foi tentado."}
+{"timestamp":"2026-12-07T02:28:10.6330444\u002B00:00","level":"CRITICAL","service":"usuarios-service","category":"IdentityService.Startup","message":"Falha ao executar migra\u00E7\u00F5es: schema \u0027usuarios\u0027 n\u00E3o existe (DB_SCHEMA); aplicar o DDL dos DBAs. Nenhum DDL foi tentado."}
+Cannot load library libgssapi_krb5.so.2 
+Error: libgssapi_krb5.so.2: cannot open shared object file: No such file or directory
+{"timestamp":"2026-12-07T02:28:12.3920040\u002B00:00","level":"ERROR","service":"usuarios-service","category":"IdentityService","message":"schema \u0027usuarios\u0027 n\u00E3o existe (DB_SCHEMA); aplicar o DDL dos DBAs. Nenhum DDL foi tentado."}
+{"timestamp":"2026-12-07T02:28:12.3990515\u002B00:00","level":"CRITICAL","service":"usuarios-service","category":"IdentityService.Startup","message":"Falha ao executar migra\u00E7\u00F5es: schema \u0027usuarios\u0027 n\u00E3o existe (DB_SCHEMA); aplicar o DDL dos DBAs. Nenhum DDL foi tentado."}
+Cannot load library libgssapi_krb5.so.2 
+Error: libgssapi_krb5.so.2: cannot open shared object file: No such file or directory
+{"timestamp":"2026-12-07T02:28:14.9496967\u002B00:00","level":"ERROR","service":"usuarios-service","category":"IdentityService","message":"schema \u0027usuarios\u0027 n\u00E3o existe (DB_SCHEMA); aplicar o DDL dos DBAs. Nenhum DDL foi tentado."}
+{"timestamp":"2026-12-07T02:28:14.9562957\u002B00:00","level":"CRITICAL","service":"usuarios-service","category":"IdentityService.Startup","message":"Falha ao executar migra\u00E7\u00F5es: schema \u0027usuarios\u0027 n\u00E3o existe (DB_SCHEMA); aplicar o DDL dos DBAs. Nenhum DDL foi tentado."}
+Cannot load library libgssapi_krb5.so.2 
+Error: libgssapi_krb5.so.2: cannot open shared object file: No such file or directory
+{"timestamp":"2026-12-07T02:28:19.0998135\u002B00:00","level":"ERROR","service":"usuarios-service","category":"IdentityService","message":"schema \u0027usuarios\u0027 n\u00E3o existe (DB_SCHEMA); aplicar o DDL dos DBAs. Nenhum DDL foi tentado."}
+{"timestamp":"2026-12-07T02:28:19.1074382\u002B00:00","level":"CRITICAL","service":"usuarios-service","category":"IdentityService.Startup","message":"Falha ao executar migra\u00E7\u00F5es: schema \u0027usuarios\u0027 n\u00E3o existe (DB_SCHEMA); aplicar o DDL dos DBAs. Nenhum DDL foi tentado."}

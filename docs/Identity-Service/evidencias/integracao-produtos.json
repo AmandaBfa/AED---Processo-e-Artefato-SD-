@@ -1,0 +1,54 @@
+{
+ "identity": "http://host.docker.internal:8081",
+ "consumidor": "produtos-service (Sistema-MicServ-SD@96a7a8c)",
+ "resultados": [
+  {
+   "id": "IT-01",
+   "nome": "Token SINGLE real do Identity é aceito pelo Produtos (cadastro e consulta)",
+   "status": "PASS",
+   "evidencia": "POST=201 GET=200; claims usados: tenant_id=01900000…, active_scope=SUPPLIER"
+  },
+  {
+   "id": "IT-02",
+   "nome": "Token sem contexto (view_mode NONE) é recusado pelo Produtos",
+   "status": "PASS",
+   "evidencia": "GET=403 CONTEXTO_NAO_SELECIONADO"
+  },
+  {
+   "id": "IT-03",
+   "nome": "Token MACRO_GROUP: consulta aceita e cadastro recusado no Produtos",
+   "status": "PASS",
+   "evidencia": "GET=200 POST=403"
+  },
+  {
+   "id": "IT-04",
+   "nome": "Token de serviço (client credentials) é aceito pelo Produtos",
+   "status": "PASS",
+   "evidencia": "emissão=200; GET=200; token_use=service, active_scope=SUPPLIER"
+  },
+  {
+   "id": "IT-05",
+   "nome": "Token revogado por logout no Identity ainda é aceito pelo Produtos até expirar",
+   "status": "RISCO",
+   "evidencia": "logout=204; Identity /me com o token=401; Produtos GET=200 (o consumidor valida só assinatura e exp, sem denylist; janela de até 900 s)"
+  },
+  {
+   "id": "IT-06",
+   "nome": "Token de impersonation (claim act) é aceito pelo Produtos",
+   "status": "PASS",
+   "evidencia": "impersonate: ['101/TENANT_ADMIN=200']; GET=200; act={'sub': '01900000-0000-7000-8000-000000000105', 'ticket_id': 'SUP-321'}"
+  },
+  {
+   "id": "IT-07",
+   "nome": "Token com tenant adulterado é recusado pelo Produtos",
+   "status": "PASS",
+   "evidencia": "GET=401"
+  },
+  {
+   "id": "IT-08",
+   "nome": "Identity (JWKS) indisponível: Produtos responde 503, não 401",
+   "status": "PASS",
+   "evidencia": "GET=503"
+  }
+ ]
+}

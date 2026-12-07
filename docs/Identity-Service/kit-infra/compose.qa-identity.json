@@ -1,0 +1,6 @@
+{"services": {
+  "app1-usuarios": {"image": "qa/identity-service:3ca868b", "build": null, "pull_policy": "never",
+    "environment": {"ASPNETCORE_ENVIRONMENT": "Production", "JWT_RSA_PRIVATE_KEY_PEM": "${QA_JWT_PEM}", "JWT_KEY_ID": "qa-kit-2026-12", "AUTO_MIGRATE": "${QA_AUTO_MIGRATE:-true}", "DB_USER": "${QA_DB_USER:-svc_usuarios}", "DB_PASSWORD": "${QA_DB_PASSWORD:-${SVC_USUARIOS_PASSWORD}}", "DB_SCHEMA": "${QA_DB_SCHEMA:-}", "METRICS_ENABLED": "true", "LOG_FORMAT": "json", "INSTANCE": "app1"}},
+  "app2-usuarios": {"image": "qa/identity-service:3ca868b", "build": null, "pull_policy": "never",
+    "environment": {"ASPNETCORE_ENVIRONMENT": "Production", "JWT_RSA_PRIVATE_KEY_PEM": "${QA_JWT_PEM}", "JWT_KEY_ID": "qa-kit-2026-12", "AUTO_MIGRATE": "${QA_AUTO_MIGRATE:-true}", "DB_USER": "${QA_DB_USER:-svc_usuarios}", "DB_PASSWORD": "${QA_DB_PASSWORD:-${SVC_USUARIOS_PASSWORD}}", "DB_SCHEMA": "${QA_DB_SCHEMA:-}", "METRICS_ENABLED": "true", "LOG_FORMAT": "json", "INSTANCE": "app2"}}
+}}

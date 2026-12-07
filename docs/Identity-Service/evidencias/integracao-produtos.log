@@ -1,0 +1,11 @@
+
+[PASS   ] IT-01 Token SINGLE real do Identity é aceito pelo Produtos (cadastro e consulta) :: POST=201 GET=200; claims usados: tenant_id=01900000…, active_scope=SUPPLIER
+[PASS   ] IT-02 Token sem contexto (view_mode NONE) é recusado pelo Produtos :: GET=403 CONTEXTO_NAO_SELECIONADO
+[PASS   ] IT-03 Token MACRO_GROUP: consulta aceita e cadastro recusado no Produtos :: GET=200 POST=403
+[PASS   ] IT-04 Token de serviço (client credentials) é aceito pelo Produtos :: emissão=200; GET=200; token_use=service, active_scope=SUPPLIER
+[RISCO  ] IT-05 Token revogado por logout no Identity ainda é aceito pelo Produtos até expirar :: logout=204; Identity /me com o token=401; Produtos GET=200 (o consumidor valida só assinatura e exp, sem denylist; janela de até 900 s)
+[PASS   ] IT-06 Token de impersonation (claim act) é aceito pelo Produtos :: impersonate: ['101/TENANT_ADMIN=200']; GET=200; act={'sub': '01900000-0000-7000-8000-000000000105', 'ticket_id': 'SUP-321'}
+[PASS   ] IT-07 Token com tenant adulterado é recusado pelo Produtos :: GET=401
+servico de chaves (JWKS) indisponivel
+[PASS   ] IT-08 Identity (JWKS) indisponível: Produtos responde 503, não 401 :: GET=503
+Resumo: {'PASS': 7, 'FAIL': 0, 'RISCO': 1}
