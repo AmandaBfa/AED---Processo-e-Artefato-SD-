@@ -6,6 +6,7 @@ from uuid import NAMESPACE_URL, uuid4, uuid5
 from prometheus_client import CollectorRegistry, Counter, Gauge, Histogram
 
 from app import contratos, dominio
+from app.adaptadores.telemetria import SERVICO
 from app.contratos import Invalido
 from app.jsonio import dumps
 from app.portas import RepositorioIndisponivel
@@ -34,9 +35,10 @@ class Metricas:
     def __init__(self):
         self.registry = CollectorRegistry()
         r = self.registry
-        self.http = Counter("pedidos_http_requisicoes_total", "Requisições HTTP", ["rota", "metodo", "status"],
-                            registry=r)
-        self.latencia = Histogram("pedidos_http_latencia_segundos", "Latência HTTP", ["rota", "metodo"], registry=r)
+        self.http = Counter("http_requests_total", "Total de requisicoes HTTP",
+                            ["service", "method", "path", "status_code"], registry=r)
+        self.latencia = Histogram("http_request_duration_seconds", "Latencia das requisicoes HTTP em segundos",
+                                  ["service", "method", "path"], registry=r)
         self.eventos = Counter("pedidos_eventos_consumidos_total", "Eventos consumidos", ["topico", "resultado"],
                                registry=r)
         self.pendencias = Gauge("pedidos_pendencias", "Solicitações pendentes", registry=r)
@@ -187,9 +189,10 @@ class Servico:
                         return
                     self.clock.sleep(tentativa)
             self.metricas.eventos.labels(topico, resultado).inc()
-            if resultado == "aplicado" and topico in ("produto_cadastrado", "produto_atualizado"):
+            # No BDSD o produto e a oferta chegam ao public antes do evento: todo evento novo reavalia.
+            if resultado != "duplicado" and topico in ("produto_cadastrado", "produto_atualizado"):
                 self._reavaliar_pendentes(produto_id=evento["payload"]["produtoId"])
-            elif resultado == "aplicado" and topico == "fornecimento_criado":
+            elif resultado != "duplicado" and topico == "fornecimento_criado":
                 self._reavaliar_pendentes(fornecimento_id=evento["payload"]["fornecimentoId"])
 
         return tratar
@@ -211,7 +214,7 @@ class Servico:
     def _aplicar_produto_cadastrado(self, ctx, p):
         atual = self.repo.obter_produto(p["produtoId"], bloquear=True)
         novo = {**p, "timestamp": ctx.timestamp}
-        if atual is None or ctx.timestamp > atual["timestamp"]:
+        if atual is None or atual["timestamp"] is None or ctx.timestamp > atual["timestamp"]:
             self.repo.salvar_produto(novo)
             ctx.resultado = "aplicado"
         elif ctx.timestamp == atual["timestamp"] and any(

@@ -35,12 +35,18 @@ entre oferta e demanda.
 | Contratos dos eventos (JSON Schema + exemplo) | Pronto (proposta, em validação com o grupo de Mercado) |
 | Serviço no ar com endpoint de saúde (`/saude`) | Pronto (esqueleto) |
 | Ambiente Docker (Postgres, Redpanda, serviço) | Esqueleto, valores provisórios |
-| API de demandas (criar, listar, consultar, cancelar) | Pronta e testada, com JWT, paginação, erros RFC 7807, `/metrics` e `X-Correlation-Id`; grava em memória até o Postgres e a outbox entrarem |
-| Publicação de `demanda_criada` com outbox | Planejado |
-| Consumo de `produto_cadastrado` | Planejado |
-| Consumo de `produto_excluido` (cancela demandas do produto e recusa novas) | Lógica pronta e testada em memória; falta confirmar o tópico com Fornecimento e ligar ao Postgres |
-| Demanda recorrente (agendador + `demanda_recorrente_gerada`) | Lógica pronta e testada em memória (1ª ocorrência na criação, UUID por ocorrência, parada no cancelamento); falta ligar à API, ao Postgres e à outbox |
-| Idempotência, retry e DLT | Planejado |
+| API de demandas (criar, listar, consultar, cancelar) | Pronta e testada, com JWT RS256 do Identity (JWKS), paginação, erros RFC 7807, `/metrics` e `X-Correlation-Id` |
+| Persistência em Postgres e publicação com outbox | Pronta: demanda e evento na mesma transação; publicador envia ao Kafka; réplicas compartilham o banco |
+| Consumo de `produto_cadastrado` / `produto_atualizado` | Pronto: alimenta `produto_referencia`, valida produto e unidade, descarta evento repetido ou mais antigo |
+| Consumo de `produto_excluido` (cancela demandas do produto e recusa novas) | Pronto (Postgres e memória); tópico configurável por `TOPICO_PRODUTO_EXCLUIDO` |
+| Demanda recorrente (agendador + `demanda_recorrente_gerada`) | Pronta: 1ª ocorrência na criação, UUID por ocorrência, parada no cancelamento, ligada à API, ao Postgres e à outbox |
+| Idempotência, retry e DLT | Prontos: `processed_events`, retry após 1 s/2 s/4 s e envio ao `demanda.dlt` |
+| Recorrência em segundos (RF-05.2) | Pronta: `frequenciaSegundos` (ex.: 10) e agendador a cada 1 s |
+| Consumo de `empresa_cadastrada` | Pronto: cópia local em `empresa_referencia` |
+| Observabilidade | Logs JSON com `correlationId`, `/metrics` no padrão do kit, OpenTelemetry → X-Ray e `traceparent` nos eventos Kafka |
+| Deploy | Workflow do kit: Trivy (0 CRITICAL) antes do ECR e rolling update app1 → app2 |
+| Prontidão (`/health/ready`) | 503 `DEPENDENCIA_INDISPONIVEL` com Postgres ou Kafka fora |
+| Especificação para o QA | [`docs/especificacoes/ESP-01-demanda-service.md`](docs/especificacoes/ESP-01-demanda-service.md) |
 | Previsão, alertas, reposição, orçamento | Dependem de decisão (ver [seção 12](#12-decisões-em-aberto)) |
 
 > Esta tabela reflete o estado real do repositório. O que está como "Planejado" ainda não foi implementado.
@@ -141,10 +147,12 @@ Todos os eventos usam um envelope comum e a chave da mensagem é o `aggregateId`
 
 | Evento | Origem | Uso |
 |---|---|---|
-| `produto_cadastrado` | Fornecimento e Produtos | Manter cópia local de produtos para validar demandas |
-| `produto_atualizado`, `produto_excluido` | Fornecimento e Produtos | Propostos, ainda sem tópico definido |
-| `estoque_atualizado` | Fornecimento | A confirmar (necessário para reposição) |
-| `pedido_atualizado` | Pedidos | A confirmar (necessário para status de compra) |
+| `empresa_cadastrada` | Autenticação | Cópia local de empresas (`empresa_referencia`) |
+| `produto_cadastrado`, `produto_atualizado` | Fornecimento e Produtos | Cópia local de produtos (`produto_referencia`) para validar produto e unidade |
+| `produto_excluido` | Fornecimento e Produtos | Cancela as demandas do produto e recusa novas |
+
+Mensagem que falha é tentada de novo após 1 s, 2 s e 4 s; depois vai para `demanda.dlt` com os
+cabeçalhos do erro. `estoque_atualizado` e `pedido_atualizado` não são consumidos na v1.
 
 ### Exemplo: `demanda_criada`
 
@@ -187,15 +195,18 @@ e [`comum/contratos/`](comum/contratos/).
 | Método | Rota | Descrição |
 |---|---|---|
 | POST | `/api/v1/demandas` | Cria uma demanda (única ou recorrente). 201 + `Location` |
-| GET | `/api/v1/demandas?page=1&size=10` | Lista as demandas do comprador (`size` de 1 a 100; acima disso, 422) |
+| GET | `/api/v1/demandas?page=1&size=10&sort=criadoEm,desc` | Lista as demandas do comprador (`size` de 1 a 100; acima disso, 422; `sort` por `criadoEm`, `prazoDesejado`, `quantidade`, `precoMaximo`, `status`, `tipo` ou `produtoId`) |
 | GET | `/api/v1/demandas/{id}` | Consulta uma demanda |
 | DELETE | `/api/v1/demandas/{id}` | Cancela uma demanda (muda o status, não apaga). 204, idempotente |
-| GET | `/health`, `/health/ready`, `/saude` | Saúde do serviço |
+| GET | `/health`, `/health/live`, `/saude` | Vivo: 200 enquanto o processo está de pé |
+| GET | `/health/ready` | Pronto: 200 com Postgres e Kafka acessíveis, 503 caso contrário |
 | GET | `/metrics` | Métricas Prometheus (requisições por rota/status, latência, demandas criadas e canceladas) |
 
 Regras:
-- O comprador vem **do token JWT** (claim `empresa_id`), nunca do corpo: `compradorId` no corpo dá 422.
-- Sem token ou token inválido: 401. Perfil diferente de `comprador`: 403.
+- O token é o RS256 emitido pelo Identity, validado com a chave pública do JWKS (`JWT_JWKS_URL`, cache de 1 h).
+- O comprador vem **do token** (claim `tenant_id`), nunca do corpo: `compradorId` no corpo dá 422.
+- Sem token, token inválido ou `view_mode` diferente de `SINGLE`: 401. `active_scope` diferente de `BUYER`: 403.
+- HS256 com `JWT_SECRET_KEY` só existe para testes e desenvolvimento; em produção a variável fica vazia.
 - Demanda de outro comprador responde 404 (só o dono consulta e cancela).
 - `quantidade` e `precoMaximo` aceitam no máximo 2 casas decimais (422 caso contrário). `uf` e `cidade` perdem os espaços das pontas; `uf` vira maiúscula.
 - Todo erro sai em RFC 7807 (`application/problem+json`), com `correlationId` e, em validação, a lista `errors`.
@@ -210,7 +221,7 @@ Schema `demanda`, a ser combinado com o grupo de Banco de Dados.
 | Tabela | Função |
 |---|---|
 | `demanda` | Dados da demanda: tipo, produto, quantidade, unidade, destino, prazo, preço máximo, frequência, status |
-| `produto_referencia` | Cópia local dos produtos, alimentada por `produto_cadastrado` (o serviço não lê o schema de outro grupo) |
+| `produto_referencia` | Cópia local dos produtos, alimentada por `produto_cadastrado` / `produto_atualizado` (migração `004`) |
 | `outbox` | Eventos a publicar, gravados na mesma transação da demanda |
 | `processed_events` | `eventId` já processados, para idempotência |
 
@@ -265,7 +276,7 @@ Testes unitários, sem Docker:
 ```bash
 cd services/demanda-service
 python -m venv .venv
-pip install -r requirements.txt pytest httpx jsonschema
+pip install -r requirements-test.txt
 pytest
 ```
 
@@ -317,7 +328,7 @@ As principais (lista completa em [`docs/05-pauta-de-decisoes.md`](docs/05-pauta-
 4. **Obrigatoriedade** de outbox, DLT, retry e JSON Schema.
 5. **Mercado:** os campos propostos nos eventos atendem? Precisam de `demanda_cancelada`?
 6. **Fornecimento:** a Demanda deve consumir `estoque_atualizado`?
-7. **Autenticação:** HS256 ou RS256.
+7. **Autenticação:** RS256 via JWKS implementado; faltam os valores definitivos de issuer e audience.
 
 ---
 

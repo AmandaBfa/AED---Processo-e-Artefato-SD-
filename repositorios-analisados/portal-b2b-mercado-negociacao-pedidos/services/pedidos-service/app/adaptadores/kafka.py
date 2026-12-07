@@ -2,7 +2,9 @@
 import asyncio
 import logging
 import re
+import ssl
 import time
+from collections.abc import Mapping
 from contextvars import ContextVar
 from datetime import datetime, timezone
 from uuid import NAMESPACE_URL, uuid4, uuid5
@@ -11,6 +13,8 @@ from aiokafka import AIOKafkaConsumer, AIOKafkaProducer, TopicPartition
 from aiokafka.errors import KafkaError
 
 from app.contratos import CONSUMIDOS, CORRELACAO_RE, PUBLICADOS, envelope
+from app.adaptadores.telemetria import (cabecalhos_kafka, contexto_correlacao, span_consumo,
+                                        traceparent_atual, traceparent_para_publicacao)
 from app.jsonio import dumps, loads
 from app.portas import RepositorioIndisponivel
 
@@ -20,7 +24,33 @@ LIMITE_DLT = 64 * 1024
 SENSIVEL_TEXTO = re.compile(r"authorization|bearer|token|senha|password|secret|api_key|api-key|apikey|\\u",
                             re.IGNORECASE)
 ESPERAS = (1, 2, 4, 8, 16)
+PROTOCOLOS = ("PLAINTEXT", "SSL", "SASL_PLAINTEXT", "SASL_SSL")
+MECANISMOS_SASL = ("PLAIN", "SCRAM-SHA-256", "SCRAM-SHA-512")
 _dlt_pendente = ContextVar("pedidos_dlt_pendente", default=None)
+
+
+def opcoes_seguranca(ambiente: Mapping[str, str]) -> dict:
+    """Lê a configuração Kafka do kit de Infra antes de iniciar os clientes."""
+    protocolo = (ambiente.get("KAFKA_SECURITY_PROTOCOL") or "PLAINTEXT").strip().upper()
+    if protocolo not in PROTOCOLOS:
+        raise ValueError(f"KAFKA_SECURITY_PROTOCOL deve ser um de: {', '.join(PROTOCOLOS)}")
+    opcoes = {"security_protocol": protocolo}
+    if protocolo.startswith("SASL_"):
+        mecanismo = (ambiente.get("KAFKA_SASL_MECHANISM") or "SCRAM-SHA-256").strip().upper()
+        if mecanismo not in MECANISMOS_SASL:
+            raise ValueError(f"KAFKA_SASL_MECHANISM deve ser um de: {', '.join(MECANISMOS_SASL)}")
+        usuario = ambiente.get("KAFKA_SASL_USERNAME", "").strip()
+        senha = ambiente.get("KAFKA_SASL_PASSWORD", "")
+        if not usuario or not senha:
+            raise ValueError(f"KAFKA_SASL_USERNAME e KAFKA_SASL_PASSWORD são obrigatórias com {protocolo}")
+        opcoes.update(sasl_mechanism=mecanismo, sasl_plain_username=usuario, sasl_plain_password=senha)
+    if protocolo in ("SSL", "SASL_SSL"):
+        cafile = ambiente.get("KAFKA_SSL_CAFILE", "").strip() or None
+        try:
+            opcoes["ssl_context"] = ssl.create_default_context(cafile=cafile)
+        except OSError as exc:
+            raise ValueError("KAFKA_SSL_CAFILE ilegível ou inválido") from exc
+    return opcoes
 
 
 def original_bruto(valor):
@@ -32,10 +62,11 @@ def original_bruto(valor):
 
 
 class KafkaEventBus:
-    def __init__(self, repositorio, servidores, grupo):
+    def __init__(self, repositorio, servidores, grupo, seguranca=None):
         self.repo = repositorio
         self.servidores = servidores
         self.grupo = grupo
+        self.seguranca = dict(seguranca or {})
         self.handlers = {}
         self.metricas = None
         self._verificado_em = float("-inf")
@@ -53,7 +84,12 @@ class KafkaEventBus:
                 return
             pendentes.append(message)
             return
-        self.repo.gravar_outbox(topic, key, message)
+        interno = dict(message)
+        traceparent = traceparent_para_publicacao(topic)
+        if traceparent:
+            # Metadado só da outbox: removido antes do Kafka, mantendo o contrato de oito campos.
+            interno["_traceparent"] = traceparent
+        self.repo.gravar_outbox(topic, key, interno)
 
     def disponivel(self):
         return time.monotonic() - self._verificado_em < 8
@@ -63,7 +99,7 @@ class KafkaEventBus:
     async def executar(self):
         while True:
             produtor = AIOKafkaProducer(bootstrap_servers=self.servidores, acks="all", enable_idempotence=True,
-                                        request_timeout_ms=5000)
+                                        request_timeout_ms=5000, **self.seguranca)
             try:
                 await produtor.start()
                 async with asyncio.TaskGroup() as grupo:
@@ -89,9 +125,9 @@ class KafkaEventBus:
     async def _consumir(self, produtor):
         consumidor = AIOKafkaConsumer(*self.handlers, bootstrap_servers=self.servidores, group_id=self.grupo,
                                       enable_auto_commit=False, auto_offset_reset="earliest",
-                                      request_timeout_ms=5000)
-        await consumidor.start()
+                                      request_timeout_ms=5000, **self.seguranca)
         try:
+            await consumidor.start()
             while True:
                 if time.monotonic() - self._verificado_em >= 3:
                     topicos = await asyncio.wait_for(consumidor.topics(), timeout=2)
@@ -111,6 +147,10 @@ class KafkaEventBus:
 
     async def _tratar(self, produtor, consumidor, mensagem):
         """Devolve False quando a mensagem deve ser reentregue (banco indisponível)."""
+        with span_consumo(mensagem.topic, mensagem.headers):
+            return await self._tratar_rastreado(produtor, consumidor, mensagem)
+
+    async def _tratar_rastreado(self, produtor, consumidor, mensagem):
         origem = f"{mensagem.topic}:{mensagem.partition}:{mensagem.offset}"
         try:
             chave = mensagem.key.decode("utf-8") if mensagem.key is not None else None
@@ -124,19 +164,22 @@ class KafkaEventBus:
                 "originalEvent": original_bruto(mensagem.value), "error": "EVENTO_INVALIDO",
                 "stackTrace": f"{type(exc).__name__}: conteúdo não é JSON UTF-8", "failedAtAttempt": 1},
                 str(uuid4()), datetime.now(timezone.utc))
-            await self._enviar_dlt(produtor, falha, chave, origem)
-        else:
-            pendentes = []
-            marca = _dlt_pendente.set(pendentes)
-            try:
-                await asyncio.to_thread(self.handlers[mensagem.topic], dados)
-            except RepositorioIndisponivel:
-                log.warning("Banco indisponível; mensagem será reentregue em 5 s", extra={"codigo": origem})
-                return False
-            finally:
-                _dlt_pendente.reset(marca)
-            for falha in pendentes:
+            with contexto_correlacao(falha["correlationId"]):
                 await self._enviar_dlt(produtor, falha, chave, origem)
+        else:
+            correlacao = dados.get("correlationId") if isinstance(dados, dict) else None
+            with contexto_correlacao(correlacao):
+                pendentes = []
+                marca = _dlt_pendente.set(pendentes)
+                try:
+                    await asyncio.to_thread(self.handlers[mensagem.topic], dados)
+                except RepositorioIndisponivel:
+                    log.warning("Banco indisponível; mensagem será reentregue em 5 s", extra={"codigo": origem})
+                    return False
+                finally:
+                    _dlt_pendente.reset(marca)
+                for falha in pendentes:
+                    await self._enviar_dlt(produtor, falha, chave, origem)
         await consumidor.commit({TopicPartition(mensagem.topic, mensagem.partition): mensagem.offset + 1})
         return True
 
@@ -144,8 +187,9 @@ class KafkaEventBus:
         falha = {**falha, "eventId": str(uuid5(NAMESPACE_URL, f"pedidos.dlt:{origem}")), "aggregateId": chave}
         if not isinstance(falha.get("correlationId"), str) or not CORRELACAO_RE.fullmatch(falha["correlationId"]):
             falha["correlationId"] = str(uuid4())
-        await asyncio.wait_for(produtor.send_and_wait("pedidos.dlt", dumps(falha).encode("utf-8", "backslashreplace"),
-                                                      key=chave.encode("utf-8")), timeout=5)
+        await asyncio.wait_for(produtor.send_and_wait(
+            "pedidos.dlt", dumps(falha).encode("utf-8", "backslashreplace"), key=chave.encode("utf-8"),
+            headers=cabecalhos_kafka(traceparent_atual())), timeout=5)
 
     # ------------------------------------------------------------ publicador da outbox
 
@@ -165,9 +209,11 @@ class KafkaEventBus:
             registro = self.repo.proximo_outbox()
             if registro is None:
                 return False
+            evento = dict(registro["envelope"])
+            traceparent = evento.pop("_traceparent", None)
             envio = asyncio.run_coroutine_threadsafe(asyncio.wait_for(produtor.send_and_wait(
-                registro["topico"], dumps(registro["envelope"]).encode("utf-8"),
-                key=registro["chave"].encode("utf-8")), timeout=5), laco)
+                registro["topico"], dumps(evento).encode("utf-8"), key=registro["chave"].encode("utf-8"),
+                headers=cabecalhos_kafka(traceparent)), timeout=5), laco)
             try:
                 envio.result(timeout=6)
             except (KafkaError, TimeoutError, asyncio.TimeoutError) as exc:

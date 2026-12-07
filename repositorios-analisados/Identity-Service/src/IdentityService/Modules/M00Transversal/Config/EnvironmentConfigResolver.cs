@@ -29,6 +29,16 @@ public static class EnvironmentConfigResolver
                 Password = configuration["DB_PASSWORD"] ?? string.Empty
             };
 
+            var sslModeRaw = configuration["DB_SSLMODE"];
+            if (string.IsNullOrWhiteSpace(sslModeRaw))
+            {
+                sslModeRaw = configuration["PGSSLMODE"];
+            }
+            if (!string.IsNullOrWhiteSpace(sslModeRaw))
+            {
+                builder.SslMode = ParseSslMode(sslModeRaw.Trim());
+            }
+
             if (!string.IsNullOrWhiteSpace(schema))
             {
                 builder.SearchPath = $"{schema.Trim()},public";
@@ -44,6 +54,57 @@ public static class EnvironmentConfigResolver
         }
 
         return null;
+    }
+
+    public const int DefaultConnectTimeoutSeconds = 5;
+    public const int DefaultCommandTimeoutSeconds = 10;
+
+    /// <summary>
+    /// Connection string do tempo de execução: a resolvida mais os timeouts de conexão e de comando do Npgsql
+    /// (DB_CONNECT_TIMEOUT_SECONDS, padrão 5; DB_COMMAND_TIMEOUT_SECONDS, padrão 10), para que o banco fora do ar
+    /// vire 503 ERR-SYS-002 em segundos e não depois de um minuto. Timeout ou Command Timeout já escritos na
+    /// própria connection string prevalecem. Valor inválido (não inteiro entre 1 e 600) impede a subida.
+    /// </summary>
+    public static string? ResolveRuntimePostgresConnectionString(IConfiguration configuration)
+    {
+        var resolved = ResolvePostgresConnectionString(configuration);
+        if (string.IsNullOrWhiteSpace(resolved))
+        {
+            return resolved;
+        }
+
+        var connect = ReadSeconds(configuration, "DB_CONNECT_TIMEOUT_SECONDS", DefaultConnectTimeoutSeconds);
+        var command = ReadSeconds(configuration, "DB_COMMAND_TIMEOUT_SECONDS", DefaultCommandTimeoutSeconds);
+
+        // O builder do Npgsql "contém" todas as chaves (com valor padrão); o genérico só as escritas de fato.
+        var written = new System.Data.Common.DbConnectionStringBuilder { ConnectionString = resolved };
+        var builder = new NpgsqlConnectionStringBuilder(resolved);
+        if (!written.ContainsKey("Timeout") && !written.ContainsKey("Connection Timeout"))
+        {
+            builder.Timeout = connect;
+        }
+        if (!written.ContainsKey("Command Timeout") && !written.ContainsKey("CommandTimeout"))
+        {
+            builder.CommandTimeout = command;
+        }
+
+        return builder.ConnectionString;
+    }
+
+    private static int ReadSeconds(IConfiguration configuration, string key, int fallback)
+    {
+        var raw = configuration[key];
+        if (string.IsNullOrWhiteSpace(raw))
+        {
+            return fallback;
+        }
+
+        if (int.TryParse(raw.Trim(), out var value) && value is >= 1 and <= 600)
+        {
+            return value;
+        }
+
+        throw new FormatException($"{key} inválida: use um inteiro de 1 a 600 (segundos).");
     }
 
     public static string? ResolveRedisConnectionString(IConfiguration configuration)
@@ -79,18 +140,34 @@ public static class EnvironmentConfigResolver
         return null;
     }
 
+    /// <summary>
+    /// PORT define a porta de escuta e tem prioridade sobre ASPNETCORE_HTTP_PORTS (a imagem aspnet já traz 8080).
+    /// Só ASPNETCORE_URLS, definida de propósito, a substitui. Sem PORT válida o comportamento é o de sempre.
+    /// </summary>
     public static bool TryGetListenPort(IConfiguration configuration, out int port)
     {
         port = 0;
 
-        if (!string.IsNullOrWhiteSpace(configuration["ASPNETCORE_URLS"]) ||
-            !string.IsNullOrWhiteSpace(configuration["ASPNETCORE_HTTP_PORTS"]))
+        if (!string.IsNullOrWhiteSpace(configuration["ASPNETCORE_URLS"]))
         {
             return false;
         }
 
         var rawPort = configuration["PORT"];
         return int.TryParse(rawPort, out port) && port is > 0 and <= 65535;
+    }
+
+    private static SslMode ParseSslMode(string value)
+    {
+        // Aceita os nomes do libpq (disable, allow, prefer, require, verify-ca, verify-full) e os do Npgsql.
+        var normalized = value.Replace("-", string.Empty).Replace("_", string.Empty);
+        if (Enum.TryParse<SslMode>(normalized, ignoreCase: true, out var mode) && Enum.IsDefined(mode))
+        {
+            return mode;
+        }
+
+        throw new FormatException(
+            "DB_SSLMODE/PGSSLMODE inválida: use disable, allow, prefer, require, verify-ca ou verify-full.");
     }
 
     private static string ParsePostgresUri(string databaseUrl, string? schema)

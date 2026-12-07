@@ -1,6 +1,8 @@
 import asyncio
 import logging
+import ssl
 import time
+from collections.abc import Mapping
 from datetime import datetime, timezone
 from uuid import NAMESPACE_URL, uuid5
 
@@ -16,13 +18,40 @@ from app.portas import RepositorioIndisponivel
 log = logging.getLogger(__name__)
 TOPICOS = {"leilao_iniciado", "modo_negociacao_definido", "pedido_atualizado", "pedido_temporario_solicitado",
            "lance_realizado", "negociacao_fechada", "negociacao.dlt"}
+PROTOCOLOS = ("PLAINTEXT", "SSL", "SASL_PLAINTEXT", "SASL_SSL")
+MECANISMOS_SASL = ("PLAIN", "SCRAM-SHA-256", "SCRAM-SHA-512")
+
+
+def opcoes_seguranca(ambiente: Mapping[str, str]) -> dict:
+    """Lê a configuração Kafka do kit de Infra antes de iniciar os clientes."""
+    protocolo = (ambiente.get("KAFKA_SECURITY_PROTOCOL") or "PLAINTEXT").strip().upper()
+    if protocolo not in PROTOCOLOS:
+        raise ValueError(f"KAFKA_SECURITY_PROTOCOL deve ser um de: {', '.join(PROTOCOLOS)}")
+    opcoes = {"security_protocol": protocolo}
+    if protocolo.startswith("SASL_"):
+        mecanismo = (ambiente.get("KAFKA_SASL_MECHANISM") or "SCRAM-SHA-256").strip().upper()
+        if mecanismo not in MECANISMOS_SASL:
+            raise ValueError(f"KAFKA_SASL_MECHANISM deve ser um de: {', '.join(MECANISMOS_SASL)}")
+        usuario = ambiente.get("KAFKA_SASL_USERNAME", "").strip()
+        senha = ambiente.get("KAFKA_SASL_PASSWORD", "")
+        if not usuario or not senha:
+            raise ValueError(f"KAFKA_SASL_USERNAME e KAFKA_SASL_PASSWORD são obrigatórias com {protocolo}")
+        opcoes.update(sasl_mechanism=mecanismo, sasl_plain_username=usuario, sasl_plain_password=senha)
+    if protocolo in ("SSL", "SASL_SSL"):
+        cafile = ambiente.get("KAFKA_SSL_CAFILE", "").strip() or None
+        try:
+            opcoes["ssl_context"] = ssl.create_default_context(cafile=cafile)
+        except OSError as exc:
+            raise ValueError("KAFKA_SSL_CAFILE ilegível ou inválido") from exc
+    return opcoes
 
 
 class Kafka:
-    def __init__(self, repositorio, servidores, grupo):
+    def __init__(self, repositorio, servidores, grupo, seguranca=None):
         self.repositorio = repositorio
         self.servidores = servidores
         self.grupo = grupo
+        self.seguranca = dict(seguranca or {})
         self.handlers = {}
         self.ultima_verificacao = float("-inf")
         self.faltando = set()
@@ -36,7 +65,7 @@ class Kafka:
                 traceparent = traceparent_atual()
         # grava na outbox pela conexão da transação; o publicador envia depois do commit
         self.repositorio.conexao().execute(
-            "INSERT INTO negociacao.outbox (event_id, topico, chave, envelope, traceparent)"
+            "INSERT INTO public.negociacao_outbox (event_id, topico, chave, envelope, traceparent)"
             " VALUES (%s, %s, %s, %s, %s)",
             (message["eventId"], topic, key, Jsonb(message, dumps=dumps), traceparent),
         )
@@ -52,7 +81,8 @@ class Kafka:
     async def run(self):
         while True:
             try:
-                produtor = AIOKafkaProducer(bootstrap_servers=self.servidores, acks="all", enable_idempotence=True)
+                produtor = AIOKafkaProducer(bootstrap_servers=self.servidores, acks="all", enable_idempotence=True,
+                                            **self.seguranca)
                 try:
                     await produtor.start()
                     async with asyncio.TaskGroup() as grupo:
@@ -77,7 +107,7 @@ class Kafka:
             enable_auto_commit=False, auto_offset_reset="earliest", request_timeout_ms=5000,
             # depois que o broker volta, o grupo só aceita o consumidor novo quando o antigo expira; com os 10 s
             # padrão a prontidão passa dos 10 s do RNF-12 (6 s é o mínimo que o Redpanda aceita por padrão)
-            session_timeout_ms=6000, heartbeat_interval_ms=2000,
+            session_timeout_ms=6000, heartbeat_interval_ms=2000, **self.seguranca,
         )
         try:
             await consumidor.start()
@@ -166,9 +196,9 @@ class Kafka:
             # só o pendente mais antigo de cada chave entra no lote, preservando a ordem por negociação
             # 100 é o tamanho máximo do lote
             eventos = conn.execute("""
-                SELECT event_id, topico, chave, envelope, tentativas, traceparent FROM negociacao.outbox o
+                SELECT event_id, topico, chave, envelope, tentativas, traceparent FROM public.negociacao_outbox o
                 WHERE confirmado_em IS NULL AND proximo_envio <= now()
-                  AND NOT EXISTS (SELECT 1 FROM negociacao.outbox a WHERE a.chave = o.chave
+                  AND NOT EXISTS (SELECT 1 FROM public.negociacao_outbox a WHERE a.chave = o.chave
                                   AND a.confirmado_em IS NULL AND a.sequencia < o.sequencia)
                 ORDER BY sequencia LIMIT 100 FOR UPDATE SKIP LOCKED
             """).fetchall()
@@ -192,7 +222,7 @@ class Kafka:
                 except Exception:
                     envio.cancel()
                     conn.execute("""
-                        UPDATE negociacao.outbox
+                        UPDATE public.negociacao_outbox
                         SET tentativas = tentativas + 1, proximo_envio = now() + %s * interval '1 second'
                         WHERE event_id = %s
                     """, (min(30, 2 ** min(evento["tentativas"], 5)), evento["event_id"]))
@@ -200,6 +230,6 @@ class Kafka:
                 else:
                     confirmados.append(evento["event_id"])
             if confirmados:
-                conn.execute("UPDATE negociacao.outbox SET confirmado_em = now() WHERE event_id = ANY(%s)",
+                conn.execute("UPDATE public.negociacao_outbox SET confirmado_em = now() WHERE event_id = ANY(%s)",
                              (confirmados,))
         return True

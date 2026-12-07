@@ -8,34 +8,33 @@ from datetime import datetime, timezone
 from fastapi import FastAPI, Request
 from fastapi.responses import JSONResponse
 
-from . import correlacao, metricas, problemas
+from . import correlacao, logs, metricas, problemas, schema_registry, telemetria
 from .api import router as rotas_demandas
 from .armazenamento import ArmazenamentoMemoria
 from .armazenamento_pg import ArmazenamentoPostgres
 from .kafka_config import broker_alcancavel
-from .consumidor import consumir_produto_excluido
+from .consumidor import consumir_eventos
 from .publicador import laco_publicador
 from .recorrencia import rodar_agendador
 
 SERVICE_NAME = os.getenv("SERVICE_NAME", "demanda-service")
 
 correlacao.instalar_no_logging()
-logging.basicConfig(
-    level=os.getenv("LOG_LEVEL", "INFO"),
-    format="%(asctime)s %(levelname)s [%(correlation_id)s] %(name)s: %(message)s",
-)
+logs.configurar(SERVICE_NAME, os.getenv("LOG_LEVEL", "INFO"))  # JSON em stdout (SW-07)
 log = logging.getLogger("demanda.http")
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
     """Sobe o agendador e, se configurado, o publicador da outbox e o consumidor do Kafka."""
     arm = app.state.armazenamento
+    # CT-E07: registra os contratos que publicamos (em segundo plano; nunca bloqueia o startup).
+    asyncio.get_running_loop().run_in_executor(None, schema_registry.registrar_no_startup)
     tarefas = [asyncio.create_task(rodar_agendador(
-        arm, float(os.getenv("AGENDADOR_INTERVALO_SEGUNDOS", "30"))))]
+        arm, float(os.getenv("AGENDADOR_INTERVALO_SEGUNDOS", "1"))))]
     bootstrap = os.getenv("KAFKA_BOOTSTRAP")
     if bootstrap and isinstance(arm, ArmazenamentoPostgres):
         tarefas.append(asyncio.create_task(laco_publicador(arm, bootstrap)))
-        tarefas.append(asyncio.create_task(consumir_produto_excluido(arm, bootstrap)))
+        tarefas.append(asyncio.create_task(consumir_eventos(arm, bootstrap)))
     try:
         yield
     finally:
@@ -65,6 +64,7 @@ async def correlacao_e_metricas(request: Request, call_next):
     try:
         resposta = await call_next(request)
         status = resposta.status_code
+        telemetria.nomear_span_http(request.method, metricas.rota_de(request))
         resposta.headers[correlacao.CABECALHO] = cid
         return resposta
     finally:
@@ -78,8 +78,16 @@ def _agora() -> str:
     return datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
 
 
-# /health e /health/ready são exigidos pelo deploy da infra; /saude é mantido por compatibilidade.
+# Por último: o middleware do OpenTelemetry precisa ser o mais externo (RNF-32).
+telemetria.configurar(app, SERVICE_NAME)
+
+
+# /health, /health/live e /health/ready são exigidos pelo kit de infra (GUIA-DEPLOY-GRUPOS).
+# /health e /health/live = liveness: o processo está de pé; não consultam banco nem Kafka,
+# para o container não ser reiniciado por causa de uma dependência fora do ar.
+# /saude é mantido por compatibilidade.
 @app.get("/health")
+@app.get("/health/live")
 @app.get("/saude")
 def health():
     return {"status": "UP", "service": SERVICE_NAME, "timestamp": _agora()}
