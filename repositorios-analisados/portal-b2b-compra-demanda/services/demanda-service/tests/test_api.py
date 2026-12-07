@@ -1,14 +1,12 @@
 import logging
-import time
 
-import jwt
 import pytest
 from fastapi.testclient import TestClient
 
 from demanda.armazenamento import ArmazenamentoMemoria
 from demanda.main import app
 
-from .helpers import validar_contrato
+from .helpers import token_teste, validar_contrato
 
 SEGREDO = "segredo-de-teste-com-pelo-menos-32-bytes!"
 URL = "/api/v1/demandas"
@@ -31,10 +29,8 @@ def c(arm):
     return TestClient(app)
 
 
-def auth(empresa="emp-12", usuario="usr-3", perfil="comprador", **extra):
-    claims = {"sub": usuario, "empresa_id": empresa, "perfil": perfil,
-              "exp": int(time.time()) + 300}
-    t = jwt.encode(claims, SEGREDO, algorithm="HS256")
+def auth(empresa="emp-12", usuario="usr-3", perfil="BUYER", **extra):
+    t = token_teste(empresa=empresa, usuario=usuario, escopo=perfil)
     return {"Authorization": f"Bearer {t}", **extra}
 
 
@@ -84,6 +80,27 @@ def test_criar_recorrente_gera_primeira_ocorrencia(c, arm):
     assert tipos == ["demanda_criada", "demanda_recorrente_gerada"]
     for s in arm.outbox:
         validar_contrato(s.valor)
+
+
+def test_criar_recorrente_em_segundos(c, arm):
+    """RF-05.2: frequenciaSegundos na API, na resposta e no evento."""
+    d = criar(c, tipo="RECORRENTE", frequenciaSegundos=10)
+    assert d["frequenciaSegundos"] == 10 and d["frequencia"] is None
+    criada = arm.outbox[0].valor
+    assert criada["payload"]["frequenciaSegundos"] == 10
+    validar_contrato(criada)
+
+
+@pytest.mark.parametrize("mudanca", [
+    {"tipo": "RECORRENTE", "frequencia": "SEMANAL", "frequenciaSegundos": 10},  # os dois
+    {"tipo": "UNICA", "frequenciaSegundos": 10},
+    {"tipo": "RECORRENTE", "frequenciaSegundos": 0},
+    {"tipo": "RECORRENTE", "frequenciaSegundos": "10"},   # texto não vale
+    {"tipo": "RECORRENTE", "frequenciaSegundos": 2.5},
+])
+def test_frequencia_segundos_invalida_422(c, arm, mudanca):
+    assert_problema(c.post(URL, json=corpo(**mudanca), headers=auth()), 422)
+    assert arm.demandas == {}
 
 
 @pytest.mark.parametrize("mudanca", [
@@ -159,7 +176,7 @@ def test_sem_token_401(c, metodo, rota):
 ])
 def test_perfil_diferente_de_comprador_403(c, arm, metodo, rota):
     kwargs = {"json": corpo()} if metodo == "post" else {}
-    r = getattr(c, metodo)(rota, headers=auth(perfil="fornecedor"), **kwargs)
+    r = getattr(c, metodo)(rota, headers=auth(perfil="SUPPLIER"), **kwargs)
     assert_problema(r, 403)
     assert arm.demandas == {}
 
@@ -287,8 +304,43 @@ def test_metrics_prometheus(c):
     assert r.status_code == 200
     assert r.headers["content-type"].startswith("text/plain")
     texto = r.text
-    assert 'http_requests_total{method="POST",rota="/api/v1/demandas",status="201"}' in texto
+    from prometheus_client.parser import text_string_to_metric_families
+    amostras = [(s.name, s.labels) for f in text_string_to_metric_families(texto) for s in f.samples]
+    assert ("http_requests_total", {"service": "demanda-service", "method": "POST",
+                                    "path": "/api/v1/demandas", "status_code": "201"}) in amostras
     # rótulo com o template, não com o id concreto
-    assert 'rota="/api/v1/demandas/{demanda_id}",status="404"' in texto
+    assert ("http_requests_total", {"service": "demanda-service", "method": "GET",
+                                    "path": "/api/v1/demandas/{demanda_id}", "status_code": "404"}) in amostras
+    assert not any(l.get("path") == "/metrics" for _, l in amostras)
     assert 'demandas_criadas_total{tipo="UNICA"}' in texto
     assert "http_request_duration_seconds_bucket" in texto
+
+
+# ---------- ordenação (CT-A05) ----------
+
+def test_ordenacao_por_campo_asc_e_desc(c):
+    for q in (30, 10, 20):
+        criar(c, quantidade=q)
+    asc = c.get(f"{URL}?sort=quantidade,asc", headers=auth()).json()["items"]
+    assert [d["quantidade"] for d in asc] == [10, 20, 30]
+    desc = c.get(f"{URL}?sort=quantidade,desc&size=2", headers=auth()).json()
+    assert [d["quantidade"] for d in desc["items"]] == [30, 20] and desc["total"] == 3
+
+
+def test_ordenacao_padrao_e_mais_nova_primeiro(c):
+    a, b = criar(c), criar(c)
+    ids = [d["demandaId"] for d in c.get(URL, headers=auth()).json()["items"]]
+    assert ids.index(b["demandaId"]) < ids.index(a["demandaId"])
+
+
+def test_ordenacao_com_nulos_no_fim(c):
+    criar(c, precoMaximo=None)
+    criar(c, precoMaximo=9.5)
+    criar(c, precoMaximo=2.0)
+    precos = [d["precoMaximo"] for d in c.get(f"{URL}?sort=precoMaximo,desc", headers=auth()).json()["items"]]
+    assert precos == [9.5, 2.0, None]
+
+
+@pytest.mark.parametrize("sort", ["senha,asc", "quantidade,cima", "quantidade,asc,extra", ""])
+def test_ordenacao_invalida_422(c, sort):
+    assert_problema(c.get(f"{URL}?sort={sort}", headers=auth()), 422)

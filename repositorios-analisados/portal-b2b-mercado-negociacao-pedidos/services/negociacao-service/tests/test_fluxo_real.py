@@ -1,8 +1,6 @@
 """Fluxo real contra a stack de `compose.demo.yml`: Redpanda, PostgreSQL, outbox e duas réplicas atrás do gateway."""
 import asyncio
 import os
-import subprocess
-import sys
 import time
 from datetime import datetime, timedelta, timezone
 from decimal import Decimal
@@ -26,15 +24,14 @@ DSN = os.getenv("DATABASE_URL", "")
 SUFIXO = uuid4().hex[:8]
 D = Decimal
 
-COMPRADOR = f"comprador-a-{SUFIXO}"
-FORNECEDOR = f"fornecedor-x-{SUFIXO}"
-FORNECEDOR_A = f"fornecedor-a-{SUFIXO}"
-FORNECEDOR_B = f"fornecedor-b-{SUFIXO}"
-PRODUTO = f"milho-{SUFIXO}"
+# empresas e demandas desta execução, gravadas pela fixture: lance e proposta têm FK para public.empresa e public.demanda
+COMPRADOR, COMPRADOR_B, FORNECEDOR, FORNECEDOR_A, FORNECEDOR_B = (str(uuid4()) for _ in range(5))
+# produto da carga da demo (demo/init.sql); o produto_id tem FK para public.produto
+PRODUTO = "d0000000-0000-4000-8000-000000000002"
 OFERTA = f"oferta-x-{SUFIXO}"
 OFERTA_A = f"oferta-a-{SUFIXO}"
 OFERTA_B = f"oferta-b-{SUFIXO}"
-DEMANDA = f"demanda-a-{SUFIXO}"
+DEMANDA, DEMANDA_B = str(uuid4()), str(uuid4())
 
 
 def evento(topico: str, fonte: str, chave: str, payload: dict, event_id: str | None = None) -> dict:
@@ -222,6 +219,14 @@ def esperar(condicao, limite: float = 30.0, intervalo: float = 0.5):
 
 @pytest.fixture(scope="module", autouse=True)
 def aguardar_prontidao():
+    with psycopg.connect(os.environ["NEGOCIACAO_ADMIN_URL"], autocommit=True) as conexao:
+        for empresa in (COMPRADOR, COMPRADOR_B, FORNECEDOR, FORNECEDOR_A, FORNECEDOR_B):
+            conexao.execute("INSERT INTO public.empresa (id, razao_social, cnpj, email, senha_hash) "
+                            "VALUES (%s, 'Fluxo real', %s, %s, 'teste')",
+                            (empresa, empresa.replace("-", "")[:14], f"{empresa}@fluxo.local"))
+        for demanda, comprador in ((DEMANDA, COMPRADOR), (DEMANDA_B, COMPRADOR_B)):
+            conexao.execute("INSERT INTO public.demanda (id, comprador_id, produto_id, quantidade_desejada) "
+                            "VALUES (%s, %s, %s, 50)", (demanda, comprador, PRODUTO))
     esperar(lambda: httpx.get(f"{API}/health/ready", timeout=3).status_code == 200, limite=60)
 
 
@@ -320,6 +325,45 @@ def test_compra_imediata_com_cinco_entregas_repetidas():
         assert total_processados == 1
 
 
+def test_direta_abre_com_demanda_fora_do_banco():
+    negociacao_id = str(uuid4())
+    mensagem = modo_direta(negociacao_id, compra_imediata=False)
+    mensagem["payload"]["demandas"][0]["demandaId"] = str(uuid4())
+    publicar(mensagem)
+
+    detalhe = esperar(lambda: loads(r.text) if (r := get_negociacao(negociacao_id, token(COMPRADOR))).status_code == 200
+                      else None)
+    assert (detalhe["status"], detalhe["compradorId"], detalhe["reservaSituacao"]) == ("ABERTO", COMPRADOR, "PENDENTE")
+
+    # a oferta da direta vira o public.fornecimento da negociação; o id do Mercado fica em negociacao.negociacao
+    with psycopg.connect(DSN) as conexao:
+        oferta = conexao.execute(
+            "SELECT f.fornecedor_id::text, f.quantidade_disponivel, f.preco_unitario, f.ativo, n.oferta_id "
+            "FROM public.fornecimento f JOIN negociacao.negociacao n ON n.id = f.negociacao_id WHERE n.id = %s",
+            (negociacao_id,),
+        ).fetchall()
+    assert oferta == [(FORNECEDOR, 10, D("130.0000"), True, OFERTA)]
+
+
+def test_proposta_de_empresa_fora_do_banco_responde_422():
+    negociacao_id = str(uuid4())
+    # o comprador vem do evento do Mercado, sem FK; a proposta dele grava empresa_id, que tem FK para public.empresa
+    comprador = str(uuid4())
+    mensagem = modo_direta(negociacao_id, compra_imediata=False)
+    mensagem["payload"]["demandas"][0]["compradorId"] = comprador
+    publicar(mensagem)
+    jwt_comprador = token(comprador)
+    esperar(lambda: get_negociacao(negociacao_id, jwt_comprador).status_code == 200)
+    publicar(confirmacao_reserva(negociacao_id, str(uuid4())))
+    esperar(lambda: loads(get_negociacao(negociacao_id, jwt_comprador).text)["reservaSituacao"] == "CONFIRMADA")
+
+    recusada = httpx.post(
+        f"{API}/api/v1/negociacoes/{negociacao_id}/propostas", content=dumps({"precoUnitario": D("125.00")}),
+        headers={"Authorization": f"Bearer {jwt_comprador}", "Content-Type": "application/json"}, timeout=5,
+    )
+    assert (recusada.status_code, loads(recusada.text)["codigo"]) == (422, "REFERENCIA_INEXISTENTE")
+
+
 def test_contraproposta_idempotente_e_aceite_na_direta():
     negociacao_id = str(uuid4())
     pedido_id = str(uuid4())
@@ -350,6 +394,12 @@ def test_contraproposta_idempotente_e_aceite_na_direta():
     proposta_criada = loads(r_proposta.text)
     assert (proposta_criada["autor"], proposta_criada["precoUnitario"], proposta_criada["sequencia"]) == (
         "BUYER", D("125.00"), 2,
+    )
+    # calculados das propostas gravadas: a de abertura (130.00, do fornecedor) e a contraproposta do comprador
+    detalhe = loads(get_negociacao(negociacao_id, jwt_fornecedor).text)
+    assert (detalhe["precoOferta"], detalhe["precoAtual"], detalhe["vez"], detalhe["totalPropostas"],
+            detalhe["fornecedorId"], detalhe["compradorId"]) == (
+        D("130.00"), D("125.00"), "SUPPLIER", 2, FORNECEDOR, COMPRADOR,
     )
 
     r_aceite = httpx.post(
@@ -399,7 +449,7 @@ def test_contraproposta_idempotente_e_aceite_na_direta():
 
     with psycopg.connect(DSN) as conexao:
         total_propostas = conexao.execute(
-            "SELECT count(*) FROM negociacao.proposta WHERE negociacao_id = %s",
+            "SELECT count(*) FROM public.negociacao_proposta WHERE negociacao_id = %s",
             (negociacao_id,),
         ).fetchone()[0]
         assert total_propostas == 2
@@ -457,6 +507,14 @@ def test_abertura_recalculo_de_lote_e_deserto_no_leilao():
     assert recalculado["ofertas"][0]["situacao"] == "CONFIRMADA"
     assert recalculado["ofertas"][1]["fornecimentoId"] == OFERTA_B
     assert recalculado["ofertas"][1]["situacao"] == "RECUSADA"
+    # cada item é um public.fornecimento da negociação; a reserva recusada o desativa
+    with psycopg.connect(DSN) as conexao:
+        itens = conexao.execute(
+            "SELECT f.fornecedor_id::text, f.quantidade_disponivel, f.ativo, o.oferta_id FROM public.fornecimento f "
+            "JOIN negociacao.oferta_leilao o ON o.fornecimento_id = f.id WHERE f.negociacao_id = %s ORDER BY o.ordem",
+            (leilao_id,),
+        ).fetchall()
+    assert itens == [(FORNECEDOR_A, 5, True, OFERTA_A), (FORNECEDOR_B, 15, False, OFERTA_B)]
 
     # Segundo leilão com as duas ofertas recusadas -> DESERTO e exatamente 1 negociacao_fechada.
     deserto_id = str(uuid4())
@@ -493,8 +551,7 @@ def test_abertura_recalculo_de_lote_e_deserto_no_leilao():
 
 def test_lances_sigilo_eventos_e_persistencia_no_leilao():
     leilao_id = str(uuid4())
-    comprador_b = f"comprador-b-{SUFIXO}"
-    demanda_b = f"demanda-b-{SUFIXO}"
+    comprador_b, demanda_b = COMPRADOR_B, DEMANDA_B
     jwt_comprador_a = token(COMPRADOR, "BUYER")
     jwt_comprador_b = token(comprador_b, "BUYER")
     jwt_fornecedor_a = token(FORNECEDOR_A, "SUPPLIER")
@@ -541,6 +598,17 @@ def test_lances_sigilo_eventos_e_persistencia_no_leilao():
     assert (lance_2["compradorId"], lance_2["valor"], lance_2["sequencia"]) == (comprador_b, D("2600.00"), 2)
     assert "demandaId" not in lance_2
 
+    for jwt_lance, corpo in (
+        (jwt_comprador_a, {"valor": D("3000.00"), "demandaId": str(uuid4())}),
+        (jwt_comprador_a, {"valor": D("3000.00"), "demandaId": "demanda-sem-uuid"}),
+        (token(str(uuid4()), "BUYER"), {"valor": D("3000.00")}),
+    ):
+        recusado = httpx.post(
+            f"{API}/api/v1/negociacoes/{leilao_id}/lances", content=dumps(corpo),
+            headers={"Authorization": f"Bearer {jwt_lance}", "Content-Type": "application/json"}, timeout=5,
+        )
+        assert (recusado.status_code, loads(recusado.text)["codigo"]) == (422, "REFERENCIA_INEXISTENTE")
+
     eventos_lance = ler(
         "lance_realizado", lambda v: v.get("aggregateId") == leilao_id, esperar_extras=1.5, minimo=2,
     )
@@ -576,8 +644,8 @@ def test_lances_sigilo_eventos_e_persistencia_no_leilao():
 
     with psycopg.connect(DSN) as conexao:
         linhas = conexao.execute(
-            "SELECT id::text, negociacao_id::text, comprador_id, valor, demanda_id, sequencia "
-            "FROM negociacao.lance WHERE negociacao_id = %s ORDER BY sequencia",
+            "SELECT id::text, negociacao_id::text, comprador_id::text, valor, demanda_id::text, sequencia "
+            "FROM public.negociacao_lance WHERE negociacao_id = %s ORDER BY sequencia",
             (leilao_id,),
         ).fetchall()
     assert linhas == [
@@ -590,8 +658,7 @@ def test_encerramento_automatico_e_rateio_no_leilao():
     leilao_id = str(uuid4())
     pedido_a = str(uuid4())
     pedido_b = str(uuid4())
-    comprador_b = f"comprador-b-{SUFIXO}"
-    demanda_b = f"demanda-b-{SUFIXO}"
+    comprador_b, demanda_b = COMPRADOR_B, DEMANDA_B
     jwt_comprador_a = token(COMPRADOR, "BUYER")
     jwt_comprador_b = token(comprador_b, "BUYER")
 
@@ -628,6 +695,8 @@ def test_encerramento_automatico_e_rateio_no_leilao():
     )
     assert encerrado["compradorId"] == comprador_b
     assert encerrado["encerradoEm"] is not None
+    # data_fim guarda o instante do encerramento depois que o leilão fecha
+    assert encerrado["dataFim"] == encerrado["encerradoEm"]
     assert encerrado["acoesPermitidas"] == []
     assert loads(get_negociacao(leilao_id, jwt_comprador_a).text)["compradorId"] == "OCULTO"
 
@@ -800,25 +869,14 @@ def test_outbox_escoa_mil_eventos_em_cinco_segundos():
     print(f"outbox 1000 eventos escoados em {duracao:.3f}s")
 
 
-def test_migracao_0001_para_se_tabela_de_exemplo_tem_dados():
+
+def test_prontidao_cai_sem_acesso_a_uma_tabela_do_banco_e_volta():
     admin = os.environ["NEGOCIACAO_ADMIN_URL"]
-    banco = f"migracao_{SUFIXO}"
-    url = admin.rsplit("/", 1)[0] + f"/{banco}"
+    prontidao = lambda: httpx.get(f"{API}/health/ready", timeout=3).status_code  # noqa: E731
     with psycopg.connect(admin, autocommit=True) as conexao:
-        conexao.execute(f"CREATE DATABASE {banco}")
-    try:
-        with psycopg.connect(url) as conexao:
-            conexao.execute("CREATE SCHEMA negociacao")
-            conexao.execute("CREATE TABLE negociacao.processed_events (event_id text PRIMARY KEY)")
-            conexao.execute("INSERT INTO negociacao.processed_events VALUES ('do-kit')")
-
-        migracao = subprocess.run([sys.executable, "-m", "alembic", "upgrade", "head"],
-                                  env={**os.environ, "MIGRATION_DATABASE_URL": url}, capture_output=True, text=True)
-
-        assert migracao.returncode != 0
-        assert "negociacao.processed_events tem dados" in migracao.stderr
-        with psycopg.connect(url) as conexao:
-            assert conexao.execute("SELECT event_id FROM negociacao.processed_events").fetchall() == [("do-kit",)]
-    finally:
-        with psycopg.connect(admin, autocommit=True) as conexao:
-            conexao.execute(f"DROP DATABASE {banco} WITH (FORCE)")
+        conexao.execute("REVOKE SELECT ON negociacao.outbox FROM svc_negociacao")
+        try:
+            esperar(lambda: prontidao() == 503, limite=15)
+        finally:
+            conexao.execute("GRANT SELECT ON negociacao.outbox TO svc_negociacao")
+    esperar(lambda: prontidao() == 200, limite=15)

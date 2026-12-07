@@ -76,13 +76,24 @@ resource "aws_secretsmanager_secret_rotation" "database" {
   count               = var.enable_rds_rotation ? 1 : 0
   secret_id           = aws_secretsmanager_secret.database.id
   rotation_lambda_arn = aws_serverlessapplicationrepository_cloudformation_stack.rds_rotation[0].outputs["RotationLambdaARN"]
+  rotate_immediately  = false # Ativa politica de rotacao <= 90 dias (RNF-25) sem quebrar conexoes/Multi-AZ durante o apply
+  depends_on          = [aws_secretsmanager_secret_version.database]
 
   rotation_rules {
     automatically_after_days = var.rds_rotation_days # RNF-25: <= 90 dias
   }
 }
 
-# 2. Segredo de Autenticação JWT (RNF-17)
+# 2. Segredo de Autenticação JWT (RNF-17, D-12 — RS256/JWKS + fallback HS256)
+resource "tls_private_key" "jwt_rsa" {
+  algorithm = "RSA"
+  rsa_bits  = 2048
+}
+
+locals {
+  effective_jwt_key_id = var.jwt_key_id != "" ? var.jwt_key_id : "${var.project_name}-${var.environment}-rsa-1"
+}
+
 resource "aws_secretsmanager_secret" "jwt" {
   name                    = "${var.project_name}/${var.environment}/auth-jwt"
   description             = "Chaves e segredos criptograficos para assinatura JWT"
@@ -96,20 +107,35 @@ resource "aws_secretsmanager_secret_version" "jwt" {
   secret_string = jsonencode({
     jwt_secret_key               = var.jwt_secret_key
     algorithm                    = var.jwt_algorithm
+    key_id                       = local.effective_jwt_key_id
+    rsa_private_key_pem          = trimspace(tls_private_key.jwt_rsa.private_key_pem_pkcs8)
+    issuer                       = var.jwt_issuer
+    audience                     = var.jwt_audience
+    identity_base_url            = var.identity_base_url
+    jwks_url                     = var.jwks_url
     access_token_expire_minutes  = 15
     refresh_token_expire_minutes = 480
   })
 }
 
-# 3. Segredo do Redpanda SASL/SCRAM (RNF-20)
+# 3. Segredo do Redpanda SASL/SCRAM (RNF-20) — superuser + usuários dedicados por serviço
 resource "random_password" "redpanda_scram" {
   length  = 32
   special = false
 }
 
+resource "random_password" "kafka_svc_passwords" {
+  for_each = toset([
+    "usuarios", "produtos", "fornecimentos", "demanda",
+    "mercado", "negociacao", "pedidos", "logistica", "transportadoras"
+  ])
+  length  = 24
+  special = false
+}
+
 resource "aws_secretsmanager_secret" "redpanda" {
   name                    = "${var.project_name}/${var.environment}/redpanda"
-  description             = "Credenciais SASL SCRAM para o cluster Redpanda"
+  description             = "Credenciais SASL SCRAM para o cluster Redpanda (superuser e usuários por serviço)"
   recovery_window_in_days = 0
 
   tags = var.tags
@@ -121,6 +147,17 @@ resource "aws_secretsmanager_secret_version" "redpanda" {
     super_user     = "admin"
     super_password = random_password.redpanda_scram.result
     mechanism      = "SCRAM-SHA-256"
+    users = {
+      svc_usuarios        = random_password.kafka_svc_passwords["usuarios"].result
+      svc_produtos        = random_password.kafka_svc_passwords["produtos"].result
+      svc_fornecimentos   = random_password.kafka_svc_passwords["fornecimentos"].result
+      svc_demanda         = random_password.kafka_svc_passwords["demanda"].result
+      svc_mercado         = random_password.kafka_svc_passwords["mercado"].result
+      svc_negociacao      = random_password.kafka_svc_passwords["negociacao"].result
+      svc_pedidos         = random_password.kafka_svc_passwords["pedidos"].result
+      svc_logistica       = random_password.kafka_svc_passwords["logistica"].result
+      svc_transportadoras = random_password.kafka_svc_passwords["transportadoras"].result
+    }
   })
 }
 

@@ -9,6 +9,7 @@ from datetime import datetime, timezone
 
 from fastapi import FastAPI
 
+from app.adaptadores.telemetria import SERVICO, correlacao_atual
 from app.contratos import CONSUMIDOS, instante_txt
 from app.http import configurar_http
 from app.portas import ChavesPublicas, Clock, EventBus, PedidosRepositorio
@@ -53,9 +54,10 @@ class LogJson(logging.Formatter):
     EXTRAS = ("correlationId", "eventId", "pedidoId", "negociacaoId", "codigo")
 
     def format(self, registro):
-        linha = {"instante": instante_txt(datetime.fromtimestamp(registro.created, timezone.utc)),
-                 "nivel": registro.levelname, "servico": "pedidos-service",
-                 "correlationId": getattr(registro, "correlationId", None), "mensagem": registro.getMessage()}
+        linha = {"timestamp": instante_txt(datetime.fromtimestamp(registro.created, timezone.utc)),
+                 "level": registro.levelname, "service": SERVICO,
+                 "correlationId": getattr(registro, "correlationId", None) or correlacao_atual(),
+                 "message": registro.getMessage()}
         for campo in self.EXTRAS[1:]:
             if getattr(registro, campo, None) is not None:
                 linha[campo] = getattr(registro, campo)
@@ -70,7 +72,7 @@ def configurar_logs():
     raiz.setLevel(os.getenv("LOG_LEVEL", "INFO"))
 
 
-async def laco_reconciliar(app, repositorio_bdsd=None):
+async def laco_reconciliar(app):
     while True:
         await asyncio.sleep(60)
         try:
@@ -79,37 +81,30 @@ async def laco_reconciliar(app, repositorio_bdsd=None):
                 log.info("Reconciliação aplicou %s itens", criados)
         except Exception as exc:
             log.warning("Reconciliação adiada: %s", type(exc).__name__)
-        if repositorio_bdsd is not None:
-            try:
-                total = await asyncio.to_thread(repositorio_bdsd.reconciliar_publico)
-                if total:
-                    log.info("BDSD sincronizou %s vendas", total)
-            except Exception as exc:
-                log.warning("Reconciliação BDSD adiada: %s", type(exc).__name__)
 
 
 def criar_app_real() -> FastAPI:
     """Ponto de entrada do Uvicorn (--factory): adaptadores reais a partir do ambiente."""
-    from app.adaptadores.bdsd import PostgresRepositorioBdsd
     from app.adaptadores.jwks import ChavesJwks
-    from app.adaptadores.kafka import KafkaEventBus
+    from app.adaptadores.kafka import KafkaEventBus, opcoes_seguranca
     from app.adaptadores.postgres import PostgresRepositorio
+    from app.adaptadores.telemetria import configurar_rastreamento
 
     configurar_logs()
-    usar_bdsd = os.getenv("PEDIDOS_BDSD_HIBRIDO") == "1"
-    tipo_repositorio = PostgresRepositorioBdsd if usar_bdsd else PostgresRepositorio
-    repositorio = tipo_repositorio(os.environ["DATABASE_URL"])
+    seguranca_kafka = opcoes_seguranca(os.environ)
+    repositorio = PostgresRepositorio(os.environ["DATABASE_URL"])
     bus = KafkaEventBus(repositorio, os.environ["KAFKA_BOOTSTRAP_SERVERS"],
-                        os.getenv("KAFKA_GROUP_ID", "pedidos-service-v1"))
+                        os.getenv("KAFKA_GROUP_ID", "pedidos-service-v1"), seguranca=seguranca_kafka)
     app = create_app(bus, RelogioSistema(), repositorio, ChavesJwks(os.getenv("JWKS_URL", JWKS_PADRAO)),
                      os.getenv("JWT_ISSUER", "identity-service"), os.getenv("JWT_AUDIENCE", "b2b-platform"))
+    configurar_rastreamento(app)
     bus.metricas = app.state.metricas
 
     @asynccontextmanager
     async def ciclo(_app):
         repositorio.abrir()
         tarefas = [asyncio.create_task(bus.executar()),
-                   asyncio.create_task(laco_reconciliar(app, repositorio if usar_bdsd else None))]
+                   asyncio.create_task(laco_reconciliar(app))]
         try:
             yield
         finally:

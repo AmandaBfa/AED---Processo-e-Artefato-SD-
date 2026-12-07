@@ -1,30 +1,33 @@
 # Banco dos serviços de Produtos e Fornecimentos
 
-## Situação atual (04/12/2026): tabelas do `public` do grupo de BD
+## Situação atual (07/12/2026): `public` e migrações do grupo de BD
 
-O grupo de Banco de Dados decidiu manter o modelo único do `public` ([zzMaverick/BDSD](https://github.com/zzMaverick/BDSD)) e pediu que os serviços se adaptem a ele (DR-BD-002, 02/12/2026). Desde 04/12/2026 os dois serviços usam só essas tabelas, sem schemas próprios (issue #52). As propostas mais abaixo ficam como histórico.
+O grupo de Banco de Dados decidiu manter o modelo único do `public` ([zzMaverick/BDSD](https://github.com/zzMaverick/BDSD)) e pediu que os serviços se adaptem a ele (DR-BD-002, 02/12/2026). Desde 04/12/2026 os dois serviços usam essas tabelas (issue #52). Em 06/12/2026 o grupo respondeu à [BDSD#7](https://github.com/zzMaverick/BDSD/issues/7) com migrações próprias, sem mudar o baseline: a `008_fornecimentos.sql` (schema `fornecimentos`) e a `012_produto_detalhe.sql` (schema `produtos`). Os serviços usam essas tabelas desde 07/12/2026. As propostas mais abaixo ficam como histórico.
 
-| Dado do serviço | Onde fica no `public` | Observação |
+| Dado do serviço | Onde fica | Observação |
 |---|---|---|
-| Produto: nome, unidade, tipo de transporte | `produto` (`nome`, `unidade_medida`, `tipo_transporte_necessario`) | Nome com até 150 caracteres (`VARCHAR(150)`) |
-| Categoria do produto | `categoria_produto`, pelo nome | O produtos-service cria as 8 categorias que faltarem ao subir |
-| Peso unitário, autor e datas do produto | não existem | Voltam `null` na leitura; o evento de cadastro ainda leva o autor |
-| Produto "com movimentação" | calculado | Produto referenciado em `fornecimento`, `demanda`, `pedido` ou `processo_negociacao` |
-| Fornecimento: preço e quantidade disponível | `fornecimento` (`preco_unitario`, `quantidade_disponivel`) | Quantidade inteira (`INT`) |
-| Unidade do fornecimento | `produto.unidade_medida` | |
-| Origem do fornecimento | `endereco` principal da empresa fornecedora (`cidade`, `estado`) | Sem endereço principal, o cadastro responde 422 `EMPRESA_SEM_ENDERECO` |
-| Reserva de estoque | desconto direto em `quantidade_disponivel` | `quantidade_reservada` volta sempre 0 |
-| Eventos já processados (CT-E04) e registro das reservas | `processed_events`, ainda não existe | Pedido em [zzMaverick/BDSD#7](https://github.com/zzMaverick/BDSD/issues/7); enquanto não existir, não há deduplicação |
+| Produto: nome, unidade, tipo de transporte | `public.produto` (`nome`, `unidade_medida`, `tipo_transporte_necessario`) | Nome com até 150 caracteres (`VARCHAR(150)`) |
+| Categoria do produto | `public.categoria_produto`, pelo nome | O produtos-service cria as 8 categorias que faltarem ao subir |
+| Peso unitário do produto | `produtos.produto_detalhe` (migração 012) | Produto sem peso não tem linha; o Pedidos e a Logística leem daqui |
+| Autor e datas do produto | não existem | Voltam `null` na leitura; o evento de cadastro ainda leva o autor |
+| Produto "com movimentação" | calculado | Produto referenciado em `public.fornecimento`, `demanda`, `pedido` ou `processo_negociacao`, e em `fornecimentos.oferta` quando o `svc_produtos` puder ler essa tabela |
+| Fornecimento (oferta do fornecedor): preço, quantidade e data de criação | `fornecimentos.oferta` (migração 008) | O `fornecimentoId` da API e dos eventos é o `id` da oferta. Quantidade inteira (`INT`) |
+| Fornecimento dentro de uma negociação | `public.fornecimento`, ligado à oferta por `fornecimentos.fornecimento_oferta` | Gravados pelo Mercado; o nosso serviço não escreve neles |
+| Unidade do fornecimento | `public.produto.unidade_medida` | |
+| Origem do fornecimento | `public.endereco` principal da empresa fornecedora (`cidade`, `estado`) | Sem endereço principal, o cadastro responde 422 `EMPRESA_SEM_ENDERECO` |
+| Reserva de estoque | desconto direto em `fornecimentos.oferta.quantidade` | `quantidade_reservada` volta sempre 0 |
+| Eventos já processados (CT-E04) e registro das reservas | `fornecimentos.processed_events` (migração 008) | As reservas usam a chave `res:<pedido>:<situação>:<quantidade>` |
 | Outbox | não existe | Os eventos vão direto ao Kafka depois do commit |
 
-**O que ainda depende do grupo de BD ([zzMaverick/BDSD#7](https://github.com/zzMaverick/BDSD/issues/7)):**
+Sem a migração 008 no banco, as rotas do fornecimentos-service que usam o banco respondem 503 `CADASTRO_INDISPONIVEL`. Sem a 012, o produtos-service grava o produto e devolve o peso `null`.
 
-1. `fornecimento.negociacao_id` aceitar nulo. Hoje o cadastro de fornecimento responde 503 `CADASTRO_INDISPONIVEL`, porque o fornecedor publica a oferta antes de existir negociação.
-2. Criar `processed_events (servico, event_id)`. O serviço procura a tabela e passa a usá-la sozinho quando ela existir.
+**Leitura das ofertas pelo `svc_produtos`:** a sugestão [`03-sugestao-leitura-ofertas.sql`](03-sugestao-leitura-ofertas.sql) foi aplicada pelo grupo de BD como `migrations/013_leitura_ofertas_produtos.sql` (BDSD `0c58e32`, issue #63). Com ela, alterar ou excluir produto com oferta responde 409 e `com_movimentacao` volta `true`. O produtos-service confere essa permissão ao iniciar, então precisa ser reiniciado depois de a 013 ser aplicada. O arquivo 03 fica só como registro.
 
-**Dependência do serviço de Autenticação:** `fornecimento.fornecedor_id` aponta para `public.empresa`. A empresa do token (`tenant_id`) precisa existir lá, com endereço principal em `public.endereco`.
+**Dependência do serviço de Autenticação:** `fornecimentos.oferta.fornecedor_id` aponta para `public.empresa`, e hoje nenhum serviço grava nessa tabela (o Identity grava em `usuarios.tenant`). A empresa do token (`tenant_id`) precisa existir lá, com endereço principal em `public.endereco`. Se a empresa tiver mais de um endereço principal, vale o que tem cidade e UF. Quem vai gravar a empresa está em discussão com o Identity (Matheus-Allvz/Identity-Service#40).
 
-**Testes:** os testes de banco criam o `public` com o `01_estrutura.sql` e o `02_carga_perfis.sql` do BDSD (commit `a547975`) num PostgreSQL 17.6. No fornecimentos-service, cada cenário roda no banco como está e no banco com o ajuste da BDSD#7.
+**Carga de teste:** [`04-carga-teste-empresas.sql`](04-carga-teste-empresas.sql) copia as empresas de `usuarios.tenant` para `public.empresa` com o mesmo id, junto com os perfis (`empresa_perfil`) e um endereço principal de teste. Testada em 07/12/2026 sobre o BDSD `6532bbb`: rodou duas vezes sem duplicar, e o fornecimentos-service cadastrou uma oferta com o token de um tenant copiado. **Não foi aplicada:** o grupo de BD só sobe essa carga com o acordo do Identity, dono do dado (issue #63 do BDSD).
+
+**Testes:** os testes de banco aplicam o `01_estrutura.sql`, o `02_carga_perfis.sql` e as `migrations/` 001 a 013 do BDSD (commit `0c58e32`) num PostgreSQL 17.6, na ordem do pipeline deles. Um banco só com o baseline confere a resposta sem as migrações.
 
 ---
 

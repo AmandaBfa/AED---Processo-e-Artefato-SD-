@@ -53,7 +53,7 @@ generate_truststore_p12() {
       -out "${CERT_DIR}/truststore.p12" \
       -passout "env:TRUSTSTORE_PASS"
   elif command -v docker >/dev/null 2>&1 && docker info >/dev/null 2>&1; then
-    docker run --rm --entrypoint keytool \
+    docker run --rm --user 0:0 --entrypoint keytool \
       -v "${CERT_DIR}:/certs" \
       -e TRUSTSTORE_PASS="${TRUSTSTORE_PASS}" \
       provectuslabs/kafka-ui:v0.7.2 \
@@ -153,8 +153,121 @@ else
 fi
 
 echo "==> [3/4] Inicializando broker Redpanda no nó '${ROLE}'..."
+CFG_DIR="/opt/portal-b2b/certs/redpanda-cfg"
+mkdir -p "${CFG_DIR}"
+
+write_redpanda_yaml() {
+  local node_id="$1"
+  local my_ip="$2"
+  local is_seed="$3"
+  local seeds_block="  seed_servers: []"
+  local kafka_api_block=""
+  local adv_kafka_block=""
+  local sr_block=""
+  if [[ "${is_seed}" != "true" ]]; then
+    seeds_block=$(cat <<SEEDS
+  seed_servers:
+    - host:
+        address: ${MSG_IP}
+        port: 33145
+SEEDS
+)
+    kafka_api_block=$(cat <<KAPI
+  kafka_api:
+    - address: 0.0.0.0
+      port: 19092
+      name: external
+      authentication_method: sasl
+KAPI
+)
+    adv_kafka_block=$(cat <<AKAPI
+  advertised_kafka_api:
+    - address: ${my_ip}
+      port: 19092
+      name: external
+AKAPI
+)
+  else
+    kafka_api_block=$(cat <<KAPI
+  kafka_api:
+    - address: 127.0.0.1
+      port: 9092
+      name: internal
+      authentication_method: sasl
+    - address: 0.0.0.0
+      port: 19092
+      name: external
+      authentication_method: sasl
+KAPI
+)
+    adv_kafka_block=$(cat <<AKAPI
+  advertised_kafka_api:
+    - address: 127.0.0.1
+      port: 9092
+      name: internal
+    - address: ${my_ip}
+      port: 19092
+      name: external
+AKAPI
+)
+    sr_block=$(cat <<SR
+schema_registry:
+  schema_registry_api:
+    - address: 0.0.0.0
+      port: 18081
+schema_registry_client:
+  brokers:
+    - address: ${my_ip}
+      port: 19092
+  broker_tls:
+    enabled: true
+    truststore_file: /etc/redpanda/certs/ca.crt
+SR
+)
+  fi
+
+  cat > "${CFG_DIR}/redpanda.yaml" <<YAML
+redpanda:
+  data_directory: /var/lib/redpanda/data
+  empty_seed_starts_cluster: false
+${seeds_block}
+  node_id: ${node_id}
+  rpc_server:
+    address: 0.0.0.0
+    port: 33145
+  advertised_rpc_api:
+    address: ${my_ip}
+    port: 33145
+${kafka_api_block}
+${adv_kafka_block}
+  kafka_api_tls:
+    - name: external
+      enabled: true
+      cert_file: /etc/redpanda/certs/node.crt
+      key_file: /etc/redpanda/certs/node.key
+      truststore_file: /etc/redpanda/certs/ca.crt
+      require_client_auth: false
+  admin:
+    - address: 0.0.0.0
+      port: 9644
+  enable_sasl: true
+  superusers:
+    - ${RP_USER}
+  developer_mode: true
+${sr_block}
+rpk:
+  overprovisioned: true
+YAML
+  if [[ "$(id -u)" == "0" ]]; then
+    chown -R 101:101 "${CFG_DIR}"
+  fi
+  chmod 755 "${CFG_DIR}"
+  chmod 644 "${CFG_DIR}/redpanda.yaml"
+}
+
 if [[ "${ROLE}" == "msg" ]]; then
-  docker rm -f redpanda-rp2 2>/dev/null || true
+  write_redpanda_yaml 2 "${MSG_IP}" "true"
+  docker rm -f redpanda-rp2 portal-b2b-redpanda 2>/dev/null || true
   docker run -d \
     --name redpanda-rp2 \
     --restart unless-stopped \
@@ -169,26 +282,72 @@ if [[ "${ROLE}" == "msg" ]]; then
     -p 127.0.0.1:9644:9644 \
     -v /opt/redpanda/data:/var/lib/redpanda/data \
     -v "${CERT_DIR}:/etc/redpanda/certs:ro" \
+    -v "${CFG_DIR}:/etc/redpanda" \
     docker.redpanda.com/redpandadata/redpanda:v24.1.8 \
     redpanda start \
-      --node-id=2 \
-      --kafka-addr="external://0.0.0.0:19092" \
-      --advertise-kafka-addr="external://${MSG_IP}:19092" \
-      --schema-registry-addr="0.0.0.0:18081" \
-      --rpc-addr="0.0.0.0:33145" \
-      --advertise-rpc-addr="${MSG_IP}:33145" \
       --mode=dev-container \
       --smp=1 \
-      --memory=1G \
-      --set=redpanda.enable_sasl=true \
-      --set="redpanda.superusers=[${RP_USER}]" \
-      --set="redpanda.kafka_api_tls=[{name:external,enabled:true,cert_file:/etc/redpanda/certs/node.crt,key_file:/etc/redpanda/certs/node.key,truststore_file:/etc/redpanda/certs/ca.crt}]"
+      --memory=1G
 
-  sleep 8
+  echo "    Aguardando Admin API do Redpanda rp-2 ficar pronta..."
+  for _ in $(seq 1 25); do
+    if docker exec redpanda-rp2 curl -fsS http://127.0.0.1:9644/v1/status/ready >/dev/null 2>&1; then
+      break
+    fi
+    sleep 2
+  done
+
+  docker exec redpanda-rp2 rpk cluster config set enable_sasl true --api-urls http://127.0.0.1:9644 >/dev/null 2>&1 || true
+  docker exec redpanda-rp2 rpk cluster config set superusers "[\"${RP_USER}\"]" --api-urls http://127.0.0.1:9644 >/dev/null 2>&1 || true
+
   docker exec redpanda-rp2 rpk security user create "${RP_USER}" \
     --password "${RP_PASS}" \
     --mechanism scram-sha-256 \
     --api-urls http://127.0.0.1:9644 2>/dev/null || true
+
+  # Provisiona usuários SASL/SCRAM-SHA-256 dedicados por serviço (svc_*) e respectivas ACLs (RNF-20)
+  SVC_USERS=$(echo "${RP_JSON}" | jq -r '.users // {} | keys[]')
+  if [[ -n "${SVC_USERS}" ]]; then
+    echo "    Provisionando usuários SASL/SCRAM-SHA-256 por serviço e ACLs..."
+    while IFS= read -r svc_user; do
+      [[ -z "${svc_user}" ]] && continue
+      svc_pass=$(echo "${RP_JSON}" | jq -r --arg u "${svc_user}" '.users[$u] // ""')
+      [[ -z "${svc_pass}" ]] && continue
+      docker exec redpanda-rp2 rpk security user create "${svc_user}" \
+        --password "${svc_pass}" \
+        --mechanism scram-sha-256 \
+        --api-urls http://127.0.0.1:9644 2>/dev/null || {
+        docker exec redpanda-rp2 rpk security user delete "${svc_user}" \
+          --api-urls http://127.0.0.1:9644 2>/dev/null || true
+        docker exec redpanda-rp2 rpk security user create "${svc_user}" \
+          --password "${svc_pass}" \
+          --mechanism scram-sha-256 \
+          --api-urls http://127.0.0.1:9644
+      }
+      docker exec redpanda-rp2 rpk acl create \
+        --allow-principal "User:${svc_user}" \
+        --operation all \
+        --topic '*' \
+        --group '*' \
+        --brokers "${MSG_IP}:19092" \
+        --tls-enabled \
+        --tls-truststore /etc/redpanda/certs/ca.crt \
+        --user "${RP_USER}" \
+        --password "${RP_PASS}" \
+        --sasl-mechanism SCRAM-SHA-256 >/dev/null || echo "      [AVISO] Falha ao aplicar ACL topic/group para '${svc_user}'." >&2
+      docker exec redpanda-rp2 rpk acl create \
+        --allow-principal "User:${svc_user}" \
+        --operation describe,idempotent_write \
+        --cluster \
+        --brokers "${MSG_IP}:19092" \
+        --tls-enabled \
+        --tls-truststore /etc/redpanda/certs/ca.crt \
+        --user "${RP_USER}" \
+        --password "${RP_PASS}" \
+        --sasl-mechanism SCRAM-SHA-256 >/dev/null || echo "      [AVISO] Falha ao aplicar ACL cluster para '${svc_user}'." >&2
+      echo "      - Usuário '${svc_user}' (SCRAM-SHA-256) e ACLs configurados."
+    done <<< "${SVC_USERS}"
+  fi
 
 else
   NODE_ID=0
@@ -214,16 +373,40 @@ else
     fi
   }
 
+  BROKERS_LIST="${APP1_IP}:19092,${APP2_IP}:19092,${MSG_IP}:19092"
   upsert_env "NODE_NAME" "${ROLE}"
   upsert_env "NODE_PRIVATE_IP" "${MY_IP}"
   upsert_env "REDPANDA_NODE_ID" "${NODE_ID}"
   upsert_env "COMPOSE_PROFILES" "redpanda-cluster"
-  upsert_env "KAFKA_BOOTSTRAP_SERVERS" "${APP1_IP}:19092,${APP2_IP}:19092,${MSG_IP}:19092"
+  upsert_env "KAFKA_BOOTSTRAP_SERVERS" "${BROKERS_LIST}"
+  upsert_env "KAFKA_BOOTSTRAP" "${BROKERS_LIST}"
   upsert_env "KAFKA_SECURITY_PROTOCOL" "SASL_SSL"
+  upsert_env "KAFKA_SASL_MECHANISM" "SCRAM-SHA-256"
   upsert_env "KAFKA_SSL_CAFILE" "/etc/portal-certs/ca.crt"
   upsert_env "REDPANDA_ENABLE_SASL" "true"
   upsert_env "REDPANDA_SUPERUSER" "${RP_USER}"
   upsert_env "REDPANDA_SUPERUSER_PASSWORD" "${RP_PASS}"
+
+  for pair in \
+    "svc_usuarios:SVC_USUARIOS" \
+    "svc_produtos:SVC_PRODUTOS" \
+    "svc_fornecimentos:SVC_FORNECIMENTOS" \
+    "svc_demanda:SVC_DEMANDA" \
+    "svc_mercado:SVC_MERCADO" \
+    "svc_negociacao:SVC_NEGOCIACAO" \
+    "svc_pedidos:SVC_PEDIDOS" \
+    "svc_logistica:SVC_LOGISTICA" \
+    "svc_transportadoras:SVC_TRANSPORTADORAS"; do
+    svc_key="${pair%%:*}"
+    env_suffix="${pair##*:}"
+    svc_pass=$(echo "${RP_JSON}" | jq -r --arg u "${svc_key}" '.users[$u] // ""')
+    if [[ -n "${svc_pass}" ]]; then
+      upsert_env "KAFKA_USER_${env_suffix}" "${svc_key}"
+      upsert_env "KAFKA_PASS_${env_suffix}" "${svc_pass}"
+    fi
+  done
+
+  write_redpanda_yaml "${NODE_ID}" "${MY_IP}" "false"
 
   cd /opt/portal-b2b
   docker compose -f docker-compose.aws.yml --profile redpanda-cluster --env-file .env --env-file .env.tags up -d redpanda-node

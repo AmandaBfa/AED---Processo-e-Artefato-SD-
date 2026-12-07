@@ -8,7 +8,8 @@ Implementação da [ESP-NEG-001](../../docs/negociacao/requisitos.md). Esta vers
 - `app/contratos.py`: validação dos corpos HTTP e dos eventos consumidos e montagem dos publicados. `app/http.py`: rotas, JWT, RFC 7807, correlação e métricas. `app/documentacao.py`: textos, esquemas e exemplos do `/docs`.
 - `app/main.py`: `create_app`, `executar_prazos` e `criar_app_real`.
 - `app/adaptadores/`: PostgreSQL (psycopg 3, pool ≤ 5), Kafka (outbox, publicador, consumidor, DLT) e JWKS.
-- `migracoes/versions/0001_negociacao.py`: schema `negociacao`, executado com a role `portal_ddl`.
+- Banco: segue a resposta do grupo de Banco na [zzMaverick/BDSD#13](https://github.com/zzMaverick/BDSD/issues/13). Cada negociação é uma linha em `public.processo_negociacao` e em `public.negociacao_detalhe`; lances e propostas ficam em `public.negociacao_lance` e `public.negociacao_proposta` ([`demo/006_negociacao.sql`](demo/006_negociacao.sql), cópia da migração do Banco). A oferta da venda direta e cada item do lote do leilão são linhas de `public.fornecimento` da negociação. Melhor lance, totais, preços e vez são calculados na leitura. O resto fica no schema `negociacao` ([`demo/negociacao_schema.sql`](demo/negociacao_schema.sql), enviado ao Banco para revisão). O serviço não cria tabelas.
+- `validacao/`: teste integrado com o kit e validação operacional de 26 a 29/11, no modelo antigo (schema `negociacao`). Fica como registro e não roda mais sem mudar o banco do kit.
 
 ## Testes
 
@@ -26,13 +27,13 @@ docker compose -f compose.demo.yml run --build --rm --no-deps teste
 
 ## Demonstração local
 
-Subir banco, Redpanda com os 7 tópicos, migração, emissor de tokens de teste, duas réplicas, gateway e Redpanda Console:
+Subir banco, Redpanda com os 7 tópicos, emissor de tokens de teste, duas réplicas, gateway e Redpanda Console:
 
 ```bash
 docker compose -f compose.demo.yml up -d --build --wait gateway console
 ```
 
-O `--wait` só termina quando as duas réplicas respondem `/health/ready`. O `demo/init.sql` cria as tabelas de exemplo do kit no schema `negociacao` para a migração provar que as apaga (D45). Os dados e as credenciais valem só para a demonstração. O emissor gera uma chave nova a cada subida: se reiniciar só o `identity`, reinicie também `app1` e `app2`, que guardam o JWKS em cache por 1 h.
+O `--wait` só termina quando as duas réplicas respondem `/health/ready`. Na primeira subida, o PostgreSQL carrega o script do Banco (`services/mercado-service/tests/bdsd/01_estrutura.sql`, o mesmo do repositório `zzMaverick/BDSD`), o `demo/006_negociacao.sql`, o `demo/negociacao_schema.sql` e o `demo/init.sql`, que cria a role `svc_negociacao` com as mesmas permissões do RDS, o produto da demonstração e as empresas e demandas fixas (o `produto_id`, as empresas e as demandas têm FK no `public`). Os dados e as credenciais valem só para a demonstração. O emissor gera uma chave nova a cada subida: se reiniciar só o `identity`, reinicie também `app1` e `app2`, que guardam o JWKS em cache por 1 h.
 
 - API e `/docs` em [localhost:18106/docs](http://localhost:18106/docs).
 - Redpanda Console em [localhost:18086](http://localhost:18086).
@@ -67,8 +68,8 @@ Imagens das telas: [`docs/negociacao/telas`](../../docs/negociacao/telas/README.
 
 ## Consultar e simular erros pelo Swagger
 
-1. Rode o `popular` (passo 2 do roteiro abaixo) e anote o sufixo das empresas que ele imprime.
-2. Em [localhost:18107/docs](http://localhost:18107/docs), chame `GET /tokens` com esse sufixo. Há tokens para:
+1. Suba a demo e rode o `popular` (passo 2 do roteiro abaixo).
+2. Em [localhost:18107/docs](http://localhost:18107/docs), chame `GET /tokens`. As empresas são fixas (`demo/init.sql`); há tokens para:
    - Comprador A e Comprador B;
    - Fornecedor X, das diretas;
    - Fornecedor A e Fornecedor B, donos das ofertas do leilão;
@@ -91,7 +92,7 @@ Para rodar do início ao fim sem pausa:
 ./demo/apresentar.sh --direto
 ```
 
-O script cria as próprias negociações, com sufixo novo (sem relação com execuções do `popular`), e a última etapa espera cerca de 1 minuto pelo `dataFim` do leilão curto (o roteiro manual usa 3 minutos).
+O script cria as próprias negociações, com as mesmas empresas fixas do `popular`, e a última etapa espera cerca de 1 minuto pelo `dataFim` do leilão curto (o roteiro manual usa 3 minutos).
 
 ## Roteiro da apresentação
 
@@ -103,7 +104,7 @@ O script cria as próprias negociações, com sufixo novo (sem relação com exe
 docker compose -f compose.demo.yml run --build --rm --no-deps popular
 ```
 
-Ele imprime os dois `negociacaoId`, o sufixo das empresas e um token de 2 h para o Comprador A, o Fornecedor X e o Comprador B, que não participa. Deixe essa saída aberta para copiar. Os mesmos tokens, e os perfis da transportadora, sem contexto e expirado, saem de `GET /tokens` no emissor, com esse sufixo.
+Ele imprime os dois `negociacaoId` e um token de 2 h para o Comprador A, o Fornecedor X e o Comprador B, que não participa. Deixe essa saída aberta para copiar. Os mesmos tokens, e os perfis da transportadora, sem contexto e expirado, saem de `GET /tokens` no emissor.
 
 **3. Evento no Console:** em **Topics** → `pedido_temporario_solicitado`, há uma mensagem por negociação, com a chave igual ao `negociacaoId`, `tipo` `VENDA_DIRETA` e o preço da oferta.
 
@@ -186,20 +187,24 @@ O mesmo leilão curto sem nenhum lance, ou com uma oferta sem resposta da reserv
 
 ## Conectar ao kit da turma
 
-O [override do Compose](compose.negociacao.yml) troca o build de `app1-negociacao` e `app2-negociacao` por este projeto e acrescenta `negociacao-migrate`; as réplicas só sobem depois da migração. Informe `NEGOCIACAO_PROJECT_DIR` (caminho absoluto desta pasta), `NEGOCIACAO_DATABASE_URL` (role `svc_negociacao`) e `NEGOCIACAO_MIGRATION_DATABASE_URL` (role `portal_ddl`), como em [.env.example](.env.example). O tópico `pedido_temporario_solicitado` ainda precisa ser criado no kit (issue #3 do kit, aberta pelo Pedidos).
+O [override do Compose](compose.negociacao.yml) troca o build de `app1-negociacao` e `app2-negociacao` por este projeto. Informe `NEGOCIACAO_PROJECT_DIR` (caminho absoluto desta pasta) e `NEGOCIACAO_DATABASE_URL` (role `svc_negociacao`), como em [.env.example](.env.example). O banco do kit precisa ter as tabelas do `public` descritas em Estrutura; até lá, `/health/ready` responde 503. O tópico `pedido_temporario_solicitado` ainda precisa ser criado no kit (issue #3 do kit, aberta pelo Pedidos).
 
 ## Deploy na AWS (ambiente de integração do kit)
 
 O workflow `.github/workflows/deploy-negociacao.yml`, na raiz do repositório do grupo, segue o modelo do kit, como o do Pedidos. Ele constrói a imagem `runtime` a partir de `services/negociacao-service` e publica em `app1` e `app2` a cada push na `main` que mexa nessa pasta. Também dá para rodar manualmente, em **Actions → Run workflow**.
 
-O container lê as variáveis que o `docker-compose.aws.yml` do kit injeta: `DATABASE_URL`, `KAFKA_BOOTSTRAP_SERVERS` e `PORT`.
+O container lê as variáveis que o `docker-compose.aws.yml` do kit injeta: `DATABASE_URL`, `KAFKA_BOOTSTRAP_SERVERS`, `PORT` e as cinco de segurança do Kafka (`KAFKA_SECURITY_PROTOCOL`, `KAFKA_SASL_MECHANISM`, `KAFKA_SASL_USERNAME`, `KAFKA_SASL_PASSWORD` e `KAFKA_SSL_CAFILE`).
 
 | Variável | Sem ela |
 |---|---|
 | `JWKS_URL` | Usa `http://usuarios-service:8101/.well-known/jwks.json` (Identity na rede interna da AWS) |
-| `MIGRATION_DATABASE_URL` (role `portal_ddl`) | O container não migra; a Infra precisa aplicar as migrações `0001` e `0002` |
 | `KAFKA_GROUP_ID` | `negociacao-service-v1` |
+| `KAFKA_SECURITY_PROTOCOL` | `PLAINTEXT` (demo e CI). No cluster seguro da Infra, use `SASL_SSL` |
+| `KAFKA_SASL_MECHANISM` | `SCRAM-SHA-256` (usada com `SASL_SSL` ou `SASL_PLAINTEXT`) |
+| `KAFKA_SASL_USERNAME` | Obrigatória com `SASL_SSL` ou `SASL_PLAINTEXT`; sem ela, o container não sobe |
+| `KAFKA_SASL_PASSWORD` | Obrigatória com `SASL_SSL` ou `SASL_PLAINTEXT`; sem ela, o container não sobe (não aparece em logs nem em mensagens de erro) |
+| `KAFKA_SSL_CAFILE` | Sem ela, com `SSL` ou `SASL_SSL`, usa os certificados do sistema; no kit, `/etc/portal-certs/ca.crt` |
 
-Quando `MIGRATION_DATABASE_URL` existe, o container roda `alembic upgrade head` antes de subir. Uma trava no banco serializa as duas réplicas.
+O container não cria tabelas: quem as cria no RDS é o grupo de Banco. Enquanto alguma das 8 tabelas não existe, ou o usuário não tem acesso a ela, `/health/ready` responde 503.
 
 O tópico `pedido_temporario_solicitado` ainda não está entre os oficiais do kit: até a Infra criá-lo, a abertura das negociações não chega ao Pedidos.

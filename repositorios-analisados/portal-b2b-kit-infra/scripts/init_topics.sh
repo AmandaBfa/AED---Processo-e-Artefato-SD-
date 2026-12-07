@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # ==============================================================================
-# Script de Inicialização dos 27 Tópicos Oficiais + DLTs + Schema Registry BACKWARD
+# Script de Inicialização dos 29 Tópicos Oficiais + DLTs + Schema Registry BACKWARD
 # Atende a: CT-E09 (15 tópicos oficiais + extensões documentadas, 3 partições),
 #           RFI-07 (replicação 3), RNF-42 (min.insync.replicas=2),
 #           RNF-43 (retenção 7d / DLT 14d), RNF-11 (max.message.bytes=262144),
@@ -12,12 +12,21 @@ set -euo pipefail
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 REPO_ROOT="$(cd "${SCRIPT_DIR}/.." && pwd)"
 
-# Carrega variáveis locais se .env existir e variáveis ainda não estiverem definidas
+# Carrega variáveis do .env de forma segura (sem 'source', evitando erro se senhas contiverem ; & $ !)
+# sem sobrescrever variáveis já definidas no ambiente de chamada.
 if [[ -f "${REPO_ROOT}/.env" ]]; then
-  set -a
-  # shellcheck disable=SC1091
-  source <(grep -E '^[A-Za-z_][A-Za-z0-9_]*=' "${REPO_ROOT}/.env" | sed 's/\r$//')
-  set +a
+  while IFS= read -r line || [[ -n "${line}" ]]; do
+    line="${line%$'\r'}"
+    [[ "${line}" =~ ^[A-Za-z_][A-Za-z0-9_]*= ]] || continue
+    key="${line%%=*}"
+    val="${line#*=}"
+    if [[ "${val}" =~ ^\".*\"$ || "${val}" =~ ^\'.*\'$ ]]; then
+      val="${val:1:${#val}-2}"
+    fi
+    if [[ -z "${!key+x}" ]]; then
+      export "${key}=${val}"
+    fi
+  done < "${REPO_ROOT}/.env"
 fi
 
 BROKERS="${KAFKA_BOOTSTRAP_SERVERS:-localhost:19092}"
@@ -53,10 +62,11 @@ TOPICS=(
   "solicitacao_frete_criada"
   "cotacao_recebida"
   "frete_selecionado"
-  # Tópicos de governança e segurança do Identity-Service (issue #2)
+  # Tópicos de governança e segurança do Identity-Service (issues #2 e #10)
   "tenant_bloqueado"
   "usuario_bloqueado"
   "sessao_comprometida"
+  "usuario_cadastrado"
   # Tópicos de Logística e Transporte (issue #5)
   "rastreio_atualizado"
   "entrega_concluida"
@@ -69,6 +79,8 @@ TOPICS=(
   "reserva_estoque_recusada"
   # Tópicos de Compra, Demanda e Mercado (issue #9)
   "demanda_cancelada"
+  # Tópicos de Negociação e Pedidos (issue #3)
+  "pedido_temporario_solicitado"
 )
 
 DLT_TOPICS=(
@@ -140,7 +152,7 @@ if [[ "${SECURITY_PROTOCOL}" == "SASL_SSL" || "${SECURITY_PROTOCOL}" == "SASL_PL
   fi
 fi
 
-# 2. Cria/ajusta os 27 tópicos oficiais (CT-E09, RFI-07, RNF-42, RNF-43, RNF-11)
+# 2. Cria/ajusta os 29 tópicos oficiais (CT-E09, RFI-07, RNF-42, RNF-43, RNF-11)
 echo "==> Inicializando ${#TOPICS[@]} tópicos oficiais no Redpanda (partições=${PARTITIONS}, réplicas=${REPLICATION}, min.isr=${MIN_ISR}, retenção=7d, max.bytes=${MAX_MSG_BYTES})..."
 for topic in "${TOPICS[@]}"; do
   echo "--> Tópico: ${topic}"

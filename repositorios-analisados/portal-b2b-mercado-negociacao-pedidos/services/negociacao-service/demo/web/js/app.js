@@ -8,13 +8,14 @@ const PERFIS = {
 };
 // a API devolve só IDs; estes nomes são rótulos das empresas fictícias da demo
 const EMPRESAS = {
-  'comprador-a-portal': 'Comprador A', 'comprador-b-portal': 'Comprador B',
-  'fornecedor-x-portal': 'Fornecedor X', 'fornecedor-a-portal': 'Fornecedor A', 'fornecedor-b-portal': 'Fornecedor B',
+  'e0000000-0000-4000-8000-0000000000a1': 'Comprador A', 'e0000000-0000-4000-8000-0000000000a2': 'Comprador B',
+  'e0000000-0000-4000-8000-0000000000b1': 'Fornecedor X', 'e0000000-0000-4000-8000-0000000000b2': 'Fornecedor A',
+  'e0000000-0000-4000-8000-0000000000b3': 'Fornecedor B',
 };
-// demandas fictícias; na integração viriam do serviço de Demanda
+// demandas da carga da demo (demo/init.sql); na integração viriam do serviço de Demanda
 const DEMANDAS = {
-  'comprador-a': { id: 'demanda-a-portal', rotulo: 'Milho em grão, 50,00 t' },
-  'comprador-b': { id: 'demanda-b-portal', rotulo: 'Milho em grão, 30,00 t' },
+  'comprador-a': { id: 'e0000000-0000-4000-8000-0000000000d1', rotulo: 'Milho em grão, 50,00 t' },
+  'comprador-b': { id: 'e0000000-0000-4000-8000-0000000000d2', rotulo: 'Milho em grão, 30,00 t' },
 };
 const MODOS = { LEILAO_DIRETO: 'Leilão', VENDA_DIRETA: 'Venda direta' };
 const STATUS = {
@@ -40,10 +41,11 @@ const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '
 const brl = (v) => v.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
 const num = (v, casas = 2) => v.toLocaleString('pt-BR', { minimumFractionDigits: casas, maximumFractionDigits: casas });
 // shortcut: a API não devolve a unidade; a demo só usa toneladas.
-const qtd = (v) => `${num(v)} t`;
+const qtd = (v) => `${num(v, 0)} t`;
 const data = (v) => (v ? new Date(v).toLocaleString('pt-BR', { dateStyle: 'short', timeStyle: 'short', timeZone: 'America/Sao_Paulo' }) : '—');
 const curto = (id) => `…${String(id).slice(-4)}`;
-const produto = (id) => (id.startsWith('milho-') ? 'Milho em grão' : id);
+// produto da carga da demo (demo/init.sql)
+const produto = (id) => (id === 'd0000000-0000-4000-8000-000000000002' ? 'Milho em grão' : id);
 const empresa = (id) => (id === null ? '—' : id === 'OCULTO' ? 'Oculto' : EMPRESAS[id] || `Empresa ${curto(id)}`);
 const centavos = (v) => Math.round(v * 100);
 const contagem = (n, um, varios) => `${n} ${n === 1 ? um : varios}`;

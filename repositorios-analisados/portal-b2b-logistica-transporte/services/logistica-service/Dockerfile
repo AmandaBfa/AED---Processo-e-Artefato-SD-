@@ -8,10 +8,17 @@ ENV PYTHONUNBUFFERED=1 \
     PIP_NO_CACHE_DIR=1 \
     PIP_DISABLE_PIP_VERSION_CHECK=1
 
+# Correções de segurança do Debian da imagem base: o deploy da AWS barra a imagem
+# com vulnerabilidade CRITICAL que já tenha correção (Trivy, RNF-26 do kit).
+RUN apt-get update \
+    && apt-get upgrade -y --no-install-recommends \
+    && rm -rf /var/lib/apt/lists/*
+
 WORKDIR /app
 
 COPY comum/ /opt/comum/
-RUN pip install /opt/comum
+# Versões exatas (BUG-LOG-001): sem o -c, cada build baixava a mais nova de tudo.
+RUN pip install -c /opt/comum/versoes-fixas.txt /opt/comum
 
 COPY services/logistica-service/logistica/ ./logistica/
 
