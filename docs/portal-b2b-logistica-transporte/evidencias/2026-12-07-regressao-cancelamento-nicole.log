@@ -1,0 +1,17 @@
+﻿# Evidencia: Regressao cancelamento x abertura - Reteste limpo 810f6af
+# Data/Hora: 2026-12-07 16:15:52 -03:00
+# Commit avaliado: 810f6af6e3cc51d075175e998abc61663e851fb3
+# Comando: .venv/Scripts/python -m pytest testes_integracao/test_corrida_cancelamento.py -v
+
+============================= test session starts =============================
+platform win32 -- Python 3.13.4, pytest-9.2.0, pluggy-1.7.0
+rootdir: C:\Users\Cleide\.gemini\antigravity\scratch\qa-logistica-810f6af
+configfile: pytest.ini
+plugins: anyio-4.16.0, asyncio-1.4.1.post1
+asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=function, asyncio_default_test_loop_scope=function
+collected 1 item
+
+testes_integracao\test_corrida_cancelamento.py .                         [100%]
+
+============================== 1 passed in 3.59s ==============================
+EXIT_CODE=0
