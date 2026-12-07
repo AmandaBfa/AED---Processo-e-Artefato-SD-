@@ -1,0 +1,75 @@
+﻿# Evidencia: Build limpo Docker Compose (--no-cache) - Reteste 810f6af
+# Data/Hora: 2026-12-07 16:15:46 -03:00
+# Commit avaliado: 810f6af6e3cc51d075175e998abc61663e851fb3
+# Projeto Docker Compose: qa-logistica-nicole-r2
+
+=== docker compose ps ===
+NAME                                         IMAGE                                               COMMAND                  SERVICE             CREATED              STATUS                        PORTS
+qa-logistica-nicole-r2-console-1             docker.redpanda.com/redpandadata/console:v2.7.2     "./console"              console             About a minute ago   Up 58 seconds                 0.0.0.0:8091->8080/tcp, [::]:8091->8080/tcp
+qa-logistica-nicole-r2-logistica-1-1         grupo5/logistica-service:dev                        "uvicorn logistica.m…"   logistica-1         About a minute ago   Up 46 seconds                 0.0.0.0:8108->8108/tcp, [::]:8108->8108/tcp
+qa-logistica-nicole-r2-logistica-2-1         grupo5/logistica-service:dev                        "uvicorn logistica.m…"   logistica-2         About a minute ago   Up 46 seconds                 0.0.0.0:8118->8108/tcp, [::]:8118->8108/tcp
+qa-logistica-nicole-r2-pedidos-falso-1       grupo5/logistica-service:dev                        "uvicorn comum.ferra…"   pedidos-falso       About a minute ago   Up 44 seconds                 8108/tcp
+qa-logistica-nicole-r2-portal-1              grupo5/portal-dev:latest                            "/docker-entrypoint.…"   portal              About a minute ago   Up 43 seconds                 0.0.0.0:8088->80/tcp, [::]:8088->80/tcp
+qa-logistica-nicole-r2-postgres-1            grupo5/postgres-dev:16.4                            "docker-entrypoint.s…"   postgres            About a minute ago   Up About a minute (healthy)   0.0.0.0:15432->5432/tcp, [::]:15432->5432/tcp
+qa-logistica-nicole-r2-redpanda-1            docker.redpanda.com/redpandadata/redpanda:v24.2.7   "/entrypoint.sh redp…"   redpanda            About a minute ago   Up About a minute (healthy)   0.0.0.0:29092->29092/tcp, [::]:29092->29092/tcp
+qa-logistica-nicole-r2-transportadoras-1-1   grupo5/transportadoras-service:dev                  "uvicorn transportad…"   transportadoras-1   About a minute ago   Up 46 seconds                 0.0.0.0:8109->8109/tcp, [::]:8109->8109/tcp
+qa-logistica-nicole-r2-transportadoras-2-1   grupo5/transportadoras-service:dev                  "uvicorn transportad…"   transportadoras-2   About a minute ago   Up 46 seconds                 0.0.0.0:8119->8109/tcp, [::]:8119->8109/tcp
+qa-logistica-nicole-r2-usuarios-falso-1      grupo5/logistica-service:dev                        "uvicorn comum.ferra…"   usuarios-falso      About a minute ago   Up 45 seconds                 8108/tcp
+
+=== endpoints /health, /health/live, /health/ready, /api/v1/auth/me ===
+http://localhost:8108/health => 200 {"status":"UP","service":"logistica-service","timestamp":"2026-12-07T19:15:43.052Z"}
+http://localhost:8108/health/live => 200 {"status":"UP","service":"logistica-service","timestamp":"2026-12-07T19:15:43.215Z"}
+http://localhost:8108/health/ready => 200 {"status":"READY","service":"logistica-service","checks":{"banco":"UP","kafka":"UP"},"timestamp":"2026-12-07T19:15:43.249Z"}
+http://localhost:8118/health => 200 {"status":"UP","service":"logistica-service","timestamp":"2026-12-07T19:15:43.305Z"}
+http://localhost:8118/health/live => 200 {"status":"UP","service":"logistica-service","timestamp":"2026-12-07T19:15:43.335Z"}
+http://localhost:8118/health/ready => 200 {"status":"READY","service":"logistica-service","checks":{"banco":"UP","kafka":"UP"},"timestamp":"2026-12-07T19:15:43.367Z"}
+http://localhost:8109/health => 200 {"status":"UP","service":"transportadoras-service","timestamp":"2026-12-07T19:15:43.417Z"}
+http://localhost:8109/health/live => 200 {"status":"UP","service":"transportadoras-service","timestamp":"2026-12-07T19:15:43.435Z"}
+http://localhost:8109/health/ready => 200 {"status":"READY","service":"transportadoras-service","checks":{"banco":"UP","kafka":"UP"},"timestamp":"2026-12-07T19:15:43.459Z"}
+http://localhost:8119/health => 200 {"status":"UP","service":"transportadoras-service","timestamp":"2026-12-07T19:15:43.510Z"}
+http://localhost:8119/health/live => 200 {"status":"UP","service":"transportadoras-service","timestamp":"2026-12-07T19:15:43.545Z"}
+http://localhost:8119/health/ready => 200 {"status":"READY","service":"transportadoras-service","checks":{"banco":"UP","kafka":"UP"},"timestamp":"2026-12-07T19:15:43.588Z"}
+http://localhost:8088/api/v1/auth/me => 200 {"sub":"usr-comprador-1","platform_role":"NONE","view_mode":"SINGLE","group_id":"grupo-emp-comprador-1","tenant_id":"emp-comprador-1","allowed_tenants":["emp-comprador-1"],"active_scope":"BUYER","roles":[],"permissions":[],"act":null,"jti":"e6fc4df0-e766-4512-8a7c-674fd0bf163f","iat":1796670943,"exp":1796699743}
+
+=== pip list (logistica-1) ===
+Package                   Version
+------------------------- --------
+aiokafka                  0.15.0
+annotated-doc             0.0.7
+annotated-types           0.8.0
+anyio                     4.16.0
+attrs                     26.1.0
+cffi                      2.1.1
+click                     8.5.1
+comum                     0.1.0
+cryptography              50.0.2
+fastapi                   0.165.0
+fonttools                 4.69.1
+fpdf2                     2.9.0
+h11                       0.16.0
+httptools                 0.9.0
+idna                      3.20
+jsonschema                4.26.0
+jsonschema-specifications 2025.9.1
+opentelemetry-api         1.45.2
+pillow                    13.0.0
+pip                       24.2
+prometheus_client         0.26.0
+psycopg                   3.3.9
+psycopg-binary            3.3.9
+psycopg-pool              3.3.3
+pycparser                 3.12
+pydantic                  2.14.4
+pydantic_core             2.50.5
+PyJWT                     2.15.1
+python-dotenv             1.2.4
+PyYAML                    6.0.4
+referencing               0.37.0
+rpds-py                   2026.9.1
+starlette                 1.10.0
+typing_extensions         4.16.0
+typing-inspection         0.4.5
+uvicorn                   0.55.0
+uvloop                    0.23.0
+watchfiles                1.3.0
+websockets                17.4

@@ -1,0 +1,491 @@
+﻿# Evidencia: Testes de carga (k6) - Reteste limpo 810f6af
+# Data/Hora: 2026-12-07 16:19:54 -03:00
+# Commit avaliado: 810f6af6e3cc51d075175e998abc61663e851fb3
+# Rede isolada: qa-logistica-nicole-r2_default
+# Hardware Docker Desktop: WSL2 8 CPUs, 3.722 GiB RAM
+
+=== DOCKER STATS (ANTES) ===
+NAME                                         CPU %     MEM USAGE / LIMIT     MEM %
+qa-logistica-nicole-r2-portal-1              0.00%     9.977MiB / 3.722GiB   0.26%
+qa-logistica-nicole-r2-usuarios-falso-1      0.16%     40.19MiB / 3.722GiB   1.05%
+qa-logistica-nicole-r2-pedidos-falso-1       0.50%     48.77MiB / 3.722GiB   1.28%
+qa-logistica-nicole-r2-transportadoras-2-1   1.71%     60.44MiB / 3.722GiB   1.59%
+qa-logistica-nicole-r2-logistica-2-1         2.67%     77.21MiB / 3.722GiB   2.03%
+qa-logistica-nicole-r2-transportadoras-1-1   1.80%     58.72MiB / 3.722GiB   1.54%
+qa-logistica-nicole-r2-logistica-1-1         1.90%     75.02MiB / 3.722GiB   1.97%
+qa-logistica-nicole-r2-console-1             0.00%     33.15MiB / 3.722GiB   0.87%
+qa-logistica-nicole-r2-postgres-1            19.04%    100.3MiB / 3.722GiB   2.63%
+qa-logistica-nicole-r2-redpanda-1            1.79%     307.2MiB / 3.722GiB   8.06%
+buildx_buildkit_default                      0.00%     20.2MiB / 3.722GiB    0.53%
+
+=== CENARIO 1: leitura.js (200 VUs, 30s) ===
+
+         /\      Grafana   /‾‾/  
+    /\  /  \     |\  __   /  /   
+   /  \/    \    | |/ /  /   ‾‾\ 
+  /          \   |   (  |  (‾)  |
+ / __________ \  |_|\_\  \_____/ 
+
+     execution: local
+        script: /scripts/leitura.js
+        output: -
+
+     scenarios: (100.00%) 1 scenario, 200 max VUs, 1m0s max duration (incl. graceful stop):
+              * leitura: 200 looping VUs for 30s (gracefulStop: 30s)
+
+
+running (0m00.8s), 200/200 VUs, 0 complete and 0 interrupted iterations
+leitura   [   2% ] 200 VUs  00.6s/30s
+
+running (0m01.8s), 200/200 VUs, 0 complete and 0 interrupted iterations
+leitura   [   5% ] 200 VUs  01.6s/30s
+
+running (0m02.8s), 200/200 VUs, 0 complete and 0 interrupted iterations
+leitura   [   9% ] 200 VUs  02.6s/30s
+
+running (0m03.8s), 200/200 VUs, 0 complete and 0 interrupted iterations
+leitura   [  12% ] 200 VUs  03.6s/30s
+
+running (0m04.8s), 200/200 VUs, 0 complete and 0 interrupted iterations
+leitura   [  15% ] 200 VUs  04.6s/30s
+
+running (0m05.8s), 200/200 VUs, 0 complete and 0 interrupted iterations
+leitura   [  19% ] 200 VUs  05.6s/30s
+
+running (0m06.8s), 200/200 VUs, 69 complete and 0 interrupted iterations
+leitura   [  22% ] 200 VUs  06.6s/30s
+
+running (0m07.8s), 200/200 VUs, 199 complete and 0 interrupted iterations
+leitura   [  25% ] 200 VUs  07.6s/30s
+
+running (0m08.8s), 200/200 VUs, 200 complete and 0 interrupted iterations
+leitura   [  29% ] 200 VUs  08.6s/30s
+
+running (0m09.8s), 200/200 VUs, 200 complete and 0 interrupted iterations
+leitura   [  32% ] 200 VUs  09.6s/30s
+
+running (0m10.8s), 200/200 VUs, 200 complete and 0 interrupted iterations
+leitura   [  35% ] 200 VUs  10.6s/30s
+
+running (0m11.8s), 200/200 VUs, 200 complete and 0 interrupted iterations
+leitura   [  39% ] 200 VUs  11.6s/30s
+
+running (0m12.8s), 200/200 VUs, 239 complete and 0 interrupted iterations
+leitura   [  42% ] 200 VUs  12.6s/30s
+
+running (0m13.8s), 200/200 VUs, 299 complete and 0 interrupted iterations
+leitura   [  45% ] 200 VUs  13.6s/30s
+
+running (0m14.8s), 200/200 VUs, 400 complete and 0 interrupted iterations
+leitura   [  49% ] 200 VUs  14.6s/30s
+
+running (0m15.8s), 200/200 VUs, 400 complete and 0 interrupted iterations
+leitura   [  52% ] 200 VUs  15.6s/30s
+
+running (0m16.8s), 200/200 VUs, 400 complete and 0 interrupted iterations
+leitura   [  55% ] 200 VUs  16.6s/30s
+
+running (0m17.8s), 200/200 VUs, 400 complete and 0 interrupted iterations
+leitura   [  59% ] 200 VUs  17.6s/30s
+
+running (0m18.8s), 200/200 VUs, 494 complete and 0 interrupted iterations
+leitura   [  62% ] 200 VUs  18.6s/30s
+
+running (0m19.8s), 200/200 VUs, 559 complete and 0 interrupted iterations
+leitura   [  65% ] 200 VUs  19.6s/30s
+
+running (0m20.8s), 200/200 VUs, 599 complete and 0 interrupted iterations
+leitura   [  69% ] 200 VUs  20.6s/30s
+
+running (0m21.8s), 200/200 VUs, 600 complete and 0 interrupted iterations
+leitura   [  72% ] 200 VUs  21.6s/30s
+
+running (0m22.8s), 200/200 VUs, 600 complete and 0 interrupted iterations
+leitura   [  75% ] 200 VUs  22.6s/30s
+
+running (0m23.8s), 200/200 VUs, 600 complete and 0 interrupted iterations
+leitura   [  79% ] 200 VUs  23.6s/30s
+
+running (0m24.8s), 200/200 VUs, 600 complete and 0 interrupted iterations
+leitura   [  82% ] 200 VUs  24.6s/30s
+
+running (0m25.8s), 200/200 VUs, 697 complete and 0 interrupted iterations
+leitura   [  85% ] 200 VUs  25.6s/30s
+
+running (0m26.8s), 200/200 VUs, 800 complete and 0 interrupted iterations
+leitura   [  89% ] 200 VUs  26.6s/30s
+
+running (0m27.8s), 200/200 VUs, 800 complete and 0 interrupted iterations
+leitura   [  92% ] 200 VUs  27.6s/30s
+
+running (0m28.8s), 200/200 VUs, 800 complete and 0 interrupted iterations
+leitura   [  95% ] 200 VUs  28.6s/30s
+
+running (0m29.8s), 200/200 VUs, 880 complete and 0 interrupted iterations
+leitura   [  99% ] 200 VUs  29.6s/30s
+
+running (0m30.8s), 132/200 VUs, 1000 complete and 0 interrupted iterations
+leitura ↓ [ 100% ] 200 VUs  30s
+
+running (0m31.8s), 132/200 VUs, 1000 complete and 0 interrupted iterations
+leitura ↓ [ 100% ] 200 VUs  30s
+
+     ✓ entregas 200
+     ✓ rastreio 200
+     ✓ comparacao 200
+
+     checks.........................: 100.00% 3396 out of 3396
+     data_received..................: 11 MB   336 kB/s
+     data_sent......................: 3.6 MB  111 kB/s
+     http_req_blocked...............: avg=689.83µs min=3.23µs   med=8.08µs   max=76.23ms p(90)=14.41µs  p(95)=1.55ms  
+     http_req_connecting............: avg=523.78µs min=0s       med=0s       max=43.11ms p(90)=0s       p(95)=1.05ms  
+     http_req_duration..............: avg=1.83s    min=25.32ms  med=1.66s    max=4.36s   p(90)=2.89s    p(95)=3.15s   
+       { expected_response:true }...: avg=1.83s    min=25.32ms  med=1.66s    max=4.36s   p(90)=2.89s    p(95)=3.15s   
+     ✗ { rota:comparacao }..........: avg=1.77s    min=385.8ms  med=1.65s    max=2.98s   p(90)=2.74s    p(95)=2.88s   
+     ✗ { rota:entregas }............: avg=2.03s    min=384.57ms med=1.69s    max=4.36s   p(90)=3.18s    p(95)=3.87s   
+     ✗ { rota:rastreio }............: avg=1.69s    min=689.88ms med=1.66s    max=4.13s   p(90)=2.21s    p(95)=2.74s   
+   ✓ http_req_failed................: 0.00%   0 out of 3399
+     http_req_receiving.............: avg=188.83µs min=32.26µs  med=167.24µs max=6.19ms  p(90)=283.58µs p(95)=363.03µs
+     http_req_sending...............: avg=543.54µs min=9.44µs   med=26.91µs  max=51.62ms p(90)=91.64µs  p(95)=389.6µs 
+     http_req_tls_handshaking.......: avg=0s       min=0s       med=0s       max=0s      p(90)=0s       p(95)=0s      
+     http_req_waiting...............: avg=1.83s    min=24.5ms   med=1.66s    max=4.36s   p(90)=2.89s    p(95)=3.15s   
+     http_reqs......................: 3399    105.58079/s
+     iteration_duration.............: avg=5.5s     min=2.06s    med=6.07s    max=7.45s   p(90)=7.05s    p(95)=7.1s    
+     iterations.....................: 1132    35.162534/s
+     vus............................: 132     min=132          max=200
+     vus_max........................: 200     min=200          max=200
+
+
+running (0m32.2s), 000/200 VUs, 1132 complete and 0 interrupted iterations
+leitura ✓ [ 100% ] 200 VUs  30s
+time="2026-12-07T19:20:34Z" level=error msg="thresholds on metrics 'http_req_duration{rota:comparacao}, http_req_duration{rota:entregas}, http_req_duration{rota:rastreio}' have been crossed"
+EXIT_LEITURA=99
+
+=== DOCKER STATS (APOS LEITURA) ===
+NAME                                         CPU %     MEM USAGE / LIMIT     MEM %
+qa-logistica-nicole-r2-portal-1              0.00%     11.07MiB / 3.722GiB   0.29%
+qa-logistica-nicole-r2-usuarios-falso-1      0.11%     40.19MiB / 3.722GiB   1.05%
+qa-logistica-nicole-r2-pedidos-falso-1       0.39%     48.54MiB / 3.722GiB   1.27%
+qa-logistica-nicole-r2-transportadoras-2-1   1.57%     60.16MiB / 3.722GiB   1.58%
+qa-logistica-nicole-r2-logistica-2-1         2.02%     85.55MiB / 3.722GiB   2.24%
+qa-logistica-nicole-r2-transportadoras-1-1   1.37%     58.72MiB / 3.722GiB   1.54%
+qa-logistica-nicole-r2-logistica-1-1         2.08%     74.96MiB / 3.722GiB   1.97%
+qa-logistica-nicole-r2-console-1             0.00%     32.83MiB / 3.722GiB   0.86%
+qa-logistica-nicole-r2-postgres-1            8.00%     106.9MiB / 3.722GiB   2.80%
+qa-logistica-nicole-r2-redpanda-1            9.48%     308MiB / 3.722GiB     8.08%
+buildx_buildkit_default                      0.02%     20.19MiB / 3.722GiB   0.53%
+
+=== CENARIO 2: escrita.js (TAXA=10 req/s, 60s) ===
+
+         /\      Grafana   /‾‾/  
+    /\  /  \     |\  __   /  /   
+   /  \/    \    | |/ /  /   ‾‾\ 
+  /          \   |   (  |  (‾)  |
+ / __________ \  |_|\_\  \_____/ 
+
+     execution: local
+        script: /scripts/escrita.js
+        output: -
+
+     scenarios: (100.00%) 1 scenario, 120 max VUs, 1m30s max duration (incl. graceful stop):
+              * escrita: 10.00 iterations/s for 1m0s (maxVUs: 40-120, gracefulStop: 30s)
+
+
+running (0m01.0s), 010/040 VUs, 0 complete and 0 interrupted iterations
+escrita   [   2% ] 010/040 VUs  0m01.0s/1m0s  10.00 iters/s
+
+running (0m02.0s), 020/040 VUs, 0 complete and 0 interrupted iterations
+escrita   [   3% ] 020/040 VUs  0m02.0s/1m0s  10.00 iters/s
+
+running (0m03.0s), 030/040 VUs, 0 complete and 0 interrupted iterations
+escrita   [   5% ] 030/040 VUs  0m03.0s/1m0s  10.00 iters/s
+
+running (0m04.0s), 040/040 VUs, 0 complete and 0 interrupted iterations
+escrita   [   7% ] 040/040 VUs  0m04.0s/1m0s  10.00 iters/s
+
+running (0m05.0s), 044/045 VUs, 1 complete and 0 interrupted iterations
+escrita   [   8% ] 044/045 VUs  0m05.0s/1m0s  10.00 iters/s
+
+running (0m06.0s), 047/047 VUs, 6 complete and 0 interrupted iterations
+escrita   [  10% ] 047/047 VUs  0m06.0s/1m0s  10.00 iters/s
+
+running (0m07.0s), 051/051 VUs, 8 complete and 0 interrupted iterations
+escrita   [  12% ] 051/051 VUs  0m07.0s/1m0s  10.00 iters/s
+
+running (0m08.0s), 054/055 VUs, 11 complete and 0 interrupted iterations
+escrita   [  13% ] 054/055 VUs  0m08.0s/1m0s  10.00 iters/s
+
+running (0m09.0s), 056/059 VUs, 15 complete and 0 interrupted iterations
+escrita   [  15% ] 056/059 VUs  0m09.0s/1m0s  10.00 iters/s
+
+running (0m10.0s), 061/062 VUs, 17 complete and 0 interrupted iterations
+escrita   [  17% ] 061/062 VUs  0m10.0s/1m0s  10.00 iters/s
+
+running (0m11.0s), 060/063 VUs, 27 complete and 0 interrupted iterations
+escrita   [  18% ] 060/063 VUs  0m11.0s/1m0s  10.00 iters/s
+
+running (0m12.0s), 064/064 VUs, 32 complete and 0 interrupted iterations
+escrita   [  20% ] 064/064 VUs  0m12.0s/1m0s  10.00 iters/s
+
+running (0m13.0s), 065/067 VUs, 38 complete and 0 interrupted iterations
+escrita   [  22% ] 065/067 VUs  0m13.0s/1m0s  10.00 iters/s
+
+running (0m14.0s), 069/070 VUs, 41 complete and 0 interrupted iterations
+escrita   [  23% ] 069/070 VUs  0m14.0s/1m0s  10.00 iters/s
+
+running (0m15.0s), 072/074 VUs, 44 complete and 0 interrupted iterations
+escrita   [  25% ] 072/074 VUs  0m15.0s/1m0s  10.00 iters/s
+
+running (0m16.0s), 076/076 VUs, 48 complete and 0 interrupted iterations
+escrita   [  27% ] 076/076 VUs  0m16.0s/1m0s  10.00 iters/s
+
+running (0m17.0s), 075/078 VUs, 57 complete and 0 interrupted iterations
+escrita   [  28% ] 075/078 VUs  0m17.0s/1m0s  10.00 iters/s
+
+running (0m18.0s), 075/078 VUs, 67 complete and 0 interrupted iterations
+escrita   [  30% ] 075/078 VUs  0m18.0s/1m0s  10.00 iters/s
+
+running (0m19.0s), 078/078 VUs, 74 complete and 0 interrupted iterations
+escrita   [  32% ] 078/078 VUs  0m19.0s/1m0s  10.00 iters/s
+
+running (0m20.0s), 078/081 VUs, 81 complete and 0 interrupted iterations
+escrita   [  33% ] 078/081 VUs  0m20.0s/1m0s  10.00 iters/s
+
+running (0m21.0s), 083/084 VUs, 83 complete and 0 interrupted iterations
+escrita   [  35% ] 083/084 VUs  0m21.0s/1m0s  10.00 iters/s
+
+running (0m22.0s), 086/087 VUs, 87 complete and 0 interrupted iterations
+escrita   [  37% ] 086/087 VUs  0m22.0s/1m0s  10.00 iters/s
+
+running (0m23.0s), 088/089 VUs, 93 complete and 0 interrupted iterations
+escrita   [  38% ] 088/089 VUs  0m23.0s/1m0s  10.00 iters/s
+
+running (0m24.0s), 092/092 VUs, 96 complete and 0 interrupted iterations
+escrita   [  40% ] 092/092 VUs  0m24.0s/1m0s  10.00 iters/s
+
+running (0m25.0s), 097/097 VUs, 96 complete and 0 interrupted iterations
+escrita   [  42% ] 097/097 VUs  0m25.0s/1m0s  10.00 iters/s
+
+running (0m26.0s), 099/099 VUs, 102 complete and 0 interrupted iterations
+escrita   [  43% ] 099/099 VUs  0m26.0s/1m0s  10.00 iters/s
+
+running (0m27.0s), 102/103 VUs, 105 complete and 0 interrupted iterations
+escrita   [  45% ] 102/103 VUs  0m27.0s/1m0s  10.00 iters/s
+
+running (0m28.0s), 104/104 VUs, 112 complete and 0 interrupted iterations
+escrita   [  47% ] 104/104 VUs  0m28.0s/1m0s  10.00 iters/s
+
+running (0m29.0s), 109/109 VUs, 112 complete and 0 interrupted iterations
+escrita   [  48% ] 109/109 VUs  0m29.0s/1m0s  10.00 iters/s
+
+running (0m30.0s), 111/111 VUs, 118 complete and 0 interrupted iterations
+escrita   [  50% ] 111/111 VUs  0m30.0s/1m0s  10.00 iters/s
+
+running (0m31.0s), 111/112 VUs, 127 complete and 0 interrupted iterations
+escrita   [  52% ] 111/112 VUs  0m31.0s/1m0s  10.00 iters/s
+
+running (0m32.0s), 112/113 VUs, 135 complete and 0 interrupted iterations
+escrita   [  53% ] 112/113 VUs  0m32.0s/1m0s  10.00 iters/s
+
+running (0m33.0s), 116/116 VUs, 138 complete and 0 interrupted iterations
+escrita   [  55% ] 116/116 VUs  0m33.0s/1m0s  10.00 iters/s
+
+running (0m34.0s), 114/117 VUs, 149 complete and 0 interrupted iterations
+escrita   [  57% ] 114/117 VUs  0m34.0s/1m0s  10.00 iters/s
+
+running (0m35.0s), 115/117 VUs, 158 complete and 0 interrupted iterations
+escrita   [  58% ] 115/117 VUs  0m35.0s/1m0s  10.00 iters/s
+
+running (0m36.0s), 117/117 VUs, 166 complete and 0 interrupted iterations
+escrita   [  60% ] 117/117 VUs  0m36.0s/1m0s  10.00 iters/s
+
+running (0m37.0s), 116/119 VUs, 175 complete and 0 interrupted iterations
+escrita   [  62% ] 116/119 VUs  0m37.0s/1m0s  10.00 iters/s
+time="2026-12-07T19:21:15Z" level=warning msg="Insufficient VUs, reached 120 active VUs and cannot initialize more" executor=constant-arrival-rate scenario=escrita
+
+running (0m38.0s), 120/120 VUs, 179 complete and 0 interrupted iterations
+escrita   [  63% ] 120/120 VUs  0m38.0s/1m0s  10.00 iters/s
+
+running (0m39.0s), 119/120 VUs, 185 complete and 0 interrupted iterations
+escrita   [  65% ] 119/120 VUs  0m39.0s/1m0s  10.00 iters/s
+
+running (0m40.0s), 120/120 VUs, 185 complete and 0 interrupted iterations
+escrita   [  67% ] 120/120 VUs  0m40.0s/1m0s  10.00 iters/s
+
+running (0m41.0s), 120/120 VUs, 187 complete and 0 interrupted iterations
+escrita   [  68% ] 120/120 VUs  0m41.0s/1m0s  10.00 iters/s
+
+running (0m42.0s), 120/120 VUs, 189 complete and 0 interrupted iterations
+escrita   [  70% ] 120/120 VUs  0m42.0s/1m0s  10.00 iters/s
+
+running (0m43.0s), 119/120 VUs, 192 complete and 0 interrupted iterations
+escrita   [  72% ] 119/120 VUs  0m43.0s/1m0s  10.00 iters/s
+
+running (0m44.0s), 120/120 VUs, 199 complete and 0 interrupted iterations
+escrita   [  73% ] 120/120 VUs  0m44.0s/1m0s  10.00 iters/s
+
+running (0m45.0s), 118/120 VUs, 210 complete and 0 interrupted iterations
+escrita   [  75% ] 118/120 VUs  0m45.0s/1m0s  10.00 iters/s
+
+running (0m46.0s), 120/120 VUs, 217 complete and 0 interrupted iterations
+escrita   [  77% ] 120/120 VUs  0m46.0s/1m0s  10.00 iters/s
+
+running (0m47.0s), 120/120 VUs, 225 complete and 0 interrupted iterations
+escrita   [  78% ] 120/120 VUs  0m47.0s/1m0s  10.00 iters/s
+
+running (0m48.0s), 119/120 VUs, 233 complete and 0 interrupted iterations
+escrita   [  80% ] 119/120 VUs  0m48.0s/1m0s  10.00 iters/s
+
+running (0m49.0s), 116/120 VUs, 243 complete and 0 interrupted iterations
+escrita   [  82% ] 116/120 VUs  0m49.0s/1m0s  10.00 iters/s
+
+running (0m50.0s), 115/120 VUs, 254 complete and 0 interrupted iterations
+escrita   [  83% ] 115/120 VUs  0m50.0s/1m0s  10.00 iters/s
+
+running (0m51.0s), 120/120 VUs, 256 complete and 0 interrupted iterations
+escrita   [  85% ] 120/120 VUs  0m51.0s/1m0s  10.00 iters/s
+
+running (0m52.0s), 120/120 VUs, 260 complete and 0 interrupted iterations
+escrita   [  87% ] 120/120 VUs  0m52.0s/1m0s  10.00 iters/s
+
+running (0m53.0s), 120/120 VUs, 262 complete and 0 interrupted iterations
+escrita   [  88% ] 120/120 VUs  0m53.0s/1m0s  10.00 iters/s
+
+running (0m54.0s), 120/120 VUs, 266 complete and 0 interrupted iterations
+escrita   [  90% ] 120/120 VUs  0m54.0s/1m0s  10.00 iters/s
+
+running (0m55.0s), 120/120 VUs, 271 complete and 0 interrupted iterations
+escrita   [  92% ] 120/120 VUs  0m55.0s/1m0s  10.00 iters/s
+
+running (0m56.0s), 119/120 VUs, 278 complete and 0 interrupted iterations
+escrita   [  93% ] 119/120 VUs  0m56.0s/1m0s  10.00 iters/s
+
+running (0m57.0s), 120/120 VUs, 281 complete and 0 interrupted iterations
+escrita   [  95% ] 120/120 VUs  0m57.0s/1m0s  10.00 iters/s
+
+running (0m58.0s), 119/120 VUs, 285 complete and 0 interrupted iterations
+escrita   [  97% ] 119/120 VUs  0m58.0s/1m0s  10.00 iters/s
+
+running (0m59.0s), 120/120 VUs, 288 complete and 0 interrupted iterations
+escrita   [  98% ] 120/120 VUs  0m59.0s/1m0s  10.00 iters/s
+
+running (1m00.0s), 117/120 VUs, 295 complete and 0 interrupted iterations
+escrita   [ 100% ] 117/120 VUs  1m00.0s/1m0s  10.00 iters/s
+
+running (1m01.0s), 112/120 VUs, 300 complete and 0 interrupted iterations
+escrita ↓ [ 100% ] 117/120 VUs  1m0s  10.00 iters/s
+
+running (1m02.0s), 110/120 VUs, 302 complete and 0 interrupted iterations
+escrita ↓ [ 100% ] 117/120 VUs  1m0s  10.00 iters/s
+
+running (1m03.0s), 110/120 VUs, 302 complete and 0 interrupted iterations
+escrita ↓ [ 100% ] 117/120 VUs  1m0s  10.00 iters/s
+
+running (1m04.0s), 110/120 VUs, 302 complete and 0 interrupted iterations
+escrita ↓ [ 100% ] 117/120 VUs  1m0s  10.00 iters/s
+
+running (1m05.0s), 108/120 VUs, 304 complete and 0 interrupted iterations
+escrita ↓ [ 100% ] 117/120 VUs  1m0s  10.00 iters/s
+
+running (1m06.0s), 106/120 VUs, 306 complete and 0 interrupted iterations
+escrita ↓ [ 100% ] 117/120 VUs  1m0s  10.00 iters/s
+
+running (1m07.0s), 099/120 VUs, 313 complete and 0 interrupted iterations
+escrita ↓ [ 100% ] 117/120 VUs  1m0s  10.00 iters/s
+
+running (1m08.0s), 089/120 VUs, 323 complete and 0 interrupted iterations
+escrita ↓ [ 100% ] 117/120 VUs  1m0s  10.00 iters/s
+
+running (1m09.0s), 085/120 VUs, 327 complete and 0 interrupted iterations
+escrita ↓ [ 100% ] 117/120 VUs  1m0s  10.00 iters/s
+
+running (1m10.0s), 076/120 VUs, 336 complete and 0 interrupted iterations
+escrita ↓ [ 100% ] 117/120 VUs  1m0s  10.00 iters/s
+
+running (1m11.0s), 070/120 VUs, 342 complete and 0 interrupted iterations
+escrita ↓ [ 100% ] 117/120 VUs  1m0s  10.00 iters/s
+
+running (1m12.0s), 058/120 VUs, 354 complete and 0 interrupted iterations
+escrita ↓ [ 100% ] 117/120 VUs  1m0s  10.00 iters/s
+
+running (1m13.0s), 044/120 VUs, 368 complete and 0 interrupted iterations
+escrita ↓ [ 100% ] 117/120 VUs  1m0s  10.00 iters/s
+
+running (1m14.0s), 024/120 VUs, 388 complete and 0 interrupted iterations
+escrita ↓ [ 100% ] 117/120 VUs  1m0s  10.00 iters/s
+
+running (1m15.0s), 018/120 VUs, 394 complete and 0 interrupted iterations
+escrita ↓ [ 100% ] 117/120 VUs  1m0s  10.00 iters/s
+
+running (1m16.0s), 011/120 VUs, 401 complete and 0 interrupted iterations
+escrita ↓ [ 100% ] 117/120 VUs  1m0s  10.00 iters/s
+
+running (1m17.0s), 011/120 VUs, 401 complete and 0 interrupted iterations
+escrita ↓ [ 100% ] 117/120 VUs  1m0s  10.00 iters/s
+
+running (1m18.0s), 011/120 VUs, 401 complete and 0 interrupted iterations
+escrita ↓ [ 100% ] 117/120 VUs  1m0s  10.00 iters/s
+
+running (1m19.0s), 011/120 VUs, 401 complete and 0 interrupted iterations
+escrita ↓ [ 100% ] 117/120 VUs  1m0s  10.00 iters/s
+
+running (1m20.0s), 011/120 VUs, 401 complete and 0 interrupted iterations
+escrita ↓ [ 100% ] 117/120 VUs  1m0s  10.00 iters/s
+
+running (1m21.0s), 011/120 VUs, 401 complete and 0 interrupted iterations
+escrita ↓ [ 100% ] 117/120 VUs  1m0s  10.00 iters/s
+
+running (1m22.0s), 000/120 VUs, 412 complete and 0 interrupted iterations
+escrita ✓ [ 100% ] 000/120 VUs  1m0s  10.00 iters/s
+
+     ✓ pedido criado 202
+     ✓ solicitação aberta
+     ✓ escolha 200
+     ✓ cancelamento 202
+
+     checks.........................: 100.00% 1402 out of 1402
+     data_received..................: 9.5 MB  116 kB/s
+     data_sent......................: 11 MB   137 kB/s
+     dropped_iterations.............: 188     2.293953/s
+     escolha_ate_alocacao...........: avg=8.99s    min=528ms      med=4.43s    max=37.03s  p(90)=26.28s   p(95)=27.89s  
+     http_req_blocked...............: avg=23.57µs  min=2.73µs     med=10.09µs  max=15.48ms p(90)=15.05µs  p(95)=19.33µs 
+     http_req_connecting............: avg=8.25µs   min=0s         med=0s       max=15.32ms p(90)=0s       p(95)=0s      
+     http_req_duration..............: avg=257.4ms  min=-459911ns  med=232.18ms max=1.78s   p(90)=498.82ms p(95)=614.29ms
+       { expected_response:true }...: avg=257.4ms  min=-459911ns  med=232.18ms max=1.78s   p(90)=498.82ms p(95)=614.29ms
+     ✓ { rota:criar_pedido }........: avg=30.3ms   min=5.6ms      med=8.84ms   max=1.23s   p(90)=17.2ms   p(95)=28.26ms 
+     ✗ { rota:escolher }............: avg=392.58ms min=13.77ms    med=259.8ms  max=1.78s   p(90)=880.78ms p(95)=1.09s   
+   ✓ http_req_failed................: 0.00%   0 out of 10266
+     http_req_receiving.............: avg=176.47µs min=-7763261ns med=160.3µs  max=12.36ms p(90)=255.03µs p(95)=316.33µs
+     http_req_sending...............: avg=66.96µs  min=10.61µs    med=64.65µs  max=6.76ms  p(90)=98.7µs   p(95)=121.06µs
+     http_req_tls_handshaking.......: avg=0s       min=0s         med=0s       max=0s      p(90)=0s       p(95)=0s      
+     http_req_waiting...............: avg=257.16ms min=1.82ms     med=231.95ms max=1.78s   p(90)=498.52ms p(95)=613.91ms
+     http_reqs......................: 10266   125.2645/s
+     iteration_duration.............: avg=16.8s    min=3.05s      med=11.43s   max=40.83s  p(90)=32.66s   p(95)=38.24s  
+     iterations.....................: 412     5.027175/s
+   ✗ pedido_ate_cotacoes............: avg=5.42s    min=109ms      med=1.54s    max=30.58s  p(90)=21.59s   p(95)=25.94s  
+     sem_cotacao....................: 246     3.001662/s
+     sem_frota......................: 121     1.476427/s
+   ✓ solicitacoes_duplicadas........: 0       0/s
+     viagens_alocadas...............: 45      0.549085/s
+     vus............................: 11      min=10           max=120
+     vus_max........................: 120     min=40           max=120
+
+
+running (1m22.0s), 000/120 VUs, 412 complete and 0 interrupted iterations
+escrita ✓ [ 100% ] 000/120 VUs  1m0s  10.00 iters/s
+time="2026-12-07T19:21:59Z" level=error msg="thresholds on metrics 'http_req_duration{rota:escolher}, pedido_ate_cotacoes' have been crossed"
+EXIT_ESCRITA=99
+
+=== DOCKER STATS (APOS ESCRITA) ===
+NAME                                         CPU %     MEM USAGE / LIMIT     MEM %
+qa-logistica-nicole-r2-portal-1              0.00%     12.47MiB / 3.722GiB   0.33%
+qa-logistica-nicole-r2-usuarios-falso-1      0.17%     40.19MiB / 3.722GiB   1.05%
+qa-logistica-nicole-r2-pedidos-falso-1       0.43%     51.95MiB / 3.722GiB   1.36%
+qa-logistica-nicole-r2-transportadoras-2-1   1.46%     59.93MiB / 3.722GiB   1.57%
+qa-logistica-nicole-r2-logistica-2-1         1.84%     85.85MiB / 3.722GiB   2.25%
+qa-logistica-nicole-r2-transportadoras-1-1   1.68%     58.28MiB / 3.722GiB   1.53%
+qa-logistica-nicole-r2-logistica-1-1         1.98%     74.48MiB / 3.722GiB   1.95%
+qa-logistica-nicole-r2-console-1             0.00%     37.57MiB / 3.722GiB   0.99%
+qa-logistica-nicole-r2-postgres-1            2.29%     125.9MiB / 3.722GiB   3.30%
+qa-logistica-nicole-r2-redpanda-1            1.49%     311.4MiB / 3.722GiB   8.17%
+buildx_buildkit_default                      0.00%     20.19MiB / 3.722GiB   0.53%

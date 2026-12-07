@@ -7,38 +7,40 @@
 - **Entrega sob teste:** Grupo 5 — Logística e Transporte ([ArrozbR/portal-b2b-logistica-transporte](https://github.com/ArrozbR/portal-b2b-logistica-transporte))
 - **Repositório de QA:** [AmandaBfa/AED---Processo-e-Artefato-SD-](https://github.com/AmandaBfa/AED---Processo-e-Artefato-SD-)
 - **Responsável pela auditoria:** Nicole Gomes C Yssob (Grupo de Teste/QA)
-- **Data da avaliação:** 04/12/2026
+- **Datas das avaliações:** Rodada 1 em 04/12/2026 (`a3c25a2`); **Rodada 2 (Reteste limpo) em 07/12/2026 (`810f6af`)**
 
 ## 2. Objetivo da avaliação
 
-Auditar a entrega de Logística e Transporte quanto à conformidade com as especificações oficiais (`ESP-LOG-001` e `ESP-TRP-001`) e requisitos transversais do kit de infraestrutura, revalidar as correções publicadas para os dois defeitos da rodada anterior (30/11/2026), executar testes unitários, de regressão, de integração distribuída, de carga e testes complementares de borda/segurança, e produzir evidências reproduzíveis para decisão de qualidade.
+Auditar a entrega de Logística e Transporte quanto à conformidade com `ESP-LOG-001` (v1.12), `ESP-TRP-001` (v1.8) e requisitos transversais do kit de infraestrutura; revalidar em build limpo as correções dos defeitos históricos (30/11/2026) e dos defeitos abertos na Rodada 1 (`BUG-LOG-001`, `BUG-LOG-002`, `BUG-LOG-003`); executar suítes unitárias, de regressão, integração distribuída, carga e testes complementares; e emitir parecer fundamentado em evidências reproduzíveis.
 
 ## 3. Escopo do QA
 
 **Dentro do escopo:**
-- Microsserviços `logistica-service` (`services/logistica-service/`), `transportadoras-service` (`services/transportadoras-service/`) e biblioteca compartilhada `comum/` (`comum/comum/`).
-- Migrações SQL dos schemas `logistica` e `transportadoras`, contratos JSON Schema, publicação via Outbox, consumo idempotente e DLT, autenticação JWT (RS256/HS256 e fallback JWKS), suporte Kafka `PLAINTEXT`/`SASL_SSL`, concorrência entre réplicas, failover, testes de carga (`k6`) e testes complementares de QA.
+- Microsserviços `logistica-service`, `transportadoras-service`, biblioteca compartilhada `comum/` (incluindo `versoes-fixas.txt`), `usuarios-falso`, `pedidos-falso`, migrações SQL, contratos JSON Schema, publicação via Outbox, consumo idempotente e DLT, autenticação JWT (`RS256`/`HS256`, `JWT_JWKS_URL`, `/api/v1/auth/me`), Kafka `PLAINTEXT`/`SASL_SSL`, probes `/health`, `/health/live`, `/health/ready`, concorrência entre réplicas, failover, carga (`k6`) e testes complementares.
 
 **Fora do escopo:**
-- Auditoria de código de outros grupos do Portal B2B. Componentes externos (`portal-b2b-kit-infra`, `Identity-Service`, `pedidos-service`, `BDSD`) foram consultados apenas para caracterizar impedimentos de integração.
+- Auditoria de código de outros grupos do Portal B2B. Componentes externos (`portal-b2b-kit-infra`, `Identity-Service`, `pedidos-service`, `BDSD`) foram referenciados apenas para registrar impedimentos externos de integração.
 
 ## 4. Arquitetura resumida do sistema
 
 O módulo adota arquitetura orientada a eventos com dois microsserviços Python/FastAPI executados em **duas réplicas cada** (`logistica-1/2` nas portas `8108/8118` e `transportadoras-1/2` nas portas `8109/8119`) atrás de um gateway Nginx (`portal`, porta `8088`):
 
 - **Persistência:** PostgreSQL 16 (`portal_b2b`, porta local `15432`), schemas isolados `logistica` (`svc_logistica`) e `transportadoras` (`svc_transportadoras`), `DB_POOL_MAX=5` conexões por instância.
-- **Mensageria:** Redpanda `v24.2.7` (porta local `29092`), padrão **Transactional Outbox** (`pg_try_advisory_xact_lock`), consumo idempotente com tabela `processed_events`, 3 retentativas (1 s, 2 s, 4 s) e DLTs (`logistica.dlt`, `transportadoras.dlt`).
+- **Mensageria:** Redpanda `v24.2.7` (porta local `29092`), padrão **Transactional Outbox** (`pg_try_advisory_xact_lock`), consumo idempotente via `processed_events`, 3 retentativas (1 s, 2 s, 4 s) e DLTs (`logistica.dlt`, `transportadoras.dlt`).
 - **Tópicos:** `pedido_criado`, `pedido_atualizado`, `solicitacao_frete_criada`, `cotacao_recebida`, `frete_selecionado`, `rastreio_atualizado`, `entrega_concluida`, `frete_indisponivel`, `relogio_ajustado`, `empresa_cadastrada`.
-- **Concorrência e consistência:** gravação condicional (`UPDATE ... WHERE`) para escolha de frete e reserva de frota, `FOR UPDATE SKIP LOCKED` em rotinas agendadas, relógio virtual lido do banco sem cache, e trava consultiva por pedido (`pg_advisory_xact_lock` / `pg_try_advisory_xact_lock`) para serializar eventos do mesmo pedido vindos de tópicos distintos.
-- **Serviços de apoio locais:** `usuarios-falso` (emite RS256/JWKS no formato do `Identity-Service`) e `pedidos-falso` (simula o `pedidos-service`), ambos opcionais.
+- **Concorrência e consistência:** gravação condicional (`UPDATE ... WHERE`) para escolha de frete e reserva de frota, `FOR UPDATE SKIP LOCKED` em rotinas agendadas, relógio virtual lido do banco sem cache e trava consultiva por pedido (`pg_advisory_xact_lock` / `pg_try_advisory_xact_lock`).
+- **Empacotamento (desde `1b9aaea`):** versões exatas fixadas em `comum/versoes-fixas.txt` (consumidas por `pip install -c` nos `Dockerfile` e na `.venv`), faixas com limite superior + `opentelemetry-api<1.46` em `comum/pyproject.toml` e atualização de pacotes de segurança Debian nos `Dockerfile`.
 
 ## 5. Versão e commit avaliados
 
-- **Cópia originalmente presente na `main` do repositório de QA (`348cda6`):** `107b6aa57e8f918b2d7777e36ca242a02f574c26` (`107b6aa`).
-- **Commit de origem sincronizado via workflow `sync-qa.yml` (branch `qa/sincronizacao-1fc34a0d09e709480f114740b551239b92327916`, commit QA `3f6ec15`):** **`a3c25a226e187b439b25551de5d60ec52b19a48a`** (`a3c25a2`).
-- **Alterações incorporadas entre `107b6aa` e `a3c25a2` (2 commits de 04/12/2026 às 13:12 BRT):**
-  1. `78c1698` — fallback de múltiplos endereços JWKS em `comum/comum/auth.py`, suporte a Kafka com TLS/SCRAM (`SASL_SSL`) em `comum/comum/kafka.py`, ampliação de `comum/tests/test_auth.py` (+5 testes) e adição de `comum/tests/test_kafka.py` (+8 testes).
-  2. `a3c25a2` — atualização de `ESP-LOG-001` (v1.11), `ESP-TRP-001` (v1.7), `CLAUDE.md`, `04-analise-do-kit.md`, `07-relatorio-tecnico.md` e inclusão de `docs/explicacoes/22-kafka-com-senha-e-jwks-da-autenticacao.md`.
+- **Rodada 1 (04/12/2026):** commit `a3c25a226e187b439b25551de5d60ec52b19a48a` (`a3c25a2`, branch QA `qa/sincronizacao-1fc34a0d09e709480f114740b551239b92327916`).
+- **Rodada 2 — Reteste limpo (07/12/2026):** commit **`810f6af6e3cc51d075175e998abc61663e851fb3`** (`810f6af`, sincronizado via workflow `sync-qa.yml` na branch QA `qa/sincronizacao-4d36d97045a88c0798332180cb50d7388e72d1ea`).
+- **Principais alterações incorporadas entre `a3c25a2` e `810f6af` (7 commits de 07/12/2026):**
+  1. `1b9aaea` — `comum/versoes-fixas.txt`, limites superiores + `opentelemetry-api<1.46` em `pyproject.toml`, `pip install -c` nos `Dockerfile` e `comum/tests/test_versoes_fixas.py` (correção do `BUG-LOG-001`).
+  2. `e9f702f` — prioridade para `JWT_JWKS_URL` injetado pela AWS em `comum/comum/auth.py`, rota `GET /health/live` em `comum/comum/web.py` e `comum/tests/test_saude.py`.
+  3. `b55c055`, `ed49fe9`, `810f6af` — atualização de `README.md`, `07-relatorio-tecnico.md` (incluindo números do QA de 04/12 e ADR-031), `ESP-LOG-001` v1.12, `ESP-TRP-001` v1.8 e `explicacoes/23-...md` (correção do `BUG-LOG-003`).
+  4. `5389995` — pipelines de deploy AWS com testes, Trivy, rolling update e `apt-get upgrade` nas imagens base.
+  5. `5d3a367` — rota `GET /api/v1/auth/me` no `usuarios-falso` (com testes em `test_usuarios_falso.py`).
 
 ## 6. Ambiente de testes
 
@@ -47,117 +49,121 @@ O módulo adota arquitetura orientada a eventos com dois microsserviços Python/
 | Sistema Operacional | Windows 11 (`Microsoft Windows NT 10.0.26200.0`, PowerShell 5.1) |
 | Git / GitHub CLI | Git `2.51.0.windows.1` (Git Bash presente) / `gh 2.106.1` |
 | Python / pip | Python `3.13.4` / `pip 25.1.1` (contêineres em Python `3.12.7-slim`) |
-| Pytest | `pytest 9.2.0`, `pytest-asyncio 1.5.0`, `httpx 0.29.0` |
+| Pytest | `pytest 9.2.0`, `pytest-asyncio 1.5.0` (`fastapi 0.165.0` + `opentelemetry-api 1.45.2` com `-c`; `fastapi 0.165.2` + `opentelemetry-api 1.45.3` sem `-c`) |
 | Docker / Compose | Docker Engine `29.7.2` (WSL2: 8 CPUs, 3,722 GiB RAM) / Compose `v5.4.0` |
 | Ferramenta de carga | `grafana/k6:0.54.0` em rede Docker local isolada |
-| Isolamento | Execução integral fora de `repositorios-analisados/`, em pasta temporária (`scratch/qa-logistica-a3c25a2`), projetos Compose exclusivos (`qa-logistica-nicole` e `qa-logistica-nicole-diag`) |
-| Conflito de portas | PostgreSQL local ocupava a porta `5432`; módulo de Logística utiliza `15432`, `29092`, `8088`, `8091`, `8108/8118`, `8109/8119` — todas livres |
+| Isolamento | Execução integral fora de `repositorios-analisados/`, em pasta temporária nova (`scratch/qa-logistica-810f6af`), projeto Compose exclusivo (`qa-logistica-nicole-r2`) |
+| Portas | Módulo usa `15432`, `29092`, `8088`, `8091`, `8108/8118`, `8109/8119` — todas livres (sem conflito com PostgreSQL local na `5432`) |
 
 ## 7. Metodologia utilizada
 
-A avaliação foi conduzida em duas fases estritamente separadas e sem modificação de `repositorios-analisados/`, do código de negócio ou dos testes originais:
-
-1. **Fase 1 — Build limpo original (`a3c25a2` sem qualquer alteração):** instalação fiel ao `README.md` (`pip install -e "comum[testes]"`) e subida do `docker-compose.yml` original (`qa-logistica-nicole`). Revelou o defeito crítico **`BUG-LOG-001`**.
-2. **Fase 2 — Rodada diagnóstica autorizada (somente na cópia temporária):** aplicação da restrição pontual `opentelemetry-api<1.46` (`1.45.3`) na `.venv` e nos Dockerfiles temporários (`qa-logistica-nicole-diag`) para confirmar a causa raiz e possibilitar a execução real de regressão, integração distribuída, carga e testes complementares.
+Na Rodada 2 (07/12/2026), todas as execuções ocorreram em **build 100% limpo**, sem nenhuma edição no código-fonte, nos `Dockerfile` ou nos testes originais:
+1. Extração limpa de `810f6af` via `git archive` para pasta temporária isolada.
+2. Validação dupla da suíte unitária em ambientes virtuais independentes: com `-c comum/versoes-fixas.txt` (comando oficial) e sem `-c` (reproduzindo o comando da Rodada 1).
+3. Build `--no-cache` das imagens de aplicação, banco e portal (`qa-logistica-nicole-r2`) e verificação direta de `pip list`, `/health`, `/health/live`, `/health/ready` e `/api/v1/auth/me`.
+4. Execução sequencial de regressões dedicadas, 20 testes de integração, 9 testes complementares e 2 cenários de carga `k6`, seguida de encerramento limpo com `docker compose down` (sem `-v`).
 
 ## 8. Requisitos avaliados
 
-Foram avaliados os requisitos documentados em `ESP-LOG-001` (`RF-01` a `RF-21`, `RN-01` a `RN-38`, `API-01` a `API-19`), `ESP-TRP-001` (`RF-01` a `RF-14`, `RN-01` a `RN-26`, `API-01` a `API-17`) e critérios de desempenho do kit de infraestrutura (§10.2), detalhados caso a caso em [matriz-de-rastreabilidade.csv](./matriz-de-rastreabilidade.csv).
+Requisitos reais documentados em `ESP-LOG-001` v1.12 (`RF-01` a `RF-21`, `RN-01` a `RN-38`, `API-01` a `API-19`), `ESP-TRP-001` v1.8 (`RF-01` a `RF-14`, `RN-01` a `RN-26`, `API-01` a `API-17`), critérios de carga do kit (§10.2) e casos complementares de QA (`TC-QA-01` a `TC-QA-09`), detalhados em [matriz-de-rastreabilidade.csv](./matriz-de-rastreabilidade.csv).
 
 ## 9. Testes executados
 
-- **Suíte padrão (unitários):** 213 casos em `comum/tests/`, `services/logistica-service/tests/` e `services/transportadoras-service/tests/`.
-- **Regressão dedicada:** `testes_integracao/test_corrida_cancelamento.py` (1 caso com 40 pares concorrentes) e `testes_integracao/test_peso_da_carga.py` (2 casos).
-- **Suíte completa de integração:** 20 casos em `testes_integracao/` cobrindo fluxo completo, 4 cenários distribuídos, frota, leilão, frete indisponível/nova rodada, ocorrências, notificações, `empresa_cadastrada`, perfis LGPD, rota rodoviária, corrida de cancelamento e precisão de peso.
+- **Suíte padrão (unitários):** 223 casos em `comum/tests/`, `services/logistica-service/tests/` e `services/transportadoras-service/tests/` (executada duas vezes: com `-c` e sem `-c`).
+- **Verificação de build e probes HTTP:** `/health`, `/health/live` e `/health/ready` nas 4 réplicas (`8108/8118/8109/8119`) + `/api/v1/auth/me` no portal (`8088`).
+- **Regressão dedicada:** `test_corrida_cancelamento.py` (1 caso, 40 pares concorrentes) e `test_peso_da_carga.py` (2 casos).
+- **Suíte completa de integração:** 20 casos em `testes_integracao/`.
+- **Testes complementares de QA:** 9 casos em [testes/test_complementares_qa.py](./testes/test_complementares_qa.py).
 - **Testes de carga (`k6`):** `testes_carga/leitura.js` (200 VUs, 30 s) e `testes_carga/escrita.js` (`TAXA=10` pedidos/s, 60 s).
-- **Testes complementares de QA:** 9 casos novos em [testes/test_complementares_qa.py](./testes/test_complementares_qa.py) (`TC-QA-01` a `TC-QA-09`) cobrindo limites de paginação, segurança JWT (`alg=none`, 401/403, `X-Correlation-Id`), `Idempotency-Key` (ausência, replay e isolamento entre solicitações), pesos `0`/`-10,5`/`12345,678`, validação de ocorrências (espaços/tamanho/perfil), limites e isolamento da frota, cotação digitada inválida, limites do relógio e documentos/404.
 
 ## 10. Resultados quantitativos
 
-| Bateria | Coletados | Aprovados | Reprovados | Bloqueados / Ignorados | Tempo |
-| :--- | :---: | :---: | :---: | :---: | :---: |
-| **Build limpo original — Unitários (`pytest -v`)** | 213 | 194 | **19** | 0 | 12,60 s |
-| **Build limpo original — Integração (`pytest testes_integracao -v`)** | 20 | 0 | 0 | **20** | 2,63 s |
-| **Diagnóstica (`otel 1.45.3`) — Unitários (`pytest -v`)** | 213 | **213** | 0 | 0 | 3,88 s |
-| **Diagnóstica — Regressão Cancelamento** | 1 | **1** | 0 | 0 | 3,71 s |
-| **Diagnóstica — Regressão Peso `0,001 kg`** | 2 | **2** | 0 | 0 | 3,35 s |
-| **Diagnóstica — Integração completa** | 20 | **20** | 0 | 0 | 141,63 s |
-| **Diagnóstica — Testes complementares QA** | 9 | **9** | 0 | 0 | 6,43 s |
-| **Diagnóstica — Carga (`k6`: leitura + escrita)** | 2 cenários | 0 (thresholds `p95`) | **2** (thresholds `p95`, 0% erro HTTP) | 0 | ~112 s |
+| Bateria | Rodada 1 — Limpo (04/12, `a3c25a2`) | Rodada 1 — Diagnóstica (04/12) | **Rodada 2 — Reteste Limpo (07/12, `810f6af`)** |
+| :--- | :---: | :---: | :---: |
+| **Unitários com `-c versoes-fixas.txt`** | — | 213/213 (`3,88 s`) | **223/223 aprovados** (`16,41 s`) |
+| **Unitários sem `-c`** | 194/213 (**19 falhas**) | — | **223/223 aprovados** (`6,95 s`) |
+| **Regressão Cancelamento** | Bloqueado | 1/1 (`3,71 s`) | **1/1 aprovado** (`3,59 s`) |
+| **Regressão Peso `0,001 kg`** | Bloqueado | 2/2 (`3,35 s`) | **2/2 aprovados** (`3,55 s`) |
+| **Integração completa** | **20 bloqueados** | 20/20 (`141,63 s`) | **20/20 aprovados** (`152,66 s`) |
+| **Testes complementares QA** | Bloqueado | 9/9 (`6,43 s`) | **9/9 aprovados** (`5,90 s`) |
+| **Carga (`k6` leitura + escrita)** | Bloqueado | 0% erro, 2/2 thresholds `p95` violados | **0% erro, 100% checks, 0 duplicadas**, 2/2 thresholds `p95` violados |
 
-**Comparação com a rodada anterior (184 unitários aprovados, 17 integração pendentes):** houve incremento real de **+29 testes unitários** (total 213, incluindo +13 no commit `78c1698` para JWKS e Kafka `SASL_SSL`, além de DDL BDSD e precisão de peso) e **+3 testes de integração** (total 20, somando os testes de regressão dos dois defeitos anteriores).
+**Evolução da suíte:** 184 unitários (30/11) → 213 (04/12) → **223 (07/12)** (+10 novos testes em `test_versoes_fixas.py`, `test_saude.py`, `test_auth.py` e `test_usuarios_falso.py`); integração 17 pendentes (30/11) → **20/20 aprovados em build limpo (07/12)**.
 
 ## 11. Defeitos identificados
 
 Detalhamento completo em [registro-de-falhas.md](./registro-de-falhas.md):
 
-1. **`BUG-LOG-001` (Crítica — Aberto):** `comum/pyproject.toml` não fixa versões das dependências (`fastapi>=0.115`), fazendo builds limpos resolverem `fastapi==0.165.1` + `opentelemetry-api==1.46.0` e quebrando 100% das rotas HTTP com `HTTP 500` (`TypeError: get_logger()...`), além de reprovar 19/213 testes unitários e bloquear toda a integração no build original.
-2. **`BUG-LOG-002` (Média — Aberto):** Violação dos thresholds de latência `p95` nos dois cenários `k6` no ambiente local WSL2 (3,72 GiB RAM), com 0% de erros HTTP e 0 duplicações.
-3. **`BUG-LOG-003` (Baixa — Aberto):** Divergências documentais pontuais de contagem de testes (`142`/`9`/`10` vs `213`/`20`), escopo de `documentos.py`/`notificacoes.py` em `ESP-LOG-001` §5 e threshold de escrita (`500 ms` no script vs `1000 ms` no relatório).
+1. **`BUG-LOG-001` (Crítica — Corrigido e validado em 07/12):** build limpo com HTTP 500 por dependências não fixadas resolvido por `comum/versoes-fixas.txt`, limites superiores + `opentelemetry-api<1.46` em `pyproject.toml` e `pip install -c` nos `Dockerfile`.
+2. **`BUG-LOG-002` (Média — Aberto):** violação dos thresholds de latência `p95` nos dois cenários `k6` no ambiente local WSL2 (3,72 GiB RAM), mantendo `0,00%` de erros HTTP, `100%` de checks e `0` duplicações.
+3. **`BUG-LOG-003` (Baixa — Corrigido e validado em 07/12):** divergências de contagem de testes, escopo documental em `ESP-LOG-001` §5 e explicação dos thresholds de escrita totalmente corrigidas.
 
 ## 12. Validação das correções anteriores
 
-- **Defeito Histórico 1 (`BUG-HIST-001` — corrida cancelamento × abertura):** **Corrigido e validado na lógica de aplicação.** Código auditado confirmou `pg_advisory_xact_lock(hashtext('pedido:...'))` em `abrir_solicitacao`, `atualizar_pedido`, `cancelar_pedido` e `registrar_rastreio`, além de `pg_try_advisory_xact_lock` na rotina de prazos (evitando *deadlock*). Em execução diagnóstica, `test_corrida_cancelamento.py` passou (40 pares simultâneos, zero solicitações abertas em pedidos cancelados).
-- **Defeito Histórico 2 (`BUG-HIST-002` — precisão de `0,001 kg`):** **Corrigido e validado na lógica de aplicação.** Migrações `009_peso_tres_casas.sql` e `006_peso_tres_casas.sql` alteram `peso_kg` para `NUMERIC(13,3)`; `peso_dentro_das_casas` rejeita >3 casas direto para a DLT (`failedAtAttempt == 1`). Validado em testes unitários, `test_peso_da_carga.py` (2/2) e no teste complementar `TC-QA-04` (`0`, `-10,5` → DLT; `12345,678` exato no BD e na API).
-- *Ressalva de empacotamento:* no build limpo sem a mitigação do `BUG-LOG-001`, a suíte automatizada de integração não consegue validar nenhum dos cenários por conta do HTTP 500 em `/health/ready`.
+- **`BUG-HIST-001` (corrida cancelamento × abertura):** **Corrigido e validado em build limpo** (`pg_advisory_xact_lock`; `test_corrida_cancelamento.py` aprovado `1/1` em `3,59 s`).
+- **`BUG-HIST-002` (peso `0,001 kg`):** **Corrigido e validado em build limpo** (`NUMERIC(13,3)` + `peso_dentro_das_casas`; `test_peso_da_carga.py` aprovado `2/2` em `3,55 s` + `TC-QA-04` aprovado).
+- **`BUG-LOG-001` e `BUG-LOG-003` (Rodada 1):** ambos **corrigidos e validados em build limpo** no commit `810f6af`.
 
 ## 13. Resultados dos testes de integração
 
-Na rodada diagnóstica contra o `docker-compose.yml` próprio do módulo (PostgreSQL 16, Redpanda `v24.2.7`, 2 réplicas de cada serviço e gateway Nginx), **todos os 20 testes de integração passaram em 141,63 s**:
+Em build limpo sem cache (`qa-logistica-nicole-r2`, `fastapi 0.165.0` + `opentelemetry-api 1.45.2`), **todos os 20 testes de integração e 9 complementares passaram (0 falhas, 0 bloqueios)**:
+- Probes HTTP: `/health`, `/health/live` (`200 UP`) e `/health/ready` (`200 READY`, banco UP, kafka UP) nas 4 réplicas (`8108/8118/8109/8119`); `/api/v1/auth/me` (`200`) no portal (`8088`).
+- Cenários distribuídos: idempotência (5x duplicado), escolhas simultâneas entre 2 réplicas + vencimento de prazo, failover derrubando `logistica-1` e `transportadoras-1` no meio da viagem sem buraco na sequência `1..N`, e cancelamento antes de `frete_selecionado` sem prender frota.
+- Fluxos de negócio e borda: fluxo ponta a ponta (216 pontos rodoviários, 4 PDFs, notificações), leilão, frete indisponível abrindo rodada 2, frota (`409` no `PUT`), `empresa_cadastrada` (`CARRIER`), ocultação LGPD por perfil, paginação, segurança JWT (`alg=none`, 401/403), `Idempotency-Key` (replay e isolamento), limites de peso/ocorrências/frota/cotação/relógio.
 
-- **Idempotência de eventos:** 5 cópias do mesmo `pedido_criado` geram 1 solicitação, 4 eventos contabilizados como duplicados em `/metrics`, 1 publicação na outbox e 3 cotações.
-- **Concorrência entre réplicas:** 6 escolhas simultâneas alternando `logistica-1` e `logistica-2` + aceleração do relógio (`100000x`) geram no máximo uma resposta `200`, 1 `frete_selecionado` e 1 entrega.
-- **Resiliência e failover:** derrubando `logistica-1` e `transportadoras-1` no meio da viagem, as réplicas `2` assumem e concluem a entrega sem lacunas nem duplicações na sequência `1..N` de rastreio.
-- **Fora de ordem entre tópicos:** cancelamento chegando antes de `frete_selecionado` não aloca nem prende motorista/veículo; fechamento de leilão chegando antes de `pedido_criado` é mesclado corretamente.
-- **Fluxo ponta a ponta e contratos:** `correlationId` preservado do `pedido_criado` até `entrega_concluida`, 4 documentos PDF válidos, notificações isoladas por perfil, ocultação LGPD de telefone/CNH do motorista, cadastro de frota com 409 em duplicidade no `PUT` e criação de transportadora real por `empresa_cadastrada` (`CARRIER`).
+## 14. Resultados dos testes de carga (Reteste 07/12/2026 — `810f6af`)
 
-## 14. Resultados dos testes de carga
+Executados em rede Docker local isolada (`qa-logistica-nicole-r2_default`, Docker Desktop WSL2 8 CPUs / 3,722 GiB RAM):
 
-Executados em rede Docker local isolada (`qa-logistica-nicole-diag_default`, Docker Desktop WSL2 8 CPUs / 3,722 GiB RAM):
+| Cenário | Requisições | Taxa | Checks | Erros HTTP | Latência média | Latência `p95` | Thresholds |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :--- |
+| **`leitura.js`** (200 VUs, 30 s) | 3.399 | 105,58 req/s | **100,00%** (3.396/3.396) | **0,00%** | 1,83 s | Global `3,15 s` (`entregas`: `3,87 s`; `rastreio`: `2,74 s`; `comparacao`: `2,88 s`) | Violou `p95 < 500 ms` (`EXIT=99`) |
+| **`escrita.js`** (`TAXA=10`/s, 60 s) | 10.266 | 125,26 req/s | **100,00%** (1.402/1.402, **0 timeouts**) | **0,00%** | 257,4 ms | `criar_pedido`: `28,26 ms`; `escolher`: `1,09 s`; `pedido_ate_cotacoes`: `25,94 s`; `escolha_ate_alocacao`: `27,89 s` | **0 duplicadas**; violou `escolher < 500 ms` e `pedido_ate_cotacoes < 20 s` (`EXIT=99`, `412` iterações completas, `188` `dropped_iterations`) |
 
-| Cenário | Requisições | Taxa (req/s) | Erros HTTP | Latência média | Latência `p95` | Resultado thresholds |
-| :--- | :---: | :---: | :---: | :---: | :---: | :--- |
-| **`leitura.js`** (200 VUs, 30 s) | 5.016 | 157,49 | **0,00%** (0/5.016) | 1,22 s | Global: `2,36 s` (`entregas`: `2,48 s`; `rastreio`: `2,35 s`; `comparacao`: `2,08 s`) | Violou `p95 < 500 ms` (`EXIT=99`) |
-| **`escrita.js`** (`TAXA=10`/s, 60 s) | 9.171 | 115,07 | **0,00%** (0/9.171) | 351,01 ms | `criar_pedido`: `61,38 ms`; `escolher`: `909,37 ms`; `pedido_ate_cotacoes`: `33,08 s`; `escolha_ate_alocacao`: `20,18 s` | `0` duplicadas; violou `escolher < 500 ms` e `pedido_ate_cotacoes < 20 s` (`EXIT=99`, 342 `dropped_iterations`, 18/258 timeouts) |
-
-**Consumo de recursos (`docker stats` após carga):** uso de memória estável e baixo em todos os contêineres (`logistica-1`: 82,4 MiB; `logistica-2`: 86,3 MiB; `transportadoras-1/2`: ~61–63 MiB; `postgres`: 154,6 MiB; `redpanda`: 392,2 MiB), indicando que o gargalo principal de latência sob 200 VUs sem pausa é a fila sobre o pool de conexões limitado a `5` conexões por réplica (`DB_POOL_MAX=5` imposto pelo kit) somado ao overhead do ambiente WSL2.
+Em relação à Rodada 1, o cenário de escrita concluiu mais iterações (`412` vs `258`), eliminou timeouts (`100%` de checks vs 18 falhas em 04/12) e reduziu `dropped_iterations` (`188` vs `342`), mantendo `0,00%` de erros HTTP e `0` duplicações. O gargalo de `p95` permanece ligado ao enfileiramento sobre o pool de 5 conexões/réplica (regra do kit) em máquina WSL2 de 3,72 GiB RAM.
 
 ## 15. Limitações e impedimentos
 
-- **`IMP-INFRA-001` (Infraestrutura):** o kit compartilhado (`portal-b2b-kit-infra`, commit `afa8bf3`) permanece incapaz de iniciar o Redpanda no Windows (`opção --set não reconhecida`, comprovado no commit QA `348cda6`). Este impedimento **não** é atribuído ao grupo de Logística.
-- **`IMP-EXT-001` (Integração entre grupos):** não foi possível testar em ambiente unificado com o `pedidos-service` real, token RS256 emitido em produção pelo `Identity-Service`, banco gerido pelo grupo `BDSD` e tópicos novos provisionados na AWS pela Infraestrutura.
+- **`IMP-INFRA-001` (Infraestrutura):** kit compartilhado na `main` QA (`afa8bf3`) não inicia o Redpanda localmente no Windows; testes validados no `docker-compose.yml` próprio do módulo.
+- **`IMP-EXT-001` (Inter-grupos):** integração ponta a ponta com `pedidos-service`, token real do `Identity-Service`, tópicos novos na Infraestrutura e convergência de schema com `BDSD` (`010_logistica_transportadoras.sql`, L25) seguem pendentes de integração entre grupos.
 
 ## 16. Riscos identificados
 
-1. **Quebra imediata de deploys na AWS (`BUG-LOG-001`):** qualquer novo build nas pipelines GitHub Actions do grupo sem travamento de dependências tornará os serviços indisponíveis (`HTTP 500`).
-2. **Degradação de latência sob pico de leitura (`BUG-LOG-002`):** com `DB_POOL_MAX=5` por réplica, picos elevados de requisições simultâneas excedem o limite de `500 ms` em `p95`.
-3. **Dependência de integração final entre grupos:** mudanças futuras de contrato em Pedidos, Autenticação ou BDSD podem exigir ajustes de compatibilidade antes da demonstração integrada.
+1. **Divergência de schema na AWS com o `BDSD` (L25):** rotas dependentes de banco na nuvem aguardam definição final do schema pelo grupo de Banco de Dados.
+2. **Latência sob picos sustentados (`BUG-LOG-002`):** com `DB_POOL_MAX=5` por réplica, picos de 200 VUs sem pausa excedem `500 ms` em `p95` em ambientes com memória reduzida.
+3. **Rate limit do registry `docker.redpanda.com` (`429 Too Many Requests`):** builds `--no-cache` repetidos da imagem `topicos` podem sofrer limitação temporária do registry externo.
 
 ## 17. Recomendações
 
-1. **Prioridade Crítica (imediata):** travar versões compatíveis em `comum/pyproject.toml` (ou gerar *lockfile* / `constraints.txt` aplicado nos `Dockerfile` e no `.venv`), impedindo a combinação `fastapi 0.165.1` + `opentelemetry-api 1.46.0` (ex.: `opentelemetry-api<1.46` ou fixação exata do conjunto validado).
-2. **Prioridade Média:** otimizar consultas de leitura mais pesadas (`comparacao`, `entregas`, `rastreio`) para reduzir tempo de posse das conexões do pool (`DB_POOL_MAX=5`) e alinhar o threshold de `escrita.js` com o critério documentado do kit (`1.000 ms` vs `500 ms`).
-3. **Prioridade Baixa:** atualizar as contagens de testes e o texto de escopo em `README.md`, `docs/07-relatorio-tecnico.md` e `ESP-LOG-001` §5.
+1. Manter `comum/versoes-fixas.txt` atualizado e validado por `test_versoes_fixas.py` a cada atualização de dependência (boa prática já implementada).
+2. Alinhar com o grupo `BDSD` o schema definitivo na AWS (L25) e, com `Infraestrutura`/`Pedidos`/`Autenticação`, realizar teste integrado ponta a ponta antes da apresentação final.
+3. Caso haja necessidade de maior folga em `p95` sob carga em máquinas menores, avaliar redução do número de consultas dentro da mesma transação nas rotas de leitura (`comparacao`/`entregas`).
 
 ## 18. Conclusão
 
-**Classificação geral da entrega (commit `a3c25a2`):** **Reprovado** *(no estado de build limpo atual)*.
+**Classificação geral da entrega (commit `810f6af`, 07/12/2026):** **Aprovado com ressalvas**.
 
-**Justificativa objetiva:** embora a engenharia de sistemas distribuídos, os contratos, a resiliência entre réplicas, os 9 cenários complementares e as correções dos dois defeitos históricos tenham sido **integralmente validados na rodada diagnóstica (242/242 testes aprovados)**, o commit `a3c25a2` **não passa em um build limpo** devido ao defeito crítico **`BUG-LOG-001`** (dependências não fixadas derrubando 100% das rotas HTTP com `HTTP 500` e reprovando 19/213 testes unitários). Por critério objetivo de QA, uma entrega cujas APIs não sobem em build reproduzível não pode ser aprovada até o travamento das dependências e reteste limpo.
+**Justificativa objetiva:** o defeito crítico de build (`BUG-LOG-001`) e as divergências documentais (`BUG-LOG-003`) foram corrigidos e validados em build limpo sem cache; **252/252 testes automatizados** (223 unitários com e sem `-c`, 20 integração distribuída e 9 complementares) passaram sem falhas nem bloqueios, validando integralmente a arquitetura distribuída, a resiliência, as duas correções históricas (`BUG-HIST-001`, `BUG-HIST-002`) e os novos recursos (`/health/live`, `JWT_JWKS_URL`, `/api/v1/auth/me`). A aprovação carrega ressalvas objetivas pela manutenção do `BUG-LOG-002` (violação de thresholds `p95` sob carga no ambiente local WSL2, apesar de `0%` de erro HTTP e `0` duplicações) e pelas pendências externas de integração com outros grupos (`IMP-INFRA-001` e `IMP-EXT-001`).
 
 ## 19. Referências às evidências
 
-- `docs/portal-b2b-logistica-transporte/registro-de-falhas.md`
-- `docs/portal-b2b-logistica-transporte/matriz-de-rastreabilidade.csv`
-- `docs/portal-b2b-logistica-transporte/status-report-logistica-transporte.md`
-- `docs/portal-b2b-logistica-transporte/LEIA-ME-testes.md`
-- `docs/portal-b2b-logistica-transporte/testes/test_complementares_qa.py`
-- `docs/portal-b2b-logistica-transporte/evidencias/2026-12-04-pytest-logistica-nicole.log`
-- `docs/portal-b2b-logistica-transporte/evidencias/2026-12-04-docker-build-limpo-nicole.log`
-- `docs/portal-b2b-logistica-transporte/evidencias/2026-12-04-testes-integracao-build-limpo-nicole.log`
-- `docs/portal-b2b-logistica-transporte/evidencias/2026-12-04-pytest-diagnostico-pin-otel-nicole.log`
-- `docs/portal-b2b-logistica-transporte/evidencias/2026-12-04-regressao-cancelamento-nicole.log`
-- `docs/portal-b2b-logistica-transporte/evidencias/2026-12-04-regressao-peso-nicole.log`
-- `docs/portal-b2b-logistica-transporte/evidencias/2026-12-04-testes-integracao-nicole.log`
-- `docs/portal-b2b-logistica-transporte/evidencias/2026-12-04-testes-carga-nicole.log`
-- `docs/portal-b2b-logistica-transporte/evidencias/2026-12-04-testes-complementares-nicole.log`
+- Documentos consolidados: `registro-de-falhas.md`, `matriz-de-rastreabilidade.csv`, `status-report-logistica-transporte.md`, `LEIA-ME-testes.md`, `testes/test_complementares_qa.py`.
+- **Evidências da Rodada 2 (07/12/2026 — `810f6af`, build limpo):**
+  - `evidencias/2026-12-07-pytest-logistica-nicole.log`
+  - `evidencias/2026-12-07-pytest-sem-constraints-nicole.log`
+  - `evidencias/2026-12-07-docker-build-limpo-nicole.log`
+  - `evidencias/2026-12-07-regressao-cancelamento-nicole.log`
+  - `evidencias/2026-12-07-regressao-peso-nicole.log`
+  - `evidencias/2026-12-07-testes-integracao-nicole.log`
+  - `evidencias/2026-12-07-testes-complementares-nicole.log`
+  - `evidencias/2026-12-07-testes-carga-nicole.log`
+- **Evidências históricas da Rodada 1 (04/12/2026 — `a3c25a2`):**
+  - `evidencias/2026-12-04-pytest-logistica-nicole.log`
+  - `evidencias/2026-12-04-docker-build-limpo-nicole.log`
+  - `evidencias/2026-12-04-testes-integracao-build-limpo-nicole.log`
+  - `evidencias/2026-12-04-pytest-diagnostico-pin-otel-nicole.log`
+  - `evidencias/2026-12-04-regressao-cancelamento-nicole.log`
+  - `evidencias/2026-12-04-regressao-peso-nicole.log`
+  - `evidencias/2026-12-04-testes-integracao-nicole.log`
+  - `evidencias/2026-12-04-testes-carga-nicole.log`
+  - `evidencias/2026-12-04-testes-complementares-nicole.log`
