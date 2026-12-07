@@ -1,0 +1,674 @@
+ Network negociacao-demo_default  Creating
+ Network negociacao-demo_default  Created
+ Volume negociacao-demo_pgdata  Creating
+ Volume negociacao-demo_pgdata  Created
+ Container negociacao-demo-db-1  Creating
+ Container negociacao-demo-db-1  Created
+ Container negociacao-demo-db-1  Starting
+ Container negociacao-demo-db-1  Started
+time="2026-12-07T18:24:25-03:00" level=warning msg="Docker Compose is configured to build using Bake, but buildx isn't installed"
+#0 building with "default" instance using docker driver
+
+#1 [identity internal] load build definition from Dockerfile
+#1 transferring dockerfile:
+#1 transferring dockerfile: 1.20kB 0.0s done
+#1 DONE 2.5s
+
+#2 [identity] resolve image config for docker-image://docker.io/docker/dockerfile:1
+#2 DONE 4.9s
+
+#3 [identity] docker-image://docker.io/docker/dockerfile:1@sha256:572cebbc2b15e6f84c077742952674889cb63cd5e9b80abdffcbe587b6f19183
+#3 resolve docker.io/docker/dockerfile:1@sha256:572cebbc2b15e6f84c077742952674889cb63cd5e9b80abdffcbe587b6f19183
+#3 resolve docker.io/docker/dockerfile:1@sha256:572cebbc2b15e6f84c077742952674889cb63cd5e9b80abdffcbe587b6f19183 1.2s done
+#3 DONE 1.5s
+
+#3 [identity] docker-image://docker.io/docker/dockerfile:1@sha256:572cebbc2b15e6f84c077742952674889cb63cd5e9b80abdffcbe587b6f19183
+#3 DONE 3.1s
+
+#3 [identity] docker-image://docker.io/docker/dockerfile:1@sha256:572cebbc2b15e6f84c077742952674889cb63cd5e9b80abdffcbe587b6f19183
+#3 sha256:03f648a05b5780c2a0e4b43c93eb1838c6b9b32131b25f4199f42a788d106315 0B / 15.19MB 0.2s
+#3 sha256:03f648a05b5780c2a0e4b43c93eb1838c6b9b32131b25f4199f42a788d106315 3.15MB / 15.19MB 0.3s
+#3 sha256:03f648a05b5780c2a0e4b43c93eb1838c6b9b32131b25f4199f42a788d106315 15.19MB / 15.19MB 0.5s
+#3 sha256:03f648a05b5780c2a0e4b43c93eb1838c6b9b32131b25f4199f42a788d106315 15.19MB / 15.19MB 1.3s done
+#3 DONE 5.1s
+
+#3 [identity] docker-image://docker.io/docker/dockerfile:1@sha256:572cebbc2b15e6f84c077742952674889cb63cd5e9b80abdffcbe587b6f19183
+#3 extracting sha256:03f648a05b5780c2a0e4b43c93eb1838c6b9b32131b25f4199f42a788d106315
+#3 extracting sha256:03f648a05b5780c2a0e4b43c93eb1838c6b9b32131b25f4199f42a788d106315 1.2s done
+#3 DONE 6.4s
+
+#4 [identity internal] load metadata for docker.io/library/python:3.12-slim
+#4 ...
+
+#5 [identity context contratos] load .dockerignore
+#5 transferring contratos: 2B 0.1s done
+#5 DONE 4.7s
+
+#4 [identity internal] load metadata for docker.io/library/python:3.12-slim
+#4 DONE 9.0s
+
+#6 [identity internal] load .dockerignore
+#6 transferring context:
+#6 transferring context: 209B 0.0s done
+#6 DONE 2.8s
+
+#7 [identity internal] load build context
+#7 DONE 0.0s
+
+#8 [identity context contratos] load from client
+#8 DONE 0.0s
+
+#9 [identity deps 1/4] FROM docker.io/library/python:3.12-slim@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016
+#9 resolve docker.io/library/python:3.12-slim@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016
+#9 resolve docker.io/library/python:3.12-slim@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016 1.2s done
+#9 DONE 1.4s
+
+#9 [identity deps 1/4] FROM docker.io/library/python:3.12-slim@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016
+#9 ...
+
+#8 [identity context contratos] load from client
+#8 transferring contratos: 34.64kB 0.0s done
+#8 DONE 5.1s
+
+#7 [identity internal] load build context
+#7 transferring context:
+#7 transferring context: 376.01kB 1.0s done
+#7 DONE 8.7s
+
+#9 [identity deps 1/4] FROM docker.io/library/python:3.12-slim@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016
+#9 DONE 12.6s
+
+#9 [identity deps 1/4] FROM docker.io/library/python:3.12-slim@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016
+#9 sha256:286d8c291daa64125703b22c3d009462bcae0b630eaa16ad5b934502c4917233 0B / 248B 0.2s
+#9 sha256:286d8c291daa64125703b22c3d009462bcae0b630eaa16ad5b934502c4917233 248B / 248B 0.3s
+#9 sha256:e3e428093f5e80791498526d73a46eabf0e69575dc10897cf47aa99120e41712 0B / 12.12MB 0.2s
+#9 sha256:e3e428093f5e80791498526d73a46eabf0e69575dc10897cf47aa99120e41712 2.10MB / 12.12MB 0.3s
+#9 sha256:e3e428093f5e80791498526d73a46eabf0e69575dc10897cf47aa99120e41712 12.12MB / 12.12MB 0.5s
+#9 sha256:30cf67d7101c07c55eef20970bc403fbde5f8600c2c4c38b4881a2da4fffb0b6 0B / 1.29MB 0.2s
+#9 sha256:30cf67d7101c07c55eef20970bc403fbde5f8600c2c4c38b4881a2da4fffb0b6 1.29MB / 1.29MB 0.3s
+#9 sha256:40748add9f4f6f944f334cbfc286590d6e93f60fb06f6ee7ffa1b894080ad861 9.44MB / 29.84MB 0.3s
+#9 sha256:286d8c291daa64125703b22c3d009462bcae0b630eaa16ad5b934502c4917233 248B / 248B 2.9s done
+#9 sha256:40748add9f4f6f944f334cbfc286590d6e93f60fb06f6ee7ffa1b894080ad861 29.84MB / 29.84MB 0.6s
+#9 sha256:e3e428093f5e80791498526d73a46eabf0e69575dc10897cf47aa99120e41712 12.12MB / 12.12MB 3.6s done
+#9 sha256:30cf67d7101c07c55eef20970bc403fbde5f8600c2c4c38b4881a2da4fffb0b6 1.29MB / 1.29MB 3.0s done
+#9 sha256:40748add9f4f6f944f334cbfc286590d6e93f60fb06f6ee7ffa1b894080ad861 29.84MB / 29.84MB 3.0s done
+#9 DONE 18.9s
+
+#9 [identity deps 1/4] FROM docker.io/library/python:3.12-slim@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016
+#9 extracting sha256:40748add9f4f6f944f334cbfc286590d6e93f60fb06f6ee7ffa1b894080ad861
+#9 extracting sha256:40748add9f4f6f944f334cbfc286590d6e93f60fb06f6ee7ffa1b894080ad861 2.7s done
+#9 DONE 21.7s
+
+#9 [identity deps 1/4] FROM docker.io/library/python:3.12-slim@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016
+#9 extracting sha256:30cf67d7101c07c55eef20970bc403fbde5f8600c2c4c38b4881a2da4fffb0b6
+#9 extracting sha256:30cf67d7101c07c55eef20970bc403fbde5f8600c2c4c38b4881a2da4fffb0b6 1.6s done
+#9 DONE 23.2s
+
+#9 [identity deps 1/4] FROM docker.io/library/python:3.12-slim@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016
+#9 extracting sha256:e3e428093f5e80791498526d73a46eabf0e69575dc10897cf47aa99120e41712
+#9 extracting sha256:e3e428093f5e80791498526d73a46eabf0e69575dc10897cf47aa99120e41712 1.9s done
+#9 DONE 25.1s
+
+#9 [identity deps 1/4] FROM docker.io/library/python:3.12-slim@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016
+#9 extracting sha256:286d8c291daa64125703b22c3d009462bcae0b630eaa16ad5b934502c4917233
+#9 extracting sha256:286d8c291daa64125703b22c3d009462bcae0b630eaa16ad5b934502c4917233 1.5s done
+#9 DONE 26.6s
+
+#10 [identity deps 2/4] WORKDIR /srv/negociacao
+#10 DONE 23.4s
+
+#11 [identity deps 3/4] COPY requirements.txt .
+#11 DONE 4.9s
+
+#12 [identity deps 4/4] RUN pip install --no-cache-dir -r requirements.txt
+#12 5.917 Collecting fastapi==0.162.5 (from -r requirements.txt (line 1))
+#12 6.000   Downloading fastapi-0.162.5-py3-none-any.whl.metadata (27 kB)
+#12 6.042 Collecting starlette==1.10.0 (from -r requirements.txt (line 2))
+#12 6.062   Downloading starlette-1.10.0-py3-none-any.whl.metadata (6.6 kB)
+#12 6.094 Collecting uvicorn==0.54.0 (from -r requirements.txt (line 3))
+#12 6.113   Downloading uvicorn-0.54.0-py3-none-any.whl.metadata (6.6 kB)
+#12 6.244 Collecting pydantic==2.14.3 (from -r requirements.txt (line 4))
+#12 6.264   Downloading pydantic-2.14.3-py3-none-any.whl.metadata (141 kB)
+#12 6.318 Collecting psycopg==3.3.9 (from psycopg[binary]==3.3.9->-r requirements.txt (line 5))
+#12 6.337   Downloading psycopg-3.3.9-py3-none-any.whl.metadata (4.4 kB)
+#12 6.361 Collecting psycopg-pool==3.3.3 (from -r requirements.txt (line 6))
+#12 6.380   Downloading psycopg_pool-3.3.3-py3-none-any.whl.metadata (2.8 kB)
+#12 6.420 Collecting aiokafka==0.15.0 (from -r requirements.txt (line 7))
+#12 6.440   Downloading aiokafka-0.15.0-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (5.0 kB)
+#12 6.466 Collecting PyJWT==2.15.1 (from PyJWT[crypto]==2.15.1->-r requirements.txt (line 8))
+#12 6.486   Downloading pyjwt-2.15.1-py3-none-any.whl.metadata (3.5 kB)
+#12 6.653 Collecting cryptography==50.0.2 (from -r requirements.txt (line 9))
+#12 6.674   Downloading cryptography-50.0.2-cp311-abi3-manylinux_2_34_x86_64.whl.metadata (4.4 kB)
+#12 6.766 Collecting simplejson==3.20.2 (from -r requirements.txt (line 10))
+#12 6.787   Downloading simplejson-3.20.2-cp312-cp312-manylinux_2_5_x86_64.manylinux1_x86_64.manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (3.2 kB)
+#12 6.810 Collecting prometheus-client==0.26.0 (from -r requirements.txt (line 11))
+#12 6.829   Downloading prometheus_client-0.26.0-py3-none-any.whl.metadata (2.1 kB)
+#12 6.856 Collecting opentelemetry-api==1.45.2 (from -r requirements.txt (line 12))
+#12 6.875   Downloading opentelemetry_api-1.45.2-py3-none-any.whl.metadata (1.4 kB)
+#12 6.905 Collecting opentelemetry-sdk==1.45.2 (from -r requirements.txt (line 13))
+#12 6.924   Downloading opentelemetry_sdk-1.45.2-py3-none-any.whl.metadata (1.6 kB)
+#12 6.950 Collecting opentelemetry-exporter-otlp-proto-http==1.45.2 (from -r requirements.txt (line 14))
+#12 6.969   Downloading opentelemetry_exporter_otlp_proto_http-1.45.2-py3-none-any.whl.metadata (3.0 kB)
+#12 6.996 Collecting opentelemetry-instrumentation-fastapi==0.66b2 (from -r requirements.txt (line 15))
+#12 7.026   Downloading opentelemetry_instrumentation_fastapi-0.66b2-py3-none-any.whl.metadata (2.2 kB)
+#12 7.050 Collecting opentelemetry-sdk-extension-aws==2.1.0 (from -r requirements.txt (line 16))
+#12 7.070   Downloading opentelemetry_sdk_extension_aws-2.1.0-py3-none-any.whl.metadata (3.6 kB)
+#12 7.101 Collecting anyio>=4.1.0 (from fastapi==0.162.5->-r requirements.txt (line 1))
+#12 7.120   Downloading anyio-4.16.0-py3-none-any.whl.metadata (4.7 kB)
+#12 7.150 Collecting typing-extensions>=4.8.0 (from fastapi==0.162.5->-r requirements.txt (line 1))
+#12 7.169   Downloading typing_extensions-4.16.0-py3-none-any.whl.metadata (3.3 kB)
+#12 7.189 Collecting typing-inspection>=0.4.2 (from fastapi==0.162.5->-r requirements.txt (line 1))
+#12 7.208   Downloading typing_inspection-0.4.5-py3-none-any.whl.metadata (2.6 kB)
+#12 7.229 Collecting annotated-doc>=0.0.2 (from fastapi==0.162.5->-r requirements.txt (line 1))
+#12 7.248   Downloading annotated_doc-0.0.7-py3-none-any.whl.metadata (6.4 kB)
+#12 7.283 Collecting click>=7.0 (from uvicorn==0.54.0->-r requirements.txt (line 3))
+#12 7.302   Downloading click-8.5.1-py3-none-any.whl.metadata (2.6 kB)
+#12 7.322 Collecting h11>=0.8 (from uvicorn==0.54.0->-r requirements.txt (line 3))
+#12 7.341   Downloading h11-0.16.0-py3-none-any.whl.metadata (8.3 kB)
+#12 7.361 Collecting annotated-types>=0.6.0 (from pydantic==2.14.3->-r requirements.txt (line 4))
+#12 7.380   Downloading annotated_types-0.8.0-py3-none-any.whl.metadata (15 kB)
+#12 7.900 Collecting pydantic-core==2.50.4 (from pydantic==2.14.3->-r requirements.txt (line 4))
+#12 7.921   Downloading pydantic_core-2.50.4-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (6.6 kB)
+#12 8.009 Collecting cffi>=2.0.0 (from cryptography==50.0.2->-r requirements.txt (line 9))
+#12 8.028   Downloading cffi-2.1.1-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (2.5 kB)
+#12 8.060 Collecting opentelemetry-semantic-conventions==0.66b2 (from opentelemetry-sdk==1.45.2->-r requirements.txt (line 13))
+#12 8.080   Downloading opentelemetry_semantic_conventions-0.66b2-py3-none-any.whl.metadata (2.4 kB)
+#12 8.109 Collecting googleapis-common-protos~=1.52 (from opentelemetry-exporter-otlp-proto-http==1.45.2->-r requirements.txt (line 14))
+#12 8.130   Downloading googleapis_common_protos-1.76.0-py3-none-any.whl.metadata (8.5 kB)
+#12 8.157 Collecting opentelemetry-exporter-http-transport==0.66b2 (from opentelemetry-exporter-http-transport[requests]==0.66b2->opentelemetry-exporter-otlp-proto-http==1.45.2->-r requirements.txt (line 14))
+#12 8.176   Downloading opentelemetry_exporter_http_transport-0.66b2-py3-none-any.whl.metadata (2.3 kB)
+#12 8.195 Collecting opentelemetry-exporter-otlp-common==0.66b2 (from opentelemetry-exporter-otlp-proto-http==1.45.2->-r requirements.txt (line 14))
+#12 8.214   Downloading opentelemetry_exporter_otlp_common-0.66b2-py3-none-any.whl.metadata (1.9 kB)
+#12 8.249 Collecting opentelemetry-exporter-otlp-proto-common==1.45.2 (from opentelemetry-exporter-otlp-proto-http==1.45.2->-r requirements.txt (line 14))
+#12 8.269   Downloading opentelemetry_exporter_otlp_proto_common-1.45.2-py3-none-any.whl.metadata (1.8 kB)
+#12 8.297 Collecting opentelemetry-proto==1.45.2 (from opentelemetry-exporter-otlp-proto-http==1.45.2->-r requirements.txt (line 14))
+#12 8.316   Downloading opentelemetry_proto-1.45.2-py3-none-any.whl.metadata (2.3 kB)
+#12 8.371 Collecting requests~=2.7 (from opentelemetry-exporter-otlp-proto-http==1.45.2->-r requirements.txt (line 14))
+#12 8.391   Downloading requests-2.34.2-py3-none-any.whl.metadata (4.8 kB)
+#12 8.434 Collecting opentelemetry-instrumentation-asgi==0.66b2 (from opentelemetry-instrumentation-fastapi==0.66b2->-r requirements.txt (line 15))
+#12 8.455   Downloading opentelemetry_instrumentation_asgi-0.66b2-py3-none-any.whl.metadata (2.0 kB)
+#12 8.482 Collecting opentelemetry-instrumentation==0.66b2 (from opentelemetry-instrumentation-fastapi==0.66b2->-r requirements.txt (line 15))
+#12 8.501   Downloading opentelemetry_instrumentation-0.66b2-py3-none-any.whl.metadata (7.2 kB)
+#12 8.527 Collecting opentelemetry-util-http==0.66b2 (from opentelemetry-instrumentation-fastapi==0.66b2->-r requirements.txt (line 15))
+#12 8.547   Downloading opentelemetry_util_http-0.66b2-py3-none-any.whl.metadata (2.6 kB)
+#12 8.677 Collecting psycopg-binary==3.3.9 (from psycopg[binary]==3.3.9->-r requirements.txt (line 5))
+#12 8.696   Downloading psycopg_binary-3.3.9-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (2.7 kB)
+#12 8.765 Collecting packaging>=18.0 (from opentelemetry-instrumentation==0.66b2->opentelemetry-instrumentation-fastapi==0.66b2->-r requirements.txt (line 15))
+#12 8.784   Downloading packaging-26.4-py3-none-any.whl.metadata (3.5 kB)
+#12 9.080 Collecting wrapt<3.0.0,>=1.0.0 (from opentelemetry-instrumentation==0.66b2->opentelemetry-instrumentation-fastapi==0.66b2->-r requirements.txt (line 15))
+#12 9.100   Downloading wrapt-2.5.2-cp312-cp312-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl.metadata (7.6 kB)
+#12 9.132 Collecting asgiref~=3.0 (from opentelemetry-instrumentation-asgi==0.66b2->opentelemetry-instrumentation-fastapi==0.66b2->-r requirements.txt (line 15))
+#12 9.152   Downloading asgiref-3.13.0-py3-none-any.whl.metadata (12 kB)
+#12 9.331 Collecting protobuf<8.0,>=5.0 (from opentelemetry-proto==1.45.2->opentelemetry-exporter-otlp-proto-http==1.45.2->-r requirements.txt (line 14))
+#12 9.351   Downloading protobuf-7.36.2-cp310-abi3-manylinux2014_x86_64.whl.metadata (595 bytes)
+#12 9.383 Collecting idna>=2.8 (from anyio>=4.1.0->fastapi==0.162.5->-r requirements.txt (line 1))
+#12 9.404   Downloading idna-3.21-py3-none-any.whl.metadata (7.2 kB)
+#12 9.429 Collecting pycparser (from cffi>=2.0.0->cryptography==50.0.2->-r requirements.txt (line 9))
+#12 9.450   Downloading pycparser-3.12-py3-none-any.whl.metadata (9.7 kB)
+#12 9.589 Collecting charset_normalizer<4,>=2 (from requests~=2.7->opentelemetry-exporter-otlp-proto-http==1.45.2->-r requirements.txt (line 14))
+#12 9.610   Downloading charset_normalizer-3.5.3-cp312-cp312-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl.metadata (43 kB)
+#12 9.645 Collecting urllib3<3,>=1.26 (from requests~=2.7->opentelemetry-exporter-otlp-proto-http==1.45.2->-r requirements.txt (line 14))
+#12 9.665   Downloading urllib3-2.8.0-py3-none-any.whl.metadata (7.4 kB)
+#12 9.690 Collecting certifi>=2023.5.7 (from requests~=2.7->opentelemetry-exporter-otlp-proto-http==1.45.2->-r requirements.txt (line 14))
+#12 9.709   Downloading certifi-2026.11.20-py3-none-any.whl.metadata (2.5 kB)
+#12 9.747 Downloading fastapi-0.162.5-py3-none-any.whl (151 kB)
+#12 9.771 Downloading starlette-1.10.0-py3-none-any.whl (80 kB)
+#12 9.790 Downloading uvicorn-0.54.0-py3-none-any.whl (87 kB)
+#12 9.809 Downloading pydantic-2.14.3-py3-none-any.whl (494 kB)
+#12 9.847 Downloading psycopg-3.3.9-py3-none-any.whl (219 kB)
+#12 9.866 Downloading psycopg_pool-3.3.3-py3-none-any.whl (40 kB)
+#12 9.887 Downloading aiokafka-0.15.0-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (1.2 MB)
+#12 9.908    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.2/1.2 MB 54.7 MB/s eta 0:00:00
+#12 9.927 Downloading pyjwt-2.15.1-py3-none-any.whl (33 kB)
+#12 9.950 Downloading cryptography-50.0.2-cp311-abi3-manylinux_2_34_x86_64.whl (4.8 MB)
+#12 10.02    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 4.8/4.8 MB 70.8 MB/s eta 0:00:00
+#12 10.04 Downloading simplejson-3.20.2-cp312-cp312-manylinux_2_5_x86_64.manylinux1_x86_64.manylinux_2_17_x86_64.manylinux2014_x86_64.whl (152 kB)
+#12 10.06 Downloading prometheus_client-0.26.0-py3-none-any.whl (64 kB)
+#12 10.08 Downloading opentelemetry_api-1.45.2-py3-none-any.whl (60 kB)
+#12 10.10 Downloading opentelemetry_sdk-1.45.2-py3-none-any.whl (141 kB)
+#12 10.12 Downloading opentelemetry_exporter_otlp_proto_http-1.45.2-py3-none-any.whl (22 kB)
+#12 10.13 Downloading opentelemetry_instrumentation_fastapi-0.66b2-py3-none-any.whl (14 kB)
+#12 10.15 Downloading opentelemetry_sdk_extension_aws-2.1.0-py3-none-any.whl (18 kB)
+#12 10.17 Downloading opentelemetry_exporter_http_transport-0.66b2-py3-none-any.whl (12 kB)
+#12 10.19 Downloading opentelemetry_exporter_otlp_common-0.66b2-py3-none-any.whl (12 kB)
+#12 10.21 Downloading opentelemetry_exporter_otlp_proto_common-1.45.2-py3-none-any.whl (15 kB)
+#12 10.23 Downloading opentelemetry_instrumentation-0.66b2-py3-none-any.whl (36 kB)
+#12 10.25 Downloading opentelemetry_instrumentation_asgi-0.66b2-py3-none-any.whl (15 kB)
+#12 10.27 Downloading opentelemetry_proto-1.45.2-py3-none-any.whl (72 kB)
+#12 10.29 Downloading opentelemetry_semantic_conventions-0.66b2-py3-none-any.whl (206 kB)
+#12 10.31 Downloading opentelemetry_util_http-0.66b2-py3-none-any.whl (8.4 kB)
+#12 10.33 Downloading psycopg_binary-3.3.9-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (3.9 MB)
+#12 10.36    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 3.9/3.9 MB 127.0 MB/s eta 0:00:00
+#12 10.39 Downloading pydantic_core-2.50.4-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (2.3 MB)
+#12 10.40    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 2.3/2.3 MB 144.7 MB/s eta 0:00:00
+#12 10.42 Downloading annotated_doc-0.0.7-py3-none-any.whl (5.3 kB)
+#12 10.44 Downloading annotated_types-0.8.0-py3-none-any.whl (13 kB)
+#12 10.46 Downloading anyio-4.16.0-py3-none-any.whl (134 kB)
+#12 10.48 Downloading cffi-2.1.1-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (221 kB)
+#12 10.50 Downloading click-8.5.1-py3-none-any.whl (126 kB)
+#12 10.52 Downloading googleapis_common_protos-1.76.0-py3-none-any.whl (307 kB)
+#12 10.54 Downloading h11-0.16.0-py3-none-any.whl (37 kB)
+#12 10.56 Downloading requests-2.34.2-py3-none-any.whl (73 kB)
+#12 10.57 Downloading typing_extensions-4.16.0-py3-none-any.whl (45 kB)
+#12 10.59 Downloading typing_inspection-0.4.5-py3-none-any.whl (14 kB)
+#12 10.61 Downloading asgiref-3.13.0-py3-none-any.whl (27 kB)
+#12 10.63 Downloading certifi-2026.11.20-py3-none-any.whl (127 kB)
+#12 10.65 Downloading charset_normalizer-3.5.3-cp312-cp312-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl (257 kB)
+#12 10.67 Downloading idna-3.21-py3-none-any.whl (69 kB)
+#12 10.69 Downloading packaging-26.4-py3-none-any.whl (140 kB)
+#12 10.71 Downloading protobuf-7.36.2-cp310-abi3-manylinux2014_x86_64.whl (343 kB)
+#12 10.73 Downloading urllib3-2.8.0-py3-none-any.whl (135 kB)
+#12 10.76 Downloading wrapt-2.5.2-cp312-cp312-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl (250 kB)
+#12 10.78 Downloading pycparser-3.12-py3-none-any.whl (62 kB)
+#12 10.86 Installing collected packages: wrapt, urllib3, typing-extensions, simplejson, PyJWT, pycparser, psycopg-binary, protobuf, prometheus-client, packaging, opentelemetry-util-http, idna, h11, click, charset_normalizer, certifi, asgiref, annotated-types, annotated-doc, aiokafka, uvicorn, typing-inspection, requests, pydantic-core, psycopg-pool, psycopg, opentelemetry-proto, opentelemetry-api, googleapis-common-protos, cffi, anyio, starlette, pydantic, opentelemetry-semantic-conventions, opentelemetry-exporter-otlp-proto-common, opentelemetry-exporter-http-transport, cryptography, opentelemetry-sdk, opentelemetry-instrumentation, fastapi, opentelemetry-sdk-extension-aws, opentelemetry-instrumentation-asgi, opentelemetry-exporter-otlp-common, opentelemetry-instrumentation-fastapi, opentelemetry-exporter-otlp-proto-http
+#12 25.34 Successfully installed PyJWT-2.15.1 aiokafka-0.15.0 annotated-doc-0.0.7 annotated-types-0.8.0 anyio-4.16.0 asgiref-3.13.0 certifi-2026.11.20 cffi-2.1.1 charset_normalizer-3.5.3 click-8.5.1 cryptography-50.0.2 fastapi-0.162.5 googleapis-common-protos-1.76.0 h11-0.16.0 idna-3.21 opentelemetry-api-1.45.2 opentelemetry-exporter-http-transport-0.66b2 opentelemetry-exporter-otlp-common-0.66b2 opentelemetry-exporter-otlp-proto-common-1.45.2 opentelemetry-exporter-otlp-proto-http-1.45.2 opentelemetry-instrumentation-0.66b2 opentelemetry-instrumentation-asgi-0.66b2 opentelemetry-instrumentation-fastapi-0.66b2 opentelemetry-proto-1.45.2 opentelemetry-sdk-1.45.2 opentelemetry-sdk-extension-aws-2.1.0 opentelemetry-semantic-conventions-0.66b2 opentelemetry-util-http-0.66b2 packaging-26.4 prometheus-client-0.26.0 protobuf-7.36.2 psycopg-3.3.9 psycopg-binary-3.3.9 psycopg-pool-3.3.3 pycparser-3.12 pydantic-2.14.3 pydantic-core-2.50.4 requests-2.34.2 simplejson-3.20.2 starlette-1.10.0 typing-extensions-4.16.0 typing-inspection-0.4.5 urllib3-2.8.0 uvicorn-0.54.0 wrapt-2.5.2
+#12 25.34 WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.
+#12 25.52 
+#12 25.52 [notice] A new release of pip is available: 25.0.1 -> 26.3
+#12 25.52 [notice] To update, run: pip install --upgrade pip
+#12 DONE 30.8s
+
+#13 [identity test 1/7] COPY requirements-test.txt .
+#13 DONE 3.9s
+
+#14 [identity test 2/7] RUN pip install --no-cache-dir -r requirements-test.txt
+#14 5.413 Collecting httpx==0.28.1 (from -r requirements-test.txt (line 1))
+#14 5.525   Downloading httpx-0.28.1-py3-none-any.whl.metadata (7.1 kB)
+#14 5.565 Collecting jsonschema==4.26.0 (from -r requirements-test.txt (line 2))
+#14 5.585   Downloading jsonschema-4.26.0-py3-none-any.whl.metadata (7.6 kB)
+#14 5.629 Collecting pytest==9.2.0 (from -r requirements-test.txt (line 3))
+#14 5.649   Downloading pytest-9.2.0-py3-none-any.whl.metadata (7.9 kB)
+#14 5.654 Requirement already satisfied: anyio in /usr/local/lib/python3.12/site-packages (from httpx==0.28.1->-r requirements-test.txt (line 1)) (4.16.0)
+#14 5.654 Requirement already satisfied: certifi in /usr/local/lib/python3.12/site-packages (from httpx==0.28.1->-r requirements-test.txt (line 1)) (2026.11.20)
+#14 5.680 Collecting httpcore==1.* (from httpx==0.28.1->-r requirements-test.txt (line 1))
+#14 5.700   Downloading httpcore-1.0.9-py3-none-any.whl.metadata (21 kB)
+#14 5.707 Requirement already satisfied: idna in /usr/local/lib/python3.12/site-packages (from httpx==0.28.1->-r requirements-test.txt (line 1)) (3.21)
+#14 5.731 Collecting attrs>=22.2.0 (from jsonschema==4.26.0->-r requirements-test.txt (line 2))
+#14 5.751   Downloading attrs-26.1.0-py3-none-any.whl.metadata (8.8 kB)
+#14 5.774 Collecting jsonschema-specifications>=2023.03.6 (from jsonschema==4.26.0->-r requirements-test.txt (line 2))
+#14 5.794   Downloading jsonschema_specifications-2025.9.1-py3-none-any.whl.metadata (2.9 kB)
+#14 5.831 Collecting referencing>=0.28.4 (from jsonschema==4.26.0->-r requirements-test.txt (line 2))
+#14 5.854   Downloading referencing-0.37.0-py3-none-any.whl.metadata (2.8 kB)
+#14 6.113 Collecting rpds-py>=0.25.0 (from jsonschema==4.26.0->-r requirements-test.txt (line 2))
+#14 6.133   Downloading rpds_py-2026.9.1-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (4.1 kB)
+#14 6.152 Collecting iniconfig>=2 (from pytest==9.2.0->-r requirements-test.txt (line 3))
+#14 6.172   Downloading iniconfig-2.3.1-py3-none-any.whl.metadata (2.8 kB)
+#14 6.174 Requirement already satisfied: packaging>=24 in /usr/local/lib/python3.12/site-packages (from pytest==9.2.0->-r requirements-test.txt (line 3)) (26.4)
+#14 6.192 Collecting pluggy<2,>=1.6 (from pytest==9.2.0->-r requirements-test.txt (line 3))
+#14 6.211   Downloading pluggy-1.7.0-py3-none-any.whl.metadata (5.0 kB)
+#14 6.238 Collecting pygments>=2.15 (from pytest==9.2.0->-r requirements-test.txt (line 3))
+#14 6.258   Downloading pygments-2.21.0-py3-none-any.whl.metadata (2.5 kB)
+#14 6.262 Requirement already satisfied: h11>=0.16 in /usr/local/lib/python3.12/site-packages (from httpcore==1.*->httpx==0.28.1->-r requirements-test.txt (line 1)) (0.16.0)
+#14 6.276 Requirement already satisfied: typing-extensions>=4.4.0 in /usr/local/lib/python3.12/site-packages (from referencing>=0.28.4->jsonschema==4.26.0->-r requirements-test.txt (line 2)) (4.16.0)
+#14 6.301 Downloading httpx-0.28.1-py3-none-any.whl (73 kB)
+#14 6.340 Downloading jsonschema-4.26.0-py3-none-any.whl (90 kB)
+#14 6.365 Downloading pytest-9.2.0-py3-none-any.whl (411 kB)
+#14 6.406 Downloading httpcore-1.0.9-py3-none-any.whl (78 kB)
+#14 6.425 Downloading attrs-26.1.0-py3-none-any.whl (67 kB)
+#14 6.444 Downloading iniconfig-2.3.1-py3-none-any.whl (7.6 kB)
+#14 6.464 Downloading jsonschema_specifications-2025.9.1-py3-none-any.whl (18 kB)
+#14 6.484 Downloading pluggy-1.7.0-py3-none-any.whl (27 kB)
+#14 6.506 Downloading pygments-2.21.0-py3-none-any.whl (1.3 MB)
+#14 6.530    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.3/1.3 MB 49.9 MB/s eta 0:00:00
+#14 6.550 Downloading referencing-0.37.0-py3-none-any.whl (26 kB)
+#14 6.570 Downloading rpds_py-2026.9.1-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (371 kB)
+#14 6.620 Installing collected packages: rpds-py, pygments, pluggy, iniconfig, httpcore, attrs, referencing, pytest, httpx, jsonschema-specifications, jsonschema
+#14 12.83 Successfully installed attrs-26.1.0 httpcore-1.0.9 httpx-0.28.1 iniconfig-2.3.1 jsonschema-4.26.0 jsonschema-specifications-2025.9.1 pluggy-1.7.0 pygments-2.21.0 pytest-9.2.0 referencing-0.37.0 rpds-py-2026.9.1
+#14 12.83 WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.
+#14 12.95 
+#14 12.95 [notice] A new release of pip is available: 25.0.1 -> 26.3
+#14 12.95 [notice] To update, run: pip install --upgrade pip
+#14 DONE 15.5s
+
+#15 [identity test 3/7] COPY app app
+#15 DONE 3.7s
+
+#16 [identity test 4/7] COPY tests tests
+#16 DONE 3.1s
+
+#17 [identity test 5/7] COPY demo/006_negociacao.sql demo/negociacao_schema.sql demo/
+#17 DONE 3.9s
+
+#18 [identity test 6/7] COPY --from=contratos / /srv/contratos/
+#18 DONE 3.7s
+
+#19 [identity test 7/7] RUN python -m pytest -q -p no:cacheprovider
+#19 5.523 ........................................................................ [ 31%]
+#19 7.581 ..............sssssssssssss............................................. [ 62%]
+#19 8.040 ........................................................................ [ 93%]
+#19 8.312 ...............                                                          [100%]
+#19 8.449 =============================== warnings summary ===============================
+#19 8.450 ../../usr/local/lib/python3.12/site-packages/fastapi/testclient.py:1
+#19 8.450   /usr/local/lib/python3.12/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+#19 8.450     from starlette.testclient import TestClient as TestClient  # noqa
+#19 8.450 
+#19 8.450 -- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+#19 8.450 218 passed, 13 skipped, 1 warning in 4.28s
+#19 DONE 10.8s
+
+#20 [identity] exporting to image
+#20 exporting layers
+#20 exporting layers 57.1s done
+#20 exporting manifest sha256:fe56bc7ab05e32a84ba1d8a0da87eca50a55c019d644baeaa01392a230352a0b
+#20 exporting manifest sha256:fe56bc7ab05e32a84ba1d8a0da87eca50a55c019d644baeaa01392a230352a0b 0.6s done
+#20 exporting config sha256:f787de7c666e8d2390d4370e54676f266ff5b30b0155721d02ea2ab8ae74183c
+#20 exporting config sha256:f787de7c666e8d2390d4370e54676f266ff5b30b0155721d02ea2ab8ae74183c 0.6s done
+#20 exporting attestation manifest sha256:27d56b8d4dd6843f328b0904627a6746f2a733d123bda2b0ee372ea2cfa118e9
+#20 exporting attestation manifest sha256:27d56b8d4dd6843f328b0904627a6746f2a733d123bda2b0ee372ea2cfa118e9 1.1s done
+#20 exporting manifest list sha256:feaab621af4caa150bc3b3eb2b956cbbbee139290dbc85d4fea25ffc44897c8d
+#20 exporting manifest list sha256:feaab621af4caa150bc3b3eb2b956cbbbee139290dbc85d4fea25ffc44897c8d 0.8s done
+#20 naming to docker.io/library/negociacao-demo-identity:latest
+#20 naming to docker.io/library/negociacao-demo-identity:latest 0.1s done
+#20 unpacking to docker.io/library/negociacao-demo-identity:latest
+#20 unpacking to docker.io/library/negociacao-demo-identity:latest 8.1s done
+#20 DONE 69.3s
+
+#21 [identity] resolving provenance for metadata file
+#21 DONE 0.0s
+
+#22 [app1 internal] load build definition from Dockerfile
+#22 transferring dockerfile:
+#22 transferring dockerfile: 1.20kB 0.0s done
+#22 DONE 6.1s
+
+#23 [app2 internal] load build definition from Dockerfile
+#23 transferring dockerfile: 1.20kB 0.0s done
+#23 ...
+
+#2 [app1] resolve image config for docker-image://docker.io/docker/dockerfile:1
+#2 ...
+
+#23 [app2 internal] load build definition from Dockerfile
+#23 DONE 6.4s
+
+#2 [app1] resolve image config for docker-image://docker.io/docker/dockerfile:1
+#2 DONE 6.7s
+
+#3 [app2] docker-image://docker.io/docker/dockerfile:1@sha256:572cebbc2b15e6f84c077742952674889cb63cd5e9b80abdffcbe587b6f19183
+#3 resolve docker.io/docker/dockerfile:1@sha256:572cebbc2b15e6f84c077742952674889cb63cd5e9b80abdffcbe587b6f19183
+#3 resolve docker.io/docker/dockerfile:1@sha256:572cebbc2b15e6f84c077742952674889cb63cd5e9b80abdffcbe587b6f19183 1.1s done
+#3 resolve docker.io/docker/dockerfile:1@sha256:572cebbc2b15e6f84c077742952674889cb63cd5e9b80abdffcbe587b6f19183 1.1s done
+#3 CACHED
+
+#4 [app1 internal] load metadata for docker.io/library/python:3.12-slim
+#4 DONE 10.3s
+
+#24 [app2 internal] load .dockerignore
+#24 transferring context: 33B
+#24 transferring context: 209B 0.0s done
+#24 DONE 0.8s
+
+#25 [app1 internal] load .dockerignore
+#25 transferring context: 209B 0.0s done
+#25 DONE 5.5s
+
+#26 [app2 internal] load build context
+#26 transferring context: 550B 0.1s done
+#26 DONE 1.3s
+
+#27 [app1 internal] load build context
+#27 ...
+
+#9 [app1 deps 1/4] FROM docker.io/library/python:3.12-slim@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016
+#9 resolve docker.io/library/python:3.12-slim@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016 1.5s done
+#9 DONE 28.4s
+
+#28 [app2 deps 3/4] COPY requirements.txt .
+#28 CACHED
+
+#10 [app2 deps 2/4] WORKDIR /srv/negociacao
+#10 CACHED
+
+#29 [app2 deps 4/4] RUN pip install --no-cache-dir -r requirements.txt
+#29 CACHED
+
+#30 [app2 runtime 1/1] COPY app app
+#30 ...
+
+#27 [app1 internal] load build context
+#27 transferring context: 119.75kB 0.1s done
+#27 DONE 3.3s
+
+#30 [app2 runtime 1/1] COPY app app
+#30 DONE 3.2s
+
+#29 [app1 deps 4/4] RUN pip install --no-cache-dir -r requirements.txt
+#29 CACHED
+
+#30 [app1 runtime 1/1] COPY app app
+#30 DONE 3.2s
+
+#31 [app2] exporting to image
+#31 exporting layers
+#31 exporting layers 3.0s done
+#31 exporting manifest sha256:6fa76741080f47cd587b00e65e049259b9739d01d3c8fe02c77934dd500eb42c
+#31 exporting manifest sha256:6fa76741080f47cd587b00e65e049259b9739d01d3c8fe02c77934dd500eb42c 1.3s done
+#31 exporting config sha256:4639bc46c5172d1d90f89aa8e19613e3453ad2573da02eed107db7b61d9a37d5
+#31 exporting config sha256:4639bc46c5172d1d90f89aa8e19613e3453ad2573da02eed107db7b61d9a37d5 1.1s done
+#31 exporting attestation manifest sha256:2e0f38b7c9afc30d164427659351dcfd1118eebb4bf93d113147141a71efb1fc
+#31 ...
+
+#32 [app1] exporting to image
+#32 exporting layers 2.9s done
+#32 exporting manifest sha256:24b6d0aadfce971053f16b4f7c868c6827631a037f17f9983276f77e07462655 1.2s done
+#32 exporting config sha256:27caefc641631b860438c09c79664937a6cd8235b8b7485c7b04324b271aaf95 1.1s done
+#32 exporting attestation manifest sha256:e444de78eeebccf95712c0ce1db48319463bd6ac54a478ad88e4967540287eb5 2.8s done
+#32 exporting manifest list sha256:12df41f0ba06d7ebf8494fee776c74b6152a63171d4b78107b5705ef9001f313
+#32 ...
+
+#31 [app2] exporting to image
+#31 exporting attestation manifest sha256:2e0f38b7c9afc30d164427659351dcfd1118eebb4bf93d113147141a71efb1fc 2.8s done
+#31 exporting manifest list sha256:6423f28cad7fcd6ff41092f20ef06bd7985ce6d52989cbf05dd5c8a80196b788
+#31 exporting manifest list sha256:6423f28cad7fcd6ff41092f20ef06bd7985ce6d52989cbf05dd5c8a80196b788 1.2s done
+#31 naming to docker.io/library/negociacao-demo-app2:latest
+#31 naming to docker.io/library/negociacao-demo-app2:latest 0.2s done
+#31 unpacking to docker.io/library/negociacao-demo-app2:latest
+#31 ...
+
+#32 [app1] exporting to image
+#32 exporting manifest list sha256:12df41f0ba06d7ebf8494fee776c74b6152a63171d4b78107b5705ef9001f313 1.1s done
+#32 naming to docker.io/library/negociacao-demo-app1:latest 0.3s done
+#32 unpacking to docker.io/library/negociacao-demo-app1:latest 1.0s done
+#32 DONE 11.5s
+
+#31 [app2] exporting to image
+#31 unpacking to docker.io/library/negociacao-demo-app2:latest 1.4s done
+#31 DONE 12.1s
+
+#33 [app1] resolving provenance for metadata file
+#33 DONE 2.1s
+
+#34 [app2] resolving provenance for metadata file
+#34 DONE 0.0s
+ app1  Built
+ app2  Built
+ identity  Built
+ Volume negociacao-demo_rpdata  Creating
+ Volume negociacao-demo_rpdata  Created
+ Container negociacao-demo-identity-1  Creating
+ Container negociacao-demo-db-1  Running
+ Container negociacao-demo-broker-1  Creating
+ Container negociacao-demo-identity-1  Created
+ Container negociacao-demo-broker-1  Created
+ Container negociacao-demo-topicos-1  Creating
+ Container negociacao-demo-console-1  Creating
+ Container negociacao-demo-topicos-1  Created
+ Container negociacao-demo-app1-1  Creating
+ Container negociacao-demo-app2-1  Creating
+ Container negociacao-demo-console-1  Created
+ Container negociacao-demo-app1-1  Created
+ Container negociacao-demo-app2-1  Created
+ Container negociacao-demo-gateway-1  Creating
+ Container negociacao-demo-gateway-1  Created
+ Container negociacao-demo-identity-1  Starting
+ Container negociacao-demo-broker-1  Starting
+ Container negociacao-demo-identity-1  Started
+ Container negociacao-demo-broker-1  Started
+ Container negociacao-demo-broker-1  Waiting
+ Container negociacao-demo-broker-1  Waiting
+ Container negociacao-demo-broker-1  Healthy
+ Container negociacao-demo-console-1  Starting
+ Container negociacao-demo-broker-1  Healthy
+ Container negociacao-demo-topicos-1  Starting
+ Container negociacao-demo-topicos-1  Started
+ Container negociacao-demo-db-1  Waiting
+ Container negociacao-demo-topicos-1  Waiting
+ Container negociacao-demo-db-1  Waiting
+ Container negociacao-demo-topicos-1  Waiting
+ Container negociacao-demo-console-1  Started
+ Container negociacao-demo-db-1  Healthy
+ Container negociacao-demo-db-1  Healthy
+ Container negociacao-demo-topicos-1  Exited
+ Container negociacao-demo-topicos-1  Exited
+ Container negociacao-demo-app2-1  Starting
+ Container negociacao-demo-app1-1  Starting
+ Container negociacao-demo-app1-1  Started
+ Container negociacao-demo-app2-1  Started
+ Container negociacao-demo-app2-1  Waiting
+ Container negociacao-demo-app1-1  Waiting
+ Container negociacao-demo-app1-1  Healthy
+ Container negociacao-demo-app2-1  Healthy
+ Container negociacao-demo-gateway-1  Starting
+ Container negociacao-demo-gateway-1  Started
+time="2026-12-07T18:30:12-03:00" level=warning msg="Docker Compose is configured to build using Bake, but buildx isn't installed"
+#0 building with "default" instance using docker driver
+
+#1 [teste internal] load build definition from Dockerfile
+#1 transferring dockerfile: 1.20kB 0.0s done
+#1 DONE 0.4s
+
+#2 [teste] resolve image config for docker-image://docker.io/docker/dockerfile:1
+#2 DONE 1.7s
+
+#3 [teste] docker-image://docker.io/docker/dockerfile:1@sha256:572cebbc2b15e6f84c077742952674889cb63cd5e9b80abdffcbe587b6f19183
+#3 resolve docker.io/docker/dockerfile:1@sha256:572cebbc2b15e6f84c077742952674889cb63cd5e9b80abdffcbe587b6f19183
+#3 resolve docker.io/docker/dockerfile:1@sha256:572cebbc2b15e6f84c077742952674889cb63cd5e9b80abdffcbe587b6f19183 0.7s done
+#3 CACHED
+
+#4 [teste internal] load metadata for docker.io/library/python:3.12-slim
+#4 ...
+
+#5 [teste context contratos] load .dockerignore
+#5 transferring contratos: 2B 0.1s done
+#5 DONE 0.5s
+
+#4 [teste internal] load metadata for docker.io/library/python:3.12-slim
+#4 DONE 1.5s
+
+#6 [teste internal] load .dockerignore
+#6 transferring context: 33B
+#6 transferring context: 209B 0.0s done
+#6 DONE 0.4s
+
+#7 [teste context contratos] load from client
+#7 DONE 0.0s
+
+#8 [teste internal] load build context
+#8 DONE 0.0s
+
+#9 [teste deps 1/4] FROM docker.io/library/python:3.12-slim@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016
+#9 resolve docker.io/library/python:3.12-slim@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016
+#9 resolve docker.io/library/python:3.12-slim@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016 0.7s done
+#9 DONE 0.8s
+
+#8 [teste internal] load build context
+#8 transferring context: 256.81kB 0.5s done
+#8 ...
+
+#7 [teste context contratos] load from client
+#7 transferring contratos: 719B 0.1s done
+#7 DONE 0.8s
+
+#8 [teste internal] load build context
+#8 DONE 1.3s
+
+#10 [teste test 1/7] COPY requirements-test.txt .
+#10 CACHED
+
+#11 [teste test 5/7] COPY demo/006_negociacao.sql demo/negociacao_schema.sql demo/
+#11 CACHED
+
+#12 [teste test 6/7] COPY --from=contratos / /srv/contratos/
+#12 CACHED
+
+#13 [teste deps 3/4] COPY requirements.txt .
+#13 CACHED
+
+#14 [teste test 3/7] COPY app app
+#14 CACHED
+
+#15 [teste deps 4/4] RUN pip install --no-cache-dir -r requirements.txt
+#15 CACHED
+
+#16 [teste test 2/7] RUN pip install --no-cache-dir -r requirements-test.txt
+#16 CACHED
+
+#17 [teste test 4/7] COPY tests tests
+#17 CACHED
+
+#18 [teste deps 2/4] WORKDIR /srv/negociacao
+#18 CACHED
+
+#19 [teste test 7/7] RUN python -m pytest -q -p no:cacheprovider
+#19 CACHED
+
+#20 [teste] exporting to image
+#20 exporting layers done
+#20 exporting manifest sha256:836119e1daa921cf4c1b08c902767137208f3f7b67f0344cb6e80fe631ea5fc3
+#20 exporting manifest sha256:836119e1daa921cf4c1b08c902767137208f3f7b67f0344cb6e80fe631ea5fc3 0.8s done
+#20 exporting config sha256:900a880de0e8c095a63be1151f61c1645c7a8f6e079b90a3c59f7039a1ee48ff
+#20 exporting config sha256:900a880de0e8c095a63be1151f61c1645c7a8f6e079b90a3c59f7039a1ee48ff 0.7s done
+#20 exporting attestation manifest sha256:164cf4b61f9e7ecabdd45fc678c1472161ad600243079783acb1c93139e4cfa2
+#20 exporting attestation manifest sha256:164cf4b61f9e7ecabdd45fc678c1472161ad600243079783acb1c93139e4cfa2 1.5s done
+#20 exporting manifest list sha256:29755f00476cde4afd030b535b7ea0240ed43c13eb16a8aae1757c79017bad74
+#20 exporting manifest list sha256:29755f00476cde4afd030b535b7ea0240ed43c13eb16a8aae1757c79017bad74 0.8s done
+#20 naming to docker.io/library/negociacao-demo-teste:latest
+#20 naming to docker.io/library/negociacao-demo-teste:latest 0.2s done
+#20 unpacking to docker.io/library/negociacao-demo-teste:latest
+#20 unpacking to docker.io/library/negociacao-demo-teste:latest 0.1s done
+#20 DONE 4.9s
+
+#21 [teste] resolving provenance for metadata file
+#21 DONE 0.0s
+...........outbox 1000 eventos escoados em 1.080s
+..
+13 passed in 39.87s
+FIM_EXIT=0
+ Container negociacao-demo-gateway-1  Stopping
+ Container negociacao-demo-console-1  Stopping
+ Container negociacao-demo-gateway-1  Stopped
+ Container negociacao-demo-gateway-1  Removing
+ Container negociacao-demo-console-1  Stopped
+ Container negociacao-demo-console-1  Removing
+ Container negociacao-demo-gateway-1  Removed
+ Container negociacao-demo-app1-1  Stopping
+ Container negociacao-demo-app2-1  Stopping
+ Container negociacao-demo-console-1  Removed
+ Container negociacao-demo-app1-1  Stopped
+ Container negociacao-demo-app1-1  Removing
+ Container negociacao-demo-app2-1  Stopped
+ Container negociacao-demo-app2-1  Removing
+ Container negociacao-demo-app1-1  Removed
+ Container negociacao-demo-app2-1  Removed
+ Container negociacao-demo-db-1  Stopping
+ Container negociacao-demo-topicos-1  Stopping
+ Container negociacao-demo-identity-1  Stopping
+ Container negociacao-demo-topicos-1  Stopped
+ Container negociacao-demo-topicos-1  Removing
+ Container negociacao-demo-topicos-1  Removed
+ Container negociacao-demo-broker-1  Stopping
+ Container negociacao-demo-identity-1  Stopped
+ Container negociacao-demo-identity-1  Removing
+ Container negociacao-demo-identity-1  Removed
+ Container negociacao-demo-broker-1  Stopped
+ Container negociacao-demo-broker-1  Removing
+ Container negociacao-demo-db-1  Stopped
+ Container negociacao-demo-db-1  Removing
+ Container negociacao-demo-broker-1  Removed
+ Container negociacao-demo-db-1  Removed
+ Volume negociacao-demo_pgdata  Removing
+ Volume negociacao-demo_rpdata  Removing
+ Network negociacao-demo_default  Removing
+ Volume negociacao-demo_pgdata  Removed
+ Volume negociacao-demo_rpdata  Removed
+ Network negociacao-demo_default  Removed

@@ -1,0 +1,25 @@
+........................................................................ [ 31%]
+..............sssssssssssss............................................. [ 62%]
+........................................................................ [ 93%]
+...............                                                          [100%]
+============================== warnings summary ===============================
+..\..\..\..\venv-qa\Lib\site-packages\fastapi\testclient.py:1
+  D:\qa-deps\venv-qa\Lib\site-packages\fastapi\testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ===========================
+SKIPPED [1] tests\test_fluxo_real.py:233: só no compose.demo.yml
+SKIPPED [1] tests\test_fluxo_real.py:266: só no compose.demo.yml
+SKIPPED [1] tests\test_fluxo_real.py:279: só no compose.demo.yml
+SKIPPED [1] tests\test_fluxo_real.py:328: só no compose.demo.yml
+SKIPPED [1] tests\test_fluxo_real.py:348: só no compose.demo.yml
+SKIPPED [1] tests\test_fluxo_real.py:367: só no compose.demo.yml
+SKIPPED [1] tests\test_fluxo_real.py:458: só no compose.demo.yml
+SKIPPED [1] tests\test_fluxo_real.py:552: só no compose.demo.yml
+SKIPPED [1] tests\test_fluxo_real.py:657: só no compose.demo.yml
+SKIPPED [1] tests\test_fluxo_real.py:740: só no compose.demo.yml
+SKIPPED [1] tests\test_fluxo_real.py:809: só no compose.demo.yml
+SKIPPED [1] tests\test_fluxo_real.py:835: só no compose.demo.yml
+SKIPPED [1] tests\test_fluxo_real.py:873: só no compose.demo.yml
+218 passed, 13 skipped, 1 warning in 5.25s

@@ -1,5 +1,7 @@
 # Matriz de rastreabilidade
 
+> Atualização de 07/12/2026 (commit `bbd89ef`): a matriz vigente é `matriz-de-rastreabilidade.csv`, com as colunas `commit` e `evidencia`. Nela, Mercado tem 59 de 59 atendidos, Pedidos 39 de 39 e Negociação 56 de 63 (NEG-CA-60 falhou, NEG-CA-57 e NEG-CA-58 não executados, NEG-CA-55, 56, 59 e 61 não comprovados). A tabela abaixo é a de 03/12/2026 (commit `9e8c7c9`) e fica como histórico; Compra e Demanda tem matriz própria em `../portal-b2b-compra-demanda/`.
+
 Fontes: DR-BD-002 v1.0 (50 CAs, banco), ESP-MRC-001 (59 CAs), ESP-NEG-001 v1.7 (63 CAs) e ESP-PED-001 (39 CAs), extraídos por script (`tests-qa/gerar_matriz.py`) dos arquivos `docs/*/requisitos.md`. Os IDs ganham prefixo (MRC, NEG, PED, BD) porque cada documento numera os CAs de novo.
 
 Coluna Código: arquivo:linha das citações do RF e das RNs do §12 da especificação nas docstrings de `app/` (ligação por citação, não por análise de fluxo).

@@ -1,0 +1,18 @@
+{
+ "instituicao": "Pontifícia Universidade Católica de Goiás",
+ "escola": "[PREENCHER: escola]",
+ "curso": "Ciência da Computação",
+ "autores": [
+  "Igor Santos Chediack Pimenta Bueno",
+  "Igor Nascimento Balduíno"
+ ],
+ "titulo": "Relatório final de QA",
+ "subtitulo": "Mercado, Negociação e Leilão, Pedidos e Compra e Demanda do portal B2B",
+ "natureza": "Relatório final de testes de qualidade de software apresentado à disciplina de Sistemas Distribuídos. Auditor: [PREENCHER: auditor]",
+ "professor": "André Luiz Barreto Esperidião",
+ "rotuloProfessor": "Professor: ",
+ "local": "Goiânia",
+ "ano": "2026",
+ "resumo": "Este relatório apresenta o parecer final de qualidade de quatro microsserviços do portal B2B desenvolvido em Sistemas Distribuídos: Mercado, Negociação e Leilão, Pedidos e Compra e Demanda. A dupla de testes reexecutou, em 7 de dezembro de 2026, as suítes dos repositórios dos grupos, o fluxo real em Docker e testes independentes, sem alterar o código avaliado, nos commits bbd89ef e f1586a2. A conformidade, medida como critérios atendidos sobre o total, foi de 100,0% no Mercado (59 de 59), 88,9% na Negociação (56 de 63), 100,0% em Pedidos (39 de 39) e 98,5% em Compra e Demanda (66 de 67). O limite inferior unilateral de Clopper-Pearson, com 95% de confiança, rejeitou a hipótese de conformidade abaixo de 85% para o conjunto, mas não para a Negociação isolada. Os principais achados foram a permissão de leitura e exclusão em tabelas de outros domínios pela conta do serviço de Negociação e os identificadores sem formato UUID nos exemplos de evento de Compra e Demanda. Os critérios de carga e de réplicas da Negociação não foram repetidos no novo modelo de dados. O parecer sugerido é de aprovação com ressalvas para o conjunto e de validação parcial para a Negociação.",
+ "palavras": "Garantia de qualidade; Microsserviços; Sistemas distribuídos; Testes de software; Conformidade"
+}

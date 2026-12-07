@@ -103,3 +103,6 @@ def rodar_psql(psql_bin, uri, sql_texto, variaveis=None, on_error_stop=True):
 
 def ler(p):
     return Path(p).read_text(encoding="utf-8")
+
+
+collect_ignore = ["legado"]
