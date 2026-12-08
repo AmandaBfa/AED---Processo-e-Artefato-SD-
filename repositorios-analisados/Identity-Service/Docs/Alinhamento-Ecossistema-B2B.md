@@ -659,6 +659,49 @@ Publicado pela Outbox, na mesma transação do cadastro, no tópico **`usuario_c
 - **Efeito do rollback de código:** se a versão anterior voltar com o esquema novo, a versão antiga ignora a troca pendente: uma conta cadastrada com senha temporária **entra normalmente, sem troca forçada**. Evite reverter o código depois de cadastrar pessoas, ou reemita as senhas depois.
 - **Pendência de infraestrutura:** o Nginx já encaminha `/api/v1/auth`, `/api/v1/tenants` e `/api/v1/users` (§3.1). A regra do ALB da AWS para `/api/v1/tenants/*` **não está neste repositório** e precisa ser confirmada pela infraestrutura, porque o `POST /api/v1/tenants/{tenant_id}/users` está sob esse prefixo.
 
+### 3.16. D-ECO-16: Primeiro Admin da Plataforma, Grupo Econômico e Contas da Plataforma (NEW-10)
+
+Até aqui não havia forma de criar um grupo econômico nem uma conta `PLATFORM_ADMIN` pela API. A NEW-10 acrescenta **três rotas**, todas só para `PLATFORM_ADMIN`, e a criação do **primeiro admin na subida do serviço**. Nenhuma publica evento (EV-01 a EV-05 inalterados) e nenhuma exige migração. Contratos completos em `GET /openapi.json`.
+
+| Endpoint | Quem chama | Resumo |
+|---|---|---|
+| `POST /api/v1/economic-groups` (EP-19) | `PLATFORM_ADMIN` | Cria o grupo (`name`, 2 a 160 caracteres). `201` com `group_id`. Nome repetido (sem diferenciar maiúsculas): `409 ERR-CTX-005` |
+| `POST /api/v1/platform/users` (EP-20) | `PLATFORM_ADMIN` | Cria uma conta `PLATFORM_ADMIN` ou `SUPPORT_AGENT`, sem tenant, com senha temporária devolvida **uma única vez** (`201`, `no-store`). E-mail repetido: `409 ERR-CTX-005`; formato inválido: `422 ERR-VAL-003` |
+| `POST /api/v1/platform/users/{user_id}/temporary-password` (EP-21) | `PLATFORM_ADMIN` | Reemite a senha temporária de conta da plataforma que ainda não trocou a senha (`200`, `no-store`). `404 ERR-CTX-008` se a conta não existe ou tem vínculo a tenant; `403 ERR-CTX-007` se já trocou ou está suspensa |
+
+- **Quem pode chamar:** token de `PLATFORM_ADMIN` sem `act`. `SUPPORT_AGENT`, usuário comum e token de impersonation recebem `403 ERR-CTX-007`; sem token, `401 ERR-AUTH-002`. A troca da senha temporária de conta da plataforma usa o EP-16, que não depende de tenant.
+- **Primeiro admin:** criado na subida a partir de variáveis de ambiente (e-mail e hash Argon2id da senha), só quando não há nenhum `PLATFORM_ADMIN` e só no ambiente "integracao" da AWS. As variáveis são removidas depois. Detalhes e comando de geração do hash em `README.md` ("Primeiro admin da plataforma").
+- **Modelo de operação (D-33):** o admin geral cria a equipe da plataforma (EP-20), os grupos (EP-19) e os tenants (EP-06); em cada tenant cria o primeiro usuário com `GROUP_MANAGER` (EP-15), e daí o próprio tenant cadastra os seus.
+- **Fora desta UT:** `produtos:criar` no papel `BUYER_OPERATOR` (D-34 / D-5, decidido pela pessoa; nenhum papel muda); evento de grupo; editar, suspender ou listar grupos; promover conta existente.
+- **Contas de serviço da carga (D-35):** não há rota; são criadas pelo próprio serviço na subida, só no ambiente "integracao" da AWS. O procedimento em duas rodadas fica na documentação própria das contas de serviço (T-017).
+
+**Regra de rota dos prefixos novos (infraestrutura; aplicada em 2026-12-07).** `/api/v1/economic-groups` e `/api/v1/platform/` não casavam com nenhuma regra do gateway e caíam no `location /`, que devolvia `200 "Portal B2B Gateway Ativo"`: as rotas novas não chegavam ao serviço fora do contêiner. A infraestrutura aplicou as regras no kit de infraestrutura (commit `471169f`, issue #2), nos dois gateways: `gateway/nginx.aws.conf` (AWS) e `gateway/common_routes.conf` (VPS e local). Pontos que **não podem mudar**:
+- `/api/v1/economic-groups` é **caminho exato, sem barra no fim** (`location = /api/v1/economic-groups`). Um prefixo com barra faria o Nginx responder `301` à rota sem barra (o mesmo cuidado de `location /api/v1/users/`, ADR-12).
+- `/api/v1/platform/` é **prefixo com barra no fim** e cobre `POST /api/v1/platform/users` e `POST /api/v1/platform/users/{user_id}/temporary-password`.
+
+Texto da regra, no padrão das demais rotas do Identity (o do `gateway/common_routes.conf`; no `nginx.aws.conf` o `proxy_pass` usa `$upstream_usuarios`, como as vizinhas):
+
+```nginx
+# Grupos econômicos e equipe da plataforma (NEW-10, só PLATFORM_ADMIN)
+location = /api/v1/economic-groups {
+    proxy_pass http://usuarios_backend;
+    proxy_hide_header X-Service-Name;
+    add_header X-Service-Name "usuarios-service" always;
+    add_header X-Correlation-Id $correlation_id_final always;
+    add_header X-Served-By $upstream_addr always;
+}
+
+location /api/v1/platform/ {
+    proxy_pass http://usuarios_backend;
+    proxy_hide_header X-Service-Name;
+    add_header X-Service-Name "usuarios-service" always;
+    add_header X-Correlation-Id $correlation_id_final always;
+    add_header X-Served-By $upstream_addr always;
+}
+```
+
+**Como conferir.** Um `POST` sem token em cada caminho novo deve responder `401 ERR-AUTH-002` vindo do serviço (header `X-Service-Name: usuarios-service`), e não o `200` do gateway nem um `404`. Conferido em 2026-12-07 pelo gateway público da AWS (integração): as três rotas deram `401 ERR-AUTH-002`, e o login do admin, a criação do grupo, dos tenants e dos usuários de teste passaram por elas. O gateway do Nginx da VPS usa o mesmo texto no `common_routes.conf`; a conferência por ele depende do endereço público desse gateway (a infraestrutura confirma na issue #2).
+
 ---
 ## 4. Guia de Ação Rápida para as Equipes Parceiras
 
@@ -668,6 +711,7 @@ Publicado pela Outbox, na mesma transação do cadastro, no tópico **`usuario_c
 - [ ] Adicionar os 5 tópicos do `Identity-Service` (inclui `usuario_cadastrado`) em `scripts/init_topics.sh` (§3.5, §3.15).
 - [ ] Confirmar que a regra de roteamento do ALB da AWS encaminha `/api/v1/tenants/*` (inclui o novo `/api/v1/tenants/{tenant_id}/users`); a regra não está neste repositório (§3.15).
 - [ ] Aplicar `ALTER DEFAULT PRIVILEGES` no `database/01-init.sql` para corrigir o bug K1 (§3.6).
+- [x] Regra de roteamento dos prefixos novos `/api/v1/economic-groups` (caminho exato) e `/api/v1/platform/` (prefixo com barra) no Nginx da VPS e no gateway da AWS: aplicada (kit-infra `471169f`) e conferida na AWS (§3.16).
 
 ### 4.2. Grupo 2 (`Sistema-MicServ-SD` — Produtos e Fornecimentos)
 - [ ] Atualizar `services/common/auth.py` para validar tokens via RS256 consultando `http://gateway:8080/.well-known/jwks.json` com o snippet disponibilizado (§3.3).
