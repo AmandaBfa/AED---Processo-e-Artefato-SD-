@@ -7,16 +7,16 @@ Em 07/12/2026 (segunda-feira), o grupo de QA executou a rodada automatizada no a
 ## 2. Situação por grupo
 | Grupo | Situação | Commits | Passou | Falhou |
 |---|---|---|---|---|
-| Autenticação | VERDE | 31 | 24 | 0 |
-| Fornecimento e Produtos | VERDE | 8 | 18 | 0 |
-| Mercado, Negociação e Pedidos | VERDE | 12 | 27 | 0 |
-| Compra e Demanda | VERMELHO | 0 | 6 | 4 |
-| Logística/Transporte | VERMELHO | 7 | 10 | 16 |
-| UX/UI | AMARELO | 7 | 5 | 0 |
-| Banco de Dados | VERDE | 11 | 1 | 0 |
-| Infraestrutura | AMARELO | 9 | 3 | 0 |
+| Autenticação | <span class='st-v'>APROVADO</span> | 31 | 24 | 0 |
+| Fornecimento e Produtos | <span class='st-v'>APROVADO</span> | 8 | 18 | 0 |
+| Mercado, Negociação e Pedidos | <span class='st-v'>APROVADO</span> | 12 | 27 | 0 |
+| Compra e Demanda | <span class='st-r'>RECUSADO</span> | 0 | 6 | 4 |
+| Logística/Transporte | <span class='st-r'>RECUSADO</span> | 7 | 10 | 16 |
+| UX/UI | <span class='st-a'>ATENÇÃO</span> | 7 | 5 | 0 |
+| Banco de Dados | <span class='st-v'>APROVADO</span> | 11 | 1 | 0 |
+| Infraestrutura | <span class='st-a'>ATENÇÃO</span> | 9 | 3 | 0 |
 
-**Critério:** vermelho quando há ao menos uma falha; amarelo quando há ponto de atenção ou teste inconclusivo; verde quando tudo passou.
+**Critério:** RECUSADO quando há ao menos uma falha; ATENÇÃO quando há ponto de atenção ou teste inconclusivo; APROVADO quando tudo passou.
 
 ## 3. Integração entre os serviços
 | Item | Situação |

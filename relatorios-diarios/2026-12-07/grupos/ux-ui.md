@@ -1,8 +1,8 @@
 # Relatório diário de QA — UX/UI
-<p class='meta'>Dia: 07/12/2026 (segunda-feira) · Gerado em: 2026-12-07 23:48 · Repositório: HugoParzival007/portal-b2b-UI-UX<br>Responsáveis no QA: Lavínia Maria Moreira Silva, Nicole Gomes C Yssob</p>
+<p class='meta'>Dia: 07/12/2026 (segunda-feira) · Gerado em: 2026-12-07 23:49 · Repositório: HugoParzival007/portal-b2b-UI-UX<br>Responsáveis no QA: Lavínia Maria Moreira Silva, Nicole Gomes C Yssob</p>
 
 ## Resumo
-**Situação:** AMARELO
+**Situação:** <span class='st-a'>ATENÇÃO</span>
 
 Foram feitas **7 verificações** automáticas no ambiente da AWS de integração: 5 passaram, 0 falharam, 2 com atenção, 0 inconclusivas e 0 ainda sem teste automático.
 

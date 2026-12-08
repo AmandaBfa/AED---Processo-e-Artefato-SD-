@@ -32,7 +32,8 @@ PROFESSOR = "André Luiz Barreto Esperidião"
 
 ROTULO = {"passou": "Passou", "falhou": "Falhou", "aviso": "Atenção", "inconclusivo": "Inconclusivo",
           "nao_testado": "Não testado"}
-SEMAFORO = {"vermelho": "VERMELHO", "amarelo": "AMARELO", "verde": "VERDE"}
+SEMAFORO = {"vermelho": "<span class='st-r'>RECUSADO</span>", "amarelo": "<span class='st-a'>ATENÇÃO</span>",
+            "verde": "<span class='st-v'>APROVADO</span>"}
 DIAS_SEMANA = ["segunda-feira", "terça-feira", "quarta-feira", "quinta-feira", "sexta-feira", "sábado", "domingo"]
 
 
@@ -389,7 +390,7 @@ def rel_professor(dia, por_grupo, commits, mud, logs, aws, telas):
                  sum(1 for x in por_grupo[g["id"]]["vs"] if x["status"] == "falhou")) for g in GRUPOS],
                ["Grupo", "Situação", "Commits", "Passou", "Falhou"]),
         "",
-        "**Critério:** vermelho quando há ao menos uma falha; amarelo quando há ponto de atenção ou teste inconclusivo; verde quando tudo passou.",
+        "**Critério:** RECUSADO quando há ao menos uma falha; ATENÇÃO quando há ponto de atenção ou teste inconclusivo; APROVADO quando tudo passou.",
         "",
         "## 3. Integração entre os serviços",
     ]
@@ -473,6 +474,7 @@ th { text-align: left; border-top: 1px solid #000; border-bottom: 1px solid #000
 td { border-bottom: 1px dotted #999; padding: 2px 4px; vertical-align: top; }
 code { font-family: inherit; font-size: inherit; }
 strong { font-weight: bold; }
+.st-r { color: #c00000; font-weight: bold; } .st-a { color: #b8860b; font-weight: bold; } .st-v { color: #007a1f; font-weight: bold; }
 .grade { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin: 4px 0; }
 figure { margin: 0; page-break-inside: avoid; }
 figure img { width: 100%; height: 6.2cm; object-fit: cover; object-position: top; border: 1px solid #000; display: block; }

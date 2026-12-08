@@ -1,8 +1,8 @@
 # Relatório diário de QA — Mercado, Negociação e Pedidos
-<p class='meta'>Dia: 07/12/2026 (segunda-feira) · Gerado em: 2026-12-07 23:48 · Repositório: brunnoalexcson/portal-b2b-mercado-negociacao-pedidos<br>Responsáveis no QA: Igor Santos Chediack Pimenta Bueno, Igor Nascimento Balduíno</p>
+<p class='meta'>Dia: 07/12/2026 (segunda-feira) · Gerado em: 2026-12-07 23:49 · Repositório: brunnoalexcson/portal-b2b-mercado-negociacao-pedidos<br>Responsáveis no QA: Igor Santos Chediack Pimenta Bueno, Igor Nascimento Balduíno</p>
 
 ## Resumo
-**Situação:** VERDE
+**Situação:** <span class='st-v'>APROVADO</span>
 
 Foram feitas **27 verificações** automáticas no ambiente da AWS de integração: 27 passaram, 0 falharam, 0 com atenção, 0 inconclusivas e 0 ainda sem teste automático.
 
