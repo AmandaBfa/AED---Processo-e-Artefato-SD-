@@ -1,4 +1,4 @@
-"""Repositório Postgres sobre o modelo do BDSD (baseline + migrations 005, 009 e 012), com PostgreSQL real da demo."""
+"""Repositório Postgres sobre o modelo do BDSD (baseline + migrations 005, 008, 009 e 012), com PostgreSQL real da demo."""
 import os
 from concurrent.futures import ThreadPoolExecutor, TimeoutError as FutureTimeout
 from datetime import datetime, timezone
@@ -16,7 +16,7 @@ from psycopg.rows import dict_row
 
 from app.adaptadores.kafka import KafkaEventBus
 from app.adaptadores.postgres import PostgresRepositorio
-from app.main import create_app
+from app.main import create_app, reconciliar
 from tests.dubles import Chaves, Relogio
 from tests.test_aceitacao import CHAVE, COMP, F1E, F2E, F3E, N, OFERTAS, OUTRA, PROD, Ambiente
 
@@ -163,6 +163,21 @@ def test_venda_sai_do_temporario_para_public_pedido_com_historico_e_frete(ambien
     assert amb.get("/api/v1/pedidos", "ADMIN").json()["total"] == 3
     assert amb.get(f"/api/v1/pedidos/{amb.p[3]}", "COMP").status_code == 404
     assert [c["versao"] for c in amb.atualizados(1)] == [2, 3, 4, 5, 6]
+
+
+def test_destino_sem_endereco_cadastrado_e_gravado_no_public(ambiente):
+    admin, abrir = ambiente
+    amb = abrir().R()
+    amb.fechar()
+    cidade = "Goiânia " + "a" * 150  # a API aceita 255; public.endereco.cidade, 100
+    assert amb.put_destino("COMP", 1, {"cidade": cidade, "uf": "GO"}).status_code == 200
+    assert amb.put_destino("COMP", 2, {"cidade": cidade, "uf": "GO"}).status_code == 200
+    destinos = consultar(admin, """SELECT e.id, e.empresa_id, e.tipo, e.cidade, e.estado FROM public.pedido p
+                                   JOIN public.endereco e ON e.id = p.endereco_destino_id""")
+    assert len(destinos) == 2 and destinos[0] == destinos[1]  # o segundo pedido reaproveita o endereço
+    assert (destinos[0]["empresa_id"], destinos[0]["tipo"], destinos[0]["cidade"], destinos[0]["estado"]) == (
+        UUID(COMP), "ENTREGA", cidade[:100], "GO")
+    assert amb.get(f"/api/v1/pedidos/{amb.p[1]}", "COMP").json()["destino"]["cidade"] == cidade
 
 
 def test_recusa_de_reserva_apaga_o_temporario_e_mantem_a_consulta(ambiente):
@@ -319,3 +334,37 @@ def test_peso_vem_de_produto_detalhe(ambiente):
     amb.solicitar(1)
     pedido = amb.pedido(1)
     assert (pedido["unidade"], pedido["pesoKg"]) == ("UN", Decimal("300.000"))
+
+
+def test_oferta_gravada_pela_negociacao_e_achada_pelo_vinculo(ambiente):
+    """BDSD 008: a Negociação grava public.fornecimento com id próprio; o evento traz o id da oferta."""
+    admin, abrir = ambiente
+    oferta, emp, _, _, preco = OFERTAS[1]
+    outra_negociacao = str(uuid4())
+
+    def gravar_na_negociacao(negociacao):
+        with psycopg.connect(admin) as conn:
+            linha = conn.execute("""INSERT INTO public.fornecimento (negociacao_id, fornecedor_id, produto_id,
+                                      preco_unitario, quantidade_disponivel) VALUES (%s, %s, %s, %s, 100)
+                                    RETURNING id::text""", (negociacao, emp, PROD, preco)).fetchone()[0]
+            conn.execute("INSERT INTO fornecimentos.fornecimento_oferta VALUES (%s, %s, %s)",
+                         (linha, oferta, negociacao))
+        return linha
+
+    with psycopg.connect(admin) as conn:
+        conn.execute("DELETE FROM public.fornecimento WHERE id = %s", (oferta,))
+        conn.execute("""INSERT INTO fornecimentos.oferta (id, fornecedor_id, produto_id, preco_unitario, quantidade)
+                        VALUES (%s, %s, %s, %s, 100)""", (oferta, emp, PROD, preco))
+        conn.execute("INSERT INTO public.processo_negociacao (id, produto_id, modo) VALUES (%s, %s, 'LEILAO')",
+                     (outra_negociacao, PROD))
+    gravar_na_negociacao(outra_negociacao)  # a mesma oferta em outra negociação não serve
+    amb = abrir()
+    amb.produto()
+    amb.solicitar(1)
+    assert amb.bus.de("pedido_criado") == [] and amb.repo.listar_pendentes(10)[0]["causa"] == "OFERTA_AUSENTE"
+
+    linha = gravar_na_negociacao(N)
+    reconciliar(amb.app)
+    criados = amb.bus.de("pedido_criado")
+    assert len(criados) == 1 and criados[0][1]["payload"]["fornecimentoId"] == oferta
+    assert consultar(admin, "SELECT fornecimento_id::text FROM pedidos.pedido_temporario") == [{"fornecimento_id": linha}]

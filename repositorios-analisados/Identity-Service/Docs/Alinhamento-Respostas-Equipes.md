@@ -623,7 +623,48 @@ Em resposta formal à consulta técnica de Daniel Junio (@dev-danielJunio) sobre
    - o `DROP`/`ADD` dos CHECKs pede uma trava breve nas tabelas; em tabela de auditoria muito grande, usar `NOT VALID` e depois `VALIDATE CONSTRAINT`;
    - conferência: `SELECT permissions FROM role WHERE name = 'GROUP_MANAGER'` deve conter `usuario:criar`, e `__EFMigrationsHistory` deve ter a linha `..._AddUserProvisioning`.
 9. **Pendência de infraestrutura:** confirmar que a regra do ALB da AWS encaminha `/api/v1/tenants/*` (o novo EP-15 está sob esse prefixo). Efeito de reverter o código depois do esquema novo: conta com troca pendente entra sem troca forçada.
-10. **Fora do escopo:** edição, remoção, recuperação de senha esquecida, registo público e criação de grupos econômicos.
+10. **Fora do escopo:** edição, remoção, recuperação de senha esquecida, registo público e criação de grupos econômicos (esta última passou a existir na NEW-10, §3.6).
+
+### 3.6 Carga das contas de teste pela API e contas de serviço criadas na subida (NEW-10)
+**Origem:** pedido de carga das personas de teste no ambiente de integração sem SQL manual pelos DBAs.
+
+**Resposta:**
+1. **Primeiro admin (D-32):** na subida, se não existir `PLATFORM_ADMIN` e as variáveis `PLATFORM_ADMIN_BOOTSTRAP_EMAIL` e `PLATFORM_ADMIN_BOOTSTRAP_PASSWORD_HASH` (opcional: `PLATFORM_ADMIN_BOOTSTRAP_NAME`) estiverem definidas, o serviço cria uma conta `PLATFORM_ADMIN`. O hash vem do subcomando `hash-password` da imagem (`docker run --rm -i <imagem> hash-password`, senha pela entrada padrão). **Só o ambiente "integracao" da AWS liga o admin**; a equipe escreve as variáveis por SSM (workflow `identity-bootstrap-env`) num bloco temporário do `.env.usuarios` do `usuarios-service` (mecanismo confirmado, Q-185 respondida no registo: `env_file` do docker compose e bloco temporário por SSM; README, "Escrever e remover as variáveis na AWS") e **elas são removidas depois de confirmar o admin**. Valores com `$` vão entre aspas simples. Nenhum valor real em arquivo versionado.
+2. **Rotas novas (D-33):** `POST /api/v1/economic-groups` (EP-19), `POST /api/v1/platform/users` (EP-20) e `POST /api/v1/platform/users/{user_id}/temporary-password` (EP-21), só `PLATFORM_ADMIN`, sem evento e sem migração (contratos em `/openapi.json` e em `Alinhamento-Ecossistema-B2B.md` §3.16).
+3. **Carga das personas:** só por API, na ordem grupo (EP-19), tenants (EP-06), usuários (EP-15), vínculo do comprador na filial (EP-07) e troca de senha (EP-16). Existe a coleção `Docs/postman-carga-contas-teste.json`, com retomada por variáveis do Postman e parada com mensagem num `409` sem o id; e-mails, senhas e ids ficam em variáveis locais vazias no arquivo. Os ids das personas passam a ser gerados pelo serviço, não são mais os do seed.
+4. **Contas de serviço (D-35, revê a D-2 da D-34):** não há rota. As contas `order-service` e `catalog-service` são criadas pelo próprio serviço **na subida**, a partir de `SERVICE_ACCOUNT_BOOTSTRAP_<n>_*`, só no ambiente "integracao" da AWS, depois da carga (os ids reais de tenant só existem depois). Aos DBAs fica um pedido único de `REVOKE` depois do uso. Variáveis: `SERVICE_ACCOUNT_BOOTSTRAP_<n>_CLIENT_ID`, `_TENANT_ID`, `_ROLE_ID` e `_SECRET_HASH` (`<n>` a partir de 1; hash Argon2id gerado com `hash-password`). Procedimento resumido, executado pela equipe depois da confirmação final da pessoa (detalhes no README, "Contas de serviço criadas na subida"):
+   1. rodada 1: variáveis do admin e subida;
+   2. rodada 1: carga pela API, guardando os ids reais de grupo e tenants;
+   3. rodada 2: variáveis das contas com os ids reais de tenant e de papel, e reinício (o log mostra `criada` para cada `client_id`);
+   4. conferência pelo `POST /api/v1/auth/token` com cada segredo;
+   5. remoção de todas as variáveis de bootstrap;
+   6. pedido aos DBAs: `REVOKE INSERT, UPDATE ON usuarios.service_account FROM svc_usuarios`.
+
+   A rotina grava com a role de login, limitada ao tenant de cada conta. Sem permissão de `INSERT`, ou com uma role que ignora a RLS (superusuária ou dona das tabelas, como na VPS e no compose local), ela só registra o desfecho e o serviço sobe, sem criar nada. **O que as outras equipes recebem:** o `client_id` e o tenant de cada conta, publicados aqui depois da rodada 2; **nunca o segredo nem o hash**, que ficam só no arquivo local da equipe. Nenhum valor real neste documento.
+5. **`produtos:criar` no `BUYER_OPERATOR` (D-34 / D-5):** **fica fora desta UT**, decidido pela pessoa. Nenhum papel muda. A equipe de Produtos continua com o contrato do §3.1.
+6. **O que a carga deixa de fora:** contas de suporte (`SUPPORT_AGENT`; o fornecedor entra só como `SUPPLIER_SALES`), editar, suspender ou listar grupos, promover conta existente, editar ou remover usuários e criar contas de serviço pela API.
+7. **Roteamento no gateway:** a regra dos prefixos `/api/v1/economic-groups` e `/api/v1/platform/` foi aplicada pela infraestrutura nos dois gateways e conferida na AWS (`Alinhamento-Ecossistema-B2B.md` §3.16).
+8. **Ids publicados do ambiente de integração (AWS), criados em 2026-12-07.** Só identificadores; nenhum segredo, hash, senha nem dado pessoal. Os ids das personas são gerados pelo serviço e **não** são os do seed-demo: use estes.
+
+   | Item | Valor |
+   |---|---|
+   | Grupo econômico | `01a252e8-8ec3-7171-9a0d-95d2c351492c` |
+   | Tenant matriz (`BUYER`, `SUPPLIER`, `TENANT_ADMIN`) | `01a252e8-916d-744b-b6bf-d228c4f2a53e` |
+   | Tenant filial (`BUYER`) | `01a252e8-941f-778c-a344-2ad17f8dd09e` |
+   | Tenant transportadora (`CARRIER`) | `01a252e8-96bc-7a41-af46-0a68654a42ab` |
+   | Papel `BUYER_OPERATOR` | `01900000-0000-7000-8000-000000000001` |
+   | Papel `SUPPLIER_SALES` | `01900000-0000-7000-8000-000000000002` |
+   | Papel `CARRIER_DISPATCHER` | `01900000-0000-7000-8000-000000000003` |
+   | Papel `GROUP_MANAGER` | `01900000-0000-7000-8000-000000000004` |
+
+   **Contas de serviço** (token pelo `POST /api/v1/auth/token`, `grant_type=client_credentials`; o segredo é entregue por canal privado, **nunca aqui**):
+
+   | `client_id` | Tenant | Papel | Escopo ativo no token |
+   |---|---|---|---|
+   | `order-service` | matriz (`01a252e8-916d-744b-b6bf-d228c4f2a53e`) | `BUYER_OPERATOR` | `BUYER` |
+   | `catalog-service` | matriz (`01a252e8-916d-744b-b6bf-d228c4f2a53e`) | `SUPPLIER_SALES` | `SUPPLIER` |
+
+   As contas foram criadas pela rotina da subida (log `criada` nos dois `client_id`) e conferidas com um token de 900 s (`token_use=service`, sem refresh token). As variáveis de bootstrap (admin e contas) já foram removidas do ambiente e o serviço sobe sem elas. Os e-mails de função das personas de teste (administrador, vendedor, comprador e transportador) existem no grupo acima, com senha definitiva guardada só com a equipe; a empresa em `public.empresa` segue na #40.
 
 ### 3.3 Observação de Execução da Suíte de Testes (QA §4.2)
 
