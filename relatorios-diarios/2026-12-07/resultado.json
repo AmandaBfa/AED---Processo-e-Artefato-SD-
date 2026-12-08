@@ -1,6 +1,6 @@
 {
   "dia": "2026-12-07",
-  "gerado_em": "2026-12-07T23:49:58-03:00",
+  "gerado_em": "2026-12-08T00:01:19-03:00",
   "status": {
     "autenticacao": "verde",
     "fornecimento-produtos": "verde",
@@ -13,19 +13,11 @@
   },
   "verificacoes": [
     {
-      "id": "saude:produtos-service",
-      "grupo": "fornecimento-produtos",
-      "titulo": "`produtos-service` responde à verificação de saúde",
+      "id": "saude:mercado-service",
+      "grupo": "mercado-negociacao-pedidos",
+      "titulo": "`mercado-service` responde à verificação de saúde",
       "status": "passou",
-      "detalhe": "produtos-service:8102 HTTP 200",
-      "como_reproduzir": "GET https://portal-b2b-integracao-alb-846612406.us-east-2.elb.amazonaws.com/health/ready?full=true"
-    },
-    {
-      "id": "saude:usuarios-service",
-      "grupo": "autenticacao",
-      "titulo": "`usuarios-service` responde à verificação de saúde",
-      "status": "passou",
-      "detalhe": "usuarios-service:8101 HTTP 200",
+      "detalhe": "mercado-service:8105 HTTP 200",
       "como_reproduzir": "GET https://portal-b2b-integracao-alb-846612406.us-east-2.elb.amazonaws.com/health/ready?full=true"
     },
     {
@@ -37,27 +29,19 @@
       "como_reproduzir": "GET https://portal-b2b-integracao-alb-846612406.us-east-2.elb.amazonaws.com/health/ready?full=true"
     },
     {
-      "id": "saude:mercado-service",
-      "grupo": "mercado-negociacao-pedidos",
-      "titulo": "`mercado-service` responde à verificação de saúde",
+      "id": "saude:usuarios-service",
+      "grupo": "autenticacao",
+      "titulo": "`usuarios-service` responde à verificação de saúde",
       "status": "passou",
-      "detalhe": "mercado-service:8105 HTTP 200",
+      "detalhe": "usuarios-service:8101 HTTP 200",
       "como_reproduzir": "GET https://portal-b2b-integracao-alb-846612406.us-east-2.elb.amazonaws.com/health/ready?full=true"
     },
     {
-      "id": "saude:logistica-service",
-      "grupo": "logistica-transporte",
-      "titulo": "`logistica-service` responde à verificação de saúde",
+      "id": "saude:produtos-service",
+      "grupo": "fornecimento-produtos",
+      "titulo": "`produtos-service` responde à verificação de saúde",
       "status": "passou",
-      "detalhe": "logistica-service:8108 HTTP 200",
-      "como_reproduzir": "GET https://portal-b2b-integracao-alb-846612406.us-east-2.elb.amazonaws.com/health/ready?full=true"
-    },
-    {
-      "id": "saude:transportadoras-service",
-      "grupo": "logistica-transporte",
-      "titulo": "`transportadoras-service` responde à verificação de saúde",
-      "status": "passou",
-      "detalhe": "transportadoras-service:8109 HTTP 200",
+      "detalhe": "produtos-service:8102 HTTP 200",
       "como_reproduzir": "GET https://portal-b2b-integracao-alb-846612406.us-east-2.elb.amazonaws.com/health/ready?full=true"
     },
     {
@@ -69,11 +53,11 @@
       "como_reproduzir": "GET https://portal-b2b-integracao-alb-846612406.us-east-2.elb.amazonaws.com/health/ready?full=true"
     },
     {
-      "id": "saude:negociacao-service",
-      "grupo": "mercado-negociacao-pedidos",
-      "titulo": "`negociacao-service` responde à verificação de saúde",
+      "id": "saude:transportadoras-service",
+      "grupo": "logistica-transporte",
+      "titulo": "`transportadoras-service` responde à verificação de saúde",
       "status": "passou",
-      "detalhe": "negociacao-service:8106 HTTP 200",
+      "detalhe": "transportadoras-service:8109 HTTP 200",
       "como_reproduzir": "GET https://portal-b2b-integracao-alb-846612406.us-east-2.elb.amazonaws.com/health/ready?full=true"
     },
     {
@@ -82,6 +66,22 @@
       "titulo": "`demanda-service` responde à verificação de saúde",
       "status": "passou",
       "detalhe": "demanda-service:8104 HTTP 200",
+      "como_reproduzir": "GET https://portal-b2b-integracao-alb-846612406.us-east-2.elb.amazonaws.com/health/ready?full=true"
+    },
+    {
+      "id": "saude:logistica-service",
+      "grupo": "logistica-transporte",
+      "titulo": "`logistica-service` responde à verificação de saúde",
+      "status": "passou",
+      "detalhe": "logistica-service:8108 HTTP 200",
+      "como_reproduzir": "GET https://portal-b2b-integracao-alb-846612406.us-east-2.elb.amazonaws.com/health/ready?full=true"
+    },
+    {
+      "id": "saude:negociacao-service",
+      "grupo": "mercado-negociacao-pedidos",
+      "titulo": "`negociacao-service` responde à verificação de saúde",
+      "status": "passou",
+      "detalhe": "negociacao-service:8106 HTTP 200",
       "como_reproduzir": "GET https://portal-b2b-integracao-alb-846612406.us-east-2.elb.amazonaws.com/health/ready?full=true"
     },
     {
@@ -105,7 +105,7 @@
       "grupo": "infraestrutura",
       "titulo": "Verificação geral de prontidão (`/health/ready`)",
       "status": "passou",
-      "detalhe": "status READY, nó 833 ms",
+      "detalhe": "status READY, nó 1004 ms",
       "como_reproduzir": ""
     },
     {
@@ -361,7 +361,7 @@
       "grupo": "logistica-transporte",
       "titulo": "`GET /api/v1/transportadoras` como **administrador** (Matriz B2B Integracao / BUYER)",
       "status": "falhou",
-      "detalhe": "Respondeu 500: Ocorreu um erro inesperado. Informe o correlationId ao suporte. (correlation_id `e9f85479b5a922abc46c555fde720566`)",
+      "detalhe": "Respondeu 500: Ocorreu um erro inesperado. Informe o correlationId ao suporte. (correlation_id `2dfecd6a4590ad50f59a9ab0cf1ab987`)",
       "como_reproduzir": "Login como administrador, entrar em Matriz B2B Integracao / BUYER, chamar GET /api/v1/transportadoras"
     },
     {
@@ -369,7 +369,7 @@
       "grupo": "logistica-transporte",
       "titulo": "`GET /api/v1/logistica/entregas` como **administrador** (Matriz B2B Integracao / BUYER)",
       "status": "falhou",
-      "detalhe": "Respondeu 500: Ocorreu um erro inesperado. Informe o correlationId ao suporte. (correlation_id `d58cf740b3cf06dc1ef93b51c948aea6`)",
+      "detalhe": "Respondeu 500: Ocorreu um erro inesperado. Informe o correlationId ao suporte. (correlation_id `0cd0ab602ba6e7081a41ab69876f604d`)",
       "como_reproduzir": "Login como administrador, entrar em Matriz B2B Integracao / BUYER, chamar GET /api/v1/logistica/entregas"
     },
     {
@@ -377,7 +377,7 @@
       "grupo": "logistica-transporte",
       "titulo": "`GET /api/v1/logistica/solicitacoes` como **administrador** (Matriz B2B Integracao / BUYER)",
       "status": "falhou",
-      "detalhe": "Respondeu 500: Ocorreu um erro inesperado. Informe o correlationId ao suporte. (correlation_id `f905a9a32a6161b57dbf16bd95d2d1f2`)",
+      "detalhe": "Respondeu 500: Ocorreu um erro inesperado. Informe o correlationId ao suporte. (correlation_id `5fa3a985eab99390efa04aeb6b24071a`)",
       "como_reproduzir": "Login como administrador, entrar em Matriz B2B Integracao / BUYER, chamar GET /api/v1/logistica/solicitacoes"
     },
     {
@@ -441,7 +441,7 @@
       "grupo": "logistica-transporte",
       "titulo": "`GET /api/v1/transportadoras` como **administrador** (Matriz B2B Integracao / SUPPLIER)",
       "status": "falhou",
-      "detalhe": "Respondeu 500: Ocorreu um erro inesperado. Informe o correlationId ao suporte. (correlation_id `dc9f59a333089b3f9341cea09d8a6e70`)",
+      "detalhe": "Respondeu 500: Ocorreu um erro inesperado. Informe o correlationId ao suporte. (correlation_id `707cc16e813c3131b7c434b4038514bc`)",
       "como_reproduzir": "Login como administrador, entrar em Matriz B2B Integracao / SUPPLIER, chamar GET /api/v1/transportadoras"
     },
     {
@@ -449,7 +449,7 @@
       "grupo": "logistica-transporte",
       "titulo": "`GET /api/v1/logistica/entregas` como **administrador** (Matriz B2B Integracao / SUPPLIER)",
       "status": "falhou",
-      "detalhe": "Respondeu 500: Ocorreu um erro inesperado. Informe o correlationId ao suporte. (correlation_id `148032fd838c2e6494efa4ffe6baec65`)",
+      "detalhe": "Respondeu 500: Ocorreu um erro inesperado. Informe o correlationId ao suporte. (correlation_id `df2b50121d24cf34b6713cfdbac15b1b`)",
       "como_reproduzir": "Login como administrador, entrar em Matriz B2B Integracao / SUPPLIER, chamar GET /api/v1/logistica/entregas"
     },
     {
@@ -457,7 +457,7 @@
       "grupo": "logistica-transporte",
       "titulo": "`GET /api/v1/logistica/solicitacoes` como **administrador** (Matriz B2B Integracao / SUPPLIER)",
       "status": "falhou",
-      "detalhe": "Respondeu 500: Ocorreu um erro inesperado. Informe o correlationId ao suporte. (correlation_id `ce7047606ac7eb1fe5930d1be80787f7`)",
+      "detalhe": "Respondeu 500: Ocorreu um erro inesperado. Informe o correlationId ao suporte. (correlation_id `81e7e39b103a86ee2032909476091e15`)",
       "como_reproduzir": "Login como administrador, entrar em Matriz B2B Integracao / SUPPLIER, chamar GET /api/v1/logistica/solicitacoes"
     },
     {
@@ -609,7 +609,7 @@
       "grupo": "logistica-transporte",
       "titulo": "`GET /api/v1/transportadoras` como **vendedor** (Matriz B2B Integracao / SUPPLIER)",
       "status": "falhou",
-      "detalhe": "Respondeu 500: Ocorreu um erro inesperado. Informe o correlationId ao suporte. (correlation_id `673bffb60008bf9ff3f84ef03ad23cd9`)",
+      "detalhe": "Respondeu 500: Ocorreu um erro inesperado. Informe o correlationId ao suporte. (correlation_id `cbfc2f0a11131c1a413186fbd2a38520`)",
       "como_reproduzir": "Login como vendedor, entrar em Matriz B2B Integracao / SUPPLIER, chamar GET /api/v1/transportadoras"
     },
     {
@@ -617,7 +617,7 @@
       "grupo": "logistica-transporte",
       "titulo": "`GET /api/v1/logistica/entregas` como **vendedor** (Matriz B2B Integracao / SUPPLIER)",
       "status": "falhou",
-      "detalhe": "Respondeu 500: Ocorreu um erro inesperado. Informe o correlationId ao suporte. (correlation_id `4f2169b00852ab23e0bc960501096efe`)",
+      "detalhe": "Respondeu 500: Ocorreu um erro inesperado. Informe o correlationId ao suporte. (correlation_id `5115b9083ac051d4e58c7f939a8ed0b2`)",
       "como_reproduzir": "Login como vendedor, entrar em Matriz B2B Integracao / SUPPLIER, chamar GET /api/v1/logistica/entregas"
     },
     {
@@ -625,7 +625,7 @@
       "grupo": "logistica-transporte",
       "titulo": "`GET /api/v1/logistica/solicitacoes` como **vendedor** (Matriz B2B Integracao / SUPPLIER)",
       "status": "falhou",
-      "detalhe": "Respondeu 500: Ocorreu um erro inesperado. Informe o correlationId ao suporte. (correlation_id `140683d7be85644e2efb37f0f1dd710e`)",
+      "detalhe": "Respondeu 500: Ocorreu um erro inesperado. Informe o correlationId ao suporte. (correlation_id `403970441faf1368f3e41f6b12255a77`)",
       "como_reproduzir": "Login como vendedor, entrar em Matriz B2B Integracao / SUPPLIER, chamar GET /api/v1/logistica/solicitacoes"
     },
     {
@@ -697,7 +697,7 @@
       "grupo": "logistica-transporte",
       "titulo": "`GET /api/v1/transportadoras` como **comprador** (Filial B2B Integracao / BUYER)",
       "status": "falhou",
-      "detalhe": "Respondeu 500: Ocorreu um erro inesperado. Informe o correlationId ao suporte. (correlation_id `7780daf5bba0f8d2629ee715e74a7c36`)",
+      "detalhe": "Respondeu 500: Ocorreu um erro inesperado. Informe o correlationId ao suporte. (correlation_id `d664274991a7de5707eb8075c759d0c1`)",
       "como_reproduzir": "Login como comprador, entrar em Filial B2B Integracao / BUYER, chamar GET /api/v1/transportadoras"
     },
     {
@@ -705,7 +705,7 @@
       "grupo": "logistica-transporte",
       "titulo": "`GET /api/v1/logistica/entregas` como **comprador** (Filial B2B Integracao / BUYER)",
       "status": "falhou",
-      "detalhe": "Respondeu 500: Ocorreu um erro inesperado. Informe o correlationId ao suporte. (correlation_id `646abd8022b7b04959ad5db1a156ae58`)",
+      "detalhe": "Respondeu 500: Ocorreu um erro inesperado. Informe o correlationId ao suporte. (correlation_id `f39c0087838ee90887d4e972cf0084c9`)",
       "como_reproduzir": "Login como comprador, entrar em Filial B2B Integracao / BUYER, chamar GET /api/v1/logistica/entregas"
     },
     {
@@ -713,7 +713,7 @@
       "grupo": "logistica-transporte",
       "titulo": "`GET /api/v1/logistica/solicitacoes` como **comprador** (Filial B2B Integracao / BUYER)",
       "status": "falhou",
-      "detalhe": "Respondeu 500: Ocorreu um erro inesperado. Informe o correlationId ao suporte. (correlation_id `ff333333e54efea17c568258ff1a807d`)",
+      "detalhe": "Respondeu 500: Ocorreu um erro inesperado. Informe o correlationId ao suporte. (correlation_id `46d41606463baa77da205c1adcfae8ac`)",
       "como_reproduzir": "Login como comprador, entrar em Filial B2B Integracao / BUYER, chamar GET /api/v1/logistica/solicitacoes"
     },
     {
@@ -777,7 +777,7 @@
       "grupo": "logistica-transporte",
       "titulo": "`GET /api/v1/transportadoras` como **comprador** (Matriz B2B Integracao / BUYER)",
       "status": "falhou",
-      "detalhe": "Respondeu 500: Ocorreu um erro inesperado. Informe o correlationId ao suporte. (correlation_id `281eb2e271b631819b328c1619448d02`)",
+      "detalhe": "Respondeu 500: Ocorreu um erro inesperado. Informe o correlationId ao suporte. (correlation_id `bfcb7b459367f866a1620621831c15f6`)",
       "como_reproduzir": "Login como comprador, entrar em Matriz B2B Integracao / BUYER, chamar GET /api/v1/transportadoras"
     },
     {
@@ -785,7 +785,7 @@
       "grupo": "logistica-transporte",
       "titulo": "`GET /api/v1/logistica/entregas` como **comprador** (Matriz B2B Integracao / BUYER)",
       "status": "falhou",
-      "detalhe": "Respondeu 500: Ocorreu um erro inesperado. Informe o correlationId ao suporte. (correlation_id `46ac55fd93b947054bc7dc197d642384`)",
+      "detalhe": "Respondeu 500: Ocorreu um erro inesperado. Informe o correlationId ao suporte. (correlation_id `e94313a14f9fcc4c6729ae67aa9fd010`)",
       "como_reproduzir": "Login como comprador, entrar em Matriz B2B Integracao / BUYER, chamar GET /api/v1/logistica/entregas"
     },
     {
@@ -793,7 +793,7 @@
       "grupo": "logistica-transporte",
       "titulo": "`GET /api/v1/logistica/solicitacoes` como **comprador** (Matriz B2B Integracao / BUYER)",
       "status": "falhou",
-      "detalhe": "Respondeu 500: Ocorreu um erro inesperado. Informe o correlationId ao suporte. (correlation_id `ce2e5dc88f8ac7b174fc798b73b64a1a`)",
+      "detalhe": "Respondeu 500: Ocorreu um erro inesperado. Informe o correlationId ao suporte. (correlation_id `395b7e39e452c6430b5b63da9166d1df`)",
       "como_reproduzir": "Login como comprador, entrar em Matriz B2B Integracao / BUYER, chamar GET /api/v1/logistica/solicitacoes"
     },
     {
@@ -865,7 +865,7 @@
       "grupo": "logistica-transporte",
       "titulo": "`GET /api/v1/transportadoras` como **transportador** (Transportadora B2B Integracao / CARRIER)",
       "status": "falhou",
-      "detalhe": "Respondeu 500: Ocorreu um erro inesperado. Informe o correlationId ao suporte. (correlation_id `4e02d06c34e1340e2a8e08ea7a426f67`)",
+      "detalhe": "Respondeu 500: Ocorreu um erro inesperado. Informe o correlationId ao suporte. (correlation_id `e89f4486d250a4e75d75217e574f2717`)",
       "como_reproduzir": "Login como transportador, entrar em Transportadora B2B Integracao / CARRIER, chamar GET /api/v1/transportadoras"
     },
     {

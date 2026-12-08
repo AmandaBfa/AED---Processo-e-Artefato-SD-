@@ -1,5 +1,5 @@
 # Relatório diário de QA — Infraestrutura
-<p class='meta'>Dia: 07/12/2026 (segunda-feira) · Gerado em: 2026-12-07 23:49 · Repositório: Printf-PedroCardoso/portal-b2b-kit-infra<br>Responsáveis no QA: Amanda Barbosa Ferreira Agapito, Antônio Calixto da Silva, Matheus Silva Pains</p>
+<p class='meta'>Dia: 07/12/2026 (segunda-feira) · Gerado em: 2026-12-08 00:01 · Repositório: Printf-PedroCardoso/portal-b2b-kit-infra<br>Responsáveis no QA: Amanda Barbosa Ferreira Agapito, Antônio Calixto da Silva, Matheus Silva Pains</p>
 
 ## Resumo
 **Situação:** <span class='st-a'>ATENÇÃO</span>
@@ -26,7 +26,7 @@ Este é o primeiro relatório: ele serve de **linha de base** para os próximos 
 | Resultado | Verificação | Detalhe |
 |---|---|---|
 | Passou | Redpanda (Kafka) com brokers suficientes | 3 de 3 brokers no ar (mínimo 2) |
-| Passou | Verificação geral de prontidão (`/health/ready`) | status READY, nó 833 ms |
+| Passou | Verificação geral de prontidão (`/health/ready`) | status READY, nó 1004 ms |
 | Atenção | Certificado HTTPS válido | O certificado não é reconhecido pelo navegador (autoassinado). Quem acessa vê o aviso de conexão não segura. |
 | Passou | `/.well-known/jwks.json` está publicado | Respondeu 200. |
 

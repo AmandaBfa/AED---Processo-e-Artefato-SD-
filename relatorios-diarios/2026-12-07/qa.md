@@ -1,5 +1,5 @@
 # Relatório diário do grupo de QA
-<p class='meta'>Dia: 07/12/2026 (segunda-feira) · Gerado em: 2026-12-07 23:49</p>
+<p class='meta'>Dia: 07/12/2026 (segunda-feira) · Gerado em: 2026-12-08 00:01</p>
 
 Este relatório é interno: diz o que cada dupla precisa validar à mão a partir da rodada automática.
 
@@ -65,14 +65,14 @@ Registrar o resultado em `docs/portal-b2b-compra-demanda/` com o commit testado,
 ### Logística/Transporte — <span class='st-r'>RECUSADO</span>
 7 commit(s) no dia. 16 falha(s) automática(s). Relatório do grupo: `grupos/logistica-transporte.pdf`.
 
-- [ ] Confirmar a falha: **`GET /api/v1/transportadoras` como **administrador** (Matriz B2B Integracao / BUYER)** — Respondeu 500: Ocorreu um erro inesperado. Informe o correlationId ao suporte. (correlation_id `e9f85479b5a922abc46c555fde720566`)
-- [ ] Confirmar a falha: **`GET /api/v1/logistica/entregas` como **administrador** (Matriz B2B Integracao / BUYER)** — Respondeu 500: Ocorreu um erro inesperado. Informe o correlationId ao suporte. (correlation_id `d58cf740b3cf06dc1ef93b51c948aea6`)
-- [ ] Confirmar a falha: **`GET /api/v1/logistica/solicitacoes` como **administrador** (Matriz B2B Integracao / BUYER)** — Respondeu 500: Ocorreu um erro inesperado. Informe o correlationId ao suporte. (correlation_id `f905a9a32a6161b57dbf16bd95d2d1f2`)
-- [ ] Confirmar a falha: **`GET /api/v1/transportadoras` como **administrador** (Matriz B2B Integracao / SUPPLIER)** — Respondeu 500: Ocorreu um erro inesperado. Informe o correlationId ao suporte. (correlation_id `dc9f59a333089b3f9341cea09d8a6e70`)
-- [ ] Confirmar a falha: **`GET /api/v1/logistica/entregas` como **administrador** (Matriz B2B Integracao / SUPPLIER)** — Respondeu 500: Ocorreu um erro inesperado. Informe o correlationId ao suporte. (correlation_id `148032fd838c2e6494efa4ffe6baec65`)
-- [ ] Confirmar a falha: **`GET /api/v1/logistica/solicitacoes` como **administrador** (Matriz B2B Integracao / SUPPLIER)** — Respondeu 500: Ocorreu um erro inesperado. Informe o correlationId ao suporte. (correlation_id `ce7047606ac7eb1fe5930d1be80787f7`)
-- [ ] Confirmar a falha: **`GET /api/v1/transportadoras` como **vendedor** (Matriz B2B Integracao / SUPPLIER)** — Respondeu 500: Ocorreu um erro inesperado. Informe o correlationId ao suporte. (correlation_id `673bffb60008bf9ff3f84ef03ad23cd9`)
-- [ ] Confirmar a falha: **`GET /api/v1/logistica/entregas` como **vendedor** (Matriz B2B Integracao / SUPPLIER)** — Respondeu 500: Ocorreu um erro inesperado. Informe o correlationId ao suporte. (correlation_id `4f2169b00852ab23e0bc960501096efe`)
+- [ ] Confirmar a falha: **`GET /api/v1/transportadoras` como **administrador** (Matriz B2B Integracao / BUYER)** — Respondeu 500: Ocorreu um erro inesperado. Informe o correlationId ao suporte. (correlation_id `2dfecd6a4590ad50f59a9ab0cf1ab987`)
+- [ ] Confirmar a falha: **`GET /api/v1/logistica/entregas` como **administrador** (Matriz B2B Integracao / BUYER)** — Respondeu 500: Ocorreu um erro inesperado. Informe o correlationId ao suporte. (correlation_id `0cd0ab602ba6e7081a41ab69876f604d`)
+- [ ] Confirmar a falha: **`GET /api/v1/logistica/solicitacoes` como **administrador** (Matriz B2B Integracao / BUYER)** — Respondeu 500: Ocorreu um erro inesperado. Informe o correlationId ao suporte. (correlation_id `5fa3a985eab99390efa04aeb6b24071a`)
+- [ ] Confirmar a falha: **`GET /api/v1/transportadoras` como **administrador** (Matriz B2B Integracao / SUPPLIER)** — Respondeu 500: Ocorreu um erro inesperado. Informe o correlationId ao suporte. (correlation_id `707cc16e813c3131b7c434b4038514bc`)
+- [ ] Confirmar a falha: **`GET /api/v1/logistica/entregas` como **administrador** (Matriz B2B Integracao / SUPPLIER)** — Respondeu 500: Ocorreu um erro inesperado. Informe o correlationId ao suporte. (correlation_id `df2b50121d24cf34b6713cfdbac15b1b`)
+- [ ] Confirmar a falha: **`GET /api/v1/logistica/solicitacoes` como **administrador** (Matriz B2B Integracao / SUPPLIER)** — Respondeu 500: Ocorreu um erro inesperado. Informe o correlationId ao suporte. (correlation_id `81e7e39b103a86ee2032909476091e15`)
+- [ ] Confirmar a falha: **`GET /api/v1/transportadoras` como **vendedor** (Matriz B2B Integracao / SUPPLIER)** — Respondeu 500: Ocorreu um erro inesperado. Informe o correlationId ao suporte. (correlation_id `cbfc2f0a11131c1a413186fbd2a38520`)
+- [ ] Confirmar a falha: **`GET /api/v1/logistica/entregas` como **vendedor** (Matriz B2B Integracao / SUPPLIER)** — Respondeu 500: Ocorreu um erro inesperado. Informe o correlationId ao suporte. (correlation_id `5115b9083ac051d4e58c7f939a8ed0b2`)
 - [ ] Mais 8 falha(s) no relatório do grupo
 - [ ] Cotação, escolha e rastreio do frete
 - [ ] Comportamento sem cotação disponível ou com dados inválidos
@@ -114,6 +114,7 @@ Registrar o resultado em `docs/portal-b2b-kit-infra/` com o commit testado, os p
 | 23:32:38 | TENTATIVA_SEM_CRIACAO | demanda | — | comprador | POST /api/v1/demandas | Erro interno |
 | 23:33:36 | TENTATIVA_SEM_CRIACAO | demanda | — | comprador | POST /api/v1/demandas | Erro interno |
 | 23:40:05 | TENTATIVA_SEM_CRIACAO | demanda | — | comprador | POST /api/v1/demandas | Erro interno |
+| 23:46:31 | TENTATIVA_SEM_CRIACAO | demanda | — | comprador | POST /api/v1/demandas | Erro interno |
 
 ## Lembretes
 - A AWS liga às 09:50 e desliga às 00:00. Testes manuais só nesse intervalo.

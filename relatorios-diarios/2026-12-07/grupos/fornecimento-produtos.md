@@ -1,5 +1,5 @@
 # Relatório diário de QA — Fornecimento e Produtos
-<p class='meta'>Dia: 07/12/2026 (segunda-feira) · Gerado em: 2026-12-07 23:49 · Repositório: davicalvarenga/Sistema-MicServ-SD<br>Responsáveis no QA: Kayky Momoli, Gabriel Jonas Lucio</p>
+<p class='meta'>Dia: 07/12/2026 (segunda-feira) · Gerado em: 2026-12-08 00:01 · Repositório: davicalvarenga/Sistema-MicServ-SD<br>Responsáveis no QA: Kayky Momoli, Gabriel Jonas Lucio</p>
 
 ## Resumo
 **Situação:** <span class='st-v'>APROVADO</span>
@@ -24,8 +24,8 @@ Este é o primeiro relatório: ele serve de **linha de base** para os próximos 
 ## Todas as verificações
 | Resultado | Verificação | Detalhe |
 |---|---|---|
-| Passou | `produtos-service` responde à verificação de saúde | produtos-service:8102 HTTP 200 |
 | Passou | `fornecimentos-service` responde à verificação de saúde | fornecimentos-service:8103 HTTP 200 |
+| Passou | `produtos-service` responde à verificação de saúde | produtos-service:8102 HTTP 200 |
 | Passou | `/api/v1/produtos` sem login responde 401 | Respondeu 401. |
 | Passou | `/api/v1/fornecimentos` sem login responde 401 | Respondeu 401. |
 | Passou | `GET /api/v1/produtos` como **administrador** (Matriz B2B Integracao / BUYER) | Respondeu 200, 10 registro(s). |

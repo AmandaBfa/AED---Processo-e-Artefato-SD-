@@ -1,5 +1,5 @@
 {
-  "inicio": "2026-12-07T23:38:22-03:00",
+  "inicio": "2026-12-07T23:44:59-03:00",
   "base": "https://portal-b2b-integracao-alb-846612406.us-east-2.elb.amazonaws.com",
   "dia": "2026-12-07",
   "personas_configuradas": [
@@ -11,7 +11,7 @@
   "saude": {
     "geral": {
       "status": 200,
-      "ms": 833,
+      "ms": 1004,
       "corpo": {
         "tipo": "objeto",
         "chaves": [
@@ -52,41 +52,41 @@
         }
       },
       "services": {
-        "produtos-service:8102": {
+        "mercado-service:8105": {
           "status": "UP",
-          "detail": "produtos-service:8102 HTTP 200"
-        },
-        "usuarios-service:8101": {
-          "status": "UP",
-          "detail": "usuarios-service:8101 HTTP 200"
+          "detail": "mercado-service:8105 HTTP 200"
         },
         "fornecimentos-service:8103": {
           "status": "UP",
           "detail": "fornecimentos-service:8103 HTTP 200"
         },
-        "mercado-service:8105": {
+        "usuarios-service:8101": {
           "status": "UP",
-          "detail": "mercado-service:8105 HTTP 200"
+          "detail": "usuarios-service:8101 HTTP 200"
         },
-        "logistica-service:8108": {
+        "produtos-service:8102": {
           "status": "UP",
-          "detail": "logistica-service:8108 HTTP 200"
-        },
-        "transportadoras-service:8109": {
-          "status": "UP",
-          "detail": "transportadoras-service:8109 HTTP 200"
+          "detail": "produtos-service:8102 HTTP 200"
         },
         "pedidos-service:8107": {
           "status": "UP",
           "detail": "pedidos-service:8107 HTTP 200"
         },
-        "negociacao-service:8106": {
+        "transportadoras-service:8109": {
           "status": "UP",
-          "detail": "negociacao-service:8106 HTTP 200"
+          "detail": "transportadoras-service:8109 HTTP 200"
         },
         "demanda-service:8104": {
           "status": "UP",
           "detail": "demanda-service:8104 HTTP 200"
+        },
+        "logistica-service:8108": {
+          "status": "UP",
+          "detail": "logistica-service:8108 HTTP 200"
+        },
+        "negociacao-service:8106": {
+          "status": "UP",
+          "detail": "negociacao-service:8106 HTTP 200"
         }
       }
     }
@@ -98,7 +98,7 @@
       "rota": "/api/v1/auth/me",
       "esperado": 401,
       "status": 401,
-      "ms": 175,
+      "ms": 228,
       "corpo": {
         "tipo": "objeto",
         "chaves": [
@@ -109,7 +109,7 @@
           "title",
           "type"
         ],
-        "correlation_id": "01a25384-3899-77ed-9316-21c93e78787f",
+        "correlation_id": "01a2538a-46ef-7476-80c5-a1b17b639eec",
         "code": "ERR-AUTH-002",
         "title": "Token de acesso ausente, inválido, expirado ou revogado",
         "detail": "Token de acesso ausente, inválido, expirado ou revogado",
@@ -122,7 +122,7 @@
       "rota": "/api/v1/produtos",
       "esperado": 401,
       "status": 401,
-      "ms": 173,
+      "ms": 184,
       "corpo": {
         "tipo": "objeto",
         "chaves": [
@@ -135,7 +135,7 @@
           "title",
           "type"
         ],
-        "correlationId": "04f0fa1934779bf693cff4bd254aef7d",
+        "correlationId": "2339b3992ff2738f8491cf0b5ee4db68",
         "title": "Não Autenticado",
         "detail": "Cabeçalho Authorization Bearer ausente.",
         "status": "401"
@@ -147,7 +147,7 @@
       "rota": "/api/v1/fornecimentos",
       "esperado": 401,
       "status": 401,
-      "ms": 176,
+      "ms": 180,
       "corpo": {
         "tipo": "objeto",
         "chaves": [
@@ -160,7 +160,7 @@
           "title",
           "type"
         ],
-        "correlationId": "d48a0fff165c555909d6198f566f2534",
+        "correlationId": "44f804a745d35b507b3acdfec2bdab15",
         "title": "Não Autenticado",
         "detail": "Cabeçalho Authorization Bearer ausente.",
         "status": "401"
@@ -172,7 +172,7 @@
       "rota": "/api/v1/demandas",
       "esperado": 401,
       "status": 401,
-      "ms": 174,
+      "ms": 163,
       "corpo": {
         "tipo": "objeto",
         "chaves": [
@@ -183,7 +183,7 @@
           "title",
           "type"
         ],
-        "correlationId": "f77b4bcadf89bc34e73bd3b5d7c0f8fa",
+        "correlationId": "79241c21fa086745f4ebdb95c3dbaed4",
         "title": "Unauthorized",
         "detail": "Cabeçalho Authorization ausente",
         "status": "401"
@@ -193,6 +193,131 @@
       "grupo": "Mercado, Negociação e Pedidos",
       "servico": "mercado-service",
       "rota": "/api/v1/mercado/negociacoes",
+      "esperado": 401,
+      "status": 401,
+      "ms": 178,
+      "corpo": {
+        "tipo": "objeto",
+        "chaves": [
+          "codigo",
+          "correlationId",
+          "detail",
+          "instance",
+          "status",
+          "timestamp",
+          "title",
+          "type"
+        ],
+        "correlationId": "796b0df3a6e509d779fe398e9f0c4f10",
+        "title": "Não autenticado",
+        "detail": "Token de acesso ausente ou inválido.",
+        "status": "401"
+      }
+    },
+    {
+      "grupo": "Mercado, Negociação e Pedidos",
+      "servico": "negociacao-service",
+      "rota": "/api/v1/negociacoes",
+      "esperado": 401,
+      "status": 401,
+      "ms": 327,
+      "corpo": {
+        "tipo": "objeto",
+        "chaves": [
+          "codigo",
+          "correlationId",
+          "detail",
+          "instance",
+          "status",
+          "timestamp",
+          "title",
+          "type"
+        ],
+        "correlationId": "0e63dea4b899d535349dbfe742342c39",
+        "title": "Não autenticado",
+        "detail": "Token de acesso ausente ou inválido.",
+        "status": "401"
+      }
+    },
+    {
+      "grupo": "Mercado, Negociação e Pedidos",
+      "servico": "pedidos-service",
+      "rota": "/api/v1/pedidos",
+      "esperado": 401,
+      "status": 401,
+      "ms": 209,
+      "corpo": {
+        "tipo": "objeto",
+        "chaves": [
+          "codigo",
+          "correlationId",
+          "detail",
+          "instance",
+          "status",
+          "timestamp",
+          "title",
+          "type"
+        ],
+        "correlationId": "bf7116e96f96734cf03ac01f92ac342e",
+        "title": "Não autenticado",
+        "detail": "Token de acesso ausente ou inválido.",
+        "status": "401"
+      }
+    },
+    {
+      "grupo": "Logística/Transporte",
+      "servico": "transportadoras-service",
+      "rota": "/api/v1/transportadoras",
+      "esperado": 401,
+      "status": 401,
+      "ms": 162,
+      "corpo": {
+        "tipo": "objeto",
+        "chaves": [
+          "codigo",
+          "correlationId",
+          "detail",
+          "instance",
+          "status",
+          "timestamp",
+          "title",
+          "type"
+        ],
+        "correlationId": "a3a2e085e4f11c8c8d9aed203debed51",
+        "title": "Não autenticado",
+        "detail": "Envie o token no cabeçalho Authorization: Bearer <token>.",
+        "status": "401"
+      }
+    },
+    {
+      "grupo": "Logística/Transporte",
+      "servico": "logistica-service",
+      "rota": "/api/v1/logistica/entregas",
+      "esperado": 401,
+      "status": 401,
+      "ms": 168,
+      "corpo": {
+        "tipo": "objeto",
+        "chaves": [
+          "codigo",
+          "correlationId",
+          "detail",
+          "instance",
+          "status",
+          "timestamp",
+          "title",
+          "type"
+        ],
+        "correlationId": "d24bc64591a2e28f3bf5ca445b724a5f",
+        "title": "Não autenticado",
+        "detail": "Envie o token no cabeçalho Authorization: Bearer <token>.",
+        "status": "401"
+      }
+    },
+    {
+      "grupo": "Logística/Transporte",
+      "servico": "logistica-service",
+      "rota": "/api/v1/logistica/solicitacoes",
       "esperado": 401,
       "status": 401,
       "ms": 166,
@@ -208,132 +333,7 @@
           "title",
           "type"
         ],
-        "correlationId": "2093ff4ff33cb5503efceddb3730fc18",
-        "title": "Não autenticado",
-        "detail": "Token de acesso ausente ou inválido.",
-        "status": "401"
-      }
-    },
-    {
-      "grupo": "Mercado, Negociação e Pedidos",
-      "servico": "negociacao-service",
-      "rota": "/api/v1/negociacoes",
-      "esperado": 401,
-      "status": 401,
-      "ms": 195,
-      "corpo": {
-        "tipo": "objeto",
-        "chaves": [
-          "codigo",
-          "correlationId",
-          "detail",
-          "instance",
-          "status",
-          "timestamp",
-          "title",
-          "type"
-        ],
-        "correlationId": "fb58a4551a86481299dd9479fca04b3d",
-        "title": "Não autenticado",
-        "detail": "Token de acesso ausente ou inválido.",
-        "status": "401"
-      }
-    },
-    {
-      "grupo": "Mercado, Negociação e Pedidos",
-      "servico": "pedidos-service",
-      "rota": "/api/v1/pedidos",
-      "esperado": 401,
-      "status": 401,
-      "ms": 177,
-      "corpo": {
-        "tipo": "objeto",
-        "chaves": [
-          "codigo",
-          "correlationId",
-          "detail",
-          "instance",
-          "status",
-          "timestamp",
-          "title",
-          "type"
-        ],
-        "correlationId": "1aff6f934a52b82026ec96798dc6422f",
-        "title": "Não autenticado",
-        "detail": "Token de acesso ausente ou inválido.",
-        "status": "401"
-      }
-    },
-    {
-      "grupo": "Logística/Transporte",
-      "servico": "transportadoras-service",
-      "rota": "/api/v1/transportadoras",
-      "esperado": 401,
-      "status": 401,
-      "ms": 170,
-      "corpo": {
-        "tipo": "objeto",
-        "chaves": [
-          "codigo",
-          "correlationId",
-          "detail",
-          "instance",
-          "status",
-          "timestamp",
-          "title",
-          "type"
-        ],
-        "correlationId": "be2e792d962a5ce5051ccb9784dca70f",
-        "title": "Não autenticado",
-        "detail": "Envie o token no cabeçalho Authorization: Bearer <token>.",
-        "status": "401"
-      }
-    },
-    {
-      "grupo": "Logística/Transporte",
-      "servico": "logistica-service",
-      "rota": "/api/v1/logistica/entregas",
-      "esperado": 401,
-      "status": 401,
-      "ms": 169,
-      "corpo": {
-        "tipo": "objeto",
-        "chaves": [
-          "codigo",
-          "correlationId",
-          "detail",
-          "instance",
-          "status",
-          "timestamp",
-          "title",
-          "type"
-        ],
-        "correlationId": "4efc93ccc4a03d9e99d84049d6610d1b",
-        "title": "Não autenticado",
-        "detail": "Envie o token no cabeçalho Authorization: Bearer <token>.",
-        "status": "401"
-      }
-    },
-    {
-      "grupo": "Logística/Transporte",
-      "servico": "logistica-service",
-      "rota": "/api/v1/logistica/solicitacoes",
-      "esperado": 401,
-      "status": 401,
-      "ms": 169,
-      "corpo": {
-        "tipo": "objeto",
-        "chaves": [
-          "codigo",
-          "correlationId",
-          "detail",
-          "instance",
-          "status",
-          "timestamp",
-          "title",
-          "type"
-        ],
-        "correlationId": "cfe172d0aeff6714291d4a115111c741",
+        "correlationId": "455937c6e65dc9ee6ef8ccf4083836ce",
         "title": "Não autenticado",
         "detail": "Envie o token no cabeçalho Authorization: Bearer <token>.",
         "status": "401"
@@ -345,7 +345,7 @@
       "rota": "/.well-known/jwks.json",
       "esperado": 200,
       "status": 200,
-      "ms": 165,
+      "ms": 162,
       "corpo": {
         "tipo": "objeto",
         "chaves": [
@@ -361,7 +361,7 @@
       "perfil": "administrador",
       "login": {
         "status": 200,
-        "ms": 352,
+        "ms": 318,
         "corpo": {
           "tipo": "objeto",
           "chaves": [
@@ -405,7 +405,7 @@
           "servico": "usuarios-service",
           "rota": "/api/v1/auth/me",
           "status": 200,
-          "ms": 168,
+          "ms": 165,
           "corpo": {
             "tipo": "objeto",
             "chaves": [
@@ -431,7 +431,7 @@
           "servico": "produtos-service",
           "rota": "/api/v1/produtos",
           "status": 403,
-          "ms": 170,
+          "ms": 163,
           "corpo": {
             "tipo": "objeto",
             "chaves": [
@@ -444,7 +444,7 @@
               "title",
               "type"
             ],
-            "correlationId": "6cbcbf4576854455ce5fd0dc515ebc84",
+            "correlationId": "4a8537a343181f1df6b96fa57434acb7",
             "title": "Contexto Não Selecionado",
             "detail": "Selecione a empresa e o escopo de atuação antes de usar o serviço.",
             "status": "403"
@@ -456,7 +456,7 @@
           "servico": "fornecimentos-service",
           "rota": "/api/v1/fornecimentos",
           "status": 403,
-          "ms": 184,
+          "ms": 169,
           "corpo": {
             "tipo": "objeto",
             "chaves": [
@@ -469,7 +469,7 @@
               "title",
               "type"
             ],
-            "correlationId": "5e745460ad9c671364dff2cfa37fc58f",
+            "correlationId": "10989ba457d5e66eb742d2b856fb4790",
             "title": "Contexto Não Selecionado",
             "detail": "Selecione a empresa e o escopo de atuação antes de usar o serviço.",
             "status": "403"
@@ -481,7 +481,7 @@
           "servico": "demanda-service",
           "rota": "/api/v1/demandas",
           "status": 401,
-          "ms": 175,
+          "ms": 163,
           "corpo": {
             "tipo": "objeto",
             "chaves": [
@@ -492,7 +492,7 @@
               "title",
               "type"
             ],
-            "correlationId": "6aa6f7332c92af9b4fee467b08a7d5f4",
+            "correlationId": "cc7bf495f50388c9da64990280416008",
             "title": "Unauthorized",
             "detail": "Token sem as claims sub, tenant_id e active_scope",
             "status": "401"
@@ -504,7 +504,7 @@
           "servico": "mercado-service",
           "rota": "/api/v1/mercado/negociacoes",
           "status": 403,
-          "ms": 166,
+          "ms": 178,
           "corpo": {
             "tipo": "objeto",
             "chaves": [
@@ -517,7 +517,7 @@
               "title",
               "type"
             ],
-            "correlationId": "3c23308c3efffce873dc5f480febd497",
+            "correlationId": "6bcad46007f2498a5622a84f05196308",
             "title": "Acesso negado",
             "detail": "Selecione um contexto de empresa válido.",
             "status": "403"
@@ -529,7 +529,7 @@
           "servico": "negociacao-service",
           "rota": "/api/v1/negociacoes",
           "status": 403,
-          "ms": 183,
+          "ms": 165,
           "corpo": {
             "tipo": "objeto",
             "chaves": [
@@ -542,7 +542,7 @@
               "title",
               "type"
             ],
-            "correlationId": "75524104079f572321a1ec56d37bca90",
+            "correlationId": "f8737fb405d8d27265085e421827241e",
             "title": "Acesso negado",
             "detail": "Selecione um contexto de empresa válido.",
             "status": "403"
@@ -554,7 +554,7 @@
           "servico": "pedidos-service",
           "rota": "/api/v1/pedidos",
           "status": 403,
-          "ms": 168,
+          "ms": 163,
           "corpo": {
             "tipo": "objeto",
             "chaves": [
@@ -567,7 +567,7 @@
               "title",
               "type"
             ],
-            "correlationId": "df1b7b5fda781057432c46f76970b1d3",
+            "correlationId": "9475cc703cdd8c7f5ea979012663267d",
             "title": "Acesso negado",
             "detail": "Selecione um contexto de empresa válido.",
             "status": "403"
@@ -579,7 +579,7 @@
           "servico": "transportadoras-service",
           "rota": "/api/v1/transportadoras",
           "status": 403,
-          "ms": 166,
+          "ms": 197,
           "corpo": {
             "tipo": "objeto",
             "chaves": [
@@ -592,7 +592,7 @@
               "title",
               "type"
             ],
-            "correlationId": "beeeed7526ab78134f543d66130d3b94",
+            "correlationId": "45b8dccd7b48178625e8fed629924d28",
             "title": "Empresa e perfil não escolhidos",
             "detail": "Escolha a empresa e o escopo (BUYER, SUPPLIER ou CARRIER) pela troca de contexto (POST /api/v1/auth/switch-context, view_mode SINGLE) antes de usar o módulo.",
             "status": "403"
@@ -604,7 +604,7 @@
           "servico": "logistica-service",
           "rota": "/api/v1/logistica/entregas",
           "status": 403,
-          "ms": 190,
+          "ms": 166,
           "corpo": {
             "tipo": "objeto",
             "chaves": [
@@ -617,7 +617,7 @@
               "title",
               "type"
             ],
-            "correlationId": "f94c90322768b2288c066efb0dec9dc8",
+            "correlationId": "ea5d67de9707e270cf9814dba5ac7781",
             "title": "Empresa e perfil não escolhidos",
             "detail": "Escolha a empresa e o escopo (BUYER, SUPPLIER ou CARRIER) pela troca de contexto (POST /api/v1/auth/switch-context, view_mode SINGLE) antes de usar o módulo.",
             "status": "403"
@@ -629,7 +629,7 @@
           "servico": "logistica-service",
           "rota": "/api/v1/logistica/solicitacoes",
           "status": 403,
-          "ms": 168,
+          "ms": 163,
           "corpo": {
             "tipo": "objeto",
             "chaves": [
@@ -642,7 +642,7 @@
               "title",
               "type"
             ],
-            "correlationId": "bac1cb0d6702fec699492ce3e0ae27d3",
+            "correlationId": "514bc7bfeafc842c9481b73c92d96623",
             "title": "Empresa e perfil não escolhidos",
             "detail": "Escolha a empresa e o escopo (BUYER, SUPPLIER ou CARRIER) pela troca de contexto (POST /api/v1/auth/switch-context, view_mode SINGLE) antes de usar o módulo.",
             "status": "403"
@@ -654,7 +654,7 @@
           "servico": "gateway",
           "rota": "/.well-known/jwks.json",
           "status": 200,
-          "ms": 166,
+          "ms": 195,
           "corpo": {
             "tipo": "objeto",
             "chaves": [
@@ -668,7 +668,7 @@
           "servico": "usuarios-service",
           "rota": "/api/v1/auth/me",
           "status": 200,
-          "ms": 239,
+          "ms": 165,
           "corpo": {
             "tipo": "objeto",
             "chaves": [
@@ -694,7 +694,7 @@
           "servico": "produtos-service",
           "rota": "/api/v1/produtos",
           "status": 200,
-          "ms": 181,
+          "ms": 176,
           "corpo": {
             "tipo": "objeto",
             "chaves": [
@@ -712,7 +712,7 @@
           "servico": "fornecimentos-service",
           "rota": "/api/v1/fornecimentos",
           "status": 200,
-          "ms": 172,
+          "ms": 201,
           "corpo": {
             "tipo": "objeto",
             "chaves": [
@@ -730,7 +730,7 @@
           "servico": "demanda-service",
           "rota": "/api/v1/demandas",
           "status": 500,
-          "ms": 179,
+          "ms": 174,
           "corpo": {
             "tipo": "objeto",
             "chaves": [
@@ -753,238 +753,10 @@
           "servico": "mercado-service",
           "rota": "/api/v1/mercado/negociacoes",
           "status": 200,
-          "ms": 172,
-          "corpo": {
-            "tipo": "objeto",
-            "chaves": [
-              "items",
-              "page",
-              "size",
-              "total"
-            ],
-            "itens": 0
-          }
-        },
-        {
-          "contexto": "Matriz B2B Integracao / BUYER",
-          "grupo": "Mercado, Negociação e Pedidos",
-          "servico": "negociacao-service",
-          "rota": "/api/v1/negociacoes",
-          "status": 200,
-          "ms": 174,
-          "corpo": {
-            "tipo": "objeto",
-            "chaves": [
-              "items",
-              "page",
-              "size",
-              "total"
-            ],
-            "itens": 0
-          }
-        },
-        {
-          "contexto": "Matriz B2B Integracao / BUYER",
-          "grupo": "Mercado, Negociação e Pedidos",
-          "servico": "pedidos-service",
-          "rota": "/api/v1/pedidos",
-          "status": 200,
-          "ms": 173,
-          "corpo": {
-            "tipo": "objeto",
-            "chaves": [
-              "items",
-              "page",
-              "size",
-              "total"
-            ],
-            "itens": 0
-          }
-        },
-        {
-          "contexto": "Matriz B2B Integracao / BUYER",
-          "grupo": "Logística/Transporte",
-          "servico": "transportadoras-service",
-          "rota": "/api/v1/transportadoras",
-          "status": 500,
-          "ms": 173,
-          "corpo": {
-            "tipo": "objeto",
-            "chaves": [
-              "codigo",
-              "correlationId",
-              "detail",
-              "instance",
-              "status",
-              "timestamp",
-              "title",
-              "type"
-            ],
-            "correlationId": "e9f85479b5a922abc46c555fde720566",
-            "title": "Erro interno",
-            "detail": "Ocorreu um erro inesperado. Informe o correlationId ao suporte.",
-            "status": "500"
-          }
-        },
-        {
-          "contexto": "Matriz B2B Integracao / BUYER",
-          "grupo": "Logística/Transporte",
-          "servico": "logistica-service",
-          "rota": "/api/v1/logistica/entregas",
-          "status": 500,
-          "ms": 172,
-          "corpo": {
-            "tipo": "objeto",
-            "chaves": [
-              "codigo",
-              "correlationId",
-              "detail",
-              "instance",
-              "status",
-              "timestamp",
-              "title",
-              "type"
-            ],
-            "correlationId": "d58cf740b3cf06dc1ef93b51c948aea6",
-            "title": "Erro interno",
-            "detail": "Ocorreu um erro inesperado. Informe o correlationId ao suporte.",
-            "status": "500"
-          }
-        },
-        {
-          "contexto": "Matriz B2B Integracao / BUYER",
-          "grupo": "Logística/Transporte",
-          "servico": "logistica-service",
-          "rota": "/api/v1/logistica/solicitacoes",
-          "status": 500,
-          "ms": 174,
-          "corpo": {
-            "tipo": "objeto",
-            "chaves": [
-              "codigo",
-              "correlationId",
-              "detail",
-              "instance",
-              "status",
-              "timestamp",
-              "title",
-              "type"
-            ],
-            "correlationId": "f905a9a32a6161b57dbf16bd95d2d1f2",
-            "title": "Erro interno",
-            "detail": "Ocorreu um erro inesperado. Informe o correlationId ao suporte.",
-            "status": "500"
-          }
-        },
-        {
-          "contexto": "Matriz B2B Integracao / BUYER",
-          "grupo": "Infraestrutura",
-          "servico": "gateway",
-          "rota": "/.well-known/jwks.json",
-          "status": 200,
           "ms": 166,
           "corpo": {
             "tipo": "objeto",
             "chaves": [
-              "keys"
-            ]
-          }
-        },
-        {
-          "contexto": "Matriz B2B Integracao / SUPPLIER",
-          "grupo": "Autenticação",
-          "servico": "usuarios-service",
-          "rota": "/api/v1/auth/me",
-          "status": 200,
-          "ms": 170,
-          "corpo": {
-            "tipo": "objeto",
-            "chaves": [
-              "act",
-              "active_scope",
-              "allowed_tenants",
-              "exp",
-              "group_id",
-              "iat",
-              "jti",
-              "permissions",
-              "platform_role",
-              "roles",
-              "sub",
-              "tenant_id",
-              "view_mode"
-            ]
-          }
-        },
-        {
-          "contexto": "Matriz B2B Integracao / SUPPLIER",
-          "grupo": "Fornecimento e Produtos",
-          "servico": "produtos-service",
-          "rota": "/api/v1/produtos",
-          "status": 200,
-          "ms": 190,
-          "corpo": {
-            "tipo": "objeto",
-            "chaves": [
-              "itens",
-              "page",
-              "size",
-              "total"
-            ],
-            "itens": 10
-          }
-        },
-        {
-          "contexto": "Matriz B2B Integracao / SUPPLIER",
-          "grupo": "Fornecimento e Produtos",
-          "servico": "fornecimentos-service",
-          "rota": "/api/v1/fornecimentos",
-          "status": 200,
-          "ms": 173,
-          "corpo": {
-            "tipo": "objeto",
-            "chaves": [
-              "itens",
-              "page",
-              "size",
-              "total"
-            ],
-            "itens": 0
-          }
-        },
-        {
-          "contexto": "Matriz B2B Integracao / SUPPLIER",
-          "grupo": "Compra e Demanda",
-          "servico": "demanda-service",
-          "rota": "/api/v1/demandas",
-          "status": 403,
-          "ms": 167,
-          "corpo": {
-            "tipo": "objeto",
-            "chaves": [
-              "correlationId",
-              "detail",
-              "instance",
-              "status",
-              "title",
-              "type"
-            ],
-            "correlationId": "db4cd4aec77157785f9e5e5e909b1975",
-            "title": "Forbidden",
-            "detail": "Escopo BUYER exigido",
-            "status": "403"
-          }
-        },
-        {
-          "contexto": "Matriz B2B Integracao / SUPPLIER",
-          "grupo": "Mercado, Negociação e Pedidos",
-          "servico": "mercado-service",
-          "rota": "/api/v1/mercado/negociacoes",
-          "status": 200,
-          "ms": 182,
-          "corpo": {
-            "tipo": "objeto",
-            "chaves": [
               "items",
               "page",
               "size",
@@ -994,126 +766,354 @@
           }
         },
         {
-          "contexto": "Matriz B2B Integracao / SUPPLIER",
+          "contexto": "Matriz B2B Integracao / BUYER",
           "grupo": "Mercado, Negociação e Pedidos",
           "servico": "negociacao-service",
           "rota": "/api/v1/negociacoes",
-          "status": 200,
-          "ms": 182,
-          "corpo": {
-            "tipo": "objeto",
-            "chaves": [
-              "items",
-              "page",
-              "size",
-              "total"
-            ],
-            "itens": 0
-          }
-        },
-        {
-          "contexto": "Matriz B2B Integracao / SUPPLIER",
-          "grupo": "Mercado, Negociação e Pedidos",
-          "servico": "pedidos-service",
-          "rota": "/api/v1/pedidos",
-          "status": 200,
-          "ms": 176,
-          "corpo": {
-            "tipo": "objeto",
-            "chaves": [
-              "items",
-              "page",
-              "size",
-              "total"
-            ],
-            "itens": 0
-          }
-        },
-        {
-          "contexto": "Matriz B2B Integracao / SUPPLIER",
-          "grupo": "Logística/Transporte",
-          "servico": "transportadoras-service",
-          "rota": "/api/v1/transportadoras",
-          "status": 500,
-          "ms": 173,
-          "corpo": {
-            "tipo": "objeto",
-            "chaves": [
-              "codigo",
-              "correlationId",
-              "detail",
-              "instance",
-              "status",
-              "timestamp",
-              "title",
-              "type"
-            ],
-            "correlationId": "dc9f59a333089b3f9341cea09d8a6e70",
-            "title": "Erro interno",
-            "detail": "Ocorreu um erro inesperado. Informe o correlationId ao suporte.",
-            "status": "500"
-          }
-        },
-        {
-          "contexto": "Matriz B2B Integracao / SUPPLIER",
-          "grupo": "Logística/Transporte",
-          "servico": "logistica-service",
-          "rota": "/api/v1/logistica/entregas",
-          "status": 500,
-          "ms": 176,
-          "corpo": {
-            "tipo": "objeto",
-            "chaves": [
-              "codigo",
-              "correlationId",
-              "detail",
-              "instance",
-              "status",
-              "timestamp",
-              "title",
-              "type"
-            ],
-            "correlationId": "148032fd838c2e6494efa4ffe6baec65",
-            "title": "Erro interno",
-            "detail": "Ocorreu um erro inesperado. Informe o correlationId ao suporte.",
-            "status": "500"
-          }
-        },
-        {
-          "contexto": "Matriz B2B Integracao / SUPPLIER",
-          "grupo": "Logística/Transporte",
-          "servico": "logistica-service",
-          "rota": "/api/v1/logistica/solicitacoes",
-          "status": 500,
-          "ms": 173,
-          "corpo": {
-            "tipo": "objeto",
-            "chaves": [
-              "codigo",
-              "correlationId",
-              "detail",
-              "instance",
-              "status",
-              "timestamp",
-              "title",
-              "type"
-            ],
-            "correlationId": "ce7047606ac7eb1fe5930d1be80787f7",
-            "title": "Erro interno",
-            "detail": "Ocorreu um erro inesperado. Informe o correlationId ao suporte.",
-            "status": "500"
-          }
-        },
-        {
-          "contexto": "Matriz B2B Integracao / SUPPLIER",
-          "grupo": "Infraestrutura",
-          "servico": "gateway",
-          "rota": "/.well-known/jwks.json",
           "status": 200,
           "ms": 168,
           "corpo": {
             "tipo": "objeto",
             "chaves": [
+              "items",
+              "page",
+              "size",
+              "total"
+            ],
+            "itens": 0
+          }
+        },
+        {
+          "contexto": "Matriz B2B Integracao / BUYER",
+          "grupo": "Mercado, Negociação e Pedidos",
+          "servico": "pedidos-service",
+          "rota": "/api/v1/pedidos",
+          "status": 200,
+          "ms": 169,
+          "corpo": {
+            "tipo": "objeto",
+            "chaves": [
+              "items",
+              "page",
+              "size",
+              "total"
+            ],
+            "itens": 0
+          }
+        },
+        {
+          "contexto": "Matriz B2B Integracao / BUYER",
+          "grupo": "Logística/Transporte",
+          "servico": "transportadoras-service",
+          "rota": "/api/v1/transportadoras",
+          "status": 500,
+          "ms": 229,
+          "corpo": {
+            "tipo": "objeto",
+            "chaves": [
+              "codigo",
+              "correlationId",
+              "detail",
+              "instance",
+              "status",
+              "timestamp",
+              "title",
+              "type"
+            ],
+            "correlationId": "2dfecd6a4590ad50f59a9ab0cf1ab987",
+            "title": "Erro interno",
+            "detail": "Ocorreu um erro inesperado. Informe o correlationId ao suporte.",
+            "status": "500"
+          }
+        },
+        {
+          "contexto": "Matriz B2B Integracao / BUYER",
+          "grupo": "Logística/Transporte",
+          "servico": "logistica-service",
+          "rota": "/api/v1/logistica/entregas",
+          "status": 500,
+          "ms": 168,
+          "corpo": {
+            "tipo": "objeto",
+            "chaves": [
+              "codigo",
+              "correlationId",
+              "detail",
+              "instance",
+              "status",
+              "timestamp",
+              "title",
+              "type"
+            ],
+            "correlationId": "0cd0ab602ba6e7081a41ab69876f604d",
+            "title": "Erro interno",
+            "detail": "Ocorreu um erro inesperado. Informe o correlationId ao suporte.",
+            "status": "500"
+          }
+        },
+        {
+          "contexto": "Matriz B2B Integracao / BUYER",
+          "grupo": "Logística/Transporte",
+          "servico": "logistica-service",
+          "rota": "/api/v1/logistica/solicitacoes",
+          "status": 500,
+          "ms": 172,
+          "corpo": {
+            "tipo": "objeto",
+            "chaves": [
+              "codigo",
+              "correlationId",
+              "detail",
+              "instance",
+              "status",
+              "timestamp",
+              "title",
+              "type"
+            ],
+            "correlationId": "5fa3a985eab99390efa04aeb6b24071a",
+            "title": "Erro interno",
+            "detail": "Ocorreu um erro inesperado. Informe o correlationId ao suporte.",
+            "status": "500"
+          }
+        },
+        {
+          "contexto": "Matriz B2B Integracao / BUYER",
+          "grupo": "Infraestrutura",
+          "servico": "gateway",
+          "rota": "/.well-known/jwks.json",
+          "status": 200,
+          "ms": 161,
+          "corpo": {
+            "tipo": "objeto",
+            "chaves": [
+              "keys"
+            ]
+          }
+        },
+        {
+          "contexto": "Matriz B2B Integracao / SUPPLIER",
+          "grupo": "Autenticação",
+          "servico": "usuarios-service",
+          "rota": "/api/v1/auth/me",
+          "status": 200,
+          "ms": 164,
+          "corpo": {
+            "tipo": "objeto",
+            "chaves": [
+              "act",
+              "active_scope",
+              "allowed_tenants",
+              "exp",
+              "group_id",
+              "iat",
+              "jti",
+              "permissions",
+              "platform_role",
+              "roles",
+              "sub",
+              "tenant_id",
+              "view_mode"
+            ]
+          }
+        },
+        {
+          "contexto": "Matriz B2B Integracao / SUPPLIER",
+          "grupo": "Fornecimento e Produtos",
+          "servico": "produtos-service",
+          "rota": "/api/v1/produtos",
+          "status": 200,
+          "ms": 175,
+          "corpo": {
+            "tipo": "objeto",
+            "chaves": [
+              "itens",
+              "page",
+              "size",
+              "total"
+            ],
+            "itens": 10
+          }
+        },
+        {
+          "contexto": "Matriz B2B Integracao / SUPPLIER",
+          "grupo": "Fornecimento e Produtos",
+          "servico": "fornecimentos-service",
+          "rota": "/api/v1/fornecimentos",
+          "status": 200,
+          "ms": 179,
+          "corpo": {
+            "tipo": "objeto",
+            "chaves": [
+              "itens",
+              "page",
+              "size",
+              "total"
+            ],
+            "itens": 0
+          }
+        },
+        {
+          "contexto": "Matriz B2B Integracao / SUPPLIER",
+          "grupo": "Compra e Demanda",
+          "servico": "demanda-service",
+          "rota": "/api/v1/demandas",
+          "status": 403,
+          "ms": 163,
+          "corpo": {
+            "tipo": "objeto",
+            "chaves": [
+              "correlationId",
+              "detail",
+              "instance",
+              "status",
+              "title",
+              "type"
+            ],
+            "correlationId": "17d8ccd4e3034fe8bbb36d991618c5c7",
+            "title": "Forbidden",
+            "detail": "Escopo BUYER exigido",
+            "status": "403"
+          }
+        },
+        {
+          "contexto": "Matriz B2B Integracao / SUPPLIER",
+          "grupo": "Mercado, Negociação e Pedidos",
+          "servico": "mercado-service",
+          "rota": "/api/v1/mercado/negociacoes",
+          "status": 200,
+          "ms": 170,
+          "corpo": {
+            "tipo": "objeto",
+            "chaves": [
+              "items",
+              "page",
+              "size",
+              "total"
+            ],
+            "itens": 0
+          }
+        },
+        {
+          "contexto": "Matriz B2B Integracao / SUPPLIER",
+          "grupo": "Mercado, Negociação e Pedidos",
+          "servico": "negociacao-service",
+          "rota": "/api/v1/negociacoes",
+          "status": 200,
+          "ms": 168,
+          "corpo": {
+            "tipo": "objeto",
+            "chaves": [
+              "items",
+              "page",
+              "size",
+              "total"
+            ],
+            "itens": 0
+          }
+        },
+        {
+          "contexto": "Matriz B2B Integracao / SUPPLIER",
+          "grupo": "Mercado, Negociação e Pedidos",
+          "servico": "pedidos-service",
+          "rota": "/api/v1/pedidos",
+          "status": 200,
+          "ms": 176,
+          "corpo": {
+            "tipo": "objeto",
+            "chaves": [
+              "items",
+              "page",
+              "size",
+              "total"
+            ],
+            "itens": 0
+          }
+        },
+        {
+          "contexto": "Matriz B2B Integracao / SUPPLIER",
+          "grupo": "Logística/Transporte",
+          "servico": "transportadoras-service",
+          "rota": "/api/v1/transportadoras",
+          "status": 500,
+          "ms": 224,
+          "corpo": {
+            "tipo": "objeto",
+            "chaves": [
+              "codigo",
+              "correlationId",
+              "detail",
+              "instance",
+              "status",
+              "timestamp",
+              "title",
+              "type"
+            ],
+            "correlationId": "707cc16e813c3131b7c434b4038514bc",
+            "title": "Erro interno",
+            "detail": "Ocorreu um erro inesperado. Informe o correlationId ao suporte.",
+            "status": "500"
+          }
+        },
+        {
+          "contexto": "Matriz B2B Integracao / SUPPLIER",
+          "grupo": "Logística/Transporte",
+          "servico": "logistica-service",
+          "rota": "/api/v1/logistica/entregas",
+          "status": 500,
+          "ms": 168,
+          "corpo": {
+            "tipo": "objeto",
+            "chaves": [
+              "codigo",
+              "correlationId",
+              "detail",
+              "instance",
+              "status",
+              "timestamp",
+              "title",
+              "type"
+            ],
+            "correlationId": "df2b50121d24cf34b6713cfdbac15b1b",
+            "title": "Erro interno",
+            "detail": "Ocorreu um erro inesperado. Informe o correlationId ao suporte.",
+            "status": "500"
+          }
+        },
+        {
+          "contexto": "Matriz B2B Integracao / SUPPLIER",
+          "grupo": "Logística/Transporte",
+          "servico": "logistica-service",
+          "rota": "/api/v1/logistica/solicitacoes",
+          "status": 500,
+          "ms": 168,
+          "corpo": {
+            "tipo": "objeto",
+            "chaves": [
+              "codigo",
+              "correlationId",
+              "detail",
+              "instance",
+              "status",
+              "timestamp",
+              "title",
+              "type"
+            ],
+            "correlationId": "81e7e39b103a86ee2032909476091e15",
+            "title": "Erro interno",
+            "detail": "Ocorreu um erro inesperado. Informe o correlationId ao suporte.",
+            "status": "500"
+          }
+        },
+        {
+          "contexto": "Matriz B2B Integracao / SUPPLIER",
+          "grupo": "Infraestrutura",
+          "servico": "gateway",
+          "rota": "/.well-known/jwks.json",
+          "status": 200,
+          "ms": 161,
+          "corpo": {
+            "tipo": "objeto",
+            "chaves": [
               "keys"
             ]
           }
@@ -1124,7 +1124,7 @@
           "servico": "usuarios-service",
           "rota": "/api/v1/auth/me",
           "status": 200,
-          "ms": 169,
+          "ms": 164,
           "corpo": {
             "tipo": "objeto",
             "chaves": [
@@ -1150,7 +1150,7 @@
           "servico": "produtos-service",
           "rota": "/api/v1/produtos",
           "status": 200,
-          "ms": 174,
+          "ms": 196,
           "corpo": {
             "tipo": "objeto",
             "chaves": [
@@ -1168,7 +1168,7 @@
           "servico": "fornecimentos-service",
           "rota": "/api/v1/fornecimentos",
           "status": 200,
-          "ms": 184,
+          "ms": 168,
           "corpo": {
             "tipo": "objeto",
             "chaves": [
@@ -1186,7 +1186,7 @@
           "servico": "demanda-service",
           "rota": "/api/v1/demandas",
           "status": 403,
-          "ms": 166,
+          "ms": 168,
           "corpo": {
             "tipo": "objeto",
             "chaves": [
@@ -1197,7 +1197,7 @@
               "title",
               "type"
             ],
-            "correlationId": "1650e2a181b51e08c15ab4713eaace66",
+            "correlationId": "4a6be833b641da77531b2d1938c40553",
             "title": "Forbidden",
             "detail": "Escopo BUYER exigido",
             "status": "403"
@@ -1209,7 +1209,7 @@
           "servico": "mercado-service",
           "rota": "/api/v1/mercado/negociacoes",
           "status": 403,
-          "ms": 167,
+          "ms": 166,
           "corpo": {
             "tipo": "objeto",
             "chaves": [
@@ -1222,7 +1222,7 @@
               "title",
               "type"
             ],
-            "correlationId": "daf6a13440d9c4fa0b66579491c39de2",
+            "correlationId": "52c19de832a6fa0f6cc9f42d6dad9a88",
             "title": "Acesso negado",
             "detail": "Você não tem permissão para esta operação.",
             "status": "403"
@@ -1234,7 +1234,7 @@
           "servico": "negociacao-service",
           "rota": "/api/v1/negociacoes",
           "status": 403,
-          "ms": 189,
+          "ms": 166,
           "corpo": {
             "tipo": "objeto",
             "chaves": [
@@ -1247,7 +1247,7 @@
               "title",
               "type"
             ],
-            "correlationId": "029ad5d60cc51ca8aa1dbe30f7710849",
+            "correlationId": "0d04d2acdb6862d47985ecc8798e7df2",
             "title": "Acesso negado",
             "detail": "Você não tem permissão para esta operação.",
             "status": "403"
@@ -1259,7 +1259,7 @@
           "servico": "pedidos-service",
           "rota": "/api/v1/pedidos",
           "status": 200,
-          "ms": 172,
+          "ms": 169,
           "corpo": {
             "tipo": "objeto",
             "chaves": [
@@ -1277,7 +1277,7 @@
           "servico": "transportadoras-service",
           "rota": "/api/v1/transportadoras",
           "status": 403,
-          "ms": 166,
+          "ms": 180,
           "corpo": {
             "tipo": "objeto",
             "chaves": [
@@ -1290,7 +1290,7 @@
               "title",
               "type"
             ],
-            "correlationId": "1ffba0e4b607111e516bee4b9ec0190f",
+            "correlationId": "dc6ed930665d00cf8af5568c2c791c74",
             "title": "Acesso negado",
             "detail": "O escopo TENANT_ADMIN administra a empresa e não usa o módulo de logística. Troque o contexto para BUYER, SUPPLIER ou CARRIER.",
             "status": "403"
@@ -1302,7 +1302,7 @@
           "servico": "logistica-service",
           "rota": "/api/v1/logistica/entregas",
           "status": 403,
-          "ms": 185,
+          "ms": 164,
           "corpo": {
             "tipo": "objeto",
             "chaves": [
@@ -1315,7 +1315,7 @@
               "title",
               "type"
             ],
-            "correlationId": "597bd96b977f82092502c39c44173564",
+            "correlationId": "f239d72b25df40ad7d9bca9b25de3207",
             "title": "Acesso negado",
             "detail": "O escopo TENANT_ADMIN administra a empresa e não usa o módulo de logística. Troque o contexto para BUYER, SUPPLIER ou CARRIER.",
             "status": "403"
@@ -1327,7 +1327,7 @@
           "servico": "logistica-service",
           "rota": "/api/v1/logistica/solicitacoes",
           "status": 403,
-          "ms": 165,
+          "ms": 162,
           "corpo": {
             "tipo": "objeto",
             "chaves": [
@@ -1340,7 +1340,7 @@
               "title",
               "type"
             ],
-            "correlationId": "41eb9a9d225c3b3ea251a6a4737abbbe",
+            "correlationId": "4762daf9869a2ce6a3dc1feaf45bf120",
             "title": "Acesso negado",
             "detail": "O escopo TENANT_ADMIN administra a empresa e não usa o módulo de logística. Troque o contexto para BUYER, SUPPLIER ou CARRIER.",
             "status": "403"
@@ -1352,7 +1352,7 @@
           "servico": "gateway",
           "rota": "/.well-known/jwks.json",
           "status": 200,
-          "ms": 165,
+          "ms": 197,
           "corpo": {
             "tipo": "objeto",
             "chaves": [
@@ -1369,7 +1369,7 @@
           "empresa": "Matriz B2B Integracao",
           "escopo": "BUYER",
           "status": 200,
-          "ms": 210,
+          "ms": 222,
           "corpo": {
             "tipo": "objeto",
             "chaves": [
@@ -1384,7 +1384,7 @@
           "empresa": "Matriz B2B Integracao",
           "escopo": "SUPPLIER",
           "status": 200,
-          "ms": 224,
+          "ms": 250,
           "corpo": {
             "tipo": "objeto",
             "chaves": [
@@ -1399,7 +1399,7 @@
           "empresa": "Matriz B2B Integracao",
           "escopo": "TENANT_ADMIN",
           "status": 200,
-          "ms": 236,
+          "ms": 203,
           "corpo": {
             "tipo": "objeto",
             "chaves": [
@@ -1416,7 +1416,7 @@
       "perfil": "vendedor",
       "login": {
         "status": 200,
-        "ms": 320,
+        "ms": 272,
         "corpo": {
           "tipo": "objeto",
           "chaves": [
@@ -1458,7 +1458,7 @@
           "servico": "usuarios-service",
           "rota": "/api/v1/auth/me",
           "status": 200,
-          "ms": 170,
+          "ms": 252,
           "corpo": {
             "tipo": "objeto",
             "chaves": [
@@ -1484,7 +1484,7 @@
           "servico": "produtos-service",
           "rota": "/api/v1/produtos",
           "status": 403,
-          "ms": 229,
+          "ms": 164,
           "corpo": {
             "tipo": "objeto",
             "chaves": [
@@ -1497,7 +1497,7 @@
               "title",
               "type"
             ],
-            "correlationId": "cbb8ab071498ce26d90f66f75e9f5bb2",
+            "correlationId": "f2bfc5f04fb232afa0450384109a738e",
             "title": "Contexto Não Selecionado",
             "detail": "Selecione a empresa e o escopo de atuação antes de usar o serviço.",
             "status": "403"
@@ -1508,79 +1508,6 @@
           "grupo": "Fornecimento e Produtos",
           "servico": "fornecimentos-service",
           "rota": "/api/v1/fornecimentos",
-          "status": 403,
-          "ms": 168,
-          "corpo": {
-            "tipo": "objeto",
-            "chaves": [
-              "codigo",
-              "correlationId",
-              "detail",
-              "instance",
-              "status",
-              "timestamp",
-              "title",
-              "type"
-            ],
-            "correlationId": "51ffdbe48ede53b858d24360690b16df",
-            "title": "Contexto Não Selecionado",
-            "detail": "Selecione a empresa e o escopo de atuação antes de usar o serviço.",
-            "status": "403"
-          }
-        },
-        {
-          "contexto": "sem contexto",
-          "grupo": "Compra e Demanda",
-          "servico": "demanda-service",
-          "rota": "/api/v1/demandas",
-          "status": 401,
-          "ms": 167,
-          "corpo": {
-            "tipo": "objeto",
-            "chaves": [
-              "correlationId",
-              "detail",
-              "instance",
-              "status",
-              "title",
-              "type"
-            ],
-            "correlationId": "dfa514b8a6212d6096c66c198ec886ad",
-            "title": "Unauthorized",
-            "detail": "Token sem as claims sub, tenant_id e active_scope",
-            "status": "401"
-          }
-        },
-        {
-          "contexto": "sem contexto",
-          "grupo": "Mercado, Negociação e Pedidos",
-          "servico": "mercado-service",
-          "rota": "/api/v1/mercado/negociacoes",
-          "status": 403,
-          "ms": 187,
-          "corpo": {
-            "tipo": "objeto",
-            "chaves": [
-              "codigo",
-              "correlationId",
-              "detail",
-              "instance",
-              "status",
-              "timestamp",
-              "title",
-              "type"
-            ],
-            "correlationId": "7c90937dd9795cf6eb92acc26f9b4aa1",
-            "title": "Acesso negado",
-            "detail": "Selecione um contexto de empresa válido.",
-            "status": "403"
-          }
-        },
-        {
-          "contexto": "sem contexto",
-          "grupo": "Mercado, Negociação e Pedidos",
-          "servico": "negociacao-service",
-          "rota": "/api/v1/negociacoes",
           "status": 403,
           "ms": 169,
           "corpo": {
@@ -1595,7 +1522,80 @@
               "title",
               "type"
             ],
-            "correlationId": "1205564ef7deb3f477a18b744200b0e5",
+            "correlationId": "625aa4ef0e9c594c685243dce59f6bc3",
+            "title": "Contexto Não Selecionado",
+            "detail": "Selecione a empresa e o escopo de atuação antes de usar o serviço.",
+            "status": "403"
+          }
+        },
+        {
+          "contexto": "sem contexto",
+          "grupo": "Compra e Demanda",
+          "servico": "demanda-service",
+          "rota": "/api/v1/demandas",
+          "status": 401,
+          "ms": 192,
+          "corpo": {
+            "tipo": "objeto",
+            "chaves": [
+              "correlationId",
+              "detail",
+              "instance",
+              "status",
+              "title",
+              "type"
+            ],
+            "correlationId": "990b3fc00ab49aaf173584bab07edc27",
+            "title": "Unauthorized",
+            "detail": "Token sem as claims sub, tenant_id e active_scope",
+            "status": "401"
+          }
+        },
+        {
+          "contexto": "sem contexto",
+          "grupo": "Mercado, Negociação e Pedidos",
+          "servico": "mercado-service",
+          "rota": "/api/v1/mercado/negociacoes",
+          "status": 403,
+          "ms": 249,
+          "corpo": {
+            "tipo": "objeto",
+            "chaves": [
+              "codigo",
+              "correlationId",
+              "detail",
+              "instance",
+              "status",
+              "timestamp",
+              "title",
+              "type"
+            ],
+            "correlationId": "26539a99c6f6abb96a223a82eff6136c",
+            "title": "Acesso negado",
+            "detail": "Selecione um contexto de empresa válido.",
+            "status": "403"
+          }
+        },
+        {
+          "contexto": "sem contexto",
+          "grupo": "Mercado, Negociação e Pedidos",
+          "servico": "negociacao-service",
+          "rota": "/api/v1/negociacoes",
+          "status": 403,
+          "ms": 163,
+          "corpo": {
+            "tipo": "objeto",
+            "chaves": [
+              "codigo",
+              "correlationId",
+              "detail",
+              "instance",
+              "status",
+              "timestamp",
+              "title",
+              "type"
+            ],
+            "correlationId": "3c66256946504db2064219c3c4dcd765",
             "title": "Acesso negado",
             "detail": "Selecione um contexto de empresa válido.",
             "status": "403"
@@ -1606,6 +1606,56 @@
           "grupo": "Mercado, Negociação e Pedidos",
           "servico": "pedidos-service",
           "rota": "/api/v1/pedidos",
+          "status": 403,
+          "ms": 169,
+          "corpo": {
+            "tipo": "objeto",
+            "chaves": [
+              "codigo",
+              "correlationId",
+              "detail",
+              "instance",
+              "status",
+              "timestamp",
+              "title",
+              "type"
+            ],
+            "correlationId": "2033e782fe512b94bf46eca9d04bbda1",
+            "title": "Acesso negado",
+            "detail": "Selecione um contexto de empresa válido.",
+            "status": "403"
+          }
+        },
+        {
+          "contexto": "sem contexto",
+          "grupo": "Logística/Transporte",
+          "servico": "transportadoras-service",
+          "rota": "/api/v1/transportadoras",
+          "status": 403,
+          "ms": 165,
+          "corpo": {
+            "tipo": "objeto",
+            "chaves": [
+              "codigo",
+              "correlationId",
+              "detail",
+              "instance",
+              "status",
+              "timestamp",
+              "title",
+              "type"
+            ],
+            "correlationId": "32489710149f7c83daaa98c5ec112886",
+            "title": "Empresa e perfil não escolhidos",
+            "detail": "Escolha a empresa e o escopo (BUYER, SUPPLIER ou CARRIER) pela troca de contexto (POST /api/v1/auth/switch-context, view_mode SINGLE) antes de usar o módulo.",
+            "status": "403"
+          }
+        },
+        {
+          "contexto": "sem contexto",
+          "grupo": "Logística/Transporte",
+          "servico": "logistica-service",
+          "rota": "/api/v1/logistica/entregas",
           "status": 403,
           "ms": 170,
           "corpo": {
@@ -1620,57 +1670,7 @@
               "title",
               "type"
             ],
-            "correlationId": "986360003c071a504a8d540906812cc7",
-            "title": "Acesso negado",
-            "detail": "Selecione um contexto de empresa válido.",
-            "status": "403"
-          }
-        },
-        {
-          "contexto": "sem contexto",
-          "grupo": "Logística/Transporte",
-          "servico": "transportadoras-service",
-          "rota": "/api/v1/transportadoras",
-          "status": 403,
-          "ms": 185,
-          "corpo": {
-            "tipo": "objeto",
-            "chaves": [
-              "codigo",
-              "correlationId",
-              "detail",
-              "instance",
-              "status",
-              "timestamp",
-              "title",
-              "type"
-            ],
-            "correlationId": "dad9efe8b6c9bde1225947874d02dd02",
-            "title": "Empresa e perfil não escolhidos",
-            "detail": "Escolha a empresa e o escopo (BUYER, SUPPLIER ou CARRIER) pela troca de contexto (POST /api/v1/auth/switch-context, view_mode SINGLE) antes de usar o módulo.",
-            "status": "403"
-          }
-        },
-        {
-          "contexto": "sem contexto",
-          "grupo": "Logística/Transporte",
-          "servico": "logistica-service",
-          "rota": "/api/v1/logistica/entregas",
-          "status": 403,
-          "ms": 168,
-          "corpo": {
-            "tipo": "objeto",
-            "chaves": [
-              "codigo",
-              "correlationId",
-              "detail",
-              "instance",
-              "status",
-              "timestamp",
-              "title",
-              "type"
-            ],
-            "correlationId": "2c8cb6cedfbfc1991c1552e40ca5981b",
+            "correlationId": "e148dc81e55e57f530dc78d63889203e",
             "title": "Empresa e perfil não escolhidos",
             "detail": "Escolha a empresa e o escopo (BUYER, SUPPLIER ou CARRIER) pela troca de contexto (POST /api/v1/auth/switch-context, view_mode SINGLE) antes de usar o módulo.",
             "status": "403"
@@ -1682,7 +1682,7 @@
           "servico": "logistica-service",
           "rota": "/api/v1/logistica/solicitacoes",
           "status": 403,
-          "ms": 167,
+          "ms": 162,
           "corpo": {
             "tipo": "objeto",
             "chaves": [
@@ -1695,7 +1695,7 @@
               "title",
               "type"
             ],
-            "correlationId": "b6c5aa91cf4cb100390ebc2379061331",
+            "correlationId": "a12501ce3541ff18313c20f9c4de4684",
             "title": "Empresa e perfil não escolhidos",
             "detail": "Escolha a empresa e o escopo (BUYER, SUPPLIER ou CARRIER) pela troca de contexto (POST /api/v1/auth/switch-context, view_mode SINGLE) antes de usar o módulo.",
             "status": "403"
@@ -1707,7 +1707,7 @@
           "servico": "gateway",
           "rota": "/.well-known/jwks.json",
           "status": 200,
-          "ms": 190,
+          "ms": 161,
           "corpo": {
             "tipo": "objeto",
             "chaves": [
@@ -1721,7 +1721,7 @@
           "servico": "usuarios-service",
           "rota": "/api/v1/auth/me",
           "status": 200,
-          "ms": 170,
+          "ms": 163,
           "corpo": {
             "tipo": "objeto",
             "chaves": [
@@ -1747,7 +1747,7 @@
           "servico": "produtos-service",
           "rota": "/api/v1/produtos",
           "status": 200,
-          "ms": 171,
+          "ms": 170,
           "corpo": {
             "tipo": "objeto",
             "chaves": [
@@ -1765,7 +1765,7 @@
           "servico": "fornecimentos-service",
           "rota": "/api/v1/fornecimentos",
           "status": 200,
-          "ms": 185,
+          "ms": 169,
           "corpo": {
             "tipo": "objeto",
             "chaves": [
@@ -1783,7 +1783,7 @@
           "servico": "demanda-service",
           "rota": "/api/v1/demandas",
           "status": 403,
-          "ms": 168,
+          "ms": 182,
           "corpo": {
             "tipo": "objeto",
             "chaves": [
@@ -1794,7 +1794,7 @@
               "title",
               "type"
             ],
-            "correlationId": "6f483c955c8d16e2be9f1eba62ade635",
+            "correlationId": "b68f5fd114115ae030be86111acb1dee",
             "title": "Forbidden",
             "detail": "Escopo BUYER exigido",
             "status": "403"
@@ -1824,7 +1824,7 @@
           "servico": "negociacao-service",
           "rota": "/api/v1/negociacoes",
           "status": 200,
-          "ms": 178,
+          "ms": 175,
           "corpo": {
             "tipo": "objeto",
             "chaves": [
@@ -1842,7 +1842,7 @@
           "servico": "pedidos-service",
           "rota": "/api/v1/pedidos",
           "status": 200,
-          "ms": 176,
+          "ms": 171,
           "corpo": {
             "tipo": "objeto",
             "chaves": [
@@ -1860,7 +1860,7 @@
           "servico": "transportadoras-service",
           "rota": "/api/v1/transportadoras",
           "status": 500,
-          "ms": 185,
+          "ms": 176,
           "corpo": {
             "tipo": "objeto",
             "chaves": [
@@ -1873,7 +1873,7 @@
               "title",
               "type"
             ],
-            "correlationId": "673bffb60008bf9ff3f84ef03ad23cd9",
+            "correlationId": "cbfc2f0a11131c1a413186fbd2a38520",
             "title": "Erro interno",
             "detail": "Ocorreu um erro inesperado. Informe o correlationId ao suporte.",
             "status": "500"
@@ -1885,7 +1885,7 @@
           "servico": "logistica-service",
           "rota": "/api/v1/logistica/entregas",
           "status": 500,
-          "ms": 174,
+          "ms": 184,
           "corpo": {
             "tipo": "objeto",
             "chaves": [
@@ -1898,7 +1898,7 @@
               "title",
               "type"
             ],
-            "correlationId": "4f2169b00852ab23e0bc960501096efe",
+            "correlationId": "5115b9083ac051d4e58c7f939a8ed0b2",
             "title": "Erro interno",
             "detail": "Ocorreu um erro inesperado. Informe o correlationId ao suporte.",
             "status": "500"
@@ -1910,7 +1910,7 @@
           "servico": "logistica-service",
           "rota": "/api/v1/logistica/solicitacoes",
           "status": 500,
-          "ms": 185,
+          "ms": 173,
           "corpo": {
             "tipo": "objeto",
             "chaves": [
@@ -1923,7 +1923,7 @@
               "title",
               "type"
             ],
-            "correlationId": "140683d7be85644e2efb37f0f1dd710e",
+            "correlationId": "403970441faf1368f3e41f6b12255a77",
             "title": "Erro interno",
             "detail": "Ocorreu um erro inesperado. Informe o correlationId ao suporte.",
             "status": "500"
@@ -1935,7 +1935,7 @@
           "servico": "gateway",
           "rota": "/.well-known/jwks.json",
           "status": 200,
-          "ms": 165,
+          "ms": 166,
           "corpo": {
             "tipo": "objeto",
             "chaves": [
@@ -1952,7 +1952,7 @@
           "empresa": "Matriz B2B Integracao",
           "escopo": "SUPPLIER",
           "status": 200,
-          "ms": 251,
+          "ms": 191,
           "corpo": {
             "tipo": "objeto",
             "chaves": [
@@ -1969,7 +1969,7 @@
       "perfil": "comprador",
       "login": {
         "status": 200,
-        "ms": 278,
+        "ms": 321,
         "corpo": {
           "tipo": "objeto",
           "chaves": [
@@ -2030,7 +2030,7 @@
           "servico": "usuarios-service",
           "rota": "/api/v1/auth/me",
           "status": 200,
-          "ms": 168,
+          "ms": 204,
           "corpo": {
             "tipo": "objeto",
             "chaves": [
@@ -2056,7 +2056,7 @@
           "servico": "produtos-service",
           "rota": "/api/v1/produtos",
           "status": 403,
-          "ms": 238,
+          "ms": 163,
           "corpo": {
             "tipo": "objeto",
             "chaves": [
@@ -2069,7 +2069,7 @@
               "title",
               "type"
             ],
-            "correlationId": "890b99aa3044d97fc3e69cf1f2330446",
+            "correlationId": "a1e9a09067aef9ded94adf515e19f5f0",
             "title": "Contexto Não Selecionado",
             "detail": "Selecione a empresa e o escopo de atuação antes de usar o serviço.",
             "status": "403"
@@ -2081,7 +2081,7 @@
           "servico": "fornecimentos-service",
           "rota": "/api/v1/fornecimentos",
           "status": 403,
-          "ms": 168,
+          "ms": 170,
           "corpo": {
             "tipo": "objeto",
             "chaves": [
@@ -2094,7 +2094,7 @@
               "title",
               "type"
             ],
-            "correlationId": "cbda0b94767a0eccef21681e714a4fd3",
+            "correlationId": "abb60144162bbb367a4dff38bfd55128",
             "title": "Contexto Não Selecionado",
             "detail": "Selecione a empresa e o escopo de atuação antes de usar o serviço.",
             "status": "403"
@@ -2106,7 +2106,7 @@
           "servico": "demanda-service",
           "rota": "/api/v1/demandas",
           "status": 401,
-          "ms": 167,
+          "ms": 188,
           "corpo": {
             "tipo": "objeto",
             "chaves": [
@@ -2117,7 +2117,7 @@
               "title",
               "type"
             ],
-            "correlationId": "af4c96ba21bc0383944d9c389ed66e47",
+            "correlationId": "af84f5eb58efdf5e8380d9845bb21c4c",
             "title": "Unauthorized",
             "detail": "Token sem as claims sub, tenant_id e active_scope",
             "status": "401"
@@ -2129,7 +2129,7 @@
           "servico": "mercado-service",
           "rota": "/api/v1/mercado/negociacoes",
           "status": 403,
-          "ms": 189,
+          "ms": 164,
           "corpo": {
             "tipo": "objeto",
             "chaves": [
@@ -2142,7 +2142,7 @@
               "title",
               "type"
             ],
-            "correlationId": "987f6975aa047432d577c2cd3615dff1",
+            "correlationId": "ab1903025148f61dcac4c1fb295bf36b",
             "title": "Acesso negado",
             "detail": "Selecione um contexto de empresa válido.",
             "status": "403"
@@ -2154,6 +2154,334 @@
           "servico": "negociacao-service",
           "rota": "/api/v1/negociacoes",
           "status": 403,
+          "ms": 171,
+          "corpo": {
+            "tipo": "objeto",
+            "chaves": [
+              "codigo",
+              "correlationId",
+              "detail",
+              "instance",
+              "status",
+              "timestamp",
+              "title",
+              "type"
+            ],
+            "correlationId": "83a851d820bf3b9321f8fd766eaa0575",
+            "title": "Acesso negado",
+            "detail": "Selecione um contexto de empresa válido.",
+            "status": "403"
+          }
+        },
+        {
+          "contexto": "sem contexto",
+          "grupo": "Mercado, Negociação e Pedidos",
+          "servico": "pedidos-service",
+          "rota": "/api/v1/pedidos",
+          "status": 403,
+          "ms": 196,
+          "corpo": {
+            "tipo": "objeto",
+            "chaves": [
+              "codigo",
+              "correlationId",
+              "detail",
+              "instance",
+              "status",
+              "timestamp",
+              "title",
+              "type"
+            ],
+            "correlationId": "a576b84c90e46f31771e79782c833cf2",
+            "title": "Acesso negado",
+            "detail": "Selecione um contexto de empresa válido.",
+            "status": "403"
+          }
+        },
+        {
+          "contexto": "sem contexto",
+          "grupo": "Logística/Transporte",
+          "servico": "transportadoras-service",
+          "rota": "/api/v1/transportadoras",
+          "status": 403,
+          "ms": 163,
+          "corpo": {
+            "tipo": "objeto",
+            "chaves": [
+              "codigo",
+              "correlationId",
+              "detail",
+              "instance",
+              "status",
+              "timestamp",
+              "title",
+              "type"
+            ],
+            "correlationId": "5d8a2db59b5338e5a5cd383e58c08471",
+            "title": "Empresa e perfil não escolhidos",
+            "detail": "Escolha a empresa e o escopo (BUYER, SUPPLIER ou CARRIER) pela troca de contexto (POST /api/v1/auth/switch-context, view_mode SINGLE) antes de usar o módulo.",
+            "status": "403"
+          }
+        },
+        {
+          "contexto": "sem contexto",
+          "grupo": "Logística/Transporte",
+          "servico": "logistica-service",
+          "rota": "/api/v1/logistica/entregas",
+          "status": 403,
+          "ms": 161,
+          "corpo": {
+            "tipo": "objeto",
+            "chaves": [
+              "codigo",
+              "correlationId",
+              "detail",
+              "instance",
+              "status",
+              "timestamp",
+              "title",
+              "type"
+            ],
+            "correlationId": "b4c9bc71ea6b0bec6b10d1a0bb072f56",
+            "title": "Empresa e perfil não escolhidos",
+            "detail": "Escolha a empresa e o escopo (BUYER, SUPPLIER ou CARRIER) pela troca de contexto (POST /api/v1/auth/switch-context, view_mode SINGLE) antes de usar o módulo.",
+            "status": "403"
+          }
+        },
+        {
+          "contexto": "sem contexto",
+          "grupo": "Logística/Transporte",
+          "servico": "logistica-service",
+          "rota": "/api/v1/logistica/solicitacoes",
+          "status": 403,
+          "ms": 193,
+          "corpo": {
+            "tipo": "objeto",
+            "chaves": [
+              "codigo",
+              "correlationId",
+              "detail",
+              "instance",
+              "status",
+              "timestamp",
+              "title",
+              "type"
+            ],
+            "correlationId": "6a9c9525a7a3e457a81df2ed8025b35f",
+            "title": "Empresa e perfil não escolhidos",
+            "detail": "Escolha a empresa e o escopo (BUYER, SUPPLIER ou CARRIER) pela troca de contexto (POST /api/v1/auth/switch-context, view_mode SINGLE) antes de usar o módulo.",
+            "status": "403"
+          }
+        },
+        {
+          "contexto": "sem contexto",
+          "grupo": "Infraestrutura",
+          "servico": "gateway",
+          "rota": "/.well-known/jwks.json",
+          "status": 200,
+          "ms": 162,
+          "corpo": {
+            "tipo": "objeto",
+            "chaves": [
+              "keys"
+            ]
+          }
+        },
+        {
+          "contexto": "Filial B2B Integracao / BUYER",
+          "grupo": "Autenticação",
+          "servico": "usuarios-service",
+          "rota": "/api/v1/auth/me",
+          "status": 200,
+          "ms": 166,
+          "corpo": {
+            "tipo": "objeto",
+            "chaves": [
+              "act",
+              "active_scope",
+              "allowed_tenants",
+              "exp",
+              "group_id",
+              "iat",
+              "jti",
+              "permissions",
+              "platform_role",
+              "roles",
+              "sub",
+              "tenant_id",
+              "view_mode"
+            ]
+          }
+        },
+        {
+          "contexto": "Filial B2B Integracao / BUYER",
+          "grupo": "Fornecimento e Produtos",
+          "servico": "produtos-service",
+          "rota": "/api/v1/produtos",
+          "status": 200,
+          "ms": 172,
+          "corpo": {
+            "tipo": "objeto",
+            "chaves": [
+              "itens",
+              "page",
+              "size",
+              "total"
+            ],
+            "itens": 10
+          }
+        },
+        {
+          "contexto": "Filial B2B Integracao / BUYER",
+          "grupo": "Fornecimento e Produtos",
+          "servico": "fornecimentos-service",
+          "rota": "/api/v1/fornecimentos",
+          "status": 200,
+          "ms": 166,
+          "corpo": {
+            "tipo": "objeto",
+            "chaves": [
+              "itens",
+              "page",
+              "size",
+              "total"
+            ],
+            "itens": 0
+          }
+        },
+        {
+          "contexto": "Filial B2B Integracao / BUYER",
+          "grupo": "Compra e Demanda",
+          "servico": "demanda-service",
+          "rota": "/api/v1/demandas",
+          "status": 500,
+          "ms": 172,
+          "corpo": {
+            "tipo": "objeto",
+            "chaves": [
+              "correlationId",
+              "detail",
+              "instance",
+              "status",
+              "title",
+              "type"
+            ],
+            "correlationId": "None",
+            "title": "Internal Server Error",
+            "detail": "Erro interno",
+            "status": "500"
+          }
+        },
+        {
+          "contexto": "Filial B2B Integracao / BUYER",
+          "grupo": "Mercado, Negociação e Pedidos",
+          "servico": "mercado-service",
+          "rota": "/api/v1/mercado/negociacoes",
+          "status": 200,
+          "ms": 168,
+          "corpo": {
+            "tipo": "objeto",
+            "chaves": [
+              "items",
+              "page",
+              "size",
+              "total"
+            ],
+            "itens": 0
+          }
+        },
+        {
+          "contexto": "Filial B2B Integracao / BUYER",
+          "grupo": "Mercado, Negociação e Pedidos",
+          "servico": "negociacao-service",
+          "rota": "/api/v1/negociacoes",
+          "status": 200,
+          "ms": 170,
+          "corpo": {
+            "tipo": "objeto",
+            "chaves": [
+              "items",
+              "page",
+              "size",
+              "total"
+            ],
+            "itens": 0
+          }
+        },
+        {
+          "contexto": "Filial B2B Integracao / BUYER",
+          "grupo": "Mercado, Negociação e Pedidos",
+          "servico": "pedidos-service",
+          "rota": "/api/v1/pedidos",
+          "status": 200,
+          "ms": 169,
+          "corpo": {
+            "tipo": "objeto",
+            "chaves": [
+              "items",
+              "page",
+              "size",
+              "total"
+            ],
+            "itens": 0
+          }
+        },
+        {
+          "contexto": "Filial B2B Integracao / BUYER",
+          "grupo": "Logística/Transporte",
+          "servico": "transportadoras-service",
+          "rota": "/api/v1/transportadoras",
+          "status": 500,
+          "ms": 185,
+          "corpo": {
+            "tipo": "objeto",
+            "chaves": [
+              "codigo",
+              "correlationId",
+              "detail",
+              "instance",
+              "status",
+              "timestamp",
+              "title",
+              "type"
+            ],
+            "correlationId": "d664274991a7de5707eb8075c759d0c1",
+            "title": "Erro interno",
+            "detail": "Ocorreu um erro inesperado. Informe o correlationId ao suporte.",
+            "status": "500"
+          }
+        },
+        {
+          "contexto": "Filial B2B Integracao / BUYER",
+          "grupo": "Logística/Transporte",
+          "servico": "logistica-service",
+          "rota": "/api/v1/logistica/entregas",
+          "status": 500,
+          "ms": 167,
+          "corpo": {
+            "tipo": "objeto",
+            "chaves": [
+              "codigo",
+              "correlationId",
+              "detail",
+              "instance",
+              "status",
+              "timestamp",
+              "title",
+              "type"
+            ],
+            "correlationId": "f39c0087838ee90887d4e972cf0084c9",
+            "title": "Erro interno",
+            "detail": "Ocorreu um erro inesperado. Informe o correlationId ao suporte.",
+            "status": "500"
+          }
+        },
+        {
+          "contexto": "Filial B2B Integracao / BUYER",
+          "grupo": "Logística/Transporte",
+          "servico": "logistica-service",
+          "rota": "/api/v1/logistica/solicitacoes",
+          "status": 500,
           "ms": 169,
           "corpo": {
             "tipo": "objeto",
@@ -2167,119 +2495,19 @@
               "title",
               "type"
             ],
-            "correlationId": "8e61099db59a1ab59829b79c2e0583de",
-            "title": "Acesso negado",
-            "detail": "Selecione um contexto de empresa válido.",
-            "status": "403"
+            "correlationId": "46d41606463baa77da205c1adcfae8ac",
+            "title": "Erro interno",
+            "detail": "Ocorreu um erro inesperado. Informe o correlationId ao suporte.",
+            "status": "500"
           }
         },
         {
-          "contexto": "sem contexto",
-          "grupo": "Mercado, Negociação e Pedidos",
-          "servico": "pedidos-service",
-          "rota": "/api/v1/pedidos",
-          "status": 403,
-          "ms": 173,
-          "corpo": {
-            "tipo": "objeto",
-            "chaves": [
-              "codigo",
-              "correlationId",
-              "detail",
-              "instance",
-              "status",
-              "timestamp",
-              "title",
-              "type"
-            ],
-            "correlationId": "cb28d822acaf4b293b60052bd4e39363",
-            "title": "Acesso negado",
-            "detail": "Selecione um contexto de empresa válido.",
-            "status": "403"
-          }
-        },
-        {
-          "contexto": "sem contexto",
-          "grupo": "Logística/Transporte",
-          "servico": "transportadoras-service",
-          "rota": "/api/v1/transportadoras",
-          "status": 403,
-          "ms": 182,
-          "corpo": {
-            "tipo": "objeto",
-            "chaves": [
-              "codigo",
-              "correlationId",
-              "detail",
-              "instance",
-              "status",
-              "timestamp",
-              "title",
-              "type"
-            ],
-            "correlationId": "f927d3412da920cfecca6d1369d26cc0",
-            "title": "Empresa e perfil não escolhidos",
-            "detail": "Escolha a empresa e o escopo (BUYER, SUPPLIER ou CARRIER) pela troca de contexto (POST /api/v1/auth/switch-context, view_mode SINGLE) antes de usar o módulo.",
-            "status": "403"
-          }
-        },
-        {
-          "contexto": "sem contexto",
-          "grupo": "Logística/Transporte",
-          "servico": "logistica-service",
-          "rota": "/api/v1/logistica/entregas",
-          "status": 403,
-          "ms": 166,
-          "corpo": {
-            "tipo": "objeto",
-            "chaves": [
-              "codigo",
-              "correlationId",
-              "detail",
-              "instance",
-              "status",
-              "timestamp",
-              "title",
-              "type"
-            ],
-            "correlationId": "25bcbad66fa6f4b6bd306d1b74846180",
-            "title": "Empresa e perfil não escolhidos",
-            "detail": "Escolha a empresa e o escopo (BUYER, SUPPLIER ou CARRIER) pela troca de contexto (POST /api/v1/auth/switch-context, view_mode SINGLE) antes de usar o módulo.",
-            "status": "403"
-          }
-        },
-        {
-          "contexto": "sem contexto",
-          "grupo": "Logística/Transporte",
-          "servico": "logistica-service",
-          "rota": "/api/v1/logistica/solicitacoes",
-          "status": 403,
-          "ms": 171,
-          "corpo": {
-            "tipo": "objeto",
-            "chaves": [
-              "codigo",
-              "correlationId",
-              "detail",
-              "instance",
-              "status",
-              "timestamp",
-              "title",
-              "type"
-            ],
-            "correlationId": "1b949759b11b3f6d403036b187523f8a",
-            "title": "Empresa e perfil não escolhidos",
-            "detail": "Escolha a empresa e o escopo (BUYER, SUPPLIER ou CARRIER) pela troca de contexto (POST /api/v1/auth/switch-context, view_mode SINGLE) antes de usar o módulo.",
-            "status": "403"
-          }
-        },
-        {
-          "contexto": "sem contexto",
+          "contexto": "Filial B2B Integracao / BUYER",
           "grupo": "Infraestrutura",
           "servico": "gateway",
           "rota": "/.well-known/jwks.json",
           "status": 200,
-          "ms": 186,
+          "ms": 192,
           "corpo": {
             "tipo": "objeto",
             "chaves": [
@@ -2288,12 +2516,12 @@
           }
         },
         {
-          "contexto": "Filial B2B Integracao / BUYER",
+          "contexto": "Matriz B2B Integracao / BUYER",
           "grupo": "Autenticação",
           "servico": "usuarios-service",
           "rota": "/api/v1/auth/me",
           "status": 200,
-          "ms": 168,
+          "ms": 167,
           "corpo": {
             "tipo": "objeto",
             "chaves": [
@@ -2314,12 +2542,12 @@
           }
         },
         {
-          "contexto": "Filial B2B Integracao / BUYER",
+          "contexto": "Matriz B2B Integracao / BUYER",
           "grupo": "Fornecimento e Produtos",
           "servico": "produtos-service",
           "rota": "/api/v1/produtos",
           "status": 200,
-          "ms": 173,
+          "ms": 166,
           "corpo": {
             "tipo": "objeto",
             "chaves": [
@@ -2332,243 +2560,15 @@
           }
         },
         {
-          "contexto": "Filial B2B Integracao / BUYER",
+          "contexto": "Matriz B2B Integracao / BUYER",
           "grupo": "Fornecimento e Produtos",
           "servico": "fornecimentos-service",
           "rota": "/api/v1/fornecimentos",
-          "status": 200,
-          "ms": 181,
-          "corpo": {
-            "tipo": "objeto",
-            "chaves": [
-              "itens",
-              "page",
-              "size",
-              "total"
-            ],
-            "itens": 0
-          }
-        },
-        {
-          "contexto": "Filial B2B Integracao / BUYER",
-          "grupo": "Compra e Demanda",
-          "servico": "demanda-service",
-          "rota": "/api/v1/demandas",
-          "status": 500,
-          "ms": 178,
-          "corpo": {
-            "tipo": "objeto",
-            "chaves": [
-              "correlationId",
-              "detail",
-              "instance",
-              "status",
-              "title",
-              "type"
-            ],
-            "correlationId": "None",
-            "title": "Internal Server Error",
-            "detail": "Erro interno",
-            "status": "500"
-          }
-        },
-        {
-          "contexto": "Filial B2B Integracao / BUYER",
-          "grupo": "Mercado, Negociação e Pedidos",
-          "servico": "mercado-service",
-          "rota": "/api/v1/mercado/negociacoes",
-          "status": 200,
-          "ms": 172,
-          "corpo": {
-            "tipo": "objeto",
-            "chaves": [
-              "items",
-              "page",
-              "size",
-              "total"
-            ],
-            "itens": 0
-          }
-        },
-        {
-          "contexto": "Filial B2B Integracao / BUYER",
-          "grupo": "Mercado, Negociação e Pedidos",
-          "servico": "negociacao-service",
-          "rota": "/api/v1/negociacoes",
-          "status": 200,
-          "ms": 176,
-          "corpo": {
-            "tipo": "objeto",
-            "chaves": [
-              "items",
-              "page",
-              "size",
-              "total"
-            ],
-            "itens": 0
-          }
-        },
-        {
-          "contexto": "Filial B2B Integracao / BUYER",
-          "grupo": "Mercado, Negociação e Pedidos",
-          "servico": "pedidos-service",
-          "rota": "/api/v1/pedidos",
-          "status": 200,
-          "ms": 174,
-          "corpo": {
-            "tipo": "objeto",
-            "chaves": [
-              "items",
-              "page",
-              "size",
-              "total"
-            ],
-            "itens": 0
-          }
-        },
-        {
-          "contexto": "Filial B2B Integracao / BUYER",
-          "grupo": "Logística/Transporte",
-          "servico": "transportadoras-service",
-          "rota": "/api/v1/transportadoras",
-          "status": 500,
-          "ms": 228,
-          "corpo": {
-            "tipo": "objeto",
-            "chaves": [
-              "codigo",
-              "correlationId",
-              "detail",
-              "instance",
-              "status",
-              "timestamp",
-              "title",
-              "type"
-            ],
-            "correlationId": "7780daf5bba0f8d2629ee715e74a7c36",
-            "title": "Erro interno",
-            "detail": "Ocorreu um erro inesperado. Informe o correlationId ao suporte.",
-            "status": "500"
-          }
-        },
-        {
-          "contexto": "Filial B2B Integracao / BUYER",
-          "grupo": "Logística/Transporte",
-          "servico": "logistica-service",
-          "rota": "/api/v1/logistica/entregas",
-          "status": 500,
-          "ms": 178,
-          "corpo": {
-            "tipo": "objeto",
-            "chaves": [
-              "codigo",
-              "correlationId",
-              "detail",
-              "instance",
-              "status",
-              "timestamp",
-              "title",
-              "type"
-            ],
-            "correlationId": "646abd8022b7b04959ad5db1a156ae58",
-            "title": "Erro interno",
-            "detail": "Ocorreu um erro inesperado. Informe o correlationId ao suporte.",
-            "status": "500"
-          }
-        },
-        {
-          "contexto": "Filial B2B Integracao / BUYER",
-          "grupo": "Logística/Transporte",
-          "servico": "logistica-service",
-          "rota": "/api/v1/logistica/solicitacoes",
-          "status": 500,
-          "ms": 189,
-          "corpo": {
-            "tipo": "objeto",
-            "chaves": [
-              "codigo",
-              "correlationId",
-              "detail",
-              "instance",
-              "status",
-              "timestamp",
-              "title",
-              "type"
-            ],
-            "correlationId": "ff333333e54efea17c568258ff1a807d",
-            "title": "Erro interno",
-            "detail": "Ocorreu um erro inesperado. Informe o correlationId ao suporte.",
-            "status": "500"
-          }
-        },
-        {
-          "contexto": "Filial B2B Integracao / BUYER",
-          "grupo": "Infraestrutura",
-          "servico": "gateway",
-          "rota": "/.well-known/jwks.json",
-          "status": 200,
-          "ms": 165,
-          "corpo": {
-            "tipo": "objeto",
-            "chaves": [
-              "keys"
-            ]
-          }
-        },
-        {
-          "contexto": "Matriz B2B Integracao / BUYER",
-          "grupo": "Autenticação",
-          "servico": "usuarios-service",
-          "rota": "/api/v1/auth/me",
           "status": 200,
           "ms": 188,
           "corpo": {
             "tipo": "objeto",
             "chaves": [
-              "act",
-              "active_scope",
-              "allowed_tenants",
-              "exp",
-              "group_id",
-              "iat",
-              "jti",
-              "permissions",
-              "platform_role",
-              "roles",
-              "sub",
-              "tenant_id",
-              "view_mode"
-            ]
-          }
-        },
-        {
-          "contexto": "Matriz B2B Integracao / BUYER",
-          "grupo": "Fornecimento e Produtos",
-          "servico": "produtos-service",
-          "rota": "/api/v1/produtos",
-          "status": 200,
-          "ms": 171,
-          "corpo": {
-            "tipo": "objeto",
-            "chaves": [
-              "itens",
-              "page",
-              "size",
-              "total"
-            ],
-            "itens": 10
-          }
-        },
-        {
-          "contexto": "Matriz B2B Integracao / BUYER",
-          "grupo": "Fornecimento e Produtos",
-          "servico": "fornecimentos-service",
-          "rota": "/api/v1/fornecimentos",
-          "status": 200,
-          "ms": 186,
-          "corpo": {
-            "tipo": "objeto",
-            "chaves": [
               "itens",
               "page",
               "size",
@@ -2583,7 +2583,7 @@
           "servico": "demanda-service",
           "rota": "/api/v1/demandas",
           "status": 500,
-          "ms": 273,
+          "ms": 184,
           "corpo": {
             "tipo": "objeto",
             "chaves": [
@@ -2606,7 +2606,7 @@
           "servico": "mercado-service",
           "rota": "/api/v1/mercado/negociacoes",
           "status": 200,
-          "ms": 172,
+          "ms": 170,
           "corpo": {
             "tipo": "objeto",
             "chaves": [
@@ -2624,7 +2624,7 @@
           "servico": "negociacao-service",
           "rota": "/api/v1/negociacoes",
           "status": 200,
-          "ms": 180,
+          "ms": 169,
           "corpo": {
             "tipo": "objeto",
             "chaves": [
@@ -2642,7 +2642,7 @@
           "servico": "pedidos-service",
           "rota": "/api/v1/pedidos",
           "status": 200,
-          "ms": 175,
+          "ms": 169,
           "corpo": {
             "tipo": "objeto",
             "chaves": [
@@ -2660,7 +2660,7 @@
           "servico": "transportadoras-service",
           "rota": "/api/v1/transportadoras",
           "status": 500,
-          "ms": 173,
+          "ms": 167,
           "corpo": {
             "tipo": "objeto",
             "chaves": [
@@ -2673,7 +2673,7 @@
               "title",
               "type"
             ],
-            "correlationId": "281eb2e271b631819b328c1619448d02",
+            "correlationId": "bfcb7b459367f866a1620621831c15f6",
             "title": "Erro interno",
             "detail": "Ocorreu um erro inesperado. Informe o correlationId ao suporte.",
             "status": "500"
@@ -2685,7 +2685,7 @@
           "servico": "logistica-service",
           "rota": "/api/v1/logistica/entregas",
           "status": 500,
-          "ms": 173,
+          "ms": 186,
           "corpo": {
             "tipo": "objeto",
             "chaves": [
@@ -2698,7 +2698,7 @@
               "title",
               "type"
             ],
-            "correlationId": "46ac55fd93b947054bc7dc197d642384",
+            "correlationId": "e94313a14f9fcc4c6729ae67aa9fd010",
             "title": "Erro interno",
             "detail": "Ocorreu um erro inesperado. Informe o correlationId ao suporte.",
             "status": "500"
@@ -2710,7 +2710,7 @@
           "servico": "logistica-service",
           "rota": "/api/v1/logistica/solicitacoes",
           "status": 500,
-          "ms": 173,
+          "ms": 166,
           "corpo": {
             "tipo": "objeto",
             "chaves": [
@@ -2723,7 +2723,7 @@
               "title",
               "type"
             ],
-            "correlationId": "ce2e5dc88f8ac7b174fc798b73b64a1a",
+            "correlationId": "395b7e39e452c6430b5b63da9166d1df",
             "title": "Erro interno",
             "detail": "Ocorreu um erro inesperado. Informe o correlationId ao suporte.",
             "status": "500"
@@ -2735,7 +2735,7 @@
           "servico": "gateway",
           "rota": "/.well-known/jwks.json",
           "status": 200,
-          "ms": 166,
+          "ms": 160,
           "corpo": {
             "tipo": "objeto",
             "chaves": [
@@ -2752,7 +2752,7 @@
           "empresa": "Filial B2B Integracao",
           "escopo": "BUYER",
           "status": 200,
-          "ms": 207,
+          "ms": 286,
           "corpo": {
             "tipo": "objeto",
             "chaves": [
@@ -2767,7 +2767,7 @@
           "empresa": "Matriz B2B Integracao",
           "escopo": "BUYER",
           "status": 200,
-          "ms": 219,
+          "ms": 205,
           "corpo": {
             "tipo": "objeto",
             "chaves": [
@@ -2784,7 +2784,7 @@
       "perfil": "transportador",
       "login": {
         "status": 200,
-        "ms": 281,
+        "ms": 274,
         "corpo": {
           "tipo": "objeto",
           "chaves": [
@@ -2826,7 +2826,7 @@
           "servico": "usuarios-service",
           "rota": "/api/v1/auth/me",
           "status": 200,
-          "ms": 167,
+          "ms": 166,
           "corpo": {
             "tipo": "objeto",
             "chaves": [
@@ -2852,7 +2852,7 @@
           "servico": "produtos-service",
           "rota": "/api/v1/produtos",
           "status": 403,
-          "ms": 252,
+          "ms": 165,
           "corpo": {
             "tipo": "objeto",
             "chaves": [
@@ -2865,7 +2865,7 @@
               "title",
               "type"
             ],
-            "correlationId": "57ac5c8558d3977f50fcd0e527907681",
+            "correlationId": "ac0bedb9a0d38586b93180d71e954eb6",
             "title": "Contexto Não Selecionado",
             "detail": "Selecione a empresa e o escopo de atuação antes de usar o serviço.",
             "status": "403"
@@ -2877,7 +2877,7 @@
           "servico": "fornecimentos-service",
           "rota": "/api/v1/fornecimentos",
           "status": 403,
-          "ms": 166,
+          "ms": 162,
           "corpo": {
             "tipo": "objeto",
             "chaves": [
@@ -2890,7 +2890,7 @@
               "title",
               "type"
             ],
-            "correlationId": "4527e40469a55a26fdd362084cc48e14",
+            "correlationId": "08acce3e7da9b3949526adf06122ccb5",
             "title": "Contexto Não Selecionado",
             "detail": "Selecione a empresa e o escopo de atuação antes de usar o serviço.",
             "status": "403"
@@ -2902,7 +2902,7 @@
           "servico": "demanda-service",
           "rota": "/api/v1/demandas",
           "status": 401,
-          "ms": 166,
+          "ms": 165,
           "corpo": {
             "tipo": "objeto",
             "chaves": [
@@ -2913,7 +2913,7 @@
               "title",
               "type"
             ],
-            "correlationId": "711beffaf136598c314511f1a270dcfa",
+            "correlationId": "bdfd1a37c94648b04a69d37e55453185",
             "title": "Unauthorized",
             "detail": "Token sem as claims sub, tenant_id e active_scope",
             "status": "401"
@@ -2925,106 +2925,6 @@
           "servico": "mercado-service",
           "rota": "/api/v1/mercado/negociacoes",
           "status": 403,
-          "ms": 192,
-          "corpo": {
-            "tipo": "objeto",
-            "chaves": [
-              "codigo",
-              "correlationId",
-              "detail",
-              "instance",
-              "status",
-              "timestamp",
-              "title",
-              "type"
-            ],
-            "correlationId": "83743e2c7893082c3fd0eec92e227257",
-            "title": "Acesso negado",
-            "detail": "Selecione um contexto de empresa válido.",
-            "status": "403"
-          }
-        },
-        {
-          "contexto": "sem contexto",
-          "grupo": "Mercado, Negociação e Pedidos",
-          "servico": "negociacao-service",
-          "rota": "/api/v1/negociacoes",
-          "status": 403,
-          "ms": 169,
-          "corpo": {
-            "tipo": "objeto",
-            "chaves": [
-              "codigo",
-              "correlationId",
-              "detail",
-              "instance",
-              "status",
-              "timestamp",
-              "title",
-              "type"
-            ],
-            "correlationId": "52f0468c77edf67c0008d834a1f3b1ac",
-            "title": "Acesso negado",
-            "detail": "Selecione um contexto de empresa válido.",
-            "status": "403"
-          }
-        },
-        {
-          "contexto": "sem contexto",
-          "grupo": "Mercado, Negociação e Pedidos",
-          "servico": "pedidos-service",
-          "rota": "/api/v1/pedidos",
-          "status": 403,
-          "ms": 168,
-          "corpo": {
-            "tipo": "objeto",
-            "chaves": [
-              "codigo",
-              "correlationId",
-              "detail",
-              "instance",
-              "status",
-              "timestamp",
-              "title",
-              "type"
-            ],
-            "correlationId": "79da9b74bf4baefe26209853fe54ddd8",
-            "title": "Acesso negado",
-            "detail": "Selecione um contexto de empresa válido.",
-            "status": "403"
-          }
-        },
-        {
-          "contexto": "sem contexto",
-          "grupo": "Logística/Transporte",
-          "servico": "transportadoras-service",
-          "rota": "/api/v1/transportadoras",
-          "status": 403,
-          "ms": 188,
-          "corpo": {
-            "tipo": "objeto",
-            "chaves": [
-              "codigo",
-              "correlationId",
-              "detail",
-              "instance",
-              "status",
-              "timestamp",
-              "title",
-              "type"
-            ],
-            "correlationId": "48578dce44e2a720f7e1863f8e41ea3a",
-            "title": "Empresa e perfil não escolhidos",
-            "detail": "Escolha a empresa e o escopo (BUYER, SUPPLIER ou CARRIER) pela troca de contexto (POST /api/v1/auth/switch-context, view_mode SINGLE) antes de usar o módulo.",
-            "status": "403"
-          }
-        },
-        {
-          "contexto": "sem contexto",
-          "grupo": "Logística/Transporte",
-          "servico": "logistica-service",
-          "rota": "/api/v1/logistica/entregas",
-          "status": 403,
           "ms": 166,
           "corpo": {
             "tipo": "objeto",
@@ -3038,19 +2938,19 @@
               "title",
               "type"
             ],
-            "correlationId": "0ca28d3c6d33b7012f418c00f4f77e6c",
-            "title": "Empresa e perfil não escolhidos",
-            "detail": "Escolha a empresa e o escopo (BUYER, SUPPLIER ou CARRIER) pela troca de contexto (POST /api/v1/auth/switch-context, view_mode SINGLE) antes de usar o módulo.",
+            "correlationId": "27cc0a106016ad96d55a6df3234024de",
+            "title": "Acesso negado",
+            "detail": "Selecione um contexto de empresa válido.",
             "status": "403"
           }
         },
         {
           "contexto": "sem contexto",
-          "grupo": "Logística/Transporte",
-          "servico": "logistica-service",
-          "rota": "/api/v1/logistica/solicitacoes",
+          "grupo": "Mercado, Negociação e Pedidos",
+          "servico": "negociacao-service",
+          "rota": "/api/v1/negociacoes",
           "status": 403,
-          "ms": 173,
+          "ms": 163,
           "corpo": {
             "tipo": "objeto",
             "chaves": [
@@ -3063,7 +2963,107 @@
               "title",
               "type"
             ],
-            "correlationId": "468587e04e3f2c0f9a7acf1216433995",
+            "correlationId": "a711f20c231ebe9e1c92066a67dd8c2a",
+            "title": "Acesso negado",
+            "detail": "Selecione um contexto de empresa válido.",
+            "status": "403"
+          }
+        },
+        {
+          "contexto": "sem contexto",
+          "grupo": "Mercado, Negociação e Pedidos",
+          "servico": "pedidos-service",
+          "rota": "/api/v1/pedidos",
+          "status": 403,
+          "ms": 163,
+          "corpo": {
+            "tipo": "objeto",
+            "chaves": [
+              "codigo",
+              "correlationId",
+              "detail",
+              "instance",
+              "status",
+              "timestamp",
+              "title",
+              "type"
+            ],
+            "correlationId": "f4fa32dbda3b931331f1c3ddbfe50709",
+            "title": "Acesso negado",
+            "detail": "Selecione um contexto de empresa válido.",
+            "status": "403"
+          }
+        },
+        {
+          "contexto": "sem contexto",
+          "grupo": "Logística/Transporte",
+          "servico": "transportadoras-service",
+          "rota": "/api/v1/transportadoras",
+          "status": 403,
+          "ms": 162,
+          "corpo": {
+            "tipo": "objeto",
+            "chaves": [
+              "codigo",
+              "correlationId",
+              "detail",
+              "instance",
+              "status",
+              "timestamp",
+              "title",
+              "type"
+            ],
+            "correlationId": "7a50aae02c5f5094d9f0e5be97fb127a",
+            "title": "Empresa e perfil não escolhidos",
+            "detail": "Escolha a empresa e o escopo (BUYER, SUPPLIER ou CARRIER) pela troca de contexto (POST /api/v1/auth/switch-context, view_mode SINGLE) antes de usar o módulo.",
+            "status": "403"
+          }
+        },
+        {
+          "contexto": "sem contexto",
+          "grupo": "Logística/Transporte",
+          "servico": "logistica-service",
+          "rota": "/api/v1/logistica/entregas",
+          "status": 403,
+          "ms": 185,
+          "corpo": {
+            "tipo": "objeto",
+            "chaves": [
+              "codigo",
+              "correlationId",
+              "detail",
+              "instance",
+              "status",
+              "timestamp",
+              "title",
+              "type"
+            ],
+            "correlationId": "218ffe1bc8fb627afe34f5bcbe8b1b1c",
+            "title": "Empresa e perfil não escolhidos",
+            "detail": "Escolha a empresa e o escopo (BUYER, SUPPLIER ou CARRIER) pela troca de contexto (POST /api/v1/auth/switch-context, view_mode SINGLE) antes de usar o módulo.",
+            "status": "403"
+          }
+        },
+        {
+          "contexto": "sem contexto",
+          "grupo": "Logística/Transporte",
+          "servico": "logistica-service",
+          "rota": "/api/v1/logistica/solicitacoes",
+          "status": 403,
+          "ms": 165,
+          "corpo": {
+            "tipo": "objeto",
+            "chaves": [
+              "codigo",
+              "correlationId",
+              "detail",
+              "instance",
+              "status",
+              "timestamp",
+              "title",
+              "type"
+            ],
+            "correlationId": "4897d39f894bb3fda18f682815ec3e87",
             "title": "Empresa e perfil não escolhidos",
             "detail": "Escolha a empresa e o escopo (BUYER, SUPPLIER ou CARRIER) pela troca de contexto (POST /api/v1/auth/switch-context, view_mode SINGLE) antes de usar o módulo.",
             "status": "403"
@@ -3075,7 +3075,7 @@
           "servico": "gateway",
           "rota": "/.well-known/jwks.json",
           "status": 200,
-          "ms": 186,
+          "ms": 162,
           "corpo": {
             "tipo": "objeto",
             "chaves": [
@@ -3089,7 +3089,7 @@
           "servico": "usuarios-service",
           "rota": "/api/v1/auth/me",
           "status": 200,
-          "ms": 170,
+          "ms": 162,
           "corpo": {
             "tipo": "objeto",
             "chaves": [
@@ -3115,7 +3115,7 @@
           "servico": "produtos-service",
           "rota": "/api/v1/produtos",
           "status": 200,
-          "ms": 180,
+          "ms": 179,
           "corpo": {
             "tipo": "objeto",
             "chaves": [
@@ -3133,7 +3133,7 @@
           "servico": "fornecimentos-service",
           "rota": "/api/v1/fornecimentos",
           "status": 403,
-          "ms": 174,
+          "ms": 163,
           "corpo": {
             "tipo": "objeto",
             "chaves": [
@@ -3146,7 +3146,7 @@
               "title",
               "type"
             ],
-            "correlationId": "bcc140b25e289a0c1dc6de56f3f82afe",
+            "correlationId": "2f967626b1469074396f6e65f63e0a1a",
             "title": "Acesso Negado",
             "detail": "O escopo CARRIER não tem permissão para esta operação.",
             "status": "403"
@@ -3158,7 +3158,7 @@
           "servico": "demanda-service",
           "rota": "/api/v1/demandas",
           "status": 403,
-          "ms": 167,
+          "ms": 174,
           "corpo": {
             "tipo": "objeto",
             "chaves": [
@@ -3169,7 +3169,7 @@
               "title",
               "type"
             ],
-            "correlationId": "e3e4576d1ec8635568370f4543c3d46f",
+            "correlationId": "6465553998bbc6775cbb284c910df80d",
             "title": "Forbidden",
             "detail": "Escopo BUYER exigido",
             "status": "403"
@@ -3181,7 +3181,7 @@
           "servico": "mercado-service",
           "rota": "/api/v1/mercado/negociacoes",
           "status": 403,
-          "ms": 167,
+          "ms": 163,
           "corpo": {
             "tipo": "objeto",
             "chaves": [
@@ -3194,7 +3194,7 @@
               "title",
               "type"
             ],
-            "correlationId": "34ab56725a4356ee20ab8f16c13dcd91",
+            "correlationId": "623a9cd6fd6d879e412e51d672a8898c",
             "title": "Acesso negado",
             "detail": "Você não tem permissão para esta operação.",
             "status": "403"
@@ -3206,7 +3206,7 @@
           "servico": "negociacao-service",
           "rota": "/api/v1/negociacoes",
           "status": 403,
-          "ms": 188,
+          "ms": 161,
           "corpo": {
             "tipo": "objeto",
             "chaves": [
@@ -3219,7 +3219,7 @@
               "title",
               "type"
             ],
-            "correlationId": "3c038a95e8f0746c69da223ce5f4a0ed",
+            "correlationId": "9c0b54ab6180f152413d6bd9858d053e",
             "title": "Acesso negado",
             "detail": "Você não tem permissão para esta operação.",
             "status": "403"
@@ -3231,6 +3231,31 @@
           "servico": "pedidos-service",
           "rota": "/api/v1/pedidos",
           "status": 403,
+          "ms": 202,
+          "corpo": {
+            "tipo": "objeto",
+            "chaves": [
+              "codigo",
+              "correlationId",
+              "detail",
+              "instance",
+              "status",
+              "timestamp",
+              "title",
+              "type"
+            ],
+            "correlationId": "a6246e434d65b3ed11d27078ace8be51",
+            "title": "Acesso negado",
+            "detail": "Você não tem permissão para esta operação.",
+            "status": "403"
+          }
+        },
+        {
+          "contexto": "Transportadora B2B Integracao / CARRIER",
+          "grupo": "Logística/Transporte",
+          "servico": "transportadoras-service",
+          "rota": "/api/v1/transportadoras",
+          "status": 500,
           "ms": 168,
           "corpo": {
             "tipo": "objeto",
@@ -3244,32 +3269,7 @@
               "title",
               "type"
             ],
-            "correlationId": "050cd61f668e8e98073c4f46a6131593",
-            "title": "Acesso negado",
-            "detail": "Você não tem permissão para esta operação.",
-            "status": "403"
-          }
-        },
-        {
-          "contexto": "Transportadora B2B Integracao / CARRIER",
-          "grupo": "Logística/Transporte",
-          "servico": "transportadoras-service",
-          "rota": "/api/v1/transportadoras",
-          "status": 500,
-          "ms": 175,
-          "corpo": {
-            "tipo": "objeto",
-            "chaves": [
-              "codigo",
-              "correlationId",
-              "detail",
-              "instance",
-              "status",
-              "timestamp",
-              "title",
-              "type"
-            ],
-            "correlationId": "4e02d06c34e1340e2a8e08ea7a426f67",
+            "correlationId": "e89f4486d250a4e75d75217e574f2717",
             "title": "Erro interno",
             "detail": "Ocorreu um erro inesperado. Informe o correlationId ao suporte.",
             "status": "500"
@@ -3280,31 +3280,6 @@
           "grupo": "Logística/Transporte",
           "servico": "logistica-service",
           "rota": "/api/v1/logistica/entregas",
-          "status": 403,
-          "ms": 186,
-          "corpo": {
-            "tipo": "objeto",
-            "chaves": [
-              "codigo",
-              "correlationId",
-              "detail",
-              "instance",
-              "status",
-              "timestamp",
-              "title",
-              "type"
-            ],
-            "correlationId": "5d1df803345b9bbadf7b91ebddba3ac3",
-            "title": "Acesso negado",
-            "detail": "O perfil 'transportadora' não pode usar esta rota. Perfis permitidos: comprador, fornecedor, admin.",
-            "status": "403"
-          }
-        },
-        {
-          "contexto": "Transportadora B2B Integracao / CARRIER",
-          "grupo": "Logística/Transporte",
-          "servico": "logistica-service",
-          "rota": "/api/v1/logistica/solicitacoes",
           "status": 403,
           "ms": 167,
           "corpo": {
@@ -3319,7 +3294,32 @@
               "title",
               "type"
             ],
-            "correlationId": "d5f33524e6413bd7b911c6f0a2d6c7d6",
+            "correlationId": "d7133e348ae2cbdb9d9a2aa51a58633b",
+            "title": "Acesso negado",
+            "detail": "O perfil 'transportadora' não pode usar esta rota. Perfis permitidos: comprador, fornecedor, admin.",
+            "status": "403"
+          }
+        },
+        {
+          "contexto": "Transportadora B2B Integracao / CARRIER",
+          "grupo": "Logística/Transporte",
+          "servico": "logistica-service",
+          "rota": "/api/v1/logistica/solicitacoes",
+          "status": 403,
+          "ms": 191,
+          "corpo": {
+            "tipo": "objeto",
+            "chaves": [
+              "codigo",
+              "correlationId",
+              "detail",
+              "instance",
+              "status",
+              "timestamp",
+              "title",
+              "type"
+            ],
+            "correlationId": "8387aab7f07bb3c80ddf0b2f7129add3",
             "title": "Acesso negado",
             "detail": "O perfil 'transportadora' não pode usar esta rota. Perfis permitidos: comprador, fornecedor, admin.",
             "status": "403"
@@ -3331,7 +3331,7 @@
           "servico": "gateway",
           "rota": "/.well-known/jwks.json",
           "status": 200,
-          "ms": 166,
+          "ms": 163,
           "corpo": {
             "tipo": "objeto",
             "chaves": [
@@ -3348,7 +3348,7 @@
           "empresa": "Transportadora B2B Integracao",
           "escopo": "CARRIER",
           "status": 200,
-          "ms": 245,
+          "ms": 228,
           "corpo": {
             "tipo": "objeto",
             "chaves": [
@@ -3441,5 +3441,5 @@
       ]
     }
   ],
-  "fim": "2026-12-07T23:39:50-03:00"
+  "fim": "2026-12-07T23:46:29-03:00"
 }
