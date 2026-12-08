@@ -12,7 +12,7 @@ A API de listagem inclui `produtoNome`, preservando o nome gravado no pedido. O 
 | Validação de eventos e montagem das saídas | `app/contratos.py` |
 | Rotas, JWT e erros RFC 7807 | `app/http.py` |
 | Postgres, Kafka (outbox, consumidor e DLT) e JWKS | `app/adaptadores/` |
-| Cópia do banco do BDSD para demo e CI (baseline e migrations 005, 009 e 012) | `migracoes/bdsd/` |
+| Cópia do banco do BDSD para demo e CI (baseline e migrations 005, 008, 009 e 012) | `migracoes/bdsd/` |
 
 ## Testes de aceitação
 
@@ -161,7 +161,7 @@ O schema é o do [BDSD](https://github.com/zzMaverick/BDSD) (baseline DR-BD-002 
 | Pedido vendido | `public.pedido`, com o mesmo id do temporário, que é apagado na venda |
 | Status corrente | `public.pedido.status` (antes da venda, `pedido_temporario.status`) |
 | Transições | `pedidos.pedido_historico`; as anteriores à venda ficam no `audit_log` e são copiadas na venda |
-| Produto, peso, oferta, negociação e origem | leitura de `public.produto`, `produtos.produto_detalhe`, `public.fornecimento` e do endereço do fornecedor em `public.endereco` |
+| Produto, peso, oferta, negociação e origem | leitura de `public.produto`, `produtos.produto_detalhe`, `public.fornecimento` (achado pelo vínculo `fornecimentos.fornecimento_oferta`, porque a Negociação grava a linha com id próprio) e do endereço do fornecedor em `public.endereco` |
 | Destino, frete, pendências e o retrato do pedido para a API | `pedidos.audit_log` (só `INSERT`), em ações `ESTADO_*`; o registro mais recente vale |
 | Outbox, eventos processados e idempotência HTTP | `pedidos.outbox`, `pedidos.processed_events`, `pedidos.idempotency_keys` |
 
@@ -169,9 +169,7 @@ Cancelamento antes da venda apaga a linha de `pedido_temporario`; a consulta con
 
 O peso unitário vem de `produtos.produto_detalhe` (migration 012); sem linha lá, do último `produto_cadastrado`/`produto_atualizado`; sem nenhum dos dois, produtos em `UN`, `CX` e `L` ficam em `PESO_AUSENTE`.
 
-Provisório, aguardando o grupo de Banco:
-
-- **Destino.** `public.pedido` só tem `endereco_destino_id` e o comprador informa cidade e UF. O serviço liga ao endereço do comprador com a mesma cidade e UF, se existir; senão deixa nulo. A cidade e a UF informadas ficam no `audit_log`.
+**Destino.** `public.pedido` só tem `endereco_destino_id` e o comprador informa cidade e UF. O serviço reaproveita o endereço do comprador com a mesma cidade e UF ou grava um em `public.endereco`, do tipo `ENTREGA`. Lá a cidade tem até 100 caracteres; a completa fica no `audit_log`.
 
 Os testes de integração (`tests/test_postgres_integracao.py`) montam um banco descartável com os arquivos de `migracoes/bdsd` para cada teste.
 
