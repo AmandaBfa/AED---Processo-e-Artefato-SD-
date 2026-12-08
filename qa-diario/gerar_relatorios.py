@@ -32,7 +32,7 @@ PROFESSOR = "André Luiz Barreto Esperidião"
 
 ROTULO = {"passou": "Passou", "falhou": "Falhou", "aviso": "Atenção", "inconclusivo": "Inconclusivo",
           "nao_testado": "Não testado"}
-SEMAFORO = {"vermelho": "🔴 Vermelho", "amarelo": "🟡 Amarelo", "verde": "🟢 Verde"}
+SEMAFORO = {"vermelho": "VERMELHO", "amarelo": "AMARELO", "verde": "VERDE"}
 DIAS_SEMANA = ["segunda-feira", "terça-feira", "quarta-feira", "quinta-feira", "sexta-feira", "sábado", "domingo"]
 
 
@@ -263,14 +263,19 @@ def bloco_log(itens):
     return tabela(linhas, ["Hora", "Ação", "Recurso", "Id", "Perfil", "Rota", "Observação"])
 
 
+def grade(telas, prefixo):
+    itens = "".join(f"<figure><img src='{prefixo}{t['arquivo']}'><figcaption>{t['tela']}</figcaption></figure>" for t in telas)
+    return f"<div class='grade'>{itens}</div>"
+
+
 def rel_grupo(g, vs, cm, mud, dia, telas, pasta):
     st = status_grupo(vs)
     c = Counter(x["status"] for x in vs)
     falhas = [x for x in vs if x["status"] == "falhou"]
     avisos = [x for x in vs if x["status"] in ("aviso", "inconclusivo", "nao_testado")]
     md = [f"# Relatório diário de QA — {g['nome']}",
-          f"**Dia:** {br(dia)} · **Gerado em:** {agora()[:16].replace('T', ' ')} · **Repositório:** `{g['repo']}`",
-          f"**Responsáveis no QA:** {', '.join(g['qa'])}",
+          f"<p class='meta'>Dia: {br(dia)} · Gerado em: {agora()[:16].replace('T', ' ')} · Repositório: {g['repo']}<br>"
+          f"Responsáveis no QA: {', '.join(g['qa'])}</p>",
           "",
           "## Resumo",
           f"**Situação:** {SEMAFORO[st]}",
@@ -280,13 +285,17 @@ def rel_grupo(g, vs, cm, mud, dia, telas, pasta):
           f"{c['inconclusivo']} inconclusivas e {c['nao_testado']} ainda sem teste automático.",
           ""]
     if falhas:
+        linhas = []
+        for n, x in enumerate(falhas, 1):
+            det, _, cid = x["detalhe"].partition(" (correlation_id ")
+            cod = det.replace("Respondeu ", "").split(":")[0].split(" ")[0].strip(".")
+            curto = {"500": "500 erro interno", "404": "404 rota não existe", "401": "401 não autenticado",
+                     "400": "400 pedido inválido"}.get(cod, det[:60])
+            linhas.append((n, x["titulo"].replace("**", ""), curto, cid.strip("`)") or "—"))
         md += ["## O que precisa de correção",
-               "Cada item abaixo traz como reproduzir. Quando há `correlation_id`, ele permite achar o erro nos logs do serviço (CloudWatch).", ""]
-        for i, x in enumerate(falhas, 1):
-            md += [f"{i}. **{x['titulo']}**", f"   - Resultado: {x['detalhe']}"]
-            if x["como_reproduzir"]:
-                md += [f"   - Como reproduzir: {x['como_reproduzir']}"]
-        md.append("")
+               "Para reproduzir: entrar com a conta indicada, escolher a empresa e o perfil entre parênteses e chamar a rota. "
+               "O correlation_id localiza o erro nos logs do serviço (CloudWatch).", "",
+               tabela(linhas, ["#", "Verificação", "Resultado", "correlation_id"]), ""]
     md += ["## O que mudou no código hoje", bloco_commits(cm), ""]
     md += ["## Mudanças em relação ao dia anterior"]
     if mud is None:
@@ -302,7 +311,8 @@ def rel_grupo(g, vs, cm, mud, dia, telas, pasta):
     if g["id"] == "ux-ui" and telas:
         md += ["## Evidências (telas)", ""]
         for t in telas:
-            md += [f"**{t['tela']}**", "", f"![{t['tela']}](../evidencias/{t['arquivo']})", ""]
+            pass
+        md += [grade(telas, "../evidencias/"), ""]
     md += ["## Como ler este relatório",
            "- **Passou:** o sistema respondeu como esperado. Um 403 (acesso negado) conta como passou quando o perfil não deveria ter acesso.",
            "- **Falhou:** o sistema respondeu errado (por exemplo, erro 500 ou rota inexistente).",
@@ -314,7 +324,7 @@ def rel_grupo(g, vs, cm, mud, dia, telas, pasta):
 
 
 def rel_qa(dia, por_grupo, commits, mud, logs):
-    md = [f"# Relatório diário do grupo de QA", f"**Dia:** {br(dia)} · **Gerado em:** {agora()[:16].replace('T', ' ')}", "",
+    md = [f"# Relatório diário do grupo de QA", f"<p class='meta'>Dia: {br(dia)} · Gerado em: {agora()[:16].replace('T', ' ')}</p>", "",
           "Este relatório é interno: diz o que cada dupla precisa validar à mão a partir da rodada automática.", "",
           "## Quadro geral",
           tabela([(g["nome"], SEMAFORO[por_grupo[g["id"]]["status"]],
@@ -361,13 +371,9 @@ def rel_professor(dia, por_grupo, commits, mud, logs, aws, telas):
     saude = (aws or {}).get("saude", {})
     servs = ((saude.get("checks") or {}).get("services") or {})
     up = sum(1 for s in servs.values() if s.get("status") == "UP")
-    capa = ["<div class='capa'>",
-            "<p class='inst'>PONTIFÍCIA UNIVERSIDADE CATÓLICA DE GOIÁS<br>ESCOLA POLITÉCNICA E DE ARTES / CIÊNCIA DA COMPUTAÇÃO<br>SISTEMAS DISTRIBUÍDOS</p>",
-            "<p class='autores'>" + "<br>".join(n.upper() for n in INTEGRANTES) + "</p>",
-            f"<h1 class='titulo'>STATUS REPORT DIÁRIO DE QA: PORTAL B2B DISTRIBUÍDO</h1>",
-            f"<p class='sub'>Rodada automatizada de {dia.strftime('%d/%m/%Y')}</p>",
-            f"<p class='prof'>Professor: {PROFESSOR}</p>",
-            f"<p class='local'>GOIÂNIA<br>{dia.year}</p></div>", ""]
+    capa = [f"# STATUS REPORT DIÁRIO DE QA — PORTAL B2B DISTRIBUÍDO — {dia.strftime('%d/%m/%Y')}",
+            "<p class='meta'>PUC Goiás · Ciência da Computação · Sistemas Distribuídos · Professor: " + PROFESSOR + "<br>"
+            "Grupo de QA: " + ", ".join(INTEGRANTES) + "</p>", ""]
     md = capa + [
         "## 1. Resumo",
         f"Em {br(dia)}, o grupo de QA executou a rodada automatizada no ambiente de integração da AWS. "
@@ -435,7 +441,8 @@ def rel_professor(dia, por_grupo, commits, mud, logs, aws, telas):
     if telas:
         md += ["## 7. Evidências"]
         for t in telas:
-            md += [f"**Figura — {t['tela']}**", "", f"![{t['tela']}](evidencias/{t['arquivo']})", ""]
+            pass
+        md += [grade(telas, "evidencias/"), ""]
     md += ["## 8. Dados criados pelo QA no ambiente", bloco_log(logs), "",
            "## 9. Metodologia e limitações",
            "- A rodada da AWS roda às 23:00, porque o ambiente é desligado às 00:00. Os relatórios do dia são gerados às 00:01.",
@@ -452,21 +459,24 @@ def rel_professor(dia, por_grupo, commits, mud, logs, aws, telas):
 # ---------------------------------------------------------------------------
 
 CSS = """
-@page { size: A4; margin: 2.2cm 2cm 2cm 2.5cm; }
-body { font-family: 'Helvetica Neue', Arial, sans-serif; font-size: 10.5pt; line-height: 1.45; color: #1d1d1f; }
-h1 { font-size: 18pt; border-bottom: 2px solid #1f4e79; padding-bottom: 6px; color: #1f4e79; }
-h2 { font-size: 13.5pt; color: #1f4e79; margin-top: 22px; border-bottom: 1px solid #d0d7de; padding-bottom: 3px; }
-h3 { font-size: 11.5pt; margin-top: 16px; }
-table { border-collapse: collapse; width: 100%; margin: 8px 0 14px; font-size: 9pt; page-break-inside: auto; }
+@page { size: A4; }
+body { font-family: Menlo, Consolas, 'Courier New', monospace; font-size: 8pt; line-height: 1.35; color: #000; margin: 0; }
+h1 { font-size: 10.5pt; margin: 0 0 4px; padding-bottom: 3px; border-bottom: 1px solid #000; }
+h2 { font-size: 9pt; margin: 12px 0 4px; text-transform: uppercase; }
+h2::before { content: "## "; }
+h3 { font-size: 8.5pt; margin: 9px 0 3px; }
+p { margin: 3px 0; } ul, ol { margin: 3px 0; padding-left: 16px; } li { margin: 1px 0; }
+.meta { font-size: 7.5pt; margin-bottom: 6px; }
+table { border-collapse: collapse; width: 100%; margin: 4px 0 8px; font-size: 7.5pt; }
 tr { page-break-inside: avoid; }
-th { background: #1f4e79; color: #fff; text-align: left; padding: 5px 6px; }
-td { border-bottom: 1px solid #e1e4e8; padding: 4px 6px; vertical-align: top; }
-tr:nth-child(even) td { background: #f6f8fa; }
-code { font-family: Menlo, monospace; font-size: 8.5pt; background: #f0f2f4; padding: 1px 3px; border-radius: 3px; word-break: break-all; }
-img { max-width: 100%; border: 1px solid #d0d7de; margin: 6px 0 4px; }
-.capa { text-align: center; height: 24cm; display: flex; flex-direction: column; justify-content: space-between; page-break-after: always; }
-.capa .inst { font-weight: bold; font-size: 11pt; } .capa .autores { font-size: 10.5pt; line-height: 1.6; }
-.capa .titulo { border: none; font-size: 16pt; color: #000; } .capa .sub { font-size: 12pt; } .capa .local { font-weight: bold; }
+th { text-align: left; border-top: 1px solid #000; border-bottom: 1px solid #000; padding: 2px 4px; font-weight: bold; }
+td { border-bottom: 1px dotted #999; padding: 2px 4px; vertical-align: top; }
+code { font-family: inherit; font-size: inherit; }
+strong { font-weight: bold; }
+.grade { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin: 4px 0; }
+figure { margin: 0; page-break-inside: avoid; }
+figure img { width: 100%; height: 6.2cm; object-fit: cover; object-position: top; border: 1px solid #000; display: block; }
+figcaption { font-size: 7pt; margin-top: 1px; }
 """
 
 
@@ -488,9 +498,9 @@ def imprimir(htmls):
             pg.goto(h.as_uri(), wait_until="load")
             pg.pdf(path=str(h.with_suffix(".pdf")), format="A4", print_background=True,
                    display_header_footer=True, header_template="<span></span>",
-                   footer_template="<div style='font-size:8px;width:100%;text-align:right;padding-right:1.5cm;color:#666'>"
+                   footer_template="<div style='font-family:Menlo,monospace;font-size:7px;width:100%;text-align:right;padding-right:1cm;'>"
                                    "<span class='pageNumber'></span> / <span class='totalPages'></span></div>",
-                   margin={"top": "2cm", "bottom": "2cm", "left": "2.2cm", "right": "1.8cm"})
+                   margin={"top": "0.9cm", "bottom": "1cm", "left": "1cm", "right": "1cm"})
             h.unlink()
         nav.close()
 

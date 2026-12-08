@@ -1,9 +1,8 @@
 # Relatório diário de QA — Infraestrutura
-**Dia:** 07/12/2026 (segunda-feira) · **Gerado em:** 2026-12-07 23:40 · **Repositório:** `Printf-PedroCardoso/portal-b2b-kit-infra`
-**Responsáveis no QA:** Amanda Barbosa Ferreira Agapito, Antônio Calixto da Silva, Matheus Silva Pains
+<p class='meta'>Dia: 07/12/2026 (segunda-feira) · Gerado em: 2026-12-07 23:48 · Repositório: Printf-PedroCardoso/portal-b2b-kit-infra<br>Responsáveis no QA: Amanda Barbosa Ferreira Agapito, Antônio Calixto da Silva, Matheus Silva Pains</p>
 
 ## Resumo
-**Situação:** 🟡 Amarelo
+**Situação:** AMARELO
 
 Foram feitas **4 verificações** automáticas no ambiente da AWS de integração: 3 passaram, 0 falharam, 1 com atenção, 0 inconclusivas e 0 ainda sem teste automático.
 

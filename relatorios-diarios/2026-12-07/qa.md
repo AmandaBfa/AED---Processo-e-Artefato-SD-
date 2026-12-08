@@ -1,23 +1,23 @@
 # Relatório diário do grupo de QA
-**Dia:** 07/12/2026 (segunda-feira) · **Gerado em:** 2026-12-07 23:40
+<p class='meta'>Dia: 07/12/2026 (segunda-feira) · Gerado em: 2026-12-07 23:48</p>
 
 Este relatório é interno: diz o que cada dupla precisa validar à mão a partir da rodada automática.
 
 ## Quadro geral
 | Grupo | Situação | Commits no dia | Falhas | Dupla de QA |
 |---|---|---|---|---|
-| Autenticação | 🟢 Verde | 31 | 0 | Kayky, Gabriel |
-| Fornecimento e Produtos | 🟢 Verde | 8 | 0 | Kayky, Gabriel |
-| Mercado, Negociação e Pedidos | 🟢 Verde | 12 | 0 | Igor, Igor |
-| Compra e Demanda | 🔴 Vermelho | 0 | 4 | Igor, Igor |
-| Logística/Transporte | 🔴 Vermelho | 7 | 16 | Lavínia, Nicole |
-| UX/UI | 🟡 Amarelo | 7 | 0 | Lavínia, Nicole |
-| Banco de Dados | 🟢 Verde | 11 | 0 | Amanda, Antônio, Matheus |
-| Infraestrutura | 🟡 Amarelo | 9 | 0 | Amanda, Antônio, Matheus |
+| Autenticação | VERDE | 31 | 0 | Kayky, Gabriel |
+| Fornecimento e Produtos | VERDE | 8 | 0 | Kayky, Gabriel |
+| Mercado, Negociação e Pedidos | VERDE | 12 | 0 | Igor, Igor |
+| Compra e Demanda | VERMELHO | 0 | 4 | Igor, Igor |
+| Logística/Transporte | VERMELHO | 7 | 16 | Lavínia, Nicole |
+| UX/UI | AMARELO | 7 | 0 | Lavínia, Nicole |
+| Banco de Dados | VERDE | 11 | 0 | Amanda, Antônio, Matheus |
+| Infraestrutura | AMARELO | 9 | 0 | Amanda, Antônio, Matheus |
 
 ## Kayky Momoli e Gabriel Jonas Lucio
 
-### Autenticação — 🟢 Verde
+### Autenticação — VERDE
 31 commit(s) no dia. 0 falha(s) automática(s). Relatório do grupo: `grupos/autenticacao.pdf`.
 
 - [ ] Login, troca de empresa/perfil e saída com cada uma das 4 contas
@@ -26,7 +26,7 @@ Este relatório é interno: diz o que cada dupla precisa validar à mão a parti
 
 Registrar o resultado em `docs/Identity-Service/` com o commit testado, os passos, o esperado, o obtido e a evidência.
 
-### Fornecimento e Produtos — 🟢 Verde
+### Fornecimento e Produtos — VERDE
 8 commit(s) no dia. 0 falha(s) automática(s). Relatório do grupo: `grupos/fornecimento-produtos.pdf`.
 
 - [ ] Cadastro de produto e de fornecimento pelo fornecedor
@@ -38,7 +38,7 @@ Registrar o resultado em `docs/Sistema-MicServ-SD/` com o commit testado, os pas
 
 ## Igor Santos Chediack Pimenta Bueno e Igor Nascimento Balduíno
 
-### Mercado, Negociação e Pedidos — 🟢 Verde
+### Mercado, Negociação e Pedidos — VERDE
 12 commit(s) no dia. 0 falha(s) automática(s). Relatório do grupo: `grupos/mercado-negociacao-pedidos.pdf`.
 
 - [ ] Fluxo oferta ou lance até virar pedido
@@ -47,7 +47,7 @@ Registrar o resultado em `docs/Sistema-MicServ-SD/` com o commit testado, os pas
 
 Registrar o resultado em `docs/portal-b2b-mercado-negociacao-pedidos/` com o commit testado, os passos, o esperado, o obtido e a evidência.
 
-### Compra e Demanda — 🔴 Vermelho
+### Compra e Demanda — VERMELHO
 0 commit(s) no dia. 4 falha(s) automática(s). Relatório do grupo: `grupos/compra-demanda.pdf`.
 
 - [ ] Confirmar a falha: **`GET /api/v1/demandas` como **administrador** (Matriz B2B Integracao / BUYER)** — Respondeu 500: Erro interno
@@ -62,7 +62,7 @@ Registrar o resultado em `docs/portal-b2b-compra-demanda/` com o commit testado,
 
 ## Lavínia Maria Moreira Silva e Nicole Gomes C Yssob
 
-### Logística/Transporte — 🔴 Vermelho
+### Logística/Transporte — VERMELHO
 7 commit(s) no dia. 16 falha(s) automática(s). Relatório do grupo: `grupos/logistica-transporte.pdf`.
 
 - [ ] Confirmar a falha: **`GET /api/v1/transportadoras` como **administrador** (Matriz B2B Integracao / BUYER)** — Respondeu 500: Ocorreu um erro inesperado. Informe o correlationId ao suporte. (correlation_id `e9f85479b5a922abc46c555fde720566`)
@@ -80,7 +80,7 @@ Registrar o resultado em `docs/portal-b2b-compra-demanda/` com o commit testado,
 
 Registrar o resultado em `docs/portal-b2b-logistica-transporte/` com o commit testado, os passos, o esperado, o obtido e a evidência.
 
-### UX/UI — 🟡 Amarelo
+### UX/UI — AMARELO
 7 commit(s) no dia. 0 falha(s) automática(s). Relatório do grupo: `grupos/ux-ui.pdf`.
 
 - [ ] Navegação, formulários e mensagens de erro
@@ -91,7 +91,7 @@ Registrar o resultado em `docs/portal-b2b-UI-UX/` com o commit testado, os passo
 
 ## Amanda Barbosa Ferreira Agapito e Antônio Calixto da Silva e Matheus Silva Pains
 
-### Banco de Dados — 🟢 Verde
+### Banco de Dados — VERDE
 11 commit(s) no dia. 0 falha(s) automática(s). Relatório do grupo: `grupos/banco-de-dados.pdf`.
 
 - [ ] Scripts de aceitação do BDSD em banco descartável
@@ -99,7 +99,7 @@ Registrar o resultado em `docs/portal-b2b-UI-UX/` com o commit testado, os passo
 
 Registrar o resultado em `docs/BDSD/` com o commit testado, os passos, o esperado, o obtido e a evidência.
 
-### Infraestrutura — 🟡 Amarelo
+### Infraestrutura — AMARELO
 9 commit(s) no dia. 0 falha(s) automática(s). Relatório do grupo: `grupos/infraestrutura.pdf`.
 
 - [ ] Saúde dos 9 serviços, brokers e banco

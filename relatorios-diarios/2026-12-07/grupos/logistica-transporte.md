@@ -1,63 +1,32 @@
 # Relatório diário de QA — Logística/Transporte
-**Dia:** 07/12/2026 (segunda-feira) · **Gerado em:** 2026-12-07 23:40 · **Repositório:** `ArrozbR/portal-b2b-logistica-transporte`
-**Responsáveis no QA:** Lavínia Maria Moreira Silva, Nicole Gomes C Yssob
+<p class='meta'>Dia: 07/12/2026 (segunda-feira) · Gerado em: 2026-12-07 23:48 · Repositório: ArrozbR/portal-b2b-logistica-transporte<br>Responsáveis no QA: Lavínia Maria Moreira Silva, Nicole Gomes C Yssob</p>
 
 ## Resumo
-**Situação:** 🔴 Vermelho
+**Situação:** VERMELHO
 
 Foram feitas **26 verificações** automáticas no ambiente da AWS de integração: 10 passaram, 16 falharam, 0 com atenção, 0 inconclusivas e 0 ainda sem teste automático.
 
 ## O que precisa de correção
-Cada item abaixo traz como reproduzir. Quando há `correlation_id`, ele permite achar o erro nos logs do serviço (CloudWatch).
+Para reproduzir: entrar com a conta indicada, escolher a empresa e o perfil entre parênteses e chamar a rota. O correlation_id localiza o erro nos logs do serviço (CloudWatch).
 
-1. **`GET /api/v1/transportadoras` como **administrador** (Matriz B2B Integracao / BUYER)**
-   - Resultado: Respondeu 500: Ocorreu um erro inesperado. Informe o correlationId ao suporte. (correlation_id `e9f85479b5a922abc46c555fde720566`)
-   - Como reproduzir: Login como administrador, entrar em Matriz B2B Integracao / BUYER, chamar GET /api/v1/transportadoras
-2. **`GET /api/v1/logistica/entregas` como **administrador** (Matriz B2B Integracao / BUYER)**
-   - Resultado: Respondeu 500: Ocorreu um erro inesperado. Informe o correlationId ao suporte. (correlation_id `d58cf740b3cf06dc1ef93b51c948aea6`)
-   - Como reproduzir: Login como administrador, entrar em Matriz B2B Integracao / BUYER, chamar GET /api/v1/logistica/entregas
-3. **`GET /api/v1/logistica/solicitacoes` como **administrador** (Matriz B2B Integracao / BUYER)**
-   - Resultado: Respondeu 500: Ocorreu um erro inesperado. Informe o correlationId ao suporte. (correlation_id `f905a9a32a6161b57dbf16bd95d2d1f2`)
-   - Como reproduzir: Login como administrador, entrar em Matriz B2B Integracao / BUYER, chamar GET /api/v1/logistica/solicitacoes
-4. **`GET /api/v1/transportadoras` como **administrador** (Matriz B2B Integracao / SUPPLIER)**
-   - Resultado: Respondeu 500: Ocorreu um erro inesperado. Informe o correlationId ao suporte. (correlation_id `dc9f59a333089b3f9341cea09d8a6e70`)
-   - Como reproduzir: Login como administrador, entrar em Matriz B2B Integracao / SUPPLIER, chamar GET /api/v1/transportadoras
-5. **`GET /api/v1/logistica/entregas` como **administrador** (Matriz B2B Integracao / SUPPLIER)**
-   - Resultado: Respondeu 500: Ocorreu um erro inesperado. Informe o correlationId ao suporte. (correlation_id `148032fd838c2e6494efa4ffe6baec65`)
-   - Como reproduzir: Login como administrador, entrar em Matriz B2B Integracao / SUPPLIER, chamar GET /api/v1/logistica/entregas
-6. **`GET /api/v1/logistica/solicitacoes` como **administrador** (Matriz B2B Integracao / SUPPLIER)**
-   - Resultado: Respondeu 500: Ocorreu um erro inesperado. Informe o correlationId ao suporte. (correlation_id `ce7047606ac7eb1fe5930d1be80787f7`)
-   - Como reproduzir: Login como administrador, entrar em Matriz B2B Integracao / SUPPLIER, chamar GET /api/v1/logistica/solicitacoes
-7. **`GET /api/v1/transportadoras` como **vendedor** (Matriz B2B Integracao / SUPPLIER)**
-   - Resultado: Respondeu 500: Ocorreu um erro inesperado. Informe o correlationId ao suporte. (correlation_id `673bffb60008bf9ff3f84ef03ad23cd9`)
-   - Como reproduzir: Login como vendedor, entrar em Matriz B2B Integracao / SUPPLIER, chamar GET /api/v1/transportadoras
-8. **`GET /api/v1/logistica/entregas` como **vendedor** (Matriz B2B Integracao / SUPPLIER)**
-   - Resultado: Respondeu 500: Ocorreu um erro inesperado. Informe o correlationId ao suporte. (correlation_id `4f2169b00852ab23e0bc960501096efe`)
-   - Como reproduzir: Login como vendedor, entrar em Matriz B2B Integracao / SUPPLIER, chamar GET /api/v1/logistica/entregas
-9. **`GET /api/v1/logistica/solicitacoes` como **vendedor** (Matriz B2B Integracao / SUPPLIER)**
-   - Resultado: Respondeu 500: Ocorreu um erro inesperado. Informe o correlationId ao suporte. (correlation_id `140683d7be85644e2efb37f0f1dd710e`)
-   - Como reproduzir: Login como vendedor, entrar em Matriz B2B Integracao / SUPPLIER, chamar GET /api/v1/logistica/solicitacoes
-10. **`GET /api/v1/transportadoras` como **comprador** (Filial B2B Integracao / BUYER)**
-   - Resultado: Respondeu 500: Ocorreu um erro inesperado. Informe o correlationId ao suporte. (correlation_id `7780daf5bba0f8d2629ee715e74a7c36`)
-   - Como reproduzir: Login como comprador, entrar em Filial B2B Integracao / BUYER, chamar GET /api/v1/transportadoras
-11. **`GET /api/v1/logistica/entregas` como **comprador** (Filial B2B Integracao / BUYER)**
-   - Resultado: Respondeu 500: Ocorreu um erro inesperado. Informe o correlationId ao suporte. (correlation_id `646abd8022b7b04959ad5db1a156ae58`)
-   - Como reproduzir: Login como comprador, entrar em Filial B2B Integracao / BUYER, chamar GET /api/v1/logistica/entregas
-12. **`GET /api/v1/logistica/solicitacoes` como **comprador** (Filial B2B Integracao / BUYER)**
-   - Resultado: Respondeu 500: Ocorreu um erro inesperado. Informe o correlationId ao suporte. (correlation_id `ff333333e54efea17c568258ff1a807d`)
-   - Como reproduzir: Login como comprador, entrar em Filial B2B Integracao / BUYER, chamar GET /api/v1/logistica/solicitacoes
-13. **`GET /api/v1/transportadoras` como **comprador** (Matriz B2B Integracao / BUYER)**
-   - Resultado: Respondeu 500: Ocorreu um erro inesperado. Informe o correlationId ao suporte. (correlation_id `281eb2e271b631819b328c1619448d02`)
-   - Como reproduzir: Login como comprador, entrar em Matriz B2B Integracao / BUYER, chamar GET /api/v1/transportadoras
-14. **`GET /api/v1/logistica/entregas` como **comprador** (Matriz B2B Integracao / BUYER)**
-   - Resultado: Respondeu 500: Ocorreu um erro inesperado. Informe o correlationId ao suporte. (correlation_id `46ac55fd93b947054bc7dc197d642384`)
-   - Como reproduzir: Login como comprador, entrar em Matriz B2B Integracao / BUYER, chamar GET /api/v1/logistica/entregas
-15. **`GET /api/v1/logistica/solicitacoes` como **comprador** (Matriz B2B Integracao / BUYER)**
-   - Resultado: Respondeu 500: Ocorreu um erro inesperado. Informe o correlationId ao suporte. (correlation_id `ce2e5dc88f8ac7b174fc798b73b64a1a`)
-   - Como reproduzir: Login como comprador, entrar em Matriz B2B Integracao / BUYER, chamar GET /api/v1/logistica/solicitacoes
-16. **`GET /api/v1/transportadoras` como **transportador** (Transportadora B2B Integracao / CARRIER)**
-   - Resultado: Respondeu 500: Ocorreu um erro inesperado. Informe o correlationId ao suporte. (correlation_id `4e02d06c34e1340e2a8e08ea7a426f67`)
-   - Como reproduzir: Login como transportador, entrar em Transportadora B2B Integracao / CARRIER, chamar GET /api/v1/transportadoras
+| # | Verificação | Resultado | correlation_id |
+|---|---|---|---|
+| 1 | `GET /api/v1/transportadoras` como administrador (Matriz B2B Integracao / BUYER) | 500 erro interno | e9f85479b5a922abc46c555fde720566 |
+| 2 | `GET /api/v1/logistica/entregas` como administrador (Matriz B2B Integracao / BUYER) | 500 erro interno | d58cf740b3cf06dc1ef93b51c948aea6 |
+| 3 | `GET /api/v1/logistica/solicitacoes` como administrador (Matriz B2B Integracao / BUYER) | 500 erro interno | f905a9a32a6161b57dbf16bd95d2d1f2 |
+| 4 | `GET /api/v1/transportadoras` como administrador (Matriz B2B Integracao / SUPPLIER) | 500 erro interno | dc9f59a333089b3f9341cea09d8a6e70 |
+| 5 | `GET /api/v1/logistica/entregas` como administrador (Matriz B2B Integracao / SUPPLIER) | 500 erro interno | 148032fd838c2e6494efa4ffe6baec65 |
+| 6 | `GET /api/v1/logistica/solicitacoes` como administrador (Matriz B2B Integracao / SUPPLIER) | 500 erro interno | ce7047606ac7eb1fe5930d1be80787f7 |
+| 7 | `GET /api/v1/transportadoras` como vendedor (Matriz B2B Integracao / SUPPLIER) | 500 erro interno | 673bffb60008bf9ff3f84ef03ad23cd9 |
+| 8 | `GET /api/v1/logistica/entregas` como vendedor (Matriz B2B Integracao / SUPPLIER) | 500 erro interno | 4f2169b00852ab23e0bc960501096efe |
+| 9 | `GET /api/v1/logistica/solicitacoes` como vendedor (Matriz B2B Integracao / SUPPLIER) | 500 erro interno | 140683d7be85644e2efb37f0f1dd710e |
+| 10 | `GET /api/v1/transportadoras` como comprador (Filial B2B Integracao / BUYER) | 500 erro interno | 7780daf5bba0f8d2629ee715e74a7c36 |
+| 11 | `GET /api/v1/logistica/entregas` como comprador (Filial B2B Integracao / BUYER) | 500 erro interno | 646abd8022b7b04959ad5db1a156ae58 |
+| 12 | `GET /api/v1/logistica/solicitacoes` como comprador (Filial B2B Integracao / BUYER) | 500 erro interno | ff333333e54efea17c568258ff1a807d |
+| 13 | `GET /api/v1/transportadoras` como comprador (Matriz B2B Integracao / BUYER) | 500 erro interno | 281eb2e271b631819b328c1619448d02 |
+| 14 | `GET /api/v1/logistica/entregas` como comprador (Matriz B2B Integracao / BUYER) | 500 erro interno | 46ac55fd93b947054bc7dc197d642384 |
+| 15 | `GET /api/v1/logistica/solicitacoes` como comprador (Matriz B2B Integracao / BUYER) | 500 erro interno | ce2e5dc88f8ac7b174fc798b73b64a1a |
+| 16 | `GET /api/v1/transportadoras` como transportador (Transportadora B2B Integracao / CARRIER) | 500 erro interno | 4e02d06c34e1340e2a8e08ea7a426f67 |
 
 ## O que mudou no código hoje
 | Hora | Commit | Autor | Mensagem |

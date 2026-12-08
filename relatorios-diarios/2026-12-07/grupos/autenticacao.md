@@ -1,9 +1,8 @@
 # Relatório diário de QA — Autenticação
-**Dia:** 07/12/2026 (segunda-feira) · **Gerado em:** 2026-12-07 23:40 · **Repositório:** `Matheus-Allvz/Identity-Service`
-**Responsáveis no QA:** Kayky Momoli, Gabriel Jonas Lucio
+<p class='meta'>Dia: 07/12/2026 (segunda-feira) · Gerado em: 2026-12-07 23:48 · Repositório: Matheus-Allvz/Identity-Service<br>Responsáveis no QA: Kayky Momoli, Gabriel Jonas Lucio</p>
 
 ## Resumo
-**Situação:** 🟢 Verde
+**Situação:** VERDE
 
 Foram feitas **24 verificações** automáticas no ambiente da AWS de integração: 24 passaram, 0 falharam, 0 com atenção, 0 inconclusivas e 0 ainda sem teste automático.
 

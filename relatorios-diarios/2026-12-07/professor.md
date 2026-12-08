@@ -1,10 +1,5 @@
-<div class='capa'>
-<p class='inst'>PONTIFÍCIA UNIVERSIDADE CATÓLICA DE GOIÁS<br>ESCOLA POLITÉCNICA E DE ARTES / CIÊNCIA DA COMPUTAÇÃO<br>SISTEMAS DISTRIBUÍDOS</p>
-<p class='autores'>AMANDA BARBOSA FERREIRA AGAPITO<br>MATHEUS SILVA PAINS<br>ANTÔNIO CALIXTO DA SILVA<br>GABRIEL JONAS LUCIO<br>IGOR NASCIMENTO BALDUÍNO<br>IGOR SANTOS CHEDIACK PIMENTA BUENO<br>KAYKY MOMOLI<br>LAVÍNIA MARIA MOREIRA SILVA<br>NICOLE GOMES C YSSOB</p>
-<h1 class='titulo'>STATUS REPORT DIÁRIO DE QA: PORTAL B2B DISTRIBUÍDO</h1>
-<p class='sub'>Rodada automatizada de 07/12/2026</p>
-<p class='prof'>Professor: André Luiz Barreto Esperidião</p>
-<p class='local'>GOIÂNIA<br>2026</p></div>
+# STATUS REPORT DIÁRIO DE QA — PORTAL B2B DISTRIBUÍDO — 07/12/2026
+<p class='meta'>PUC Goiás · Ciência da Computação · Sistemas Distribuídos · Professor: André Luiz Barreto Esperidião<br>Grupo de QA: Amanda Barbosa Ferreira Agapito, Matheus Silva Pains, Antônio Calixto da Silva, Gabriel Jonas Lucio, Igor Nascimento Balduíno, Igor Santos Chediack Pimenta Bueno, Kayky Momoli, Lavínia Maria Moreira Silva, Nicole Gomes C Yssob</p>
 
 ## 1. Resumo
 Em 07/12/2026 (segunda-feira), o grupo de QA executou a rodada automatizada no ambiente de integração da AWS. Os 8 grupos fizeram **85 commits** na branch principal. 9 de 9 microsserviços responderam à verificação de saúde. Das **118 verificações**, 94 passaram, 20 falharam, 3 pedem atenção e 1 ficaram inconclusivas ou sem teste automático.
@@ -12,14 +7,14 @@ Em 07/12/2026 (segunda-feira), o grupo de QA executou a rodada automatizada no a
 ## 2. Situação por grupo
 | Grupo | Situação | Commits | Passou | Falhou |
 |---|---|---|---|---|
-| Autenticação | 🟢 Verde | 31 | 24 | 0 |
-| Fornecimento e Produtos | 🟢 Verde | 8 | 18 | 0 |
-| Mercado, Negociação e Pedidos | 🟢 Verde | 12 | 27 | 0 |
-| Compra e Demanda | 🔴 Vermelho | 0 | 6 | 4 |
-| Logística/Transporte | 🔴 Vermelho | 7 | 10 | 16 |
-| UX/UI | 🟡 Amarelo | 7 | 5 | 0 |
-| Banco de Dados | 🟢 Verde | 11 | 1 | 0 |
-| Infraestrutura | 🟡 Amarelo | 9 | 3 | 0 |
+| Autenticação | VERDE | 31 | 24 | 0 |
+| Fornecimento e Produtos | VERDE | 8 | 18 | 0 |
+| Mercado, Negociação e Pedidos | VERDE | 12 | 27 | 0 |
+| Compra e Demanda | VERMELHO | 0 | 6 | 4 |
+| Logística/Transporte | VERMELHO | 7 | 10 | 16 |
+| UX/UI | AMARELO | 7 | 5 | 0 |
+| Banco de Dados | VERDE | 11 | 1 | 0 |
+| Infraestrutura | AMARELO | 9 | 3 | 0 |
 
 **Critério:** vermelho quando há ao menos uma falha; amarelo quando há ponto de atenção ou teste inconclusivo; verde quando tudo passou.
 
@@ -63,37 +58,7 @@ Primeiro relatório da série: serve de linha de base para os próximos dias.
 | Infraestrutura | 9 | e68f5a1 |
 
 ## 7. Evidências
-**Figura — inicio-desktop**
-
-![inicio-desktop](evidencias/inicio-desktop.png)
-
-**Figura — inicio-celular**
-
-![inicio-celular](evidencias/inicio-celular.png)
-
-**Figura — login-administrador-contexto**
-
-![login-administrador-contexto](evidencias/login-administrador-contexto.png)
-
-**Figura — login-administrador**
-
-![login-administrador](evidencias/login-administrador.png)
-
-**Figura — login-vendedor**
-
-![login-vendedor](evidencias/login-vendedor.png)
-
-**Figura — login-comprador-contexto**
-
-![login-comprador-contexto](evidencias/login-comprador-contexto.png)
-
-**Figura — login-comprador**
-
-![login-comprador](evidencias/login-comprador.png)
-
-**Figura — login-transportador**
-
-![login-transportador](evidencias/login-transportador.png)
+<div class='grade'><figure><img src='evidencias/inicio-desktop.png'><figcaption>inicio-desktop</figcaption></figure><figure><img src='evidencias/inicio-celular.png'><figcaption>inicio-celular</figcaption></figure><figure><img src='evidencias/login-administrador-contexto.png'><figcaption>login-administrador-contexto</figcaption></figure><figure><img src='evidencias/login-administrador.png'><figcaption>login-administrador</figcaption></figure><figure><img src='evidencias/login-vendedor.png'><figcaption>login-vendedor</figcaption></figure><figure><img src='evidencias/login-comprador-contexto.png'><figcaption>login-comprador-contexto</figcaption></figure><figure><img src='evidencias/login-comprador.png'><figcaption>login-comprador</figcaption></figure><figure><img src='evidencias/login-transportador.png'><figcaption>login-transportador</figcaption></figure></div>
 
 ## 8. Dados criados pelo QA no ambiente
 | Hora | Ação | Recurso | Id | Perfil | Rota | Observação |

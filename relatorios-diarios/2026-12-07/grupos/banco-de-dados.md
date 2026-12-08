@@ -1,9 +1,8 @@
 # Relatório diário de QA — Banco de Dados
-**Dia:** 07/12/2026 (segunda-feira) · **Gerado em:** 2026-12-07 23:40 · **Repositório:** `zzMaverick/BDSD`
-**Responsáveis no QA:** Amanda Barbosa Ferreira Agapito, Antônio Calixto da Silva, Matheus Silva Pains
+<p class='meta'>Dia: 07/12/2026 (segunda-feira) · Gerado em: 2026-12-07 23:48 · Repositório: zzMaverick/BDSD<br>Responsáveis no QA: Amanda Barbosa Ferreira Agapito, Antônio Calixto da Silva, Matheus Silva Pains</p>
 
 ## Resumo
-**Situação:** 🟢 Verde
+**Situação:** VERDE
 
 Foram feitas **2 verificações** automáticas no ambiente da AWS de integração: 1 passaram, 0 falharam, 0 com atenção, 0 inconclusivas e 1 ainda sem teste automático.
 

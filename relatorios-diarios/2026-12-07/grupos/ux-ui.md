@@ -1,9 +1,8 @@
 # Relatório diário de QA — UX/UI
-**Dia:** 07/12/2026 (segunda-feira) · **Gerado em:** 2026-12-07 23:40 · **Repositório:** `HugoParzival007/portal-b2b-UI-UX`
-**Responsáveis no QA:** Lavínia Maria Moreira Silva, Nicole Gomes C Yssob
+<p class='meta'>Dia: 07/12/2026 (segunda-feira) · Gerado em: 2026-12-07 23:48 · Repositório: HugoParzival007/portal-b2b-UI-UX<br>Responsáveis no QA: Lavínia Maria Moreira Silva, Nicole Gomes C Yssob</p>
 
 ## Resumo
-**Situação:** 🟡 Amarelo
+**Situação:** AMARELO
 
 Foram feitas **7 verificações** automáticas no ambiente da AWS de integração: 5 passaram, 0 falharam, 2 com atenção, 0 inconclusivas e 0 ainda sem teste automático.
 
@@ -39,37 +38,7 @@ Este é o primeiro relatório: ele serve de **linha de base** para os próximos 
 
 ## Evidências (telas)
 
-**inicio-desktop**
-
-![inicio-desktop](../evidencias/inicio-desktop.png)
-
-**inicio-celular**
-
-![inicio-celular](../evidencias/inicio-celular.png)
-
-**login-administrador-contexto**
-
-![login-administrador-contexto](../evidencias/login-administrador-contexto.png)
-
-**login-administrador**
-
-![login-administrador](../evidencias/login-administrador.png)
-
-**login-vendedor**
-
-![login-vendedor](../evidencias/login-vendedor.png)
-
-**login-comprador-contexto**
-
-![login-comprador-contexto](../evidencias/login-comprador-contexto.png)
-
-**login-comprador**
-
-![login-comprador](../evidencias/login-comprador.png)
-
-**login-transportador**
-
-![login-transportador](../evidencias/login-transportador.png)
+<div class='grade'><figure><img src='../evidencias/inicio-desktop.png'><figcaption>inicio-desktop</figcaption></figure><figure><img src='../evidencias/inicio-celular.png'><figcaption>inicio-celular</figcaption></figure><figure><img src='../evidencias/login-administrador-contexto.png'><figcaption>login-administrador-contexto</figcaption></figure><figure><img src='../evidencias/login-administrador.png'><figcaption>login-administrador</figcaption></figure><figure><img src='../evidencias/login-vendedor.png'><figcaption>login-vendedor</figcaption></figure><figure><img src='../evidencias/login-comprador-contexto.png'><figcaption>login-comprador-contexto</figcaption></figure><figure><img src='../evidencias/login-comprador.png'><figcaption>login-comprador</figcaption></figure><figure><img src='../evidencias/login-transportador.png'><figcaption>login-transportador</figcaption></figure></div>
 
 ## Como ler este relatório
 - **Passou:** o sistema respondeu como esperado. Um 403 (acesso negado) conta como passou quando o perfil não deveria ter acesso.
