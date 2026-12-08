@@ -1,6 +1,6 @@
 # Status Report — Testes do Frontend (Portal B2B UX/UI)
 
-**Grupo:** Testes / QA · **Entrega testada:** frontend do Portal B2B (grupo de UX/UI) · **Reteste:** 07/12/2026, sobre a versão de 07/12 (commit `b0e76c0`)
+**Grupo:** Testes / QA · **Entrega testada:** frontend do Portal B2B (grupo de UX/UI) · **Reteste:** 07/12/2026, sobre a versão de 07/12 (commit `b0e76c0`) · **Teste manual na AWS:** 08/12/2026
 
 **Responsável pela auditoria:** Lavínia Maria Moreira Silva
 
@@ -19,8 +19,9 @@ Versão em PDF: [`status-report-testes-frontend.pdf`](status-report-testes-front
 | Regras novas do professor | 🟢 VERDE | Todas atendidas |
 | Login | 🟢 VERDE | 10 de 10 testes aprovados |
 | Validação no endereço público | 🟢 VERDE | Feita em 06/12: 10 de 11 casos aprovados, Transportadora pendente |
+| Teste manual na AWS (08/12) | 🟡 AMARELO | Fluxos principais funcionaram; 4 falhas novas de baixa e média prioridade; Transportadora bloqueada |
 
-**Pendências:** acessibilidade do mapa do rastreamento, mapa dependente de internet externa, mensagem do login com campos vazios, opções repetidas na escolha de empresa e papel e faixa de “dados fictícios” na entrega real.
+**Pendências:** acessibilidade do mapa do rastreamento, mapa dependente de internet externa, mensagem do login com campos vazios, opções repetidas na escolha de empresa e papel, faixa de “dados fictícios” na entrega real e, do teste de 08/12, selo cortado, erro de concordância, rolagem lateral em 320 px e zoom do mapa em inglês.
 
 ## 2. Indicadores
 
@@ -30,7 +31,9 @@ Versão em PDF: [`status-report-testes-frontend.pdf`](status-report-testes-front
 
 | Verificações automáticas | Casos complementares | Casos no endereço público | Falhas anteriores corrigidas | Pendências abertas |
 |:---:|:---:|:---:|:---:|:---:|
-| **564** | **18/18 sem falha** | **10 de 11** | **6 de 7** | **5** |
+| **564** | **18/18 sem falha** | **10 de 11** | **6 de 7** | **9** |
+
+A conformidade de 99,2% é da rodada automática de 07/12 e não considera o teste manual de 08/12. A F-15 atinge o UX-GLB-11 (não crítico), que precisa ser reavaliado depois da correção.
 
 ![Conformidade por área](evidencias/grafico-conformidade-por-area.png)
 
@@ -112,7 +115,7 @@ Observação: ao recarregar a página, os dados de demonstração voltam ao esta
 | `2135635` | Na AWS, o servidor Node substitui o Nginx; endereços de saúde, endereço malformado e segredo de sessão obrigatório | Sim: casos SRV |
 | `3c5faf7` | Repasse autenticado `/api/demandas` para o serviço de Demandas (sem tela nova) | Sim: casos RPD |
 
-Os casos rodam localmente, com Identity-Service, Logística e Demandas simulados ([`testes/rastreamento-e-repasses.cjs`](testes/rastreamento-e-repasses.cjs)). A integração com os serviços reais não foi testada; a publicação na AWS é da Infra e ficou fora do escopo. Os testes do próprio projeto de UX/UI (`npm test`) passam: 83 de 83.
+Os casos rodam localmente, com Identity-Service, Logística e Demandas simulados ([`testes/rastreamento-e-repasses.cjs`](testes/rastreamento-e-repasses.cjs)). Nesta rodada automática, a integração com os serviços reais não foi testada; o teste manual na AWS está na seção 8. Os testes do próprio projeto de UX/UI (`npm test`) passam: 83 de 83.
 
 | Caso | O que verifica | Resultado |
 |---|---|---|
@@ -160,7 +163,44 @@ Capturados em 07/12 com o frontend rodando localmente (commit `b0e76c0`) e servi
 <p><i>A tela avisa a falha e mantém a última leitura.</i></p>
 </div>
 
-## 8. Regras novas do professor
+## 8. Teste manual na AWS (08/12)
+
+Feito no Edge, com as contas de comprador e administrador. Roteiro completo, com os 28 passos e as evidências, em [`teste-manual-aws-08-12.md`](teste-manual-aws-08-12.md).
+
+| Área | Resultado |
+|---|---|
+| Login, sessão e navegação | Passou, com observação (F-09) |
+| Formulários de demanda, negociação, pedido e ocorrência | Passou, com observação (F-13) |
+| Erros simulados (leitura, listas vazias, envio, mapa) | Passou, com observação (F-14) |
+| Celular em 320 px | <strong>Falhou (F-15)</strong> |
+| Tablet em 768 px e teclado | Passou, com observação (F-08) |
+| Fornecimentos com o administrador | Passou |
+| Fornecimentos com o vendedor | Não executado: senha da conta com problema |
+| Transportadora | Não executado: sem conta com o papel |
+| Entregas reais (Logística) | <strong>Falhou na integração: o serviço respondeu 500</strong>; a tela tratou o erro |
+
+<div class="bloco">
+<p><b>F-13: selo cortado</b></p>
+<p align="center"><img src="evidencias/aws-F-13-selo-cortado.png" alt="F-13: selo cortado" width="90%"></p>
+</div>
+<div class="bloco">
+<p><b>F-14: erro de concordância</b></p>
+<p align="center"><img src="evidencias/aws-F-14-falha-de-envio.png" alt="F-14: erro de concordância" width="80%"></p>
+</div>
+<div class="bloco">
+<p><b>F-15: rolagem lateral em 320 px</b></p>
+<p align="center"><img src="evidencias/aws-F-15-320-rolagem-lateral.png" alt="F-15: rolagem lateral em 320 px" width="55%"></p>
+</div>
+<div class="bloco">
+<p><b>F-08 e F-16: foco dentro do mapa e zoom em inglês</b></p>
+<p align="center"><img src="evidencias/aws-F-08-F-16-zoom-do-mapa.png" alt="F-08 e F-16" width="80%"></p>
+</div>
+<div class="bloco">
+<p><b>Entregas reais na AWS (F-12 e erro da Logística)</b></p>
+<p align="center"><img src="evidencias/aws-fretes-erro-logistica.png" alt="Erro da Logística na AWS" width="100%"></p>
+</div>
+
+## 9. Regras novas do professor
 
 | Regra | Resultado |
 |---|---|
@@ -169,7 +209,7 @@ Capturados em 07/12 com o frontend rodando localmente (commit `b0e76c0`) e servi
 | Qualquer empresa altera ou exclui produto do catálogo | Sem impacto: o frontend não tem tela de produtos |
 | Datas dos eventos com milissegundos | Sem impacto: o frontend não lê eventos |
 
-## 9. Situação das falhas
+## 10. Situação das falhas
 
 | ID | Falha | Situação |
 |---|---|---|
@@ -184,7 +224,11 @@ Capturados em 07/12 com o frontend rodando localmente (commit `b0e76c0`) e servi
 | F-09 | Login com campos vazios mostra mensagem genérica | Aberta |
 | F-10 | Endereço público sem conta de teste | Corrigida |
 | F-11 | Opções repetidas na escolha de empresa e papel | Aberta |
-| F-12 | Faixa de “dados fictícios” na entrega real | Nova |
+| F-12 | Faixa de “dados fictícios” na entrega real | Aberta |
+| F-13 | Selo “Destaque ilustrativo” cortado | Nova |
+| F-14 | Erro de concordância na falha de envio | Nova |
+| F-15 | Rolagem lateral em 320 px na tela de troca de perfil | Nova |
+| F-16 | Zoom do mapa em inglês | Nova |
 
 ### Falhas em aberto
 
@@ -236,7 +280,7 @@ Capturas de 07/12, com o frontend rodando localmente. A F-11 não tem print: só
 <p><i>Agora há o indicador “Ofertas sem preço” e a marca “Fora da vitrine”.</i></p>
 </div>
 
-## 10. Entregas do grupo
+## 11. Entregas do grupo
 
 | Entrega | Situação | Onde |
 |---|---|---|
@@ -245,10 +289,11 @@ Capturas de 07/12, com o frontend rodando localmente. A F-11 não tem print: só
 | Testes das novidades de 06 e 07/12 | Novo | [`testes/rastreamento-e-repasses.cjs`](testes/rastreamento-e-repasses.cjs) |
 | Testes do login | Reexecutado em 07/12 | [`testes/login-identity.cjs`](testes/login-identity.cjs) |
 | Matriz de rastreabilidade | Atualizado | [`matriz-de-rastreabilidade.csv`](matriz-de-rastreabilidade.csv) |
+| Teste manual na AWS (08/12) | Novo | [`teste-manual-aws-08-12.md`](teste-manual-aws-08-12.md) |
 | Registro de falhas | Atualizado | [`registro-de-falhas.md`](registro-de-falhas.md) |
 | Validação no endereço público | Concluída | Comprador, Fornecedor e Administrador testados no Vercel com login; Transportadora aprovada localmente |
 
-## 11. Próximos passos
+## 12. Próximos passos
 
 | # | Ação | Responsável |
 |---|---|---|
@@ -259,9 +304,11 @@ Capturas de 07/12, com o frontend rodando localmente. A F-11 não tem print: só
 | 5 | Guardar uma cópia local da biblioteca do mapa | Grupo de UX/UI |
 | 6 | Indicar no README qual conta de demonstração usar para cada papel | Grupo de UX/UI |
 | 7 | Testar a Transportadora no endereço público | Grupo de Teste |
-| 8 | Testar o rastreamento com a API real do grupo 5 | Grupo de Teste e Logística |
+| 8 | Corrigir o erro 500 das entregas na AWS e repetir o teste do rastreamento real | Logística e Grupo de Teste |
+| 9 | Corrigir o selo cortado, a rolagem em 320 px, a concordância e o zoom em inglês (F-13 a F-16) | Grupo de UX/UI |
+| 10 | Corrigir a senha da conta de vendedor e liberar uma conta de transportadora | Fornecimento e responsáveis pelas contas |
 
-## 12. Riscos
+## 13. Riscos
 
 | Risco | Efeito | Tratamento |
 |---|---|---|
@@ -270,6 +317,6 @@ Capturas de 07/12, com o frontend rodando localmente. A F-11 não tem print: só
 | Mapa depende de um serviço de internet externo | Sem conexão, o mapa não aparece | Cópia local da biblioteca |
 | Mudanças de última hora nas telas | Defeitos novos sem tempo de reteste | Reteste automático a cada nova versão |
 
-## 13. Conclusão
+## 14. Conclusão
 
-O frontend segue aprovado, com 99,2% de conformidade e nenhum critério crítico reprovado. Os commits de 06 e 07/12 não causaram regressão. Das novidades, 22 de 23 casos passaram: o mapa da entrega real repete o problema de acessibilidade já conhecido (F-08), e a faixa de aviso precisa deixar de chamar de fictícios os dados reais (F-12). O rastreamento real foi testado só com API simulada.
+O frontend segue aprovado, com 99,2% de conformidade e nenhum critério crítico reprovado. Os commits de 06 e 07/12 não causaram regressão. Das novidades, 22 de 23 casos passaram: o mapa da entrega real repete o problema de acessibilidade já conhecido (F-08), e a faixa de aviso precisa deixar de chamar de fictícios os dados reais (F-12). O teste manual na AWS, em 08/12, confirmou os fluxos principais, encontrou quatro falhas novas (F-13 a F-16) e mostrou que as entregas reais ainda não carregam: o serviço de Logística responde com erro 500.

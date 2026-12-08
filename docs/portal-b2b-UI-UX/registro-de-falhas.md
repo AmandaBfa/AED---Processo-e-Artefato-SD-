@@ -1,6 +1,6 @@
 # Registro de falhas — Frontend do Portal B2B (UX/UI)
 
-Rodada de 29/11/2026, reteste de 06/12/2026 (commit `2273610`) e reteste de 07/12/2026 (commit `b0e76c0`). Endereço avaliado: https://portal-b2b-ui-ux-public.vercel.app/. Responsável pela correção: grupo de UX/UI.
+Rodada de 29/11/2026, reteste de 06/12/2026 (commit `2273610`) e reteste de 07/12/2026 (commit `b0e76c0`) e teste manual na AWS em 08/12/2026 ([roteiro e resultados](teste-manual-aws-08-12.md)). Endereço avaliado: https://portal-b2b-ui-ux-public.vercel.app/. Responsável pela correção: grupo de UX/UI.
 
 | ID | Prioridade | Falha | Critério ou caso | Situação |
 |---|---|---|---|---|
@@ -11,11 +11,15 @@ Rodada de 29/11/2026, reteste de 06/12/2026 (commit `2273610`) e reteste de 07/1
 | F-05 | Média | Rolagem lateral na negociação em celular de 320 px | UX-GLB-11 | Corrigida em `df671f7` |
 | F-06 | Baixa | Oferta com preço zero não aparecia como fora da vitrine | IMP-03 | Corrigida em `df671f7` |
 | F-07 | Baixa | O mapa depende de um serviço de internet externo | Observação | **Aberta** |
-| F-08 | Média | Mapa do rastreamento com botões que o leitor de tela não anuncia | UX-GLB-10, RTR-14 | **Aberta** |
-| F-09 | Baixa | Login com campos vazios mostra só “E-mail ou senha inválidos” | LOG-03 | **Aberta** |
+| F-08 | Média | Mapa do rastreamento com botões que o leitor de tela não anuncia | UX-GLB-10, RTR-14 | **Aberta** (confirmada na AWS em 08/12) |
+| F-09 | Baixa | Login com campos vazios mostra só “E-mail ou senha inválidos” | LOG-03 | **Aberta** (confirmada na AWS em 08/12) |
 | F-10 | Média | Endereço público sem conta de teste | Publicação | Resolvida em 06/12 (contas de demonstração) |
-| F-11 | Média | Opções repetidas na escolha de empresa e papel | VP-02 | **Aberta** |
-| F-12 | Baixa | Faixa de aviso chama de fictícios os dados da entrega real | RTR-04 | **Nova, aberta** |
+| F-11 | Média | Opções repetidas na escolha de empresa e papel | VP-02 | **Aberta** (não apareceu na AWS em 08/12) |
+| F-12 | Baixa | Faixa de aviso chama de fictícios os dados da entrega real | RTR-04 | **Aberta** (aparece na AWS) |
+| F-13 | Média | Selo “Destaque ilustrativo” cortado na negociação | Visual | **Nova, aberta** |
+| F-14 | Baixa | Erro de concordância na falha de envio da demanda | Texto | **Nova, aberta** |
+| F-15 | Média | Rolagem lateral em 320 px na tela de troca de perfil | UX-GLB-11 | **Nova, aberta** |
+| F-16 | Baixa | Botões de zoom do mapa em inglês | Idioma | **Nova, aberta** |
 
 ---
 
@@ -66,9 +70,45 @@ Rodada de 29/11/2026, reteste de 06/12/2026 (commit `2273610`) e reteste de 07/1
 - **Como reproduzir:** com login e a API de Logística ligada (testado com API simulada), abrir uma entrega em Fretes.
 - **Esperado:** o aviso do topo combina com a origem dos dados da tela.
 - **Obtido:** a faixa diz “Dados de negócio fictícios” e “Nenhuma transação, envio ou GPS real”, enquanto a tela diz “Dados reais do módulo de Logística (grupo 5)”.
-- **Efeito:** o usuário não sabe se a posição mostrada é real. No Vercel não aparece hoje, porque o rastreamento real está desligado.
+- **Efeito:** o usuário não sabe se a posição mostrada é real. No Vercel não aparece, porque o rastreamento real está desligado. Na AWS (08/12) aparece: a faixa fala em dados fictícios e a tela diz que as entregas são lidas do módulo de Logística ([print](evidencias/aws-fretes-erro-logistica.png)).
 - **Evidência:** [`evidencias/F-12-faixa-dados-ficticios-na-entrega-real.png`](evidencias/F-12-faixa-dados-ficticios-na-entrega-real.png)
 - **Sugestão:** nas telas de entrega real, trocar o texto da faixa para separar o que é real do que é demonstração.
+
+### F-13 — Selo “Destaque ilustrativo” cortado na negociação
+
+- **Prioridade:** Média
+- **Como reproduzir:** como comprador, abrir `/negociacoes/NG-2048` e olhar o primeiro cartão de proposta.
+- **Esperado:** o texto do selo inteiro dentro do fundo verde.
+- **Obtido:** o selo fica oval e parte das letras sai do fundo, ficando ilegível.
+- **Evidência:** [print](evidencias/aws-F-13-selo-cortado.png)
+- **Sugestão:** diminuir o arredondamento de `.tag-highlight` no `app.css`.
+
+### F-14 — Erro de concordância na falha de envio
+
+- **Prioridade:** Baixa
+- **Como reproduzir:** marcar “Falha de envio” nos controles do demo e publicar uma demanda.
+- **Esperado:** “A publicação da demanda não foi concluída”.
+- **Obtido:** “não foi concluído”.
+- **Evidência:** [print](evidencias/aws-F-14-falha-de-envio.png)
+- **Sugestão:** a frase é montada em `sendErrorHtml` (`core.js`); usar um texto que não dependa do gênero, como “Não foi possível concluir: …”.
+
+### F-15 — Rolagem lateral em 320 px na tela de troca de perfil
+
+- **Prioridade:** Média
+- **Como reproduzir:** em largura 320, como comprador, abrir Fornecimentos.
+- **Esperado:** a página cabe na largura da tela.
+- **Obtido:** o botão “Ir para a tela inicial do perfil Comprador” passa da borda e a página arrasta para o lado.
+- **Evidência:** [print](evidencias/aws-F-15-320-rolagem-lateral.png)
+- **Sugestão:** permitir que o texto do botão quebre em duas linhas.
+
+### F-16 — Botões de zoom do mapa em inglês
+
+- **Prioridade:** Baixa
+- **Como reproduzir:** em `/fretes/entregas/FR-1084`, passar o mouse ou o foco no botão + do mapa.
+- **Esperado:** texto em português (“Aproximar” e “Afastar”).
+- **Obtido:** “Zoom in”.
+- **Evidência:** [print](evidencias/aws-F-08-F-16-zoom-do-mapa.png)
+- **Sugestão:** informar `zoomInTitle` e `zoomOutTitle` no controle de zoom do mapa.
 
 ## Falhas corrigidas
 
