@@ -1,0 +1,765 @@
+{
+  "coletado_em": "2026-12-07T23:34:16-03:00",
+  "dia": "2026-12-07",
+  "grupos": {
+    "autenticacao": {
+      "repo": "Matheus-Allvz/Identity-Service",
+      "commits": [
+        {
+          "autor": "Matheus Alves",
+          "data": "2026-12-08T00:29:03Z",
+          "mensagem": "Merge pull request #46 from Matheus-Allvz/docs/ma/q185-answered",
+          "merge": true,
+          "sha": "2367a13",
+          "hora": "21:29"
+        },
+        {
+          "autor": "Matheus-Allvz",
+          "data": "2026-12-08T00:28:35Z",
+          "mensagem": "docs(new-10): say the team writes the bootstrap block through SSM instead of the infrastructure injecting it (NEW-10, Q-185)",
+          "merge": false,
+          "sha": "d574a1b",
+          "hora": "21:28"
+        },
+        {
+          "autor": "Matheus-Allvz",
+          "data": "2026-12-08T00:21:06Z",
+          "mensagem": "docs(new-10): record the answer to Q-185, the injection mechanism of the bootstrap variables (NEW-10, T-014)",
+          "merge": false,
+          "sha": "d8574d2",
+          "hora": "21:21"
+        },
+        {
+          "autor": "Matheus Alves",
+          "data": "2026-12-08T00:10:39Z",
+          "mensagem": "Merge pull request #45 from Matheus-Allvz/docs/ma/bootstrap-gateway-rule",
+          "merge": true,
+          "sha": "b88833f",
+          "hora": "21:10"
+        },
+        {
+          "autor": "Matheus-Allvz",
+          "data": "2026-12-08T00:10:08Z",
+          "mensagem": "docs(alignment): publish the real integration ids and the service account client_ids, without secrets (NEW-10, T-018)",
+          "merge": false,
+          "sha": "8f2c020",
+          "hora": "21:10"
+        },
+        {
+          "autor": "Matheus-Allvz",
+          "data": "2026-12-08T00:01:30Z",
+          "mensagem": "docs(gateway): record the applied route rule for the NEW-10 prefixes and how it was verified (NEW-10, T-016)",
+          "merge": false,
+          "sha": "8431ad3",
+          "hora": "21:01"
+        },
+        {
+          "autor": "Matheus Alves",
+          "data": "2026-12-07T23:32:11Z",
+          "mensagem": "Merge pull request #44 from Matheus-Allvz/fix/ma/bootstrap-env-ssm-bash",
+          "merge": true,
+          "sha": "db30843",
+          "hora": "20:32"
+        },
+        {
+          "autor": "Matheus-Allvz",
+          "data": "2026-12-07T23:27:59Z",
+          "mensagem": "fix(ci): run the remote bootstrap command under bash, since AWS-RunShellScript uses sh (NEW-10, C-048)",
+          "merge": false,
+          "sha": "a903bf9",
+          "hora": "20:27"
+        },
+        {
+          "autor": "Matheus Alves",
+          "data": "2026-12-07T23:10:13Z",
+          "mensagem": "Merge pull request #43 from Matheus-Allvz/fix/ma/bootstrap-env-hash-padding",
+          "merge": true,
+          "sha": "308ffa8",
+          "hora": "20:10"
+        },
+        {
+          "autor": "Matheus-Allvz",
+          "data": "2026-12-07T23:09:47Z",
+          "mensagem": "fix(ci): accept the base64 padding in the hash check of the bootstrap workflow (NEW-10, C-048)",
+          "merge": false,
+          "sha": "36a3bb9",
+          "hora": "20:09"
+        },
+        {
+          "autor": "Matheus Alves",
+          "data": "2026-12-07T22:55:51Z",
+          "mensagem": "Merge pull request #42 from Matheus-Allvz/feat/ma/bootstrap-admin",
+          "merge": true,
+          "sha": "89b6bf6",
+          "hora": "19:55"
+        },
+        {
+          "autor": "Matheus-Allvz",
+          "data": "2026-12-07T22:52:53Z",
+          "mensagem": "ci(bootstrap): keep only the latest backup and delete every backup when the block is removed (NEW-10, C-048)",
+          "merge": false,
+          "sha": "98f4148",
+          "hora": "19:52"
+        },
+        {
+          "autor": "Matheus-Allvz",
+          "data": "2026-12-07T22:47:30Z",
+          "mensagem": "docs(new-10): close the feature - canonical count 663, addendum 9 board and UT-6-09 (NEW-10, T-013)",
+          "merge": false,
+          "sha": "4ecd46c",
+          "hora": "19:47"
+        },
+        {
+          "autor": "Matheus-Allvz",
+          "data": "2026-12-07T22:41:48Z",
+          "mensagem": "ci(bootstrap): manual workflow to write and remove the bootstrap variables in the AWS env file through SSM (NEW-10, C-048)",
+          "merge": false,
+          "sha": "ed957da",
+          "hora": "19:41"
+        },
+        {
+          "autor": "Matheus-Allvz",
+          "data": "2026-12-07T21:16:13Z",
+          "mensagem": "test(infra): stop real service processes a test leaves running, so they do not leak into later tests (C-046)",
+          "merge": false,
+          "sha": "4d4ed42",
+          "hora": "18:16"
+        },
+        {
+          "autor": "Matheus-Allvz",
+          "data": "2026-12-07T19:57:49Z",
+          "mensagem": "docs(new-10): record the bootstrap admin feature - PRD, ADR-15, tasks, decisions D-32 to D-35 and addendum 6D",
+          "merge": false,
+          "sha": "7c3c92c",
+          "hora": "16:57"
+        },
+        {
+          "autor": "Matheus-Allvz",
+          "data": "2026-12-07T19:56:06Z",
+          "mensagem": "docs(service-accounts): two-round procedure and SERVICE_ACCOUNT_BOOTSTRAP variables (NEW-10, D-35, T-017)",
+          "merge": false,
+          "sha": "aebf9a3",
+          "hora": "16:56"
+        },
+        {
+          "autor": "Matheus-Allvz",
+          "data": "2026-12-07T19:53:30Z",
+          "mensagem": "docs(operation): first admin, hash-password, load collection and G2 docs for EP-19/20/21 (NEW-10, T-012)",
+          "merge": false,
+          "sha": "a1387fd",
+          "hora": "16:53"
+        },
+        {
+          "autor": "Matheus-Allvz",
+          "data": "2026-12-07T19:49:37Z",
+          "mensagem": "docs(postman): load collection for the seed personas with resumable variables and folders for EP-19, EP-20 and EP-21 (NEW-10, T-011)",
+          "merge": false,
+          "sha": "ff132fb",
+          "hora": "16:49"
+        },
+        {
+          "autor": "Matheus-Allvz",
+          "data": "2026-12-07T19:45:49Z",
+          "mensagem": "test(carga): load the seed personas only through the API with a resumable state file (NEW-10, T-010)",
+          "merge": false,
+          "sha": "3d4ffb0",
+          "hora": "16:45"
+        },
+        {
+          "autor": "Matheus-Allvz",
+          "data": "2026-12-07T19:04:00Z",
+          "mensagem": "feat(service-accounts): create service accounts at startup from numbered variables (NEW-10, D-35, T-015)",
+          "merge": false,
+          "sha": "07f5b01",
+          "hora": "16:04"
+        },
+        {
+          "autor": "Matheus-Allvz",
+          "data": "2026-12-07T18:47:04Z",
+          "mensagem": "docs(openapi): document the NEW-10 routes and extend the drift test (NEW-10, T-009)",
+          "merge": false,
+          "sha": "eb964cc",
+          "hora": "15:47"
+        },
+        {
+          "autor": "Matheus-Allvz",
+          "data": "2026-12-07T18:35:27Z",
+          "mensagem": "feat(login): EP-21 POST /api/v1/platform/users/{user_id}/temporary-password (NEW-10, T-008)",
+          "merge": false,
+          "sha": "4ee692c",
+          "hora": "15:35"
+        },
+        {
+          "autor": "Matheus-Allvz",
+          "data": "2026-12-07T18:25:08Z",
+          "mensagem": "feat(login): EP-20 POST /api/v1/platform/users for PLATFORM_ADMIN (NEW-10, T-007)",
+          "merge": false,
+          "sha": "3d5a7f7",
+          "hora": "15:25"
+        },
+        {
+          "autor": "Matheus-Allvz",
+          "data": "2026-12-07T18:13:14Z",
+          "mensagem": "feat(tenants): EP-19 POST /api/v1/economic-groups for PLATFORM_ADMIN (NEW-10, T-006)",
+          "merge": false,
+          "sha": "e832458",
+          "hora": "15:13"
+        },
+        {
+          "autor": "Matheus-Allvz",
+          "data": "2026-12-07T17:57:51Z",
+          "mensagem": "feat(login): fail the startup on invalid first admin configuration and keep secrets out of the logs (NEW-10, T-005)",
+          "merge": false,
+          "sha": "9fb0b4f",
+          "hora": "14:57"
+        },
+        {
+          "autor": "Matheus-Allvz",
+          "data": "2026-12-07T17:41:51Z",
+          "mensagem": "feat(login): create the first platform admin at startup with a lock and audit (NEW-10, T-004)",
+          "merge": false,
+          "sha": "8aab40c",
+          "hora": "14:41"
+        },
+        {
+          "autor": "Matheus-Allvz",
+          "data": "2026-12-07T12:56:59Z",
+          "mensagem": "fix(login): TryParse requires the exact salt (16) and hash (32) sizes, so a truncated hash is not accepted (NEW-10, T-003 review)",
+          "merge": false,
+          "sha": "536e383",
+          "hora": "09:56"
+        },
+        {
+          "autor": "Matheus-Allvz",
+          "data": "2026-12-07T12:49:57Z",
+          "mensagem": "feat(login): read and validate the first platform admin variables (NEW-10, T-003)",
+          "merge": false,
+          "sha": "0a8c7b6",
+          "hora": "09:49"
+        },
+        {
+          "autor": "Matheus-Allvz",
+          "data": "2026-12-07T12:44:00Z",
+          "mensagem": "feat(login): PasswordHasher.TryParse and the hash-password subcommand (NEW-10, T-002)",
+          "merge": false,
+          "sha": "19007d4",
+          "hora": "09:44"
+        },
+        {
+          "autor": "Matheus-Allvz",
+          "data": "2026-12-07T12:43:59Z",
+          "mensagem": "docs(state): record the NEW-10 test baseline (T-001)",
+          "merge": false,
+          "sha": "1692c24",
+          "hora": "09:43"
+        }
+      ],
+      "erro": null,
+      "ultimo": {
+        "data": "2026-12-08T00:29:03Z",
+        "sha": "2367a13"
+      }
+    },
+    "fornecimento-produtos": {
+      "repo": "davicalvarenga/Sistema-MicServ-SD",
+      "commits": [
+        {
+          "autor": "Davi Coelho de Alvarenga",
+          "data": "2026-12-08T00:45:32Z",
+          "mensagem": "README e testes do relatório atualizados (#68)",
+          "merge": false,
+          "sha": "a9eac37",
+          "hora": "21:45"
+        },
+        {
+          "autor": "Davi Coelho de Alvarenga",
+          "data": "2026-12-07T23:24:12Z",
+          "mensagem": "Status Report 03: problemas com o banco (#67)",
+          "merge": false,
+          "sha": "315ea83",
+          "hora": "20:24"
+        },
+        {
+          "autor": "Davi Coelho de Alvarenga",
+          "data": "2026-12-07T23:18:18Z",
+          "mensagem": "Empresa não cadastrada sem origem, teste de fumaça e Status Report 03 (#66)",
+          "merge": false,
+          "sha": "616f7d8",
+          "hora": "20:18"
+        },
+        {
+          "autor": "Davi Coelho de Alvarenga",
+          "data": "2026-12-07T22:50:32Z",
+          "mensagem": "Origem no cadastro da oferta e BDSD ecb46be no CI (#65)",
+          "merge": false,
+          "sha": "51bb195",
+          "hora": "19:50"
+        },
+        {
+          "autor": "Davi Coelho de Alvarenga",
+          "data": "2026-12-07T16:09:22Z",
+          "mensagem": "BDSD 0c58e32 no CI e endereço principal com cidade e UF (#64)",
+          "merge": false,
+          "sha": "4ef7427",
+          "hora": "13:09"
+        },
+        {
+          "autor": "gvicentte",
+          "data": "2026-12-07T14:03:29Z",
+          "mensagem": "Adicionado o nome do professor que ministra a disciplina",
+          "merge": false,
+          "sha": "cbcd637",
+          "hora": "11:03"
+        },
+        {
+          "autor": "Davi Coelho de Alvarenga",
+          "data": "2026-12-07T12:23:55Z",
+          "mensagem": "Carga de teste de empresas para o grupo de BD (#62)",
+          "merge": false,
+          "sha": "166497d",
+          "hora": "09:23"
+        },
+        {
+          "autor": "Davi Coelho de Alvarenga",
+          "data": "2026-12-07T11:45:46Z",
+          "mensagem": "Usa as migrações 008 e 012 do BDSD (#61)",
+          "merge": false,
+          "sha": "7117a22",
+          "hora": "08:45"
+        }
+      ],
+      "erro": null,
+      "ultimo": {
+        "data": "2026-12-08T00:45:32Z",
+        "sha": "a9eac37"
+      }
+    },
+    "mercado-negociacao-pedidos": {
+      "repo": "brunnoalexcson/portal-b2b-mercado-negociacao-pedidos",
+      "commits": [
+        {
+          "autor": "^Vdev-danielJunio",
+          "data": "2026-12-08T00:20:17Z",
+          "mensagem": "docs(pedidos): relatório sem a leitura de processo_negociacao, que o serviço não faz [skip ci]",
+          "merge": false,
+          "sha": "349225b",
+          "hora": "21:20"
+        },
+        {
+          "autor": "^Vdev-danielJunio",
+          "data": "2026-12-08T00:10:56Z",
+          "mensagem": "docs(pedidos): relatório geral com o vínculo da oferta (ADR-027) e o deploy de 7dfc1ea [skip ci]",
+          "merge": false,
+          "sha": "84fc997",
+          "hora": "21:10"
+        },
+        {
+          "autor": "^Vdev-danielJunio",
+          "data": "2026-12-08T00:06:08Z",
+          "mensagem": "feat(pedidos): acha a oferta da negociação pelo vínculo fornecimento_oferta (BDSD 008)",
+          "merge": false,
+          "sha": "7dfc1ea",
+          "hora": "21:06"
+        },
+        {
+          "autor": "Brunno Alexcson",
+          "data": "2026-12-07T21:07:23Z",
+          "mensagem": "Relatório Técnico do microsserviço mercado/negociação/pedidos",
+          "merge": false,
+          "sha": "2bc1fec",
+          "hora": "18:07"
+        },
+        {
+          "autor": "^Vdev-danielJunio",
+          "data": "2026-12-07T17:23:45Z",
+          "mensagem": "docs(pedidos): relatório geral do microsserviço [skip ci]",
+          "merge": false,
+          "sha": "bbd89ef",
+          "hora": "14:23"
+        },
+        {
+          "autor": "Caio Almeida",
+          "data": "2026-12-07T17:05:21Z",
+          "mensagem": "Merge branch 'chore/negociacao-schema-enxuto'",
+          "merge": true,
+          "sha": "e642cb8",
+          "hora": "14:05"
+        },
+        {
+          "autor": "Caio Almeida",
+          "data": "2026-12-07T17:05:20Z",
+          "mensagem": "chore(negociacao): enxuga os comentários do negociacao_schema.sql",
+          "merge": false,
+          "sha": "fadcb6b",
+          "hora": "14:05"
+        },
+        {
+          "autor": "Caio Almeida",
+          "data": "2026-12-07T17:00:39Z",
+          "mensagem": "Merge branch 'feat/negociacao-fornecimento'",
+          "merge": true,
+          "sha": "722997a",
+          "hora": "14:00"
+        },
+        {
+          "autor": "Caio Almeida",
+          "data": "2026-12-07T17:00:39Z",
+          "mensagem": "feat(negociacao): oferta da negociação em public.fornecimento (D59)",
+          "merge": false,
+          "sha": "a1b59d3",
+          "hora": "14:00"
+        },
+        {
+          "autor": "Caio Almeida",
+          "data": "2026-12-07T16:32:51Z",
+          "mensagem": "Merge branch 'feat/negociacao-schema-bdsd'",
+          "merge": true,
+          "sha": "5fa64a9",
+          "hora": "13:32"
+        },
+        {
+          "autor": "Caio Almeida",
+          "data": "2026-12-07T16:30:58Z",
+          "mensagem": "feat(negociacao)!: modelo do grupo de Banco (006) e schema negociacao",
+          "merge": false,
+          "sha": "1e85310",
+          "hora": "13:30"
+        },
+        {
+          "autor": "dev-danielJunio",
+          "data": "2026-12-07T16:28:13Z",
+          "mensagem": "feat(pedidos): grava o endereço de destino em public.endereco (#55)",
+          "merge": false,
+          "sha": "9d38d52",
+          "hora": "13:28"
+        }
+      ],
+      "erro": null,
+      "ultimo": {
+        "data": "2026-12-08T00:20:17Z",
+        "sha": "349225b"
+      }
+    },
+    "compra-demanda": {
+      "repo": "LuccaStuart/portal-b2b-compra-demanda",
+      "commits": [],
+      "erro": null,
+      "ultimo": {
+        "data": "2026-12-06T20:47:52Z",
+        "sha": "f1586a2"
+      }
+    },
+    "logistica-transporte": {
+      "repo": "ArrozbR/portal-b2b-logistica-transporte",
+      "commits": [
+        {
+          "autor": "ArrozbR",
+          "data": "2026-12-07T13:53:09Z",
+          "mensagem": "docs: /auth/me do Identity falso na explicação 23 e no relatório",
+          "merge": false,
+          "sha": "810f6af",
+          "hora": "10:53"
+        },
+        {
+          "autor": "ArrozbR",
+          "data": "2026-12-07T13:53:05Z",
+          "mensagem": "feat: GET /api/v1/auth/me no Identity falso, como no Identity-Service (pedido do UX)",
+          "merge": false,
+          "sha": "5d3a367",
+          "hora": "10:53"
+        },
+        {
+          "autor": "ArrozbR",
+          "data": "2026-12-07T13:45:16Z",
+          "mensagem": "docs: deploy com Trivy e rolling update e decisão de esperar o grupo de Banco (L25)",
+          "merge": false,
+          "sha": "ed49fe9",
+          "hora": "10:45"
+        },
+        {
+          "autor": "ArrozbR",
+          "data": "2026-12-07T13:45:15Z",
+          "mensagem": "ci: deploy no modelo novo da Infra (testes, Trivy e rolling update app1 → app2) e pacotes do Debian atualizados na imagem",
+          "merge": false,
+          "sha": "5389995",
+          "hora": "10:45"
+        },
+        {
+          "autor": "ArrozbR",
+          "data": "2026-12-07T13:33:54Z",
+          "mensagem": "docs: rodada de QA de 04/12, L24 e L25, ADR-031, ESP-LOG-001 1.12, ESP-TRP-001 1.8 e explicação 23",
+          "merge": false,
+          "sha": "b55c055",
+          "hora": "10:33"
+        },
+        {
+          "autor": "ArrozbR",
+          "data": "2026-12-07T13:33:53Z",
+          "mensagem": "feat: JWKS injetado pela AWS (JWT_JWKS_URL) tentado primeiro e rota /health/live",
+          "merge": false,
+          "sha": "e9f702f",
+          "hora": "10:33"
+        },
+        {
+          "autor": "ArrozbR",
+          "data": "2026-12-07T13:33:52Z",
+          "mensagem": "fix: versões exatas das dependências em comum/versoes-fixas.txt, usadas pelos Dockerfiles (BUG-LOG-001)",
+          "merge": false,
+          "sha": "1b9aaea",
+          "hora": "10:33"
+        }
+      ],
+      "erro": null,
+      "ultimo": {
+        "data": "2026-12-07T13:53:09Z",
+        "sha": "810f6af"
+      }
+    },
+    "ux-ui": {
+      "repo": "HugoParzival007/portal-b2b-UI-UX",
+      "commits": [
+        {
+          "autor": "HugoParzival007",
+          "data": "2026-12-07T15:19:37Z",
+          "mensagem": "Merge pull request #18 from HugoParzival007/deploy-aws-node",
+          "merge": true,
+          "sha": "b0e76c0",
+          "hora": "12:19"
+        },
+        {
+          "autor": "HugoParzival007",
+          "data": "2026-12-07T15:18:27Z",
+          "mensagem": "Merge remote-tracking branch 'origin/main' into deploy-aws-node",
+          "merge": true,
+          "sha": "2daeb3c",
+          "hora": "12:18"
+        },
+        {
+          "autor": "HugoParzival007",
+          "data": "2026-12-07T15:16:27Z",
+          "mensagem": "Merge pull request #19 from HugoParzival007/proxy-demandas",
+          "merge": true,
+          "sha": "93f9542",
+          "hora": "12:16"
+        },
+        {
+          "autor": "HugoParzival007",
+          "data": "2026-12-07T15:15:34Z",
+          "mensagem": "Merge pull request #17 from HugoParzival007/rastreamento-logistica-real",
+          "merge": true,
+          "sha": "76ac52e",
+          "hora": "12:15"
+        },
+        {
+          "autor": "HugoParzival007",
+          "data": "2026-12-07T11:38:03Z",
+          "mensagem": "feat(projeto-final): repasse autenticado /api/demandas/* para o demanda-service",
+          "merge": false,
+          "sha": "3c5faf7",
+          "hora": "08:38"
+        },
+        {
+          "autor": "HugoParzival007",
+          "data": "2026-12-07T11:25:15Z",
+          "mensagem": "ci(deploy): frontend na AWS roda o server.js em Node no lugar do Nginx",
+          "merge": false,
+          "sha": "2135635",
+          "hora": "08:25"
+        },
+        {
+          "autor": "HugoParzival007",
+          "data": "2026-12-07T03:21:20Z",
+          "mensagem": "feat(projeto-final): rastreamento real com a API de Logística do grupo 5",
+          "merge": false,
+          "sha": "8352bb4",
+          "hora": "00:21"
+        }
+      ],
+      "erro": null,
+      "ultimo": {
+        "data": "2026-12-07T15:19:37Z",
+        "sha": "b0e76c0"
+      }
+    },
+    "banco-de-dados": {
+      "repo": "zzMaverick/BDSD",
+      "commits": [
+        {
+          "autor": "Marcus Vinicius",
+          "data": "2026-12-07T21:30:21Z",
+          "mensagem": "Merge pull request #26 from zzMaverick/dev",
+          "merge": true,
+          "sha": "ecb46be",
+          "hora": "18:30"
+        },
+        {
+          "autor": "Marcus Vinicius",
+          "data": "2026-12-07T21:20:36Z",
+          "mensagem": "feat(migrations): Identity grava public.empresa e empresa_perfil (Identity-Service#40)",
+          "merge": false,
+          "sha": "f14e51e",
+          "hora": "18:20"
+        },
+        {
+          "autor": "Marcus Vinicius",
+          "data": "2026-12-07T20:29:31Z",
+          "mensagem": "Merge pull request #24 from zzMaverick/dev",
+          "merge": true,
+          "sha": "48c36cc",
+          "hora": "17:29"
+        },
+        {
+          "autor": "Marcus Vinicius",
+          "data": "2026-12-07T20:25:34Z",
+          "mensagem": "feat(migrations): cria o schema negociacao com o SQL da #13 (provisória)",
+          "merge": false,
+          "sha": "49ff236",
+          "hora": "17:25"
+        },
+        {
+          "autor": "Marcus Vinicius",
+          "data": "2026-12-07T15:31:49Z",
+          "mensagem": "Revert \"fix(migrations): move as tabelas da negociação para o schema negociacao\"",
+          "merge": false,
+          "sha": "15bc8a3",
+          "hora": "12:31"
+        },
+        {
+          "autor": "Marcus Vinicius",
+          "data": "2026-12-07T15:31:49Z",
+          "mensagem": "Revert \"ci: roda o 05 depois das migrations e confere as permissões dos serviços\"",
+          "merge": false,
+          "sha": "3394a26",
+          "hora": "12:31"
+        },
+        {
+          "autor": "Marcus Vinicius",
+          "data": "2026-12-07T15:29:50Z",
+          "mensagem": "ci: roda o 05 depois das migrations e confere as permissões dos serviços",
+          "merge": false,
+          "sha": "8ff1518",
+          "hora": "12:29"
+        },
+        {
+          "autor": "Marcus Vinicius",
+          "data": "2026-12-07T15:29:50Z",
+          "mensagem": "fix(migrations): move as tabelas da negociação para o schema negociacao",
+          "merge": false,
+          "sha": "c851dc6",
+          "hora": "12:29"
+        },
+        {
+          "autor": "Marcus Vinicius",
+          "data": "2026-12-07T13:53:46Z",
+          "mensagem": "chore(migrations): tira a carga provisória de empresas da dev",
+          "merge": false,
+          "sha": "0c58e32",
+          "hora": "10:53"
+        },
+        {
+          "autor": "Marcus Vinicius",
+          "data": "2026-12-07T13:10:13Z",
+          "mensagem": "fix(migrations): 014 grava só as coordenadas do tenant no endereço",
+          "merge": false,
+          "sha": "04435f7",
+          "hora": "10:10"
+        },
+        {
+          "autor": "Marcus Vinicius",
+          "data": "2026-12-07T13:07:06Z",
+          "mensagem": "feat(migrations): leitura de ofertas pelo svc_produtos e carga provisória de empresas",
+          "merge": false,
+          "sha": "c38ca85",
+          "hora": "10:07"
+        }
+      ],
+      "erro": null,
+      "ultimo": {
+        "data": "2026-12-07T21:30:21Z",
+        "sha": "ecb46be"
+      }
+    },
+    "infraestrutura": {
+      "repo": "Printf-PedroCardoso/portal-b2b-kit-infra",
+      "commits": [
+        {
+          "autor": "Pedro Cardoso",
+          "data": "2026-12-08T00:09:24Z",
+          "mensagem": "fix(frontends): configurar AUTH_MODE=identity, SESSION_SECRET e proxies internos na AWS",
+          "merge": false,
+          "sha": "e68f5a1",
+          "hora": "21:09"
+        },
+        {
+          "autor": "Antoniel Andrade",
+          "data": "2026-12-07T23:25:28Z",
+          "mensagem": "fix(gatway): adiciona rotas do Identity",
+          "merge": false,
+          "sha": "471169f",
+          "hora": "20:25"
+        },
+        {
+          "autor": "Flaelisnanda Dacio",
+          "data": "2026-12-07T21:37:24Z",
+          "mensagem": "feat(infra): adiciona PEDIDOS_BDSD_HIBRIDO=1 no pedidos-service da AWS (issue #3)",
+          "merge": false,
+          "sha": "5dd25b5",
+          "hora": "18:37"
+        },
+        {
+          "autor": "Pedro Cardoso",
+          "data": "2026-12-07T16:56:00Z",
+          "mensagem": "chore(infra): evidência RTO hml e melhorias de QA (infra-check, Gitleaks no CI e README)",
+          "merge": false,
+          "sha": "55e09a7",
+          "hora": "13:56"
+        },
+        {
+          "autor": "Pedro Cardoso",
+          "data": "2026-12-07T14:39:41Z",
+          "mensagem": "feat: add AWS demo test scripts for borda, rate limiting, redpanda, security, and failover",
+          "merge": false,
+          "sha": "3425b70",
+          "hora": "11:39"
+        },
+        {
+          "autor": "Pedro Cardoso",
+          "data": "2026-12-07T13:52:08Z",
+          "mensagem": "feat: add SSM tunnel commands for PgAdmin, Kafka UI, and Uptime Kuma in Makefile and aws-ops.sh",
+          "merge": false,
+          "sha": "80a3669",
+          "hora": "10:52"
+        },
+        {
+          "autor": "Pedro Cardoso",
+          "data": "2026-12-07T13:31:38Z",
+          "mensagem": "feat: update AWS configurations for production readiness, including RDS rotation and active app nodes",
+          "merge": false,
+          "sha": "6f1c813",
+          "hora": "10:31"
+        },
+        {
+          "autor": "Pedro Cardoso",
+          "data": "2026-12-07T03:24:42Z",
+          "mensagem": "fix(kafka): ler .env sem source em init_topics.sh",
+          "merge": false,
+          "sha": "1140f18",
+          "hora": "00:24"
+        },
+        {
+          "autor": "Pedro Cardoso",
+          "data": "2026-12-07T03:02:32Z",
+          "mensagem": "feat(infra): suporte RS256/env do usuarios-service e topico usuario_cadastrado (issue #10)",
+          "merge": false,
+          "sha": "9f37b77",
+          "hora": "00:02"
+        }
+      ],
+      "erro": null,
+      "ultimo": {
+        "data": "2026-12-08T00:09:24Z",
+        "sha": "e68f5a1"
+      }
+    }
+  }
+}

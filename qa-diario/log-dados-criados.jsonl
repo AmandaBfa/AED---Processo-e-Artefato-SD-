@@ -1,0 +1,3 @@
+{"quando": "2026-12-07T23:32:38-03:00", "acao": "TENTATIVA_SEM_CRIACAO", "recurso": "demanda", "servico": "demanda-service", "perfil": "comprador", "rota": "POST /api/v1/demandas", "status": 500, "detalhe": "Erro interno"}
+{"quando": "2026-12-07T23:33:36-03:00", "acao": "TENTATIVA_SEM_CRIACAO", "recurso": "demanda", "servico": "demanda-service", "perfil": "comprador", "rota": "POST /api/v1/demandas", "status": 500, "detalhe": "Erro interno"}
+{"quando": "2026-12-07T23:40:05-03:00", "acao": "TENTATIVA_SEM_CRIACAO", "recurso": "demanda", "servico": "demanda-service", "perfil": "comprador", "rota": "POST /api/v1/demandas", "status": 500, "detalhe": "Erro interno"}

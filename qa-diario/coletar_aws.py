@@ -1,0 +1,237 @@
+"""Coleta de evidências da AWS de integração (rodada das 23:00).
+
+Grava em qa-diario/dados-brutos/AAAA-MM-DD/:
+  aws.json        respostas resumidas (sem tokens, sem senhas)
+  prints/*.png    telas do portal
+Nenhum dado é criado no ambiente por este script.
+"""
+import json
+import os
+import sys
+import time
+from datetime import datetime
+from pathlib import Path
+from zoneinfo import ZoneInfo
+
+import httpx
+
+BASE = os.environ.get("QA_AWS_URL", "https://portal-b2b-integracao-alb-846612406.us-east-2.elb.amazonaws.com")
+TZ = ZoneInfo("America/Sao_Paulo")
+RAIZ = Path(__file__).resolve().parent
+
+# Rotas por grupo. "esperado_sem_login" é o código correto quando não há token.
+ROTAS = [
+    ("Autenticação", "usuarios-service", "GET", "/api/v1/auth/me", 401),
+    ("Fornecimento e Produtos", "produtos-service", "GET", "/api/v1/produtos", 401),
+    ("Fornecimento e Produtos", "fornecimentos-service", "GET", "/api/v1/fornecimentos", 401),
+    ("Compra e Demanda", "demanda-service", "GET", "/api/v1/demandas", 401),
+    ("Mercado, Negociação e Pedidos", "mercado-service", "GET", "/api/v1/mercado/negociacoes", 401),
+    ("Mercado, Negociação e Pedidos", "negociacao-service", "GET", "/api/v1/negociacoes", 401),
+    ("Mercado, Negociação e Pedidos", "pedidos-service", "GET", "/api/v1/pedidos", 401),
+    ("Logística/Transporte", "transportadoras-service", "GET", "/api/v1/transportadoras", 401),
+    ("Logística/Transporte", "logistica-service", "GET", "/api/v1/logistica/entregas", 401),
+    ("Logística/Transporte", "logistica-service", "GET", "/api/v1/logistica/solicitacoes", 401),
+    ("Infraestrutura", "gateway", "GET", "/.well-known/jwks.json", 200),
+]
+
+
+def agora():
+    return datetime.now(TZ).isoformat(timespec="seconds")
+
+
+def carregar_personas():
+    arq = RAIZ / ".env.qa"
+    vals = {}
+    if arq.exists():
+        for linha in arq.read_text(encoding="utf-8").splitlines():
+            linha = linha.strip()
+            if linha and not linha.startswith("#") and "=" in linha:
+                k, v = linha.split("=", 1)
+                vals[k.strip()] = v.strip().strip('"').strip("'")
+    personas = []
+    for i in range(1, 10):
+        email = vals.get(f"QA_PERSONA_{i}_EMAIL")
+        senha = vals.get(f"QA_PERSONA_{i}_SENHA")
+        if email and senha:
+            personas.append({"perfil": vals.get(f"QA_PERSONA_{i}_PERFIL") or f"conta-{i}",
+                             "email": email, "senha": senha})
+    return personas
+
+
+def resumo_corpo(r):
+    """Resumo do corpo sem dados sensíveis: tipo, tamanho, chaves e contagem."""
+    try:
+        d = r.json()
+    except Exception:
+        return {"tipo": "texto", "tamanho": len(r.content), "inicio": r.text[:160]}
+    if isinstance(d, list):
+        return {"tipo": "lista", "itens": len(d), "chaves_item": sorted(d[0].keys())[:20] if d and isinstance(d[0], dict) else []}
+    if isinstance(d, dict):
+        out = {"tipo": "objeto", "chaves": sorted(d.keys())[:25]}
+        for k in ("items", "itens", "data", "content", "results"):
+            if isinstance(d.get(k), list):
+                out["itens"] = len(d[k])
+        for k in ("correlation_id", "correlationId", "code", "title", "detail", "message", "mensagem", "erro", "error", "status"):
+            if k in d and not isinstance(d[k], (dict, list)):
+                out[k] = str(d[k])[:200]
+        return out
+    return {"tipo": type(d).__name__}
+
+
+def chamar(cli, metodo, rota, **kw):
+    t0 = time.perf_counter()
+    try:
+        r = cli.request(metodo, BASE + rota, **kw)
+        return {"status": r.status_code, "ms": round((time.perf_counter() - t0) * 1000), "corpo": resumo_corpo(r)}, r
+    except Exception as e:
+        return {"status": None, "ms": round((time.perf_counter() - t0) * 1000), "erro": f"{type(e).__name__}: {e}"[:200]}, None
+
+
+def campo(d, *nomes):
+    for n in nomes:
+        if isinstance(d, dict) and n in d:
+            return d[n]
+    return None
+
+
+def testar_persona(cli, p):
+    res = {"perfil": p["perfil"], "login": None, "contextos": [], "rotas": []}
+    info, r = chamar(cli, "POST", "/api/v1/auth/login", json={"email": p["email"], "password": p["senha"]})
+    res["login"] = info
+    if not r or r.status_code != 200:
+        return res
+    d = r.json()
+    user = d.get("user") or {}
+    res["usuario"] = {k: user.get(k) for k in ("platform_role", "platformRole", "status", "must_change_password") if k in user}
+    token = d.get("access_token")
+    ctxs = d.get("available_contexts") or []
+    alvo = []
+    for c in ctxs:
+        escopos = campo(c, "scopes", "available_scopes", "operational_scopes", "allowed_scopes") or []
+        if isinstance(escopos, str):
+            escopos = [escopos]
+        tenant = campo(c, "tenant_id", "tenantId")
+        resumo = {"empresa": campo(c, "legal_name", "legalName"), "tipo_filial": campo(c, "branch_type", "branchType"),
+                  "escopos": escopos, "chaves": sorted(c.keys()) if isinstance(c, dict) else []}
+        res["contextos"].append(resumo)
+        for e in escopos or [None]:
+            alvo.append((tenant, e, resumo["empresa"]))
+
+    tokens = []
+    for grupo, servico, metodo, rota, _ in ROTAS:
+        info, _ = chamar(cli, metodo, rota, headers={"Authorization": f"Bearer {token}"})
+        res["rotas"].append({"contexto": "sem contexto", "grupo": grupo, "servico": servico, "rota": rota, **info})
+    for tenant, escopo, empresa in alvo[:6]:
+        body = {"view_mode": "SINGLE", "target_scope": escopo, "target_tenant_id": tenant}
+        # A troca de contexto revoga o token anterior: cada contexto parte de um login novo.
+        _, rl = chamar(cli, "POST", "/api/v1/auth/login", json={"email": p["email"], "password": p["senha"]})
+        tk_login = rl.json().get("access_token") if rl is not None and rl.status_code == 200 else token
+        info, r2 = chamar(cli, "POST", "/api/v1/auth/switch-context", json=body, headers={"Authorization": f"Bearer {tk_login}"})
+        res.setdefault("trocas_contexto", []).append({"empresa": empresa, "escopo": escopo, **info})
+        if r2 is not None and r2.status_code == 200:
+            tokens.append((f"{empresa} / {escopo}", r2.json().get("access_token")))
+
+    for nome_ctx, tk in tokens:
+        if not tk:
+            continue
+        for grupo, servico, metodo, rota, _ in ROTAS:
+            info, _ = chamar(cli, metodo, rota, headers={"Authorization": f"Bearer {tk}"})
+            res["rotas"].append({"contexto": nome_ctx, "grupo": grupo, "servico": servico, "rota": rota, **info})
+    return res
+
+
+def prints(destino, personas):
+    from playwright.sync_api import sync_playwright
+    out = []
+    destino.mkdir(parents=True, exist_ok=True)
+    with sync_playwright() as pw:
+        nav = pw.chromium.launch(channel="chrome", headless=True)
+        for largura, nome in ((1366, "desktop"), (390, "celular")):
+            ctx = nav.new_context(ignore_https_errors=True, viewport={"width": largura, "height": 900})
+            pg = ctx.new_page()
+            erros = []
+            pg.on("console", lambda m: erros.append(m.text[:200]) if m.type == "error" else None)
+            try:
+                pg.goto(BASE + "/", wait_until="load", timeout=45000); pg.wait_for_timeout(3000)
+                arq = destino / f"inicio-{nome}.png"
+                pg.screenshot(path=str(arq), full_page=True)
+                out.append({"tela": f"inicio-{nome}", "arquivo": arq.name, "titulo": pg.title(), "erros_console": erros[:10]})
+            except Exception as e:
+                out.append({"tela": f"inicio-{nome}", "erro": str(e)[:200]})
+            ctx.close()
+        # Login pelo portal com cada conta (a senha é digitada no campo, nunca gravada)
+        for p in personas:
+            ctx = nav.new_context(ignore_https_errors=True, viewport={"width": 1366, "height": 900})
+            pg = ctx.new_page()
+            erros = []
+            pg.on("console", lambda m: erros.append(m.text[:200]) if m.type == "error" else None)
+            slug = "".join(ch for ch in p["perfil"].lower() if ch.isalnum() or ch == "-")
+            try:
+                pg.goto(BASE + "/", wait_until="load", timeout=45000)
+                pg.wait_for_timeout(1500)
+                pg.fill("input[type=email], input[name=email], #email", p["email"], timeout=8000)
+                pg.fill("input[type=password]", p["senha"], timeout=8000)
+                pg.click("button[type=submit], button:has-text('Entrar')", timeout=8000)
+                pg.wait_for_timeout(5000)
+                escolheu = None
+                if pg.get_by_text("Escolha o contexto").count():
+                    pg.screenshot(path=str(destino / f"login-{slug}-contexto.png"), full_page=True)
+                    out.append({"tela": f"login-{slug}-contexto", "perfil": p["perfil"], "arquivo": f"login-{slug}-contexto.png",
+                                "titulo": "Escolha do contexto"})
+                    botao = pg.locator("main button, form button, .card button, button").filter(has_text="—").first
+                    escolheu = botao.inner_text(timeout=5000)
+                    botao.click(timeout=8000)
+                    pg.wait_for_timeout(5000)
+                arq = destino / f"login-{slug}.png"
+                pg.screenshot(path=str(arq), full_page=True)
+                out.append({"tela": f"login-{slug}", "perfil": p["perfil"], "arquivo": arq.name, "titulo": pg.title(),
+                            "url_final": pg.url.replace(BASE, ""), "contexto_escolhido": escolheu,
+                            "aviso_demo": pg.get_by_text("fictícios").count() > 0, "erros_console": erros[:10]})
+            except Exception as e:
+                out.append({"tela": f"login-{slug}", "perfil": p["perfil"], "erro": str(e)[:200]})
+            ctx.close()
+        nav.close()
+    return out
+
+
+def main():
+    dia = sys.argv[1] if len(sys.argv) > 1 else datetime.now(TZ).date().isoformat()
+    pasta = RAIZ / "dados-brutos" / dia
+    pasta.mkdir(parents=True, exist_ok=True)
+    rel = {"inicio": agora(), "base": BASE, "dia": dia}
+    personas = carregar_personas()
+    rel["personas_configuradas"] = [p["perfil"] for p in personas]
+
+    with httpx.Client(verify=False, timeout=20) as cli:
+        info, r = chamar(cli, "GET", "/health/ready?full=true")
+        saude = {"geral": info}
+        if r is not None and r.status_code == 200:
+            d = r.json()
+            saude["status"] = d.get("status")
+            saude["checks"] = d.get("checks")
+        rel["saude"] = saude
+        rel["sem_login"] = []
+        for grupo, servico, metodo, rota, esperado in ROTAS:
+            info, _ = chamar(cli, metodo, rota)
+            rel["sem_login"].append({"grupo": grupo, "servico": servico, "rota": rota, "esperado": esperado, **info})
+        rel["certificado_valido"] = True
+        try:
+            httpx.get(BASE + "/health/ready", timeout=10)
+        except Exception as e:
+            rel["certificado_valido"] = False
+            rel["certificado_erro"] = str(e)[:200]
+        rel["personas"] = [testar_persona(cli, p) for p in personas]
+
+    try:
+        rel["telas"] = prints(pasta / "prints", personas)
+    except Exception as e:
+        rel["telas"] = [{"erro": f"{type(e).__name__}: {e}"[:300]}]
+
+    rel["fim"] = agora()
+    (pasta / "aws.json").write_text(json.dumps(rel, ensure_ascii=False, indent=2), encoding="utf-8")
+    ok = sum(1 for p in rel["personas"] if (p["login"] or {}).get("status") == 200)
+    print(f"AWS: {saude.get('status')} | logins ok {ok}/{len(personas)} | telas {len(rel['telas'])} | {pasta/'aws.json'}")
+
+
+if __name__ == "__main__":
+    main()

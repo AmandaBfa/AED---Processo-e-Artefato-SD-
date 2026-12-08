@@ -1,1 +1,9 @@
 ﻿gitignore/
+
+# QA diário
+qa-diario/.env.qa
+qa-diario/.venv/
+qa-diario/dados-brutos/**/tokens*
+__pycache__/
+qa-diario/logs/
+qa-diario/dados-brutos/
