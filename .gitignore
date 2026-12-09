@@ -8,3 +8,4 @@ __pycache__/
 qa-diario/logs/
 qa-diario/dados-brutos/
 .DS_Store
+qa-diario/pular-*

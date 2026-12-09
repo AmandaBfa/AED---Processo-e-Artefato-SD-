@@ -3,6 +3,7 @@
 export PATH="/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin"
 cd "${0:A:h}" || exit 1
 DIA=$(TZ=America/Sao_Paulo date -v-1d +%F)
+[ -f "pular-$DIA" ] && echo "== $(date) pulando rodada 00:01 de $DIA" && exit 0
 echo "== $(date) rodada 00:01 do dia $DIA"
 cd .. && git pull --rebase --autostash -q origin main; cd qa-diario
 .venv/bin/python -W ignore coletar_commits.py "$DIA"
