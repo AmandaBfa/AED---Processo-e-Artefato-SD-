@@ -512,8 +512,9 @@ def main():
     bruto = RAIZ_QA / "dados-brutos" / dia.isoformat()
     aws = ler(bruto / "aws.json")
     escrita = ler(bruto / "escrita-demanda.json")
+    seguranca = ler(bruto / "seguranca.json")
     commits = (ler(bruto / "commits.json") or {}).get("grupos", {})
-    vs = verificacoes(aws, escrita)
+    vs = verificacoes(aws, escrita) + ((seguranca or {}).get("verificacoes") or [])
     ontem = ler(SAIDA_RAIZ / (dia - timedelta(days=1)).isoformat() / "resultado.json")
     mud = comparar(vs, ontem)
 
@@ -524,7 +525,7 @@ def main():
     telas = [t for t in ((aws or {}).get("telas") or []) if t.get("arquivo")]
     for t in telas:
         shutil.copy2(bruto / "prints" / t["arquivo"], ev / t["arquivo"])
-    for nome in ("aws.json", "commits.json", "escrita-demanda.json"):
+    for nome in ("aws.json", "commits.json", "escrita-demanda.json", "seguranca.json"):
         if (bruto / nome).exists():
             shutil.copy2(bruto / nome, ev / nome)
     logs = log_do_dia(dia)

@@ -6,3 +6,4 @@ DIA=$(TZ=America/Sao_Paulo date +%F)
 echo "== $(date) rodada 23h do dia $DIA"
 .venv/bin/python -W ignore coletar_aws.py "$DIA"
 .venv/bin/python -W ignore teste_criar_demanda.py "$DIA"
+.venv/bin/python -W ignore testes_seguranca.py "$DIA"
