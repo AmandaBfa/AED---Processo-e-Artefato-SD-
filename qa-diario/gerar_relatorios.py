@@ -1,9 +1,9 @@
 """Gera os relatórios do dia a partir de qa-diario/dados-brutos/AAAA-MM-DD/.
 
 Saída em relatorios-diarios/AAAA-MM-DD/:
-  professor.pdf (+ .md)         visão geral para o professor
-  qa.pdf (+ .md)                tarefas do grupo de QA, por dupla
-  grupos/<grupo>.pdf (+ .md)    um relatório para cada grupo de microsserviço
+  professor-AAAA-MM-DD.pdf (+ .md)         visão geral para o professor
+  qa-AAAA-MM-DD.pdf (+ .md)                tarefas do grupo de QA, por dupla
+  grupos/<grupo>-AAAA-MM-DD.pdf (+ .md)    um relatório para cada grupo de microsserviço
   resultado.json                resultado normalizado (base da comparação do dia seguinte)
   evidencias/                   prints e dados brutos
 """
@@ -343,7 +343,7 @@ def rel_qa(dia, por_grupo, commits, mud, logs):
             n_cm = len((commits.get(g["id"]) or {}).get("commits") or [])
             falhas = [x for x in pg["vs"] if x["status"] == "falhou"]
             md += [f"### {g['nome']} — {SEMAFORO[pg['status']]}",
-                   f"{n_cm} commit(s) no dia. {len(falhas)} falha(s) automática(s). Relatório do grupo: `grupos/{g['id']}.pdf`.", ""]
+                   f"{n_cm} commit(s) no dia. {len(falhas)} falha(s) automática(s). Relatório do grupo: `grupos/{g['id']}-{dia.isoformat()}.pdf`.", ""]
             tarefas = []
             for x in falhas[:8]:
                 tarefas.append(f"- [ ] Confirmar a falha: **{x['titulo']}** — {x['detalhe']}")
@@ -529,16 +529,17 @@ def main():
             shutil.copy2(bruto / nome, ev / nome)
     logs = log_do_dia(dia)
 
+    dia_str = dia.isoformat()
     por_grupo = {}
     htmls = []
     for g in GRUPOS:
         gvs = [x for x in vs if x["grupo"] == g["id"]]
         md, st = rel_grupo(g, gvs, (commits.get(g["id"]) or {}).get("commits"), mud, dia, telas, pasta)
         por_grupo[g["id"]] = {"status": st, "vs": gvs}
-        htmls.append(para_pdf(md, pasta / "grupos" / f"{g['id']}.md", f"QA — {g['nome']}"))
-    htmls.append(para_pdf(rel_qa(dia, por_grupo, commits, mud, logs), pasta / "qa.md", "QA — grupo de QA"))
-    htmls.append(para_pdf(rel_professor(dia, por_grupo, commits, mud, logs, aws, telas), pasta / "professor.md",
-                          "QA — status report diário"))
+        htmls.append(para_pdf(md, pasta / "grupos" / f"{g['id']}-{dia_str}.md", f"QA — {g['nome']} ({dia_str})"))
+    htmls.append(para_pdf(rel_qa(dia, por_grupo, commits, mud, logs), pasta / f"qa-{dia_str}.md", f"QA — grupo de QA ({dia_str})"))
+    htmls.append(para_pdf(rel_professor(dia, por_grupo, commits, mud, logs, aws, telas), pasta / f"professor-{dia_str}.md",
+                          f"QA — status report diário ({dia_str})"))
     imprimir(htmls)
     (pasta / "resultado.json").write_text(json.dumps(
         {"dia": dia.isoformat(), "gerado_em": agora(), "status": {k: v["status"] for k, v in por_grupo.items()},
