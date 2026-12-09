@@ -1,0 +1,559 @@
+{
+  "quando": "2026-12-09T20:50:08-03:00",
+  "dia": "2026-12-09",
+  "verificacoes": [
+    {
+      "grupo": "compra-demanda",
+      "id": "token-invalido /api/v1/demandas",
+      "titulo": "GET /api/v1/demandas recusa token inválido (401)",
+      "status": "passou",
+      "detalhe": "Todos 401."
+    },
+    {
+      "grupo": "compra-demanda",
+      "id": "sqli /api/v1/demandas",
+      "titulo": "GET /api/v1/demandas com sqli não dá 500",
+      "status": "falhou",
+      "detalhe": "Respondeu 500 Erro interno"
+    },
+    {
+      "grupo": "compra-demanda",
+      "id": "xss /api/v1/demandas",
+      "titulo": "GET /api/v1/demandas com xss não dá 500",
+      "status": "passou",
+      "detalhe": "Respondeu 403"
+    },
+    {
+      "grupo": "compra-demanda",
+      "id": "pagina-negativa /api/v1/demandas",
+      "titulo": "GET /api/v1/demandas com pagina-negativa não dá 500",
+      "status": "passou",
+      "detalhe": "Respondeu 422 Requisição inválida"
+    },
+    {
+      "grupo": "compra-demanda",
+      "id": "tamanho-enorme /api/v1/demandas",
+      "titulo": "GET /api/v1/demandas com tamanho-enorme não dá 500",
+      "status": "passou",
+      "detalhe": "Respondeu 422 Requisição inválida"
+    },
+    {
+      "grupo": "compra-demanda",
+      "id": "pagina-texto /api/v1/demandas",
+      "titulo": "GET /api/v1/demandas com pagina-texto não dá 500",
+      "status": "passou",
+      "detalhe": "Respondeu 422 Requisição inválida"
+    },
+    {
+      "grupo": "compra-demanda",
+      "id": "id-inexistente /api/v1/demandas",
+      "titulo": "GET /api/v1/demandas/{id} com id-inexistente responde 4xx (não 500)",
+      "status": "falhou",
+      "detalhe": "Respondeu 500."
+    },
+    {
+      "grupo": "compra-demanda",
+      "id": "id-malformado /api/v1/demandas",
+      "titulo": "GET /api/v1/demandas/{id} com id-malformado responde 4xx (não 500)",
+      "status": "passou",
+      "detalhe": "Respondeu 404."
+    },
+    {
+      "grupo": "mercado-negociacao-pedidos",
+      "id": "token-invalido /api/v1/mercado/negociacoes",
+      "titulo": "GET /api/v1/mercado/negociacoes recusa token inválido (401)",
+      "status": "passou",
+      "detalhe": "Todos 401."
+    },
+    {
+      "grupo": "mercado-negociacao-pedidos",
+      "id": "sqli /api/v1/mercado/negociacoes",
+      "titulo": "GET /api/v1/mercado/negociacoes com sqli não dá 500",
+      "status": "passou",
+      "detalhe": "Respondeu 200"
+    },
+    {
+      "grupo": "mercado-negociacao-pedidos",
+      "id": "xss /api/v1/mercado/negociacoes",
+      "titulo": "GET /api/v1/mercado/negociacoes com xss não dá 500",
+      "status": "passou",
+      "detalhe": "Respondeu 403"
+    },
+    {
+      "grupo": "mercado-negociacao-pedidos",
+      "id": "pagina-negativa /api/v1/mercado/negociacoes",
+      "titulo": "GET /api/v1/mercado/negociacoes com pagina-negativa não dá 500",
+      "status": "passou",
+      "detalhe": "Respondeu 422 Os dados da requisição são inválidos."
+    },
+    {
+      "grupo": "mercado-negociacao-pedidos",
+      "id": "tamanho-enorme /api/v1/mercado/negociacoes",
+      "titulo": "GET /api/v1/mercado/negociacoes com tamanho-enorme não dá 500",
+      "status": "passou",
+      "detalhe": "Respondeu 422 Os dados da requisição são inválidos."
+    },
+    {
+      "grupo": "mercado-negociacao-pedidos",
+      "id": "pagina-texto /api/v1/mercado/negociacoes",
+      "titulo": "GET /api/v1/mercado/negociacoes com pagina-texto não dá 500",
+      "status": "passou",
+      "detalhe": "Respondeu 422 Os dados da requisição são inválidos."
+    },
+    {
+      "grupo": "mercado-negociacao-pedidos",
+      "id": "id-inexistente /api/v1/mercado/negociacoes",
+      "titulo": "GET /api/v1/mercado/negociacoes/{id} com id-inexistente responde 4xx (não 500)",
+      "status": "passou",
+      "detalhe": "Respondeu 404."
+    },
+    {
+      "grupo": "mercado-negociacao-pedidos",
+      "id": "id-malformado /api/v1/mercado/negociacoes",
+      "titulo": "GET /api/v1/mercado/negociacoes/{id} com id-malformado responde 4xx (não 500)",
+      "status": "passou",
+      "detalhe": "Respondeu 422."
+    },
+    {
+      "grupo": "mercado-negociacao-pedidos",
+      "id": "token-invalido /api/v1/negociacoes",
+      "titulo": "GET /api/v1/negociacoes recusa token inválido (401)",
+      "status": "passou",
+      "detalhe": "Todos 401."
+    },
+    {
+      "grupo": "mercado-negociacao-pedidos",
+      "id": "sqli /api/v1/negociacoes",
+      "titulo": "GET /api/v1/negociacoes com sqli não dá 500",
+      "status": "passou",
+      "detalhe": "Respondeu 200"
+    },
+    {
+      "grupo": "mercado-negociacao-pedidos",
+      "id": "xss /api/v1/negociacoes",
+      "titulo": "GET /api/v1/negociacoes com xss não dá 500",
+      "status": "passou",
+      "detalhe": "Respondeu 403"
+    },
+    {
+      "grupo": "mercado-negociacao-pedidos",
+      "id": "pagina-negativa /api/v1/negociacoes",
+      "titulo": "GET /api/v1/negociacoes com pagina-negativa não dá 500",
+      "status": "passou",
+      "detalhe": "Respondeu 422 Os dados da requisição são inválidos."
+    },
+    {
+      "grupo": "mercado-negociacao-pedidos",
+      "id": "tamanho-enorme /api/v1/negociacoes",
+      "titulo": "GET /api/v1/negociacoes com tamanho-enorme não dá 500",
+      "status": "passou",
+      "detalhe": "Respondeu 422 Os dados da requisição são inválidos."
+    },
+    {
+      "grupo": "mercado-negociacao-pedidos",
+      "id": "pagina-texto /api/v1/negociacoes",
+      "titulo": "GET /api/v1/negociacoes com pagina-texto não dá 500",
+      "status": "passou",
+      "detalhe": "Respondeu 422 Os dados da requisição são inválidos."
+    },
+    {
+      "grupo": "mercado-negociacao-pedidos",
+      "id": "id-inexistente /api/v1/negociacoes",
+      "titulo": "GET /api/v1/negociacoes/{id} com id-inexistente responde 4xx (não 500)",
+      "status": "passou",
+      "detalhe": "Respondeu 404."
+    },
+    {
+      "grupo": "mercado-negociacao-pedidos",
+      "id": "id-malformado /api/v1/negociacoes",
+      "titulo": "GET /api/v1/negociacoes/{id} com id-malformado responde 4xx (não 500)",
+      "status": "passou",
+      "detalhe": "Respondeu 422."
+    },
+    {
+      "grupo": "mercado-negociacao-pedidos",
+      "id": "token-invalido /api/v1/pedidos",
+      "titulo": "GET /api/v1/pedidos recusa token inválido (401)",
+      "status": "passou",
+      "detalhe": "Todos 401."
+    },
+    {
+      "grupo": "mercado-negociacao-pedidos",
+      "id": "sqli /api/v1/pedidos",
+      "titulo": "GET /api/v1/pedidos com sqli não dá 500",
+      "status": "passou",
+      "detalhe": "Respondeu 422 Os dados da requisição são inválidos."
+    },
+    {
+      "grupo": "mercado-negociacao-pedidos",
+      "id": "xss /api/v1/pedidos",
+      "titulo": "GET /api/v1/pedidos com xss não dá 500",
+      "status": "passou",
+      "detalhe": "Respondeu 403"
+    },
+    {
+      "grupo": "mercado-negociacao-pedidos",
+      "id": "pagina-negativa /api/v1/pedidos",
+      "titulo": "GET /api/v1/pedidos com pagina-negativa não dá 500",
+      "status": "passou",
+      "detalhe": "Respondeu 422 Os dados da requisição são inválidos."
+    },
+    {
+      "grupo": "mercado-negociacao-pedidos",
+      "id": "tamanho-enorme /api/v1/pedidos",
+      "titulo": "GET /api/v1/pedidos com tamanho-enorme não dá 500",
+      "status": "passou",
+      "detalhe": "Respondeu 422 Os dados da requisição são inválidos."
+    },
+    {
+      "grupo": "mercado-negociacao-pedidos",
+      "id": "pagina-texto /api/v1/pedidos",
+      "titulo": "GET /api/v1/pedidos com pagina-texto não dá 500",
+      "status": "passou",
+      "detalhe": "Respondeu 422 Os dados da requisição são inválidos."
+    },
+    {
+      "grupo": "mercado-negociacao-pedidos",
+      "id": "id-inexistente /api/v1/pedidos",
+      "titulo": "GET /api/v1/pedidos/{id} com id-inexistente responde 4xx (não 500)",
+      "status": "passou",
+      "detalhe": "Respondeu 404."
+    },
+    {
+      "grupo": "mercado-negociacao-pedidos",
+      "id": "id-malformado /api/v1/pedidos",
+      "titulo": "GET /api/v1/pedidos/{id} com id-malformado responde 4xx (não 500)",
+      "status": "passou",
+      "detalhe": "Respondeu 422."
+    },
+    {
+      "grupo": "compra-demanda",
+      "id": "sem-login POST /api/v1/demandas",
+      "titulo": "POST /api/v1/demandas sem login responde 401",
+      "status": "passou",
+      "detalhe": "Respondeu 401."
+    },
+    {
+      "grupo": "compra-demanda",
+      "id": "json-quebrado POST /api/v1/demandas",
+      "titulo": "POST /api/v1/demandas com json-quebrado responde 4xx (não 500, nada criado)",
+      "status": "passou",
+      "detalhe": "Respondeu 422 Requisição inválida"
+    },
+    {
+      "grupo": "compra-demanda",
+      "id": "corpo-vazio POST /api/v1/demandas",
+      "titulo": "POST /api/v1/demandas com corpo-vazio responde 4xx (não 500, nada criado)",
+      "status": "passou",
+      "detalhe": "Respondeu 422 Requisição inválida"
+    },
+    {
+      "grupo": "compra-demanda",
+      "id": "quantidade-negativa POST /api/v1/demandas",
+      "titulo": "POST /api/v1/demandas com quantidade-negativa responde 4xx (não 500, nada criado)",
+      "status": "passou",
+      "detalhe": "Respondeu 422 Requisição inválida"
+    },
+    {
+      "grupo": "compra-demanda",
+      "id": "texto-gigante POST /api/v1/demandas",
+      "titulo": "POST /api/v1/demandas com texto-gigante responde 4xx (não 500, nada criado)",
+      "status": "passou",
+      "detalhe": "Respondeu 403"
+    },
+    {
+      "grupo": "mercado-negociacao-pedidos",
+      "id": "sem-login POST /api/v1/mercado/negociacoes",
+      "titulo": "POST /api/v1/mercado/negociacoes sem login responde 401",
+      "status": "passou",
+      "detalhe": "Respondeu 401."
+    },
+    {
+      "grupo": "mercado-negociacao-pedidos",
+      "id": "json-quebrado POST /api/v1/mercado/negociacoes",
+      "titulo": "POST /api/v1/mercado/negociacoes com json-quebrado responde 4xx (não 500, nada criado)",
+      "status": "passou",
+      "detalhe": "Respondeu 422 Os dados da requisição são inválidos."
+    },
+    {
+      "grupo": "mercado-negociacao-pedidos",
+      "id": "corpo-vazio POST /api/v1/mercado/negociacoes",
+      "titulo": "POST /api/v1/mercado/negociacoes com corpo-vazio responde 4xx (não 500, nada criado)",
+      "status": "passou",
+      "detalhe": "Respondeu 422 Os dados da requisição são inválidos."
+    },
+    {
+      "grupo": "mercado-negociacao-pedidos",
+      "id": "quantidade-negativa POST /api/v1/mercado/negociacoes",
+      "titulo": "POST /api/v1/mercado/negociacoes com quantidade-negativa responde 4xx (não 500, nada criado)",
+      "status": "passou",
+      "detalhe": "Respondeu 422 Os dados da requisição são inválidos."
+    },
+    {
+      "grupo": "mercado-negociacao-pedidos",
+      "id": "texto-gigante POST /api/v1/mercado/negociacoes",
+      "titulo": "POST /api/v1/mercado/negociacoes com texto-gigante responde 4xx (não 500, nada criado)",
+      "status": "passou",
+      "detalhe": "Respondeu 403"
+    },
+    {
+      "grupo": "mercado-negociacao-pedidos",
+      "id": "sem-login POST /api/v1/negociacoes/00000000-0000-4000-8000-00000000dead/lances",
+      "titulo": "POST /api/v1/negociacoes/00000000-0000-4000-8000-00000000dead/lances sem login responde 401",
+      "status": "passou",
+      "detalhe": "Respondeu 401."
+    },
+    {
+      "grupo": "mercado-negociacao-pedidos",
+      "id": "json-quebrado POST /api/v1/negociacoes/00000000-0000-4000-8000-00000000dead/lances",
+      "titulo": "POST /api/v1/negociacoes/00000000-0000-4000-8000-00000000dead/lances com json-quebrado responde 4xx (não 500, nada criado)",
+      "status": "passou",
+      "detalhe": "Respondeu 422 Os dados da requisição são inválidos."
+    },
+    {
+      "grupo": "mercado-negociacao-pedidos",
+      "id": "corpo-vazio POST /api/v1/negociacoes/00000000-0000-4000-8000-00000000dead/lances",
+      "titulo": "POST /api/v1/negociacoes/00000000-0000-4000-8000-00000000dead/lances com corpo-vazio responde 4xx (não 500, nada criado)",
+      "status": "passou",
+      "detalhe": "Respondeu 422 Os dados da requisição são inválidos."
+    },
+    {
+      "grupo": "mercado-negociacao-pedidos",
+      "id": "quantidade-negativa POST /api/v1/negociacoes/00000000-0000-4000-8000-00000000dead/lances",
+      "titulo": "POST /api/v1/negociacoes/00000000-0000-4000-8000-00000000dead/lances com quantidade-negativa responde 4xx (não 500, nada criado)",
+      "status": "passou",
+      "detalhe": "Respondeu 422 Os dados da requisição são inválidos."
+    },
+    {
+      "grupo": "mercado-negociacao-pedidos",
+      "id": "texto-gigante POST /api/v1/negociacoes/00000000-0000-4000-8000-00000000dead/lances",
+      "titulo": "POST /api/v1/negociacoes/00000000-0000-4000-8000-00000000dead/lances com texto-gigante responde 4xx (não 500, nada criado)",
+      "status": "passou",
+      "detalhe": "Respondeu 403"
+    },
+    {
+      "grupo": "mercado-negociacao-pedidos",
+      "id": "sem-login POST /api/v1/negociacoes/00000000-0000-4000-8000-00000000dead/propostas",
+      "titulo": "POST /api/v1/negociacoes/00000000-0000-4000-8000-00000000dead/propostas sem login responde 401",
+      "status": "passou",
+      "detalhe": "Respondeu 401."
+    },
+    {
+      "grupo": "mercado-negociacao-pedidos",
+      "id": "json-quebrado POST /api/v1/negociacoes/00000000-0000-4000-8000-00000000dead/propostas",
+      "titulo": "POST /api/v1/negociacoes/00000000-0000-4000-8000-00000000dead/propostas com json-quebrado responde 4xx (não 500, nada criado)",
+      "status": "passou",
+      "detalhe": "Respondeu 422 Os dados da requisição são inválidos."
+    },
+    {
+      "grupo": "mercado-negociacao-pedidos",
+      "id": "corpo-vazio POST /api/v1/negociacoes/00000000-0000-4000-8000-00000000dead/propostas",
+      "titulo": "POST /api/v1/negociacoes/00000000-0000-4000-8000-00000000dead/propostas com corpo-vazio responde 4xx (não 500, nada criado)",
+      "status": "passou",
+      "detalhe": "Respondeu 422 Os dados da requisição são inválidos."
+    },
+    {
+      "grupo": "mercado-negociacao-pedidos",
+      "id": "quantidade-negativa POST /api/v1/negociacoes/00000000-0000-4000-8000-00000000dead/propostas",
+      "titulo": "POST /api/v1/negociacoes/00000000-0000-4000-8000-00000000dead/propostas com quantidade-negativa responde 4xx (não 500, nada criado)",
+      "status": "passou",
+      "detalhe": "Respondeu 422 Os dados da requisição são inválidos."
+    },
+    {
+      "grupo": "mercado-negociacao-pedidos",
+      "id": "texto-gigante POST /api/v1/negociacoes/00000000-0000-4000-8000-00000000dead/propostas",
+      "titulo": "POST /api/v1/negociacoes/00000000-0000-4000-8000-00000000dead/propostas com texto-gigante responde 4xx (não 500, nada criado)",
+      "status": "passou",
+      "detalhe": "Respondeu 403"
+    },
+    {
+      "grupo": "mercado-negociacao-pedidos",
+      "id": "sem-login POST /api/v1/negociacoes/00000000-0000-4000-8000-00000000dead/aceitar",
+      "titulo": "POST /api/v1/negociacoes/00000000-0000-4000-8000-00000000dead/aceitar sem login responde 401",
+      "status": "passou",
+      "detalhe": "Respondeu 401."
+    },
+    {
+      "grupo": "mercado-negociacao-pedidos",
+      "id": "json-quebrado POST /api/v1/negociacoes/00000000-0000-4000-8000-00000000dead/aceitar",
+      "titulo": "POST /api/v1/negociacoes/00000000-0000-4000-8000-00000000dead/aceitar com json-quebrado responde 4xx (não 500, nada criado)",
+      "status": "passou",
+      "detalhe": "Respondeu 422 Os dados da requisição são inválidos."
+    },
+    {
+      "grupo": "mercado-negociacao-pedidos",
+      "id": "corpo-vazio POST /api/v1/negociacoes/00000000-0000-4000-8000-00000000dead/aceitar",
+      "titulo": "POST /api/v1/negociacoes/00000000-0000-4000-8000-00000000dead/aceitar com corpo-vazio responde 4xx (não 500, nada criado)",
+      "status": "passou",
+      "detalhe": "Respondeu 404 Negociação não encontrada."
+    },
+    {
+      "grupo": "mercado-negociacao-pedidos",
+      "id": "quantidade-negativa POST /api/v1/negociacoes/00000000-0000-4000-8000-00000000dead/aceitar",
+      "titulo": "POST /api/v1/negociacoes/00000000-0000-4000-8000-00000000dead/aceitar com quantidade-negativa responde 4xx (não 500, nada criado)",
+      "status": "passou",
+      "detalhe": "Respondeu 422 Os dados da requisição são inválidos."
+    },
+    {
+      "grupo": "mercado-negociacao-pedidos",
+      "id": "texto-gigante POST /api/v1/negociacoes/00000000-0000-4000-8000-00000000dead/aceitar",
+      "titulo": "POST /api/v1/negociacoes/00000000-0000-4000-8000-00000000dead/aceitar com texto-gigante responde 4xx (não 500, nada criado)",
+      "status": "passou",
+      "detalhe": "Respondeu 403"
+    },
+    {
+      "grupo": "mercado-negociacao-pedidos",
+      "id": "sem-login POST /api/v1/negociacoes/00000000-0000-4000-8000-00000000dead/recusar",
+      "titulo": "POST /api/v1/negociacoes/00000000-0000-4000-8000-00000000dead/recusar sem login responde 401",
+      "status": "passou",
+      "detalhe": "Respondeu 401."
+    },
+    {
+      "grupo": "mercado-negociacao-pedidos",
+      "id": "json-quebrado POST /api/v1/negociacoes/00000000-0000-4000-8000-00000000dead/recusar",
+      "titulo": "POST /api/v1/negociacoes/00000000-0000-4000-8000-00000000dead/recusar com json-quebrado responde 4xx (não 500, nada criado)",
+      "status": "passou",
+      "detalhe": "Respondeu 422 Os dados da requisição são inválidos."
+    },
+    {
+      "grupo": "mercado-negociacao-pedidos",
+      "id": "corpo-vazio POST /api/v1/negociacoes/00000000-0000-4000-8000-00000000dead/recusar",
+      "titulo": "POST /api/v1/negociacoes/00000000-0000-4000-8000-00000000dead/recusar com corpo-vazio responde 4xx (não 500, nada criado)",
+      "status": "passou",
+      "detalhe": "Respondeu 404 Negociação não encontrada."
+    },
+    {
+      "grupo": "mercado-negociacao-pedidos",
+      "id": "quantidade-negativa POST /api/v1/negociacoes/00000000-0000-4000-8000-00000000dead/recusar",
+      "titulo": "POST /api/v1/negociacoes/00000000-0000-4000-8000-00000000dead/recusar com quantidade-negativa responde 4xx (não 500, nada criado)",
+      "status": "passou",
+      "detalhe": "Respondeu 422 Os dados da requisição são inválidos."
+    },
+    {
+      "grupo": "mercado-negociacao-pedidos",
+      "id": "texto-gigante POST /api/v1/negociacoes/00000000-0000-4000-8000-00000000dead/recusar",
+      "titulo": "POST /api/v1/negociacoes/00000000-0000-4000-8000-00000000dead/recusar com texto-gigante responde 4xx (não 500, nada criado)",
+      "status": "passou",
+      "detalhe": "Respondeu 403"
+    },
+    {
+      "grupo": "mercado-negociacao-pedidos",
+      "id": "sem-login PUT /api/v1/pedidos/00000000-0000-4000-8000-00000000dead/destino",
+      "titulo": "PUT /api/v1/pedidos/00000000-0000-4000-8000-00000000dead/destino sem login responde 401",
+      "status": "passou",
+      "detalhe": "Respondeu 401."
+    },
+    {
+      "grupo": "mercado-negociacao-pedidos",
+      "id": "json-quebrado PUT /api/v1/pedidos/00000000-0000-4000-8000-00000000dead/destino",
+      "titulo": "PUT /api/v1/pedidos/00000000-0000-4000-8000-00000000dead/destino com json-quebrado responde 4xx (não 500, nada criado)",
+      "status": "passou",
+      "detalhe": "Respondeu 422 Os dados da requisição são inválidos."
+    },
+    {
+      "grupo": "mercado-negociacao-pedidos",
+      "id": "corpo-vazio PUT /api/v1/pedidos/00000000-0000-4000-8000-00000000dead/destino",
+      "titulo": "PUT /api/v1/pedidos/00000000-0000-4000-8000-00000000dead/destino com corpo-vazio responde 4xx (não 500, nada criado)",
+      "status": "passou",
+      "detalhe": "Respondeu 422 Os dados da requisição são inválidos."
+    },
+    {
+      "grupo": "mercado-negociacao-pedidos",
+      "id": "quantidade-negativa PUT /api/v1/pedidos/00000000-0000-4000-8000-00000000dead/destino",
+      "titulo": "PUT /api/v1/pedidos/00000000-0000-4000-8000-00000000dead/destino com quantidade-negativa responde 4xx (não 500, nada criado)",
+      "status": "passou",
+      "detalhe": "Respondeu 422 Os dados da requisição são inválidos."
+    },
+    {
+      "grupo": "mercado-negociacao-pedidos",
+      "id": "texto-gigante PUT /api/v1/pedidos/00000000-0000-4000-8000-00000000dead/destino",
+      "titulo": "PUT /api/v1/pedidos/00000000-0000-4000-8000-00000000dead/destino com texto-gigante responde 4xx (não 500, nada criado)",
+      "status": "passou",
+      "detalhe": "Respondeu 403"
+    },
+    {
+      "grupo": "compra-demanda",
+      "id": "perfil-errado SUPPLIER POST /api/v1/demandas",
+      "titulo": "SUPPLIER não executa POST /api/v1/demandas (403)",
+      "status": "passou",
+      "detalhe": "Respondeu 403."
+    },
+    {
+      "grupo": "compra-demanda",
+      "id": "perfil-errado CARRIER POST /api/v1/demandas",
+      "titulo": "CARRIER não executa POST /api/v1/demandas (403)",
+      "status": "passou",
+      "detalhe": "Respondeu 403."
+    },
+    {
+      "grupo": "mercado-negociacao-pedidos",
+      "id": "perfil-errado CARRIER POST /api/v1/mercado/negociacoes",
+      "titulo": "CARRIER não executa POST /api/v1/mercado/negociacoes (403)",
+      "status": "passou",
+      "detalhe": "Respondeu 403."
+    },
+    {
+      "grupo": "mercado-negociacao-pedidos",
+      "id": "perfil-errado CARRIER POST /api/v1/negociacoes/00000000-0000-4000-8000-00000000dead/lances",
+      "titulo": "CARRIER não executa POST /api/v1/negociacoes/00000000-0000-4000-8000-00000000dead/lances (403)",
+      "status": "passou",
+      "detalhe": "Respondeu 403."
+    },
+    {
+      "grupo": "mercado-negociacao-pedidos",
+      "id": "perfil-errado CARRIER POST /api/v1/negociacoes/00000000-0000-4000-8000-00000000dead/propostas",
+      "titulo": "CARRIER não executa POST /api/v1/negociacoes/00000000-0000-4000-8000-00000000dead/propostas (403)",
+      "status": "passou",
+      "detalhe": "Respondeu 403."
+    },
+    {
+      "grupo": "mercado-negociacao-pedidos",
+      "id": "perfil-errado CARRIER POST /api/v1/negociacoes/00000000-0000-4000-8000-00000000dead/aceitar",
+      "titulo": "CARRIER não executa POST /api/v1/negociacoes/00000000-0000-4000-8000-00000000dead/aceitar (403)",
+      "status": "passou",
+      "detalhe": "Respondeu 403."
+    },
+    {
+      "grupo": "mercado-negociacao-pedidos",
+      "id": "perfil-errado CARRIER POST /api/v1/negociacoes/00000000-0000-4000-8000-00000000dead/recusar",
+      "titulo": "CARRIER não executa POST /api/v1/negociacoes/00000000-0000-4000-8000-00000000dead/recusar (403)",
+      "status": "passou",
+      "detalhe": "Respondeu 403."
+    },
+    {
+      "grupo": "mercado-negociacao-pedidos",
+      "id": "perfil-errado CARRIER PUT /api/v1/pedidos/00000000-0000-4000-8000-00000000dead/destino",
+      "titulo": "CARRIER não executa PUT /api/v1/pedidos/00000000-0000-4000-8000-00000000dead/destino (403)",
+      "status": "passou",
+      "detalhe": "Respondeu 403."
+    },
+    {
+      "grupo": "mercado-negociacao-pedidos",
+      "id": "demo-exposto /demo/cenarios/leilao",
+      "titulo": "GET /demo/cenarios/leilao não responde 2xx sem login",
+      "status": "passou",
+      "detalhe": "Respondeu 404."
+    },
+    {
+      "grupo": "mercado-negociacao-pedidos",
+      "id": "demo-exposto /demo/reservas",
+      "titulo": "GET /demo/reservas não responde 2xx sem login",
+      "status": "passou",
+      "detalhe": "Respondeu 404."
+    },
+    {
+      "grupo": "mercado-negociacao-pedidos",
+      "id": "demo-exposto /api/v1/demo/cenarios/leilao",
+      "titulo": "GET /api/v1/demo/cenarios/leilao não responde 2xx sem login",
+      "status": "passou",
+      "detalhe": "Respondeu 404."
+    },
+    {
+      "grupo": "compra-demanda",
+      "id": "vazamento-erro",
+      "titulo": "Erro não expõe stack trace nem SQL",
+      "status": "passou",
+      "detalhe": "Nenhum termo interno no corpo."
+    }
+  ]
+}
