@@ -1,0 +1,201 @@
+{
+  "coletado_em": "2026-12-08T21:50:45-03:00",
+  "dia": "2026-12-08",
+  "grupos": {
+    "autenticacao": {
+      "repo": "Matheus-Allvz/Identity-Service",
+      "commits": [
+        {
+          "autor": "Matheus Alves",
+          "data": "2026-12-08T16:39:51Z",
+          "mensagem": "Merge pull request #53 from Matheus-Allvz/fix/ma/front-placeholders",
+          "merge": true,
+          "sha": "28d1007",
+          "hora": "13:39"
+        },
+        {
+          "autor": "Matheus-Allvz",
+          "data": "2026-12-08T16:38:39Z",
+          "mensagem": "fix(playground): fill {{...}} placeholders from the session and disable openapi on AWS (C-076)",
+          "merge": false,
+          "sha": "93fa674",
+          "hora": "13:38"
+        },
+        {
+          "autor": "Matheus Alves",
+          "data": "2026-12-08T14:10:52Z",
+          "mensagem": "Merge pull request #52 from Matheus-Allvz/feat/ma/pages-cache-bust2",
+          "merge": true,
+          "sha": "eddf4cd",
+          "hora": "11:10"
+        },
+        {
+          "autor": "Matheus-Allvz",
+          "data": "2026-12-08T14:10:22Z",
+          "mensagem": "fix(playground): version every module import to drop the stale Cloudflare cache (C-074)",
+          "merge": false,
+          "sha": "b80bbb3",
+          "hora": "11:10"
+        },
+        {
+          "autor": "Matheus Alves",
+          "data": "2026-12-08T14:03:40Z",
+          "mensagem": "Merge pull request #51 from Matheus-Allvz/feat/ma/pages-cache-bust",
+          "merge": true,
+          "sha": "4456a4e",
+          "hora": "11:03"
+        },
+        {
+          "autor": "Matheus-Allvz",
+          "data": "2026-12-08T14:03:26Z",
+          "mensagem": "fix(playground): bust the cached config.js import after the /aws-api change (C-074)",
+          "merge": false,
+          "sha": "80710fb",
+          "hora": "11:03"
+        },
+        {
+          "autor": "Matheus Alves",
+          "data": "2026-12-08T13:55:21Z",
+          "mensagem": "Merge pull request #50 from Matheus-Allvz/feat/ma/pages-aws-proxy",
+          "merge": true,
+          "sha": "e779258",
+          "hora": "10:55"
+        },
+        {
+          "autor": "Matheus-Allvz",
+          "data": "2026-12-08T13:54:56Z",
+          "mensagem": "feat(playground): call AWS through the /aws-api proxy when served at pages-identity (C-074)",
+          "merge": false,
+          "sha": "60b5186",
+          "hora": "10:54"
+        },
+        {
+          "autor": "Matheus Alves",
+          "data": "2026-12-08T13:33:31Z",
+          "mensagem": "Merge pull request #49 from Matheus-Allvz/feat/ma/pages-sync-deploy",
+          "merge": true,
+          "sha": "3dce401",
+          "hora": "10:33"
+        },
+        {
+          "autor": "Matheus-Allvz",
+          "data": "2026-12-08T13:33:08Z",
+          "mensagem": "ci(pages): sync pages/ to the static folder from deploy.sh; workflow only tests (C-073)",
+          "merge": false,
+          "sha": "6a4197b",
+          "hora": "10:33"
+        },
+        {
+          "autor": "Matheus Alves",
+          "data": "2026-12-08T13:26:33Z",
+          "mensagem": "Merge pull request #48 from Matheus-Allvz/feat/ma/front-testes-aws2",
+          "merge": true,
+          "sha": "059f21f",
+          "hora": "10:26"
+        },
+        {
+          "autor": "Matheus-Allvz",
+          "data": "2026-12-08T13:25:52Z",
+          "mensagem": "ci(pages): publish pages/ to the static folder served at pages-identity (C-073)",
+          "merge": false,
+          "sha": "236588b",
+          "hora": "10:25"
+        },
+        {
+          "autor": "Matheus-Allvz",
+          "data": "2026-12-08T13:16:22Z",
+          "mensagem": "feat(playground): consume Identity on AWS with guided flow, first access and test options (C-071)",
+          "merge": false,
+          "sha": "25465d7",
+          "hora": "10:16"
+        }
+      ],
+      "erro": null,
+      "ultimo": {
+        "data": "2026-12-08T16:39:51Z",
+        "sha": "28d1007"
+      }
+    },
+    "fornecimento-produtos": {
+      "repo": "davicalvarenga/Sistema-MicServ-SD",
+      "commits": [
+        {
+          "autor": "Davi Coelho de Alvarenga",
+          "data": "2026-12-08T13:43:37Z",
+          "mensagem": "Consome empresa_cadastrada no fornecimentos-service",
+          "merge": false,
+          "sha": "2010faa",
+          "hora": "10:43"
+        }
+      ],
+      "erro": null,
+      "ultimo": {
+        "data": "2026-12-08T13:43:37Z",
+        "sha": "2010faa"
+      }
+    },
+    "mercado-negociacao-pedidos": {
+      "repo": "brunnoalexcson/portal-b2b-mercado-negociacao-pedidos",
+      "commits": [],
+      "erro": null,
+      "ultimo": {
+        "data": "2026-12-08T00:20:17Z",
+        "sha": "349225b"
+      }
+    },
+    "compra-demanda": {
+      "repo": "LuccaStuart/portal-b2b-compra-demanda",
+      "commits": [],
+      "erro": null,
+      "ultimo": {
+        "data": "2026-12-06T20:47:52Z",
+        "sha": "f1586a2"
+      }
+    },
+    "logistica-transporte": {
+      "repo": "ArrozbR/portal-b2b-logistica-transporte",
+      "commits": [],
+      "erro": null,
+      "ultimo": {
+        "data": "2026-12-07T13:53:09Z",
+        "sha": "810f6af"
+      }
+    },
+    "ux-ui": {
+      "repo": "HugoParzival007/portal-b2b-UI-UX",
+      "commits": [],
+      "erro": null,
+      "ultimo": {
+        "data": "2026-12-07T15:19:37Z",
+        "sha": "b0e76c0"
+      }
+    },
+    "banco-de-dados": {
+      "repo": "zzMaverick/BDSD",
+      "commits": [],
+      "erro": null,
+      "ultimo": {
+        "data": "2026-12-07T21:30:21Z",
+        "sha": "ecb46be"
+      }
+    },
+    "infraestrutura": {
+      "repo": "Printf-PedroCardoso/portal-b2b-kit-infra",
+      "commits": [
+        {
+          "autor": "Pedro Cardoso",
+          "data": "2026-12-08T21:38:22Z",
+          "mensagem": "feat(scheduler): enable scheduling for resource optimization during off-peak hours",
+          "merge": false,
+          "sha": "3b69e72",
+          "hora": "18:38"
+        }
+      ],
+      "erro": null,
+      "ultimo": {
+        "data": "2026-12-08T21:38:22Z",
+        "sha": "3b69e72"
+      }
+    }
+  }
+}
