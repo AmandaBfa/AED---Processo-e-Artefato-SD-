@@ -1,0 +1,42 @@
+=== VALIDACAO SOMENTE LEITURA AWS — ROTAS ADICIONAIS, ISOLAMENTO CARRIER E RASTREABILIDADE (TAREFA 2) ===
+Data/Hora:       2026-12-09 16:01:18 -03:00
+Responsavel QA:  Nicole Gomes C Yssob
+Ambiente:        AWS Integracao (https://portal-b2b-integracao-alb-846612406.us-east-2.elb.amazonaws.com)
+Commit avaliado: 810f6af6e3cc51d075175e998abc61663e851fb3 (810f6af)
+Operacoes:       Somente leitura (21 casos GET + login/switch-context). Nenhum dado criado/alterado/excluido. Sem UX/UI. Sem credenciais ou tokens.
+
+--- 1. ROTAS DO PERFIL CARRIER (Transportadora B2B Integracao / CARRIER) ---
+[FALHOU]   CARRIER-01 | GET /api/v1/transportadoras/minha                                              -> HTTP 500 (517 ms) | codigo=ERRO_INTERNO         | correlationId=7b378b47be807ac7f446c8076b03c933
+[FALHOU]   CARRIER-02 | GET /api/v1/transportadoras/solicitacoes                                       -> HTTP 500 (530 ms) | codigo=ERRO_INTERNO         | correlationId=d30c521bf19c3ef6167ac5d8111b6d68
+[FALHOU]   CARRIER-03 | GET /api/v1/transportadoras/ranking                                            -> HTTP 500 (513 ms) | codigo=ERRO_INTERNO         | correlationId=890715135e706f92385e6f9cd0c89061
+[FALHOU]   CARRIER-04 | GET /api/v1/transportadoras/00000000-0000-0000-0000-000000000000/motoristas    -> HTTP 500 (552 ms) | codigo=ERRO_INTERNO         | correlationId=c3279f88f12d352a26ffbabb813ba8c3
+[FALHOU]   CARRIER-05 | GET /api/v1/transportadoras/00000000-0000-0000-0000-000000000000/veiculos      -> HTTP 500 (538 ms) | codigo=ERRO_INTERNO         | correlationId=8b2bf47694ab0b493b6488b7848caf71
+[APROVADO] CARRIER-06 | GET /api/v1/logistica/notificacoes                                             -> HTTP 403 (512 ms) | codigo=PERFIL_NAO_PERMITIDO | correlationId=9f0917b41aceb5c641499b179c57d389
+[APROVADO] CARRIER-07 | GET /api/v1/logistica/relogio                                                  -> HTTP 200 (506 ms) | fator=1.0, versao=0         | X-Correlation-Id=a53deae7453f2cee649a9dcf1f2600d1
+[APROVADO] CARRIER-08 | GET /api/v1/logistica/entregas/00000000-0000-0000-0000-000000000000            -> HTTP 403 (537 ms) | codigo=PERFIL_NAO_PERMITIDO | correlationId=2b317696a998ef235c61171b6acc34b4
+
+--- 2. RBAC CRUZADO (BUYER E SUPPLIER BLOQUEADOS NAS ROTAS EXCLUSIVAS DE CARRIER) ---
+[APROVADO] RBAC-01 | comprador (BUYER)   | GET /api/v1/transportadoras/minha                                           -> HTTP 403 (493 ms) | codigo=PERFIL_NAO_PERMITIDO | correlationId=22926c7e655e104d88c0ae9bbde6681f
+[APROVADO] RBAC-02 | comprador (BUYER)   | GET /api/v1/transportadoras/solicitacoes                                    -> HTTP 403 (561 ms) | codigo=PERFIL_NAO_PERMITIDO | correlationId=d950a1250013b03442238b81f947bbd2
+[APROVADO] RBAC-03 | comprador (BUYER)   | GET /api/v1/transportadoras/00000000-0000-0000-0000-000000000000/motoristas -> HTTP 403 (522 ms) | codigo=PERFIL_NAO_PERMITIDO | correlationId=f6fc642b404e1ecd03ea3cce7c5f25f7
+[APROVADO] RBAC-04 | comprador (BUYER)   | GET /api/v1/transportadoras/00000000-0000-0000-0000-000000000000/veiculos   -> HTTP 403 (508 ms) | codigo=PERFIL_NAO_PERMITIDO | correlationId=dee72d95eb74ffb9b4637f775113a3c1
+[APROVADO] RBAC-05 | vendedor (SUPPLIER) | GET /api/v1/transportadoras/minha                                           -> HTTP 403 (504 ms) | codigo=PERFIL_NAO_PERMITIDO | correlationId=279e26c86a7a01000df65b6aa2af9298
+[APROVADO] RBAC-06 | vendedor (SUPPLIER) | GET /api/v1/transportadoras/solicitacoes                                    -> HTTP 403 (527 ms) | codigo=PERFIL_NAO_PERMITIDO | correlationId=856a1874f4d03257f1e206b2e82262e2
+
+--- 3. DEMAIS ROTAS DE LEITURA PARA BUYER E SUPPLIER ---
+[FALHOU]   READ-01 | comprador (BUYER)   | GET /api/v1/transportadoras/ranking -> HTTP 500 (507 ms) | codigo=ERRO_INTERNO | correlationId=f0119d7627480319a87fb918314fe071
+[APROVADO] READ-02 | comprador (BUYER)   | GET /api/v1/logistica/notificacoes  -> HTTP 200 (508 ms) | chaves=[items, naoLidas, page, size, total] | X-Correlation-Id=92fdc55b7cbb58f20a371c6b04f60262
+[APROVADO] READ-03 | vendedor (SUPPLIER) | GET /api/v1/logistica/notificacoes  -> HTTP 200 (539 ms) | chaves=[items, naoLidas, page, size, total] | X-Correlation-Id=e0f3df1de34aa77fc1ee97d776d94e3e
+[APROVADO] READ-04 | comprador (BUYER)   | GET /api/v1/logistica/relogio       -> HTTP 200 (527 ms) | fator=1.0, versao=0 | X-Correlation-Id=737d248dbb89a9164938c58d8d92599e
+
+--- 4. VALIDACAO DE ENTRADA (ANTES DO BANCO) E PROPAGACAO DE X-Correlation-Id ---
+[APROVADO] VAL-01 | comprador (BUYER)       | GET /api/v1/logistica/solicitacoes?size=101            -> HTTP 422 (524 ms) | codigo=DADOS_INVALIDOS | enviado=qa-logistica-2026-12-09-val01 | retornado(header/body)=qa-logistica-2026-12-09-val01
+[APROVADO] VAL-02 | transportador (CARRIER) | GET /api/v1/transportadoras?size=101                   -> HTTP 422 (500 ms) | codigo=DADOS_INVALIDOS | enviado=qa-transp-2026-12-09-val02    | retornado(header/body)=qa-transp-2026-12-09-val02
+[APROVADO] VAL-03 | comprador (BUYER)       | GET /api/v1/transportadoras/ranking?tipoCarga=INVALIDO -> HTTP 422 (493 ms) | codigo=DADOS_INVALIDOS | enviado=qa-transp-2026-12-09-val03    | retornado(header/body)=qa-transp-2026-12-09-val03
+
+--- RESUMO E DIAGNOSTICO TECNICO ---
+Total: 21 casos executados | 15 aprovados | 6 falhas HTTP 500.
+1. Rotas que acessam tabelas preservadas com o nome esperado no schema logistica (logistica.notificacao e logistica.relogio) responderam HTTP 200 na AWS.
+2. Rotas que consultam tabelas renomeadas/movidas na migracao BDSD 010_logistica_transportadoras.sql (transportadoras.transportadora -> transportadora_detalhe/public; logistica.solicitacao_frete -> solicitacao_frete_detalhe/public) falham com HTTP 500 ERRO_INTERNO.
+3. RBAC por perfil (CARRIER/BUYER/SUPPLIER), validacao de entrada (422 RFC 7807) e propagacao de X-Correlation-Id funcionam integralmente na AWS.
+4. O isolamento de dados proprios da transportadora (entre empresas CARRIER distintas) permanece bloqueado na AWS pelo HTTP 500 de schema em /minha, /solicitacoes, /motoristas e /veiculos (ja validado localmente em 810f6af).

@@ -1,0 +1,27 @@
+=== AVALIACAO DA VALIDACAO MANUAL NA AWS — LOGISTICA E TRANSPORTE (TAREFA 4) ===
+Data/Hora:       2026-12-09 17:19:52 -03:00
+Responsavel QA:  Nicole Gomes C Yssob
+Ambiente:        AWS Integracao (https://portal-b2b-integracao-alb-846612406.us-east-2.elb.amazonaws.com)
+Commit avaliado: 810f6af6e3cc51d075175e998abc61663e851fb3 (810f6af)
+Referencia:      qa-diario/grupos.py (VALIDACAO_MANUAL["logistica-transporte"]), ESP-LOG-001 (RF-02..RF-19)
+Operacoes:       Somente leitura (9 casos GET + login/switch-context BUYER). Nenhum dado criado/alterado/excluido. Sem UX/UI. Sem credenciais ou tokens.
+
+--- 1. VALIDACAO DE DADOS INVALIDOS (ESPERADO: 422 DADOS_INVALIDOS EM RFC 7807) ---
+[APROVADO] INV-01 | GET /api/v1/logistica/solicitacoes?page=0                                              -> HTTP 422 (555 ms) | codigo=DADOS_INVALIDOS | correlationId=4e994b968b4dd70ad01fef1907a3ce75
+[APROVADO] INV-02 | GET /api/v1/logistica/solicitacoes?size=-1                                             -> HTTP 422 (504 ms) | codigo=DADOS_INVALIDOS | correlationId=b34704dd80a9ee6904fbe0325f4abac5
+[APROVADO] INV-03 | GET /api/v1/logistica/solicitacoes?status=INEXISTENTE                                  -> HTTP 422 (574 ms) | codigo=DADOS_INVALIDOS | correlationId=8f60fe5820ef4edbd9391f1308d5626f
+[APROVADO] INV-04 | GET /api/v1/logistica/entregas?status=INEXISTENTE                                      -> HTTP 422 (511 ms) | codigo=DADOS_INVALIDOS | correlationId=d1f98b54b98ebcfee055c6fe9eb0d993
+[APROVADO] INV-05 | GET /api/v1/logistica/entregas/00000000-0000-0000-0000-000000000000/documentos/TIPO_INVALIDO -> HTTP 422 (504 ms) | codigo=DADOS_INVALIDOS | correlationId=d9ff6095dc0a4d2bf08a0b6b919357a9
+
+--- 2. ROTAS DE COMPARACAO, RASTREIO E CONSULTA POR PEDIDO (VERIFICACAO DE VIABILIDADE NA AWS) ---
+[FALHOU/BLOQ] FLOW-01 | GET /api/v1/logistica/solicitacoes/00000000-0000-0000-0000-000000000000/comparacao -> HTTP 500 (533 ms) | codigo=ERRO_INTERNO | correlationId=8c9e3c2523aa0789d0d16c6290b92acd
+[FALHOU/BLOQ] FLOW-02 | GET /api/v1/logistica/entregas/00000000-0000-0000-0000-000000000000/rastreio        -> HTTP 500 (492 ms) | codigo=ERRO_INTERNO | correlationId=7fc4a51e1b0dcda64a71df1d076ee3bd
+[FALHOU/BLOQ] FLOW-03 | GET /api/v1/logistica/pedidos/00000000-0000-0000-0000-000000000000/entrega          -> HTTP 500 (525 ms) | codigo=ERRO_INTERNO | correlationId=ac56707099c6e7f10b0e11b1bf0a6199
+
+--- 3. DEPENDENCIA EXTERNA UPSTREAM (pedidos-service) ---
+[INFO] UP-01 | GET /api/v1/pedidos (Filial B2B Integracao / BUYER) -> HTTP 200 (605 ms) | total=0, items=[] | X-Correlation-Id=dcd942c7c8da9fc15d99dd639edc693d
+
+--- VEREDITO DOS 3 ITENS DE VALIDACAO_MANUAL NA AWS ---
+1. Cotacao, escolha e rastreio do frete: BLOQUEADO NA AWS (HTTP 500 de schema L25/BDSD em /solicitacoes, /comparacao, /entregas, /rastreio e /pedidos/{id}/entrega + 0 pedidos no pedidos-service e HTTP 500 em Compra e Demanda). Ja validado e aprovado localmente em 810f6af (07/12).
+2. Comportamento sem cotacao disponivel ou com dados invalidos: PARCIALMENTE APROVADO NA AWS (validacao HTTP 422 RFC 7807 aprovada em 8/8 casos das Tarefas 2 e 4; cenario "sem cotacao disponivel" bloqueado na AWS por L25/BDSD). Ja validado e aprovado localmente em 810f6af (07/12).
+3. Transportadora so ve as proprias entregas: PARCIALMENTE APROVADO NA AWS (RBAC 403 entre perfis aprovado em 100% dos casos; isolamento entre transportadoras distintas bloqueado na AWS por L25/BDSD em transportadoras.transportadora). Ja validado e aprovado localmente em 810f6af (07/12).

@@ -1,0 +1,38 @@
+=== AUDITORIA DE CONTRATOS DE EVENTOS — CONFLITOS #1 E #8 (TAREFA 3) ===
+Data:            2026-12-09
+Responsavel QA:  Nicole Gomes C Yssob
+Commits:         Logistica 810f6af | Pedidos 349225b | Infraestrutura 3b69e72
+Referencia:      docs/plano-qa-diario/analise-requisitos.md (Conflitos #1 e #8), ESP-LOG-001 (RF-10), ESP-TRP-001, CONTRACTS.md
+
+--- 1. CONFLITO #1: CANCELAMENTO DE PEDIDO (RF-10) ---
+Afirmacao em analise-requisitos.md (linha 39) e analise-requisitos.csv (linha 430):
+  "A Logistica espera o evento pedido_cancelado, mas nenhum servico publica esse evento. Pedido cancelado nunca chega a Logistica."
+
+Evidencias coletadas no codigo-fonte e especificacoes:
+1. ESP-LOG-001_Logistica.md:1350-1355 (RF-10):
+   Interface declarada = topico `pedido_atualizado` com status `CANCELADO`.
+   `pedido_cancelado` (linha 260) e apenas o nome da tabela interna `logistica.pedido_cancelado` (memorizacao de cancelamento fora de ordem, RN-06).
+2. logistica-service/logistica/main.py:49 e servico.py:480-487:
+   Consumidor assina `pedido_atualizado` -> `atualizar_pedido` -> aceita `novoStatus` ou `status` == "CANCELADO" e executa `cancelar_pedido`.
+3. comum/comum/contratos/pedido_atualizado.schema.json:1-34:
+   Schema aceita `pedidoId` + (`novoStatus` ou `status`), sem `additionalProperties: false`, compativel com o payload de Pedidos.
+4. transportadoras-service/transportadoras/main.py:47 e servico.py:451-454:
+   Consumidor assina `pedido_atualizado` -> `cancelar_viagem` -> aceita `novoStatus` ou `status` == "CANCELADO". (`"pedido_cancelado"` na linha 268 e apenas string de retorno interno).
+5. pedidos-service/app/contratos.py:38, 374-380 e servico.py:138-140:
+   Publica no topico `pedido_atualizado` com `status: "CANCELADO"`, `pedidoId`, `statusAnterior`, `motivo`, `versao`.
+   Tambem consome de Logistica: `solicitacao_frete_criada`, `frete_selecionado`, `entrega_concluida`, `frete_indisponivel` (contratos.py:33-36).
+
+Veredito Conflito #1: FALSO POSITIVO na analise documental (nao ha defeito de contrato em Logistica nem em Pedidos).
+Acao recomendada: NAO reportar como defeito a equipe de Logistica; corrigir o registro interno em docs/plano-qa-diario/analise-requisitos.md e analise-requisitos.csv.
+
+--- 2. CONFLITO #8: CATALOGO DE TOPICOS KAFKA (CT-E09) ---
+Evidencias coletadas no repositorio da Infraestrutura (3b69e72):
+1. portal-b2b-kit-infra/docs/CONTRACTS.md:67-70 (itens 19 a 22):
+   Os 4 topicos de Logistica/Transportadoras (`rastreio_atualizado`, `entrega_concluida`, `frete_indisponivel`, `relogio_ajustado`) ja estao formalizados.
+2. portal-b2b-kit-infra/docs/ORIENTACOES-ARQUITETURA-GRUPOS.md:195:
+   Lista explicitamente os 4 topicos de Logistica e Transporte (issue #5).
+3. portal-b2b-kit-infra/scripts/init_topics.sh:71-74 e infra-check.sh:122:
+   Os 4 topicos sao criados e verificados automaticamente pela Infraestrutura.
+
+Veredito Conflito #8 (escopo Logistica): NAO ha bloqueio operacional de topicos na Infraestrutura para Logistica.
+A divergencia restante e apenas documental no arquivo antigo `03-REQUISITOS-PORTAL-B2B-v1.0.md` (CT-E09 ainda cita 15 topicos) frente a `CONTRACTS.md` e `init_topics.sh` (dependencia externa: Infraestrutura). Adicionalmente, `pedido_cancelado` foi listado indevidamente no texto do Conflito #8.

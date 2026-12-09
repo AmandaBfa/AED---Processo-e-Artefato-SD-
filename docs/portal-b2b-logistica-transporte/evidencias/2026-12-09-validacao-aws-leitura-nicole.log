@@ -1,0 +1,64 @@
+=== VALIDACAO SOMENTE LEITURA AWS — LOGISTICA E TRANSPORTE (TAREFA 1) ===
+Data/Hora inicio: 2026-12-09 15:45:24 -03:00
+Data/Hora fim:    2026-12-09 15:45:59 -03:00 (health detalhado: 15:46 -03:00)
+Responsavel QA:   Nicole Gomes C Yssob
+Ambiente:         AWS Integracao (https://portal-b2b-integracao-alb-846612406.us-east-2.elb.amazonaws.com)
+Commit avaliado:  810f6af6e3cc51d075175e998abc61663e851fb3 (810f6af)
+Operacoes:        Somente leitura (GET /health/ready?full=true, POST /api/v1/auth/login, POST /api/v1/auth/switch-context, GET rotas de Logistica/Transportadoras). Nenhum dado de negocio criado/alterado/excluido. Sem UX/UI. Sem credenciais ou tokens.
+
+--- 1. PRONTIDAO DOS SERVICOS (GET /health/ready?full=true) ---
+HTTP 200 | status=READY | node=app1 | latencyMs=39.83
+- database:                UP (portal-b2b-integracao-rds...:5432 reachable)
+- redpanda:                UP (3/3 brokers reachable)
+- logistica-service:8108:  UP (HTTP 200)
+- transportadoras-service:8109: UP (HTTP 200)
+
+--- 2. ACESSO SEM LOGIN (ESPERADO: 401 NAO_AUTENTICADO em RFC 7807) ---
+[APROVADO] GET /api/v1/transportadoras        -> HTTP 401 (514 ms) | codigo=NAO_AUTENTICADO | X-Correlation-Id=26da6fd5e6bc36110586d1b0f2eb4716 | body.correlationId=26da6fd5e6bc36110586d1b0f2eb4716
+[APROVADO] GET /api/v1/logistica/entregas     -> HTTP 401 (510 ms) | codigo=NAO_AUTENTICADO | X-Correlation-Id=5cf303f05d801567bd7598680964b104 | body.correlationId=5cf303f05d801567bd7598680964b104
+[APROVADO] GET /api/v1/logistica/solicitacoes -> HTTP 401 (528 ms) | codigo=NAO_AUTENTICADO | X-Correlation-Id=1632ea4355f542917a4f5bd8bc97cbde | body.correlationId=1632ea4355f542917a4f5bd8bc97cbde
+
+--- 3. AUTENTICADO SEM CONTEXTO SELECIONADO (ESPERADO: 403 CONTEXTO_NAO_SELECIONADO) ---
+[APROVADO] administrador | sem contexto | GET /api/v1/transportadoras        -> HTTP 403 (579 ms) | codigo=CONTEXTO_NAO_SELECIONADO | correlationId=11ad036bc3c0f3c22f2191aea83da8c7
+[APROVADO] administrador | sem contexto | GET /api/v1/logistica/entregas     -> HTTP 403 (771 ms) | codigo=CONTEXTO_NAO_SELECIONADO | correlationId=01772d2df2a1e90a70841ff0c0f7e9b0
+[APROVADO] administrador | sem contexto | GET /api/v1/logistica/solicitacoes -> HTTP 403 (507 ms) | codigo=CONTEXTO_NAO_SELECIONADO | correlationId=7e00e725bbc4e909f17dad01df667823
+[APROVADO] vendedor      | sem contexto | GET /api/v1/transportadoras        -> HTTP 403 (509 ms) | codigo=CONTEXTO_NAO_SELECIONADO | correlationId=c4e7310c3580939408e0e08cab904ff9
+[APROVADO] vendedor      | sem contexto | GET /api/v1/logistica/entregas     -> HTTP 403 (529 ms) | codigo=CONTEXTO_NAO_SELECIONADO | correlationId=b791962b568075930dab36df2ea31906
+[APROVADO] vendedor      | sem contexto | GET /api/v1/logistica/solicitacoes -> HTTP 403 (519 ms) | codigo=CONTEXTO_NAO_SELECIONADO | correlationId=e07c7a6d5658ccfbf0150eef23cc159d
+[APROVADO] comprador     | sem contexto | GET /api/v1/transportadoras        -> HTTP 403 (494 ms) | codigo=CONTEXTO_NAO_SELECIONADO | correlationId=a4515f9486582338de6025a468ca6481
+[APROVADO] comprador     | sem contexto | GET /api/v1/logistica/entregas     -> HTTP 403 (499 ms) | codigo=CONTEXTO_NAO_SELECIONADO | correlationId=7c9e4cd128c78daab1e4680fafff71ff
+[APROVADO] comprador     | sem contexto | GET /api/v1/logistica/solicitacoes -> HTTP 403 (476 ms) | codigo=CONTEXTO_NAO_SELECIONADO | correlationId=b0ab9eb116a3afa11e6b92aff57815d6
+[APROVADO] transportador | sem contexto | GET /api/v1/transportadoras        -> HTTP 403 (489 ms) | codigo=CONTEXTO_NAO_SELECIONADO | correlationId=daa237e276733b4777afc55822642d4e
+[APROVADO] transportador | sem contexto | GET /api/v1/logistica/entregas     -> HTTP 403 (501 ms) | codigo=CONTEXTO_NAO_SELECIONADO | correlationId=56f9f4309815bbcbffe32ca461f03470
+[APROVADO] transportador | sem contexto | GET /api/v1/logistica/solicitacoes -> HTTP 403 (520 ms) | codigo=CONTEXTO_NAO_SELECIONADO | correlationId=36f76c0f97be71bc7280082a854fcbcf
+
+--- 4. AUTENTICADO COM CONTEXTO — CONTROLE DE ACESSO (ESPERADO: 403 PERFIL_NAO_PERMITIDO) ---
+[APROVADO] administrador (Matriz B2B Integracao / TENANT_ADMIN) | GET /api/v1/transportadoras        -> HTTP 403 (499 ms) | codigo=PERFIL_NAO_PERMITIDO | correlationId=b2173def44b4e992af0684567f72ba82
+[APROVADO] administrador (Matriz B2B Integracao / TENANT_ADMIN) | GET /api/v1/logistica/entregas     -> HTTP 403 (489 ms) | codigo=PERFIL_NAO_PERMITIDO | correlationId=d4b37928f8bd61b1524527a991909683
+[APROVADO] administrador (Matriz B2B Integracao / TENANT_ADMIN) | GET /api/v1/logistica/solicitacoes -> HTTP 403 (489 ms) | codigo=PERFIL_NAO_PERMITIDO | correlationId=f8774a3b795afcf45691863c1854ce76
+[APROVADO] transportador (Transportadora B2B Integracao / CARRIER) | GET /api/v1/logistica/entregas     -> HTTP 403 (522 ms) | codigo=PERFIL_NAO_PERMITIDO | correlationId=bc53a6d0ebb2697364c7862527609d40
+[APROVADO] transportador (Transportadora B2B Integracao / CARRIER) | GET /api/v1/logistica/solicitacoes -> HTTP 403 (500 ms) | codigo=PERFIL_NAO_PERMITIDO | correlationId=08ba866b55c89af65b38c7c02d777e9c
+
+--- 5. AUTENTICADO COM CONTEXTO AUTORIZADO — 16 FALHAS HTTP 500 CONFIRMADAS ---
+[FALHOU] #01 administrador (Matriz B2B Integracao / BUYER)        | GET /api/v1/transportadoras        -> HTTP 500 (613 ms) | codigo=ERRO_INTERNO | correlationId=e54dc9b2233e04f64cda5a706e0bd81b
+[FALHOU] #02 administrador (Matriz B2B Integracao / BUYER)        | GET /api/v1/logistica/entregas     -> HTTP 500 (530 ms) | codigo=ERRO_INTERNO | correlationId=dfcc618d22f4c9e9695412032bec6a62
+[FALHOU] #03 administrador (Matriz B2B Integracao / BUYER)        | GET /api/v1/logistica/solicitacoes -> HTTP 500 (588 ms) | codigo=ERRO_INTERNO | correlationId=da219a89689c45fca22df5aaa3279b52
+[FALHOU] #04 administrador (Matriz B2B Integracao / SUPPLIER)     | GET /api/v1/transportadoras        -> HTTP 500 (512 ms) | codigo=ERRO_INTERNO | correlationId=d7a6efd9901fcd7affaeca5b7480b5d1
+[FALHOU] #05 administrador (Matriz B2B Integracao / SUPPLIER)     | GET /api/v1/logistica/entregas     -> HTTP 500 (494 ms) | codigo=ERRO_INTERNO | correlationId=f3020a0f63a4496f47a532c8bb8862e8
+[FALHOU] #06 administrador (Matriz B2B Integracao / SUPPLIER)     | GET /api/v1/logistica/solicitacoes -> HTTP 500 (501 ms) | codigo=ERRO_INTERNO | correlationId=2e24a6e094b7d77fd7e42a850f7c9120
+[FALHOU] #07 vendedor      (Matriz B2B Integracao / SUPPLIER)     | GET /api/v1/transportadoras        -> HTTP 500 (531 ms) | codigo=ERRO_INTERNO | correlationId=b81b50e369fda056055e1c81d2087077
+[FALHOU] #08 vendedor      (Matriz B2B Integracao / SUPPLIER)     | GET /api/v1/logistica/entregas     -> HTTP 500 (507 ms) | codigo=ERRO_INTERNO | correlationId=585f885456d4b2b7f95bc63756422b31
+[FALHOU] #09 vendedor      (Matriz B2B Integracao / SUPPLIER)     | GET /api/v1/logistica/solicitacoes -> HTTP 500 (552 ms) | codigo=ERRO_INTERNO | correlationId=2da57389deacc6d89002d7019a183d12
+[FALHOU] #10 comprador     (Filial B2B Integracao / BUYER)        | GET /api/v1/transportadoras        -> HTTP 500 (514 ms) | codigo=ERRO_INTERNO | correlationId=2dc0095e9f232b232d53bf8ba4ab31f7
+[FALHOU] #11 comprador     (Filial B2B Integracao / BUYER)        | GET /api/v1/logistica/entregas     -> HTTP 500 (494 ms) | codigo=ERRO_INTERNO | correlationId=2d1accbc6aa45182c658d0ee96dfee30
+[FALHOU] #12 comprador     (Filial B2B Integracao / BUYER)        | GET /api/v1/logistica/solicitacoes -> HTTP 500 (510 ms) | codigo=ERRO_INTERNO | correlationId=cfe42e10cf28f7fda1d090d730d124c6
+[FALHOU] #13 comprador     (Matriz B2B Integracao / BUYER)        | GET /api/v1/transportadoras        -> HTTP 500 (505 ms) | codigo=ERRO_INTERNO | correlationId=83a508d98e9af87e6bcc13951700e754
+[FALHOU] #14 comprador     (Matriz B2B Integracao / BUYER)        | GET /api/v1/logistica/entregas     -> HTTP 500 (496 ms) | codigo=ERRO_INTERNO | correlationId=fd3bdffb7b02e1cafc3fac376e5ac919
+[FALHOU] #15 comprador     (Matriz B2B Integracao / BUYER)        | GET /api/v1/logistica/solicitacoes -> HTTP 500 (512 ms) | codigo=ERRO_INTERNO | correlationId=93d8a756d3d18a04bd440b6c7ce5190c
+[FALHOU] #16 transportador (Transportadora B2B Integracao / CARRIER) | GET /api/v1/transportadoras     -> HTTP 500 (509 ms) | codigo=ERRO_INTERNO | correlationId=2b52bbe4521217e7025bd9e94ff41a8c
+
+--- RESUMO ---
+Verificacoes da rodada automatica reproduzidas: 26/26 (10 aprovadas, 16 falhas HTTP 500 confirmadas).
+Verificacoes extras (token sem contexto): 12/12 aprovadas (403 CONTEXTO_NAO_SELECIONADO).
+Rastreabilidade: 100% das respostas retornaram RFC 7807 completo e X-Correlation-Id igual ao campo body.correlationId.
+Diagnostico tecnico: autenticacao JWT RS256, validacao de contexto e RBAC funcionam corretamente na AWS; o erro 500 ocorre exclusivamente quando a requisicao passa pela autorizacao e acessa o banco PostgreSQL RDS, alinhado a limitacao L25 (divergencia de schema com BDSD).

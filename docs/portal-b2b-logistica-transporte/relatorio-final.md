@@ -7,7 +7,7 @@
 - **Entrega sob teste:** Grupo 5 — Logística e Transporte ([ArrozbR/portal-b2b-logistica-transporte](https://github.com/ArrozbR/portal-b2b-logistica-transporte))
 - **Repositório de QA:** [AmandaBfa/AED---Processo-e-Artefato-SD-](https://github.com/AmandaBfa/AED---Processo-e-Artefato-SD-)
 - **Responsável pela auditoria:** Nicole Gomes C Yssob (Grupo de Teste/QA)
-- **Datas das avaliações:** Rodada 1 em 04/12/2026 (`a3c25a2`); **Rodada 2 (Reteste limpo) em 07/12/2026 (`810f6af`)**
+- **Datas das avaliações:** Rodada 1 em 04/12/2026 (`a3c25a2`); Rodada 2 (Reteste limpo local) em 07/12/2026 (`810f6af`); **Rodada 3 (Validação ao vivo AWS — somente leitura + auditoria de contratos inter-grupos) em 09/12/2026 (`810f6af`)**
 
 ## 2. Objetivo da avaliação
 
@@ -94,9 +94,10 @@ Requisitos reais documentados em `ESP-LOG-001` v1.12 (`RF-01` a `RF-21`, `RN-01`
 
 Detalhamento completo em [registro-de-falhas.md](./registro-de-falhas.md):
 
-1. **`BUG-LOG-001` (Crítica — Corrigido e validado em 07/12):** build limpo com HTTP 500 por dependências não fixadas resolvido por `comum/versoes-fixas.txt`, limites superiores + `opentelemetry-api<1.46` em `pyproject.toml` e `pip install -c` nos `Dockerfile`.
-2. **`BUG-LOG-002` (Média — Aberto):** violação dos thresholds de latência `p95` nos dois cenários `k6` no ambiente local WSL2 (3,72 GiB RAM), mantendo `0,00%` de erros HTTP, `100%` de checks e `0` duplicações.
-3. **`BUG-LOG-003` (Baixa — Corrigido e validado em 07/12):** divergências de contagem de testes, escopo documental em `ESP-LOG-001` §5 e explicação dos thresholds de escrita totalmente corrigidas.
+1. **`BUG-AWS-LOG-001` (Crítica — Aberto em 09/12, ambiente AWS):** erro interno HTTP 500 (`ERRO_INTERNO`) em 25 chamadas autenticadas na AWS (16 da rodada diária + 9 rotas adicionais/fluxo) sobre `transportadoras.transportadora` e `logistica.solicitacao_frete`, com causa raiz comprovada na divergência de schema com a migração `010_logistica_transportadoras.sql` do `BDSD` (`L25`), enquanto `logistica.notificacao` e `logistica.relogio` responderam HTTP 200.
+2. **`BUG-LOG-001` (Crítica — Corrigido e validado em 07/12):** build limpo com HTTP 500 por dependências não fixadas resolvido por `comum/versoes-fixas.txt`, limites superiores + `opentelemetry-api<1.46` em `pyproject.toml` e `pip install -c` nos `Dockerfile`.
+3. **`BUG-LOG-002` (Média — Aberto):** violação dos thresholds de latência `p95` nos dois cenários `k6` no ambiente local WSL2 (3,72 GiB RAM), mantendo `0,00%` de erros HTTP, `100%` de checks e `0` duplicações.
+4. **`BUG-LOG-003` (Baixa — Corrigido e validado em 07/12):** divergências de contagem de testes, escopo documental em `ESP-LOG-001` §5 e explicação dos thresholds de escrita totalmente corrigidas.
 
 ## 12. Validação das correções anteriores
 
@@ -110,6 +111,14 @@ Em build limpo sem cache (`qa-logistica-nicole-r2`, `fastapi 0.165.0` + `opentel
 - Probes HTTP: `/health`, `/health/live` (`200 UP`) e `/health/ready` (`200 READY`, banco UP, kafka UP) nas 4 réplicas (`8108/8118/8109/8119`); `/api/v1/auth/me` (`200`) no portal (`8088`).
 - Cenários distribuídos: idempotência (5x duplicado), escolhas simultâneas entre 2 réplicas + vencimento de prazo, failover derrubando `logistica-1` e `transportadoras-1` no meio da viagem sem buraco na sequência `1..N`, e cancelamento antes de `frete_selecionado` sem prender frota.
 - Fluxos de negócio e borda: fluxo ponta a ponta (216 pontos rodoviários, 4 PDFs, notificações), leilão, frete indisponível abrindo rodada 2, frota (`409` no `PUT`), `empresa_cadastrada` (`CARRIER`), ocultação LGPD por perfil, paginação, segurança JWT (`alg=none`, 401/403), `Idempotency-Key` (replay e isolamento), limites de peso/ocorrências/frota/cotação/relógio.
+
+### 13.1 Validação ao vivo no ambiente de integração da AWS e auditoria de contratos (09/12/2026 — `810f6af`)
+
+Em 09/12/2026 (15:45–17:20 BRT), foram executadas **68 verificações somente leitura** na AWS de integração (sem criação/alteração de dados e sem UX/UI) somadas à auditoria estática de contratos inter-grupos:
+- **Aprovado na AWS (43 verificações):** prontidão `200 UP` em `logistica-service:8108` e `transportadoras-service:8109` (`/health/ready?full=true`), acesso sem login `401 NAO_AUTENTICADO` (3/3), token sem contexto `403 CONTEXTO_NAO_SELECIONADO` (12/12), RBAC cruzado `403 PERFIL_NAO_PERMITIDO` (13/13), validação de entrada `422 DADOS_INVALIDOS` em RFC 7807 (8/8), propagação exata de `X-Correlation-Id` customizado (3/3), `GET /api/v1/logistica/notificacoes` (`200`, 2/2) e `GET /api/v1/logistica/relogio` (`200`, 2/2).
+- **Falhas confirmadas na AWS (`BUG-AWS-LOG-001`, 25 verificações HTTP 500):** 16/16 falhas recorrentes do relatório diário (`GET /api/v1/transportadoras`, `/logistica/entregas`, `/logistica/solicitacoes`) + 6 rotas adicionais/`CARRIER` (`/minha`, `/transportadoras/solicitacoes`, `/ranking`, `/motoristas`, `/veiculos`) + 3 rotas de fluxo (`/comparacao`, `/rastreio`, `/pedidos/{id}/entrega`). O contraste entre `200` em `logistica.notificacao`/`logistica.relogio` e `500` nas demais comprova a causa raiz na divergência de schema com `010_logistica_transportadoras.sql` do `BDSD` (`L25`).
+- **Dependência upstream:** `GET /api/v1/pedidos` respondeu `200` com `total=0` (somado ao HTTP 500 em Compra e Demanda), bloqueando testes manuais ponta a ponta na AWS.
+- **Auditoria de contratos de eventos:** confirmou compatibilidade entre Logística (`810f6af`) e Pedidos (`349225b`) no tópico `pedido_atualizado` (`CANCELADO`) — descartando o Conflito #1 de `docs/plano-qa-diario/analise-requisitos.md` como **falso positivo** (`pedido_cancelado` é apenas tabela interna) — e confirmou que os 4 tópicos extras de Logística já estão provisionados pela Infraestrutura (`CONTRACTS.md` e `init_topics.sh` em `3b69e72`).
 
 ## 14. Resultados dos testes de carga (Reteste 07/12/2026 — `810f6af`)
 
@@ -125,7 +134,7 @@ Em relação à Rodada 1, o cenário de escrita concluiu mais iterações (`412`
 ## 15. Limitações e impedimentos
 
 - **`IMP-INFRA-001` (Infraestrutura):** kit compartilhado na `main` QA (`afa8bf3`) não inicia o Redpanda localmente no Windows; testes validados no `docker-compose.yml` próprio do módulo.
-- **`IMP-EXT-001` (Inter-grupos):** integração ponta a ponta com `pedidos-service`, token real do `Identity-Service`, tópicos novos na Infraestrutura e convergência de schema com `BDSD` (`010_logistica_transportadoras.sql`, L25) seguem pendentes de integração entre grupos.
+- **`IMP-EXT-001` (Inter-grupos):** embora autenticação RS256 real (`Identity-Service`), provisionamento dos 4 tópicos extras (Infraestrutura `3b69e72`) e contrato de cancelamento `pedido_atualizado` (Pedidos `349225b`) já tenham sido validados em 09/12, a convergência de schema com o `BDSD` (`010_logistica_transportadoras.sql`, `L25` → `BUG-AWS-LOG-001`) e a disponibilidade de demandas/pedidos na AWS (`pedidos-service` com `total=0`; Compra e Demanda com HTTP 500) seguem bloqueando o fluxo ponta a ponta na nuvem.
 
 ## 16. Riscos identificados
 
@@ -141,13 +150,20 @@ Em relação à Rodada 1, o cenário de escrita concluiu mais iterações (`412`
 
 ## 18. Conclusão
 
-**Classificação geral da entrega (commit `810f6af`, 07/12/2026):** **Aprovado com ressalvas**.
+**Classificação geral da entrega (commit `810f6af`):**
+- **Ambiente local isolado (07/12/2026):** **Aprovado com ressalvas**.
+- **Ambiente AWS de integração (08–09/12/2026):** **RECUSADO** *(classificação oficial do relatório diário, confirmada ao vivo em 09/12 por `BUG-AWS-LOG-001` / `L25`)*.
 
-**Justificativa objetiva:** o defeito crítico de build (`BUG-LOG-001`) e as divergências documentais (`BUG-LOG-003`) foram corrigidos e validados em build limpo sem cache; **252/252 testes automatizados** (223 unitários com e sem `-c`, 20 integração distribuída e 9 complementares) passaram sem falhas nem bloqueios, validando integralmente a arquitetura distribuída, a resiliência, as duas correções históricas (`BUG-HIST-001`, `BUG-HIST-002`) e os novos recursos (`/health/live`, `JWT_JWKS_URL`, `/api/v1/auth/me`). A aprovação carrega ressalvas objetivas pela manutenção do `BUG-LOG-002` (violação de thresholds `p95` sob carga no ambiente local WSL2, apesar de `0%` de erro HTTP e `0` duplicações) e pelas pendências externas de integração com outros grupos (`IMP-INFRA-001` e `IMP-EXT-001`).
+**Justificativa objetiva:** no ambiente local em build limpo sem cache, o defeito crítico de build (`BUG-LOG-001`) e as divergências documentais (`BUG-LOG-003`) foram corrigidos e validados, com **252/252 testes automatizados aprovados** e ressalvas limitadas ao `BUG-LOG-002` (`p95` sob carga em WSL2). Na AWS de integração, porém, apesar de saúde, autenticação RS256, RBAC, validação `422`, `X-Correlation-Id`, `/notificacoes` e `/relogio` funcionarem integralmente (43/43), **25 rotas autenticadas dependentes de tabelas renomeadas na migração `BDSD` (`L25`) falham com HTTP 500 (`BUG-AWS-LOG-001`)**, mantendo a entrega **RECUSADA** no ambiente integrado até a convergência de schema entre Logística e `BDSD`.
 
 ## 19. Referências às evidências
 
 - Documentos consolidados: `registro-de-falhas.md`, `matriz-de-rastreabilidade.csv`, `status-report-logistica-transporte.md`, `LEIA-ME-testes.md`, `testes/test_complementares_qa.py`.
+- **Evidências da Rodada 3 (09/12/2026 — `810f6af`, validação ao vivo AWS somente leitura e auditoria de contratos):**
+  - `evidencias/2026-12-09-validacao-aws-leitura-nicole.log`
+  - `evidencias/2026-12-09-validacao-aws-rotas-carrier-nicole.log`
+  - `evidencias/2026-12-09-auditoria-conflitos-eventos-nicole.log`
+  - `evidencias/2026-12-09-validacao-manual-aws-nicole.log`
 - **Evidências da Rodada 2 (07/12/2026 — `810f6af`, build limpo):**
   - `evidencias/2026-12-07-pytest-logistica-nicole.log`
   - `evidencias/2026-12-07-pytest-sem-constraints-nicole.log`

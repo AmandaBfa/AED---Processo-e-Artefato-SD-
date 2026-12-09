@@ -4,6 +4,7 @@
 **Entrega avaliada:** `portal-b2b-logistica-transporte` (`logistica-service` e `transportadoras-service`)  
 **Rodada 1 (QA):** 04/12/2026 — commit `a3c25a226e187b439b25551de5d60ec52b19a48a` (`a3c25a2`)  
 **Rodada 2 (Reteste limpo):** 07/12/2026 — commit `810f6af6e3cc51d075175e998abc61663e851fb3` (`810f6af`, via branch QA `qa/sincronizacao-4d36d97045a88c0798332180cb50d7388e72d1ea`)  
+**Rodada 3 (Validação ao vivo AWS — somente leitura + auditoria de contratos):** 09/12/2026 — commit `810f6af` (ambiente AWS de integração)  
 **Responsável QA:** Nicole Gomes C Yssob  
 
 ---
@@ -84,6 +85,33 @@
 
 ---
 
+### BUG-AWS-LOG-001 — Erro interno HTTP 500 na AWS de integração em todas as rotas dependentes de `transportadoras.transportadora` e `logistica.solicitacao_frete` (divergência de schema L25/BDSD)
+
+- **Identificador:** `BUG-AWS-LOG-001`
+- **Título:** Rotas autenticadas de consulta em `logistica-service` e `transportadoras-service` retornam HTTP 500 (`ERRO_INTERNO`) na AWS de integração por incompatibilidade entre o código e a migração `010_logistica_transportadoras.sql` do `BDSD`
+- **Serviço afetado:** `logistica-service` e `transportadoras-service` (ambiente AWS de integração)
+- **Requisito relacionado:** `ESP-LOG-001` (`RF-05`, `RF-11`, `API-04`, `API-07`); `ESP-TRP-001` (`RF-04`, `RF-06`, `API-04`); `KIT-INFRA-SHARED` (`L25`)
+- **Commit avaliado:** `810f6af` (detectado na rodada automática de 07/12 e 08/12; **confirmado ao vivo pelo QA em 09/12/2026**)
+- **Descrição:** Na AWS de integração, a autenticação JWT RS256 (`Identity-Service`), a exigência de contexto (`403 CONTEXTO_NAO_SELECIONADO`), o RBAC entre perfis (`403 PERFIL_NAO_PERMITIDO`), a validação de entrada (`422 DADOS_INVALIDOS` em RFC 7807) e a propagação de `X-Correlation-Id` funcionam integralmente. Contudo, todas as rotas autenticadas que consultam tabelas renomeadas/divididas na migração `010_logistica_transportadoras.sql` do grupo `BDSD` (`transportadoras.transportadora` → `transportadoras.transportadora_detalhe`/`public`; `logistica.solicitacao_frete` → `logistica.solicitacao_frete_detalhe`/`public`) retornam HTTP 500 `ERRO_INTERNO`. Em contrapartida, rotas cujas tabelas mantiveram o nome original no schema `logistica` (`GET /api/v1/logistica/notificacoes` → `logistica.notificacao` e `GET /api/v1/logistica/relogio` → `logistica.relogio`) responderam HTTP 200 na mesma execução, comprovando a causa raiz (`L25`).
+- **Pré-condições:** Ambiente AWS de integração ativo (janela 09:50–00:00 BRT), contas de teste autenticadas com troca de contexto (`POST /api/v1/auth/switch-context`) e execução estritamente de leitura.
+- **Passos para reprodução:**
+  1. Autenticar via `POST /api/v1/auth/login` e selecionar contexto autorizado (`BUYER`, `SUPPLIER` ou `CARRIER`) via `POST /api/v1/auth/switch-context`.
+  2. Chamar `GET /api/v1/transportadoras`, `GET /api/v1/logistica/entregas`, `GET /api/v1/logistica/solicitacoes`, `GET /api/v1/transportadoras/minha`, `GET /api/v1/transportadoras/solicitacoes`, `GET /api/v1/transportadoras/ranking`, `GET /api/v1/transportadoras/{id}/motoristas`, `GET /api/v1/transportadoras/{id}/veiculos`, `GET /api/v1/logistica/solicitacoes/{id}/comparacao`, `GET /api/v1/logistica/entregas/{id}/rastreio` ou `GET /api/v1/logistica/pedidos/{id}/entrega`.
+- **Resultado esperado:** HTTP 200 com listagem/detalhe conforme permissão do perfil (ou HTTP 404 para ID inexistente).
+- **Resultado obtido (09/12/2026):** 25/25 chamadas autenticadas nas rotas listadas (16 da rodada diária + 6 rotas adicionais/`CARRIER` + 3 de comparação/rastreio/pedido) retornaram HTTP 500 `ERRO_INTERNO` (`"Ocorreu um erro inesperado. Informe o correlationId ao suporte."`), mantendo o grupo como `RECUSADO` nos relatórios diários da AWS.
+- **Correlation_id (amostra de 09/12/2026; lista integral nos logs):**
+  - `GET /api/v1/transportadoras`: `e54dc9b2233e04f64cda5a706e0bd81b` (admin BUYER), `b81b50e369fda056055e1c81d2087077` (vendedor SUPPLIER), `83a508d98e9af87e6bcc13951700e754` (comprador Matriz BUYER), `2b52bbe4521217e7025bd9e94ff41a8c` (transportador CARRIER).
+  - `GET /api/v1/logistica/entregas`: `dfcc618d22f4c9e9695412032bec6a62`, `585f885456d4b2b7f95bc63756422b31`, `fd3bdffb7b02e1cafc3fac376e5ac919`.
+  - `GET /api/v1/logistica/solicitacoes`: `da219a89689c45fca22df5aaa3279b52`, `2da57389deacc6d89002d7019a183d12`, `93d8a756d3d18a04bd440b6c7ce5190c`.
+  - Rotas adicionais (`CARRIER`/fluxo): `/minha` (`7b378b47be807ac7f446c8076b03c933`), `/transportadoras/solicitacoes` (`d30c521bf19c3ef6167ac5d8111b6d68`), `/ranking` (`890715135e706f92385e6f9cd0c89061`), `/comparacao` (`8c9e3c2523aa0789d0d16c6290b92acd`), `/rastreio` (`7fc4a51e1b0dcda64a71df1d076ee3bd`).
+- **Evidências:** `evidencias/2026-12-09-validacao-aws-leitura-nicole.log`, `evidencias/2026-12-09-validacao-aws-rotas-carrier-nicole.log`, `evidencias/2026-12-09-validacao-manual-aws-nicole.log`, `relatorios-diarios/2026-12-08/grupos/logistica-transporte-2026-12-08.md`.
+- **Severidade:** Crítica (Bloqueante no ambiente AWS de integração)
+- **Impacto:** Impede o uso e a validação manual dos fluxos de cotação, escolha, rastreio, frete indisponível e isolamento entre transportadoras distintas na AWS de integração (mantendo o módulo funcional apenas no ambiente local próprio).
+- **Status:** Aberto *(falha confirmada ao vivo em 09/12/2026; requer convergência de schema entre Logística e `BDSD` — L25)*
+- **Observações:** Nenhuma alteração local ou criação de dados foi feita na AWS.
+
+---
+
 ## 2. Validação dos Defeitos Históricos (Rodada Anterior — 30/11/2026)
 
 ### BUG-HIST-001 — Condição de corrida entre cancelamento de pedido e abertura de frete
@@ -136,10 +164,10 @@
 - **Descrição:** Na `main` do repositório de QA (`afa8bf3`, commit `348cda6`), o Redpanda do kit não inicia localmente (`opção --set não reconhecida`). Embora o repositório de Infraestrutura tenha novos commits (`55e09a7` na sincronização pendente), a validação de Logística acoplada ao kit compartilhado permanece fora de escopo até consolidação da Infraestrutura. Todos os testes de integração e carga de Logística foram executados contra o `docker-compose.yml` próprio do módulo (`redpanda:v24.2.7`).
 - **Status:** Bloqueado (responsabilidade externa — Infraestrutura)
 
-### IMP-EXT-001 — Integração ponta a ponta com serviços reais de outros grupos (`Pedidos`, `Identity-Service`, `BDSD`)
+### IMP-EXT-001 — Integração ponta a ponta na AWS com serviços reais de outros grupos (`BDSD`, `Compra e Demanda`, `Pedidos`)
 
 - **Identificador:** `IMP-EXT-001`
-- **Título:** Dependências inter-grupos pendentes de integração unificada (incluindo convergência de schema com `BDSD` — L25)
-- **Serviço afetado:** Integração inter-grupos (`pedidos-service`, `Identity-Service`, `BDSD`, AWS Infraestrutura)
-- **Descrição:** Nos testes locais, `usuarios-falso` e `pedidos-falso` simulam Autenticação e Pedidos. Permanecem pendentes de integração entre grupos: (a) validação com token RS256 real do `Identity-Service` (o grupo já adicionou suporte prioritário a `JWT_JWKS_URL` injetado pela AWS em `e9f702f`), (b) troca real de eventos com `pedidos-service`, (c) convergência de schema com o banco central do grupo `BDSD` (conforme L25 em `docs/07-relatorio-tecnico.md`, o `010_logistica_transportadoras.sql` do BDSD reescreveu as tabelas no `public` em UUID, divergindo do DDL proposto por Logística) e (d) provisão dos 4 tópicos novos pela Infraestrutura.
-- **Status:** Bloqueado (dependência externa entre grupos)
+- **Título:** Dependências inter-grupos pendentes na AWS (convergência de schema com `BDSD` — L25 e criação de demandas/pedidos upstream)
+- **Serviço afetado:** Integração inter-grupos (`BDSD`, `demanda-service`, `pedidos-service`, `logistica-service`, `transportadoras-service`)
+- **Descrição:** Na validação ao vivo de 09/12/2026 (`810f6af`), foram **superados/confirmados como funcionais** três pontos antes pendentes: (a) autenticação com token RS256 real do `Identity-Service` e RBAC/contexto na AWS, (b) provisionamento oficial dos 4 tópicos extras de Logística pela Infraestrutura (`CONTRACTS.md` itens 19–22 e `init_topics.sh` em `3b69e72`) e (c) compatibilidade de contrato no evento `pedido_atualizado` (`CANCELADO`) entre Logística (`810f6af`) e Pedidos (`349225b`) — descartando como **falso positivo** o Conflito #1 de `docs/plano-qa-diario/analise-requisitos.md` (`evidencias/2026-12-09-auditoria-conflitos-eventos-nicole.log`). Permanecem bloqueando o fluxo ponta a ponta na AWS: (1) convergência de schema com `BDSD` (`010_logistica_transportadoras.sql` / `L25`, causa raiz do `BUG-AWS-LOG-001`) e (2) ausência de pedidos na AWS (`GET /api/v1/pedidos` retornou `total=0` em 09/12, somada ao HTTP 500 em `POST /api/v1/demandas` de Compra e Demanda no relatório de 08/12).
+- **Status:** Bloqueado (dependência externa entre grupos — `BDSD` e `Compra e Demanda`)
