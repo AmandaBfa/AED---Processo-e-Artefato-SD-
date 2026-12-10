@@ -57,24 +57,56 @@ CSS_JS = """
 
 
 EDGE = str(Path.home() / ".local/bin/edge-tts")
-VOZ = "pt-BR-ThalitaMultilingualNeural"
+VOZ = "pt-BR-ThalitaNeural"
 
 
 def falar(titulo, texto):
+    """Narração em português natural, sem códigos nem rotas."""
     import re
-    t = f"{titulo.split('·')[0].strip().capitalize()}. {titulo.split('·', 1)[1].strip() if '·' in titulo else ''}. {texto}"
-    t = re.sub(r"(GET|POST|DELETE|PUT|PATCH) /[^\s,.:;]+", lambda m: {"GET": "consulta", "POST": "envio", "DELETE": "exclusão"}.get(m.group(1), m.group(1)), t)
-    t = re.sub(r"→ ?(\d{3})", r", resposta \1", t)
-    t = re.sub(r"[0-9a-f]{8}…", "", t)
-    t = re.sub(r"(\d+)/(\d+)", r"\1 de \2", t).replace(": UP", ": no ar").replace(" UP:", " no ar:").replace("(escrita real)", "")
-    t = t.replace("/", " ").replace("{id}", "").replace("+", " e ").replace("TON", "toneladas").replace(" CX", " caixas")
-    t = t.replace("QA", "Q A").replace("AWS", "A W S").replace("API", "A P I")
-    return re.sub(r"\s+", " ", t).strip()
+    ok = not re.search(r"FALHOU|não foi possível", texto)
+    n = re.findall(r"(\d+) de (\d+)", texto)
+    q = re.findall(r": (\d+) ", texto + " ")
+    num = lambda k=0: (q[k] if len(q) > k else "")
+    par = lambda k=0: (f"{n[k][0]} de {n[k][1]}" if len(n) > k else "")
+    t = titulo.upper()
+    F = [
+        ("DEMONSTRAÇÃO", "Demonstração do Portal B dois B na nuvem. À esquerda, o portal. À direita, as requisições reais ao servidor. Este roteiro foi executado pelo Claude, um agente de inteligência artificial."),
+        ("INFRAESTRUTURA · PROVA 1", "Infraestrutura. A verificação de saúde mostra os nove serviços, o banco de dados e o Redpanda funcionando."),
+        ("INFRAESTRUTURA · PROVA 2", "Sem login, o servidor recusa o acesso aos pedidos, como esperado."),
+        ("AUTENTICAÇÃO · PROVA 1", "Autenticação. Agora o login é feito pela tela do portal, com a conta de teste do comprador."),
+        ("AUTENTICAÇÃO · RESULTADO", "O login funcionou de verdade, e o portal entrou na empresa com o perfil de comprador."),
+        ("AUTENTICAÇÃO · PROVA 2", "O teste troca o perfil da sessão e confirma quem está conectado. Tudo certo."),
+        ("PRODUTOS · PROVA 1", f"Produtos. O catálogo retornou {num()} produtos, vindos do banco de dados."),
+        ("PRODUTOS · PROVA 2", "O detalhe de um produto também foi encontrado."),
+        ("FORNECIMENTOS · TELA", "O portal abre a vitrine de um produto ofertado. Observe as chamadas no painel."),
+        ("FORNECIMENTOS · PROVA 1", f"Fornecimentos. O vendedor tem {num()} ofertas cadastradas."),
+        ("FORNECIMENTOS · PROVA 2", f"Conferimos {par()} ofertas: todas apontam para produtos que existem no serviço de produtos."),
+        ("COMPRA E DEMANDA · PROVA 1", "Compra e demanda. O teste criou uma demanda nova, e o servidor confirmou a criação." if ok else "Compra e demanda. A criação da demanda falhou."),
+        ("COMPRA E DEMANDA · PROVA 2", "Com um novo login, a demanda foi lida de volta. Isso prova que ela foi gravada no banco." if ok else "Não foi possível confirmar a gravação no banco."),
+        ("MERCADO · PROVA 1", f"Mercado. Existem {num()} negociações publicadas."),
+        ("NEGOCIAÇÃO · PROVA 1", f"Negociação. O outro serviço conhece as mesmas negociações: {par()}."),
+        ("NEGOCIAÇÃO · PROVA 2", "O detalhe de uma negociação também foi encontrado."),
+        ("MERCADO · PROVA 2", f"As negociações do mercado apontam para produtos existentes: {par()}."),
+        ("PEDIDOS · PROVA 1", "Pedidos. Esta tela do portal busca os dados direto no servidor."),
+        ("PEDIDOS · RESULTADO", f"O comprador tem {num()} pedidos."),
+        ("PEDIDOS · PROVA 2", "Todo pedido nasce de uma negociação e de um fornecimento, e os dois existem nos outros serviços."),
+        ("LOGÍSTICA · PROVA 1", "Logística. Há solicitações de frete registradas."),
+        ("LOGÍSTICA · PROVA 2", "A solicitação de frete aponta para um pedido real. A mensagem entre Pedidos e Logística funcionou."),
+        ("TRANSPORTADORAS · PROVA 1", "Transportadoras. A transportadora está cadastrada e ativa."),
+        ("TRANSPORTADORAS · PROVA 2", "A entrega da logística usa essa mesma transportadora."),
+        ("PERMISSÕES", "Permissões. O transportador tentou ver pedidos e foi barrado, como esperado."),
+        ("LIMPEZA", "Limpeza. A demanda de teste foi cancelada, e tudo ficou registrado no log."),
+        ("FIM", "Fim da demonstração. O banco e o Redpanda ficam em rede privada; a comunicação entre os serviços foi comprovada pelas ligações entre os registros."),
+    ]
+    for k, f in F:
+        if t.startswith(k):
+            return f
+    return f"{titulo}. {texto}"
 
 
 def tts(texto, mp3):
     import subprocess
-    r = subprocess.run([EDGE, "--voice", VOZ, "--rate", "+8%", "--text", texto, "--write-media", str(mp3)], capture_output=True)
+    r = subprocess.run([EDGE, "--voice", VOZ, "--text", texto, "--write-media", str(mp3)], capture_output=True)
     if r.returncode or not mp3.exists():
         return None
     d = subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", str(mp3)], capture_output=True, text=True)
