@@ -1,0 +1,140 @@
+{
+ "quando": "2026-12-10T16:32:39-03:00",
+ "passos": [
+  {
+   "passo": "cria demanda",
+   "status": 201,
+   "ok": true
+  },
+  {
+   "passo": "vitrine com a demanda 3 s depois",
+   "status": 200,
+   "ok": true
+  },
+  {
+   "passo": "vitrine com demanda de outra empresa (esperado 404/403)",
+   "status": 404,
+   "ok": true
+  },
+  {
+   "passo": "abre negociação B",
+   "status": 201,
+   "ok": true
+  },
+  {
+   "passo": "proposta preço negativo",
+   "status": 422,
+   "ok": true
+  },
+  {
+   "passo": "proposta preço zero",
+   "status": 422,
+   "ok": true
+  },
+  {
+   "passo": "proposta com texto",
+   "status": 422,
+   "ok": true
+  },
+  {
+   "passo": "proposta com 6 casas",
+   "status": 422,
+   "ok": true
+  },
+  {
+   "passo": "outra empresa propõe (esperado 403/404)",
+   "status": 404,
+   "ok": true
+  },
+  {
+   "passo": "fornecedor propõe fora da vez (esperado 409)",
+   "status": 409,
+   "ok": true
+  },
+  {
+   "passo": "comprador propõe 90,00",
+   "status": 201,
+   "ok": true
+  },
+  {
+   "passo": "outra empresa aceita (esperado 403/404)",
+   "status": 404,
+   "ok": true
+  },
+  {
+   "passo": "fornecedor contrapropõe 95,00",
+   "status": 201,
+   "ok": true
+  },
+  {
+   "passo": "lance em venda direta (esperado 4xx)",
+   "status": 409,
+   "ok": true
+  },
+  {
+   "passo": "histórico de propostas",
+   "status": 200,
+   "ok": true
+  },
+  {
+   "passo": "outra empresa recusa (esperado 403/404)",
+   "status": 404,
+   "ok": true
+  },
+  {
+   "passo": "comprador recusa",
+   "status": 200,
+   "ok": true
+  },
+  {
+   "passo": "aceitar negociação já encerrada (esperado 409)",
+   "status": 409,
+   "ok": true
+  },
+  {
+   "passo": "recusar de novo (esperado 409 ou 200 idempotente)",
+   "status": 409,
+   "ok": true
+  },
+  {
+   "passo": "recusada não gera pedido",
+   "status": 200,
+   "ok": true
+  },
+  {
+   "passo": "compra imediata",
+   "status": 201,
+   "ok": true
+  },
+  {
+   "passo": "pedido da compra imediata",
+   "status": 200,
+   "ok": true
+  },
+  {
+   "passo": "quantidade acima do estoque (esperado 4xx)",
+   "status": 409,
+   "ok": true
+  },
+  {
+   "passo": "fornecedor abre negociação (esperado 403)",
+   "status": 403,
+   "ok": true
+  },
+  {
+   "passo": "demanda inexistente (esperado 404/422)",
+   "status": 404,
+   "ok": true
+  },
+  {
+   "passo": "cancelar demanda de teste",
+   "status": 204,
+   "ok": true
+  },
+  {
+   "passo": "negociar com demanda cancelada (esperado 4xx)",
+   "status": 409,
+   "ok": true
+  }
+ ]
+}

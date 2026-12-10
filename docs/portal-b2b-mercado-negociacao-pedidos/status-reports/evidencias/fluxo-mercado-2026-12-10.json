@@ -1,0 +1,130 @@
+{
+ "quando": "2026-12-10T16:31:55-03:00",
+ "passos": [
+  {
+   "passo": "comprador cria demanda QA-AUTO",
+   "status": 201,
+   "ok": true
+  },
+  {
+   "passo": "vitrine com demandaId",
+   "status": 404,
+   "ok": false
+  },
+  {
+   "passo": "mercado: detalhe da demanda",
+   "status": 200,
+   "ok": true
+  },
+  {
+   "passo": "abrir negociação (venda direta)",
+   "status": 201,
+   "ok": true
+  },
+  {
+   "passo": "repetir com a mesma Idempotency-Key",
+   "status": 201,
+   "ok": true
+  },
+  {
+   "passo": "mesma chave com corpo diferente (esperado 409/422)",
+   "status": 409,
+   "ok": true
+  },
+  {
+   "passo": "detalhe da negociação (comprador)",
+   "status": 200,
+   "ok": true
+  },
+  {
+   "passo": "detalhe da negociação (fornecedor)",
+   "status": 200,
+   "ok": true
+  },
+  {
+   "passo": "mercado: detalhe da negociação",
+   "status": 200,
+   "ok": true
+  },
+  {
+   "passo": "listar propostas",
+   "status": 200,
+   "ok": true
+  },
+  {
+   "passo": "fornecedor propõe preço 95,00",
+   "status": 422,
+   "ok": false
+  },
+  {
+   "passo": "proposta com preço negativo (esperado 4xx)",
+   "status": 422,
+   "ok": true
+  },
+  {
+   "passo": "fornecedor aceita a própria proposta (esperado recusa 4xx)",
+   "status": 409,
+   "ok": true
+  },
+  {
+   "passo": "comprador aceita a proposta",
+   "status": 200,
+   "ok": true
+  },
+  {
+   "passo": "pedido gerado para a negociação",
+   "status": 200,
+   "ok": true
+  },
+  {
+   "passo": "detalhe do pedido",
+   "status": 200,
+   "ok": true
+  },
+  {
+   "passo": "histórico do pedido",
+   "status": 200,
+   "ok": true
+  },
+  {
+   "passo": "destino inválido (esperado 4xx)",
+   "status": 422,
+   "ok": true
+  },
+  {
+   "passo": "destino com data no passado (esperado 422)",
+   "status": 422,
+   "ok": true
+  },
+  {
+   "passo": "fornecedor informa destino (esperado 403)",
+   "status": 403,
+   "ok": true
+  },
+  {
+   "passo": "comprador informa destino",
+   "status": 200,
+   "ok": true
+  },
+  {
+   "passo": "repetir o mesmo destino (esperado 200)",
+   "status": 200,
+   "ok": true
+  },
+  {
+   "passo": "outro destino (esperado 409)",
+   "status": 409,
+   "ok": true
+  },
+  {
+   "passo": "pedido depois do destino",
+   "status": 200,
+   "ok": true
+  },
+  {
+   "passo": "cancelar demanda de teste",
+   "status": 204,
+   "ok": true
+  }
+ ]
+}
