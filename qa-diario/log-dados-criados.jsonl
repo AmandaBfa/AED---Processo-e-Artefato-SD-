@@ -29,3 +29,5 @@
 {"quando": "2026-12-10T18:12:08-03:00", "acao": "cancelado", "tipo": "demanda", "id": "6dbca355-56af-4efc-a184-fd31d5bc44b2", "origem": "diagnóstico manual do vídeo (Claude)", "status_http": 204}
 {"quando": "2026-12-10T18:13:24-03:00", "acao": "criado", "tipo": "demanda", "id": "6f618f81-52fb-47a3-9917-142dec033719", "origem": "video_demo.py", "status_http": 201}
 {"quando": "2026-12-10T18:14:39-03:00", "acao": "cancelado", "tipo": "demanda", "id": "6f618f81-52fb-47a3-9917-142dec033719", "origem": "video_demo.py", "status_http": 204}
+{"quando": "2026-12-10T18:19:00-03:00", "acao": "criado", "tipo": "demanda", "id": "0131e1ab-0670-41a0-bf4f-548c4f153d7a", "origem": "video_demo.py", "status_http": 201}
+{"quando": "2026-12-10T18:20:32-03:00", "acao": "cancelado", "tipo": "demanda", "id": "0131e1ab-0670-41a0-bf4f-548c4f153d7a", "origem": "video_demo.py", "status_http": 204}

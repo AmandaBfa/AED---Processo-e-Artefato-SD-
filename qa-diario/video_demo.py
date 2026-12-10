@@ -57,12 +57,36 @@ CSS_JS = """
 class Demo:
     def __init__(self, pg):
         self.pg, self.linhas, self.leg, self.n, self.roteiro = pg, [], None, 0, []
+        self.quadros = []  # (arquivo, instante)
+        (SAIDA / "quadros").mkdir(parents=True, exist_ok=True)
+
+    def quadro(self):
+        arq = SAIDA / "quadros" / f"{len(self.quadros):05d}.jpg"
+        try:
+            self.pg.screenshot(path=str(arq), type="jpeg", quality=80)
+            self.quadros.append((arq, time.monotonic()))
+        except Exception:
+            pass
+
+    def esperar(self, ms):
+        fim = time.monotonic() + ms / 1000
+        while time.monotonic() < fim:
+            self.quadro()
+            time.sleep(0.15)
+
+    def tela(self, rota, legenda=None):
+        try:
+            self.pg.goto(BASE + rota, wait_until="load", timeout=30000)
+        except Exception:
+            pass
+        self.esperar(2500)
 
     def desenhar(self):
         try:
             self.pg.evaluate("s => window.__qaDesenhar && window.__qaDesenhar(s)", {"linhas": self.linhas[-22:], "leg": self.leg})
         except Exception:
             pass
+        self.quadro()
 
     def linha(self, origem, metodo, rota, status, ms=None, det=""):
         cls = "ok" if status and 200 <= status < 300 else ("wa" if status in (401, 403, 404) else "er")
@@ -74,12 +98,12 @@ class Demo:
         self.leg = (titulo, texto)
         self.desenhar()
         self.roteiro.append({"hora": datetime.now(TZ).isoformat(timespec="seconds"), "titulo": titulo, "texto": texto})
-        self.pg.wait_for_timeout(int(espera * 1000))
+        self.esperar(espera * 1000)
 
     def print(self, nome):
         self.n += 1
         self.desenhar()
-        self.pg.wait_for_timeout(300)
+        self.esperar(300)
         self.pg.screenshot(path=str(PRINTS / f"{self.n:02d}-{nome}.png"))
 
 
@@ -88,8 +112,7 @@ def main():
     log_dados = RAIZ / "log-dados-criados.jsonl"
     with sync_playwright() as pw, httpx.Client(verify=False, timeout=25) as cli:
         b = pw.chromium.launch(channel="chrome", headless=True)
-        ctx = b.new_context(ignore_https_errors=True, viewport={"width": W, "height": H},
-                            record_video_dir=str(SAIDA / "bruto"), record_video_size={"width": W, "height": H})
+        ctx = b.new_context(ignore_https_errors=True, viewport={"width": W, "height": H}, device_scale_factor=1)
         ctx.add_init_script(CSS_JS)
         pg = ctx.new_page()
         d = Demo(pg)
@@ -133,7 +156,7 @@ def main():
 
         # ---------- Abertura e Infra ----------
         pg.goto(BASE + "/", wait_until="load", timeout=45000)
-        pg.wait_for_timeout(1500)
+        d.esperar(1500)
         d.legenda("Demonstração QA · Portal B2B na AWS · " + datetime.now(TZ).strftime("%d/%m/%Y %H:%M"),
                   "Esquerda: portal. Direita: cada requisição real ao back-end, com status e tempo. Roteiro executado pelo Claude (agente de IA).", 6)
         s, j = api("GET", "/health/ready?full=true")
@@ -153,13 +176,13 @@ def main():
         pg.fill("input[type=email], input[name=email], #email", P["comprador"]["email"])
         pg.fill("input[type=password]", P["comprador"]["senha"])
         pg.click("button[type=submit], button:has-text('Entrar')")
-        pg.wait_for_timeout(3500)
+        d.esperar(3500)
         if pg.get_by_text("Escolha o contexto").count():
             bt = pg.locator("button").filter(has_text="—")
             alvo = bt.filter(has_text="Comprador")
             d.print("identity-escolha-contexto")
             (alvo.first if alvo.count() else bt.first).click()
-            pg.wait_for_timeout(3500)
+            d.esperar(3500)
         d.legenda("AUTENTICAÇÃO · resultado", "Login real pelo Identity-Service: o portal entrou na empresa com o perfil Comprador.")
         d.print("identity-login-portal")
         tk_c = token("comprador", "BUYER")
@@ -189,6 +212,10 @@ def main():
         tk_v = token("vendedor", "SUPPLIER")
         s, j = api("GET", "/api/v1/fornecimentos", tk_v)
         fs = lista(j)
+        if fs:
+            d.legenda("FORNECIMENTOS · tela da vitrine do produto", "O portal abre a vitrine de um produto ofertado; veja no painel as chamadas que o navegador faz.", 1)
+            d.tela(f"/mercado/produtos/{fs[0]['produto_id']}/ofertas")
+            d.esperar(1500)
         d.legenda("FORNECIMENTOS · prova 1: ofertas do fornecedor", f"GET /api/v1/fornecimentos (vendedor) → {s}: {len(fs)} fornecimentos.")
         lig = sum(1 for f in fs[:5] if produto_existe(f.get("produto_id")))
         fs_n = min(len(fs), 5)
@@ -203,6 +230,7 @@ def main():
         corpo = {"produto_id": prod_dem, "unidade": un_dem, "quantidade": "12.00",
                  "destino": {"cidade": "QA-AUTO Goiania", "uf": "GO"},
                  "prazo_desejado": (datetime.now(TZ) + timedelta(days=20)).isoformat()}
+        d.tela("/demandas/nova")
         s, jd = api("POST", "/api/v1/demandas", tk_c, json=corpo)
         did = ((jd or {}).get("demandaId") or (jd or {}).get("demanda_id") or (jd or {}).get("id")) if isinstance(jd, dict) else None
         with open(log_dados, "a") as f:
@@ -218,6 +246,8 @@ def main():
         d.print("demanda-persistida")
 
         # ---------- Mercado e Negociação ----------
+        d.tela("/mercado/negociacoes")
+        d.print("mercado-tela")
         s, j = api("GET", "/api/v1/mercado/negociacoes", tk_c2)
         mn = lista(j)
         d.legenda("MERCADO · prova 1: negociações publicadas", f"GET /api/v1/mercado/negociacoes → {s}: {len(mn)} negociações.")
@@ -236,8 +266,8 @@ def main():
 
         # ---------- Pedidos (tela real do portal) ----------
         d.legenda("PEDIDOS · prova 1: a tela de pedidos do portal chama a API", "Abrindo /pedidos no portal. Veja no painel a chamada feita pelo próprio navegador.", 1.5)
-        pg.goto(BASE + "/pedidos", wait_until="load")
-        pg.wait_for_timeout(4000)
+        d.tela("/pedidos")
+        d.esperar(1500)
         d.print("pedidos-tela")
         s, j = api("GET", "/api/v1/pedidos", tk_c2)
         pe = lista(j)
@@ -253,6 +283,7 @@ def main():
         ids_ped = {x.get("pedidoId") for x in pe}
 
         # ---------- Logística ----------
+        d.tela("/fretes/entregas")
         s, j = api("GET", "/api/v1/logistica/solicitacoes", tk_c2)
         so = lista(j)
         d.legenda("LOGÍSTICA · prova 1: solicitações de frete", f"GET /api/v1/logistica/solicitacoes → {s}: {len(so)} solicitações.")
@@ -267,6 +298,7 @@ def main():
         en = lista(j)
 
         # ---------- Transportadoras ----------
+        d.tela("/fretes/cotacoes")
         tk_t = token("transportador", "CARRIER")
         s, j = api("GET", "/api/v1/transportadoras", tk_t)
         tr = lista(j)
@@ -288,10 +320,18 @@ def main():
         d.print("limpeza")
         d.legenda("Fim da demonstração",
                   "Limite: o banco e o Redpanda ficam em rede privada da AWS; a comunicação foi provada pelas APIs (IDs que ligam um serviço ao outro).", 6)
-        vid = pg.video.path()
+        d.esperar(1000)
         ctx.close()
         b.close()
-        Path(vid).rename(SAIDA / "demo-portal-b2b.webm")
+        lst = SAIDA / "quadros.txt"
+        with open(lst, "w") as f:
+            for (a, t), prox in zip(d.quadros, d.quadros[1:] + [(None, d.quadros[-1][1] + 1)]):
+                f.write(f"file '{a}'\nduration {max(prox[1] - t, 0.04):.3f}\n")
+            f.write(f"file '{d.quadros[-1][0]}'\n")
+        import subprocess
+        subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-f", "concat", "-safe", "0", "-i", str(lst),
+                        "-vf", "fps=10,format=yuv420p", "-c:v", "libx264", "-crf", "24", "-movflags", "+faststart",
+                        str(SAIDA / "demo-portal-b2b.mp4")], check=True)
         (SAIDA / "roteiro.json").write_text(json.dumps(d.roteiro, ensure_ascii=False, indent=1))
         print("ok", SAIDA)
 
