@@ -6,7 +6,8 @@
     "complementares": "node casos-complementares.cjs",
     "fornecimentos": "node checagem-fornecimentos.cjs",
     "login": "node login-identity.cjs",
-    "novidades": "node rastreamento-e-repasses.cjs"
+    "novidades": "node rastreamento-e-repasses.cjs",
+    "novidades-10-12": "node novidades-10-12.cjs"
   },
   "dependencies": {
     "axe-core": "4.12.1",

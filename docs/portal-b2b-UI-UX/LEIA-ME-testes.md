@@ -20,13 +20,14 @@ npm run complementares   # 8 casos das regras novas do professor (porta 4310)
 npm run fornecimentos    # critérios UX-FOR-01 a UX-FOR-08 (porta 4311)
 npm run login            # 10 casos do login (portas 4330 a 4332 e Identity simulado na 4399)
 npm run novidades        # 23 casos de rastreamento real, repasse de demandas e servidor (portas 4340 a 4342 e simulados na 4398)
+npm run novidades-10-12  # 5 casos das mudanças de 10/12: sino, cabeçalho, faixa, demanda e gancho de teste (porta 4350 e simulados na 4397)
 ```
 
 O teste de login sobe o servidor do frontend com `AUTH_MODE=identity` ligado a um Identity-Service simulado, com contas de teste criadas no próprio script. Não usa nenhuma conta real.
 
 ### Validação no endereço público (casos VP)
 
-Os casos VP-01 a VP-11 foram feitos à mão no Vercel, com as contas de demonstração do Identity-Service (o guia de consumo do Identity-Service lista as contas). O testador digita a senha; ela não fica em nenhum arquivo deste repositório. Resultados na seção 6 do [`relatorio-final.md`](relatorio-final.md).
+Os casos VP-01 a VP-11 foram feitos à mão no Vercel, com as contas de demonstração do Identity-Service (o guia de consumo do Identity-Service lista as contas). O testador digita a senha; ela não fica em nenhum arquivo deste repositório. Resultados na seção 8 do [`relatorio-final.md`](relatorio-final.md).
 
 Os resultados ficam em `testes/resultados/`.
 
