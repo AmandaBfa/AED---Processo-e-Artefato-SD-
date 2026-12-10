@@ -1,0 +1,282 @@
+{
+  "coletado_em": "2026-12-09T23:08:28-03:00",
+  "dia": "2026-12-09",
+  "grupos": {
+    "autenticacao": {
+      "repo": "Matheus-Allvz/Identity-Service",
+      "commits": [
+        {
+          "autor": "Matheus Alves",
+          "data": "2026-12-10T00:50:30Z",
+          "mensagem": "Merge pull request #58 from Matheus-Allvz/feat/ma/esqueci-senha-email",
+          "merge": true,
+          "sha": "25eb8e4",
+          "hora": "21:50"
+        },
+        {
+          "autor": "Matheus-Allvz",
+          "data": "2026-12-10T00:43:40Z",
+          "mensagem": "Merge origin/main into feat/ma/esqueci-senha-email",
+          "merge": true,
+          "sha": "2467b2a",
+          "hora": "21:43"
+        },
+        {
+          "autor": "Matheus Alves",
+          "data": "2026-12-10T00:36:32Z",
+          "mensagem": "Merge pull request #57 from Matheus-Allvz/docs/c-081-troca-senha-demo",
+          "merge": true,
+          "sha": "64eb3ff",
+          "hora": "21:36"
+        },
+        {
+          "autor": "Matheus-Allvz-Actuar",
+          "data": "2026-12-10T00:36:08Z",
+          "mensagem": "docs: replace the old demo password with a placeholder",
+          "merge": false,
+          "sha": "3c2e89e",
+          "hora": "21:36"
+        },
+        {
+          "autor": "Matheus Alves",
+          "data": "2026-12-10T00:29:10Z",
+          "mensagem": "Merge pull request #56 from Matheus-Allvz/fix/ma/front-sem-credenciais",
+          "merge": true,
+          "sha": "f5c9ccc",
+          "hora": "21:29"
+        },
+        {
+          "autor": "Matheus-Allvz",
+          "data": "2026-12-10T00:27:51Z",
+          "mensagem": "feat(playground): label environments PRD (AWS, integração) and VPS (legado) (C-078, Q-5)",
+          "merge": false,
+          "sha": "5c41351",
+          "hora": "21:27"
+        },
+        {
+          "autor": "Matheus Alves",
+          "data": "2026-12-10T00:23:37Z",
+          "mensagem": "Merge pull request #54 from Matheus-Allvz/docs/ma/q185-answered",
+          "merge": true,
+          "sha": "3123ab5",
+          "hora": "21:23"
+        },
+        {
+          "autor": "Matheus-Allvz",
+          "data": "2026-12-10T00:21:35Z",
+          "mensagem": "Merge remote-tracking branch 'origin/main' into feat/ma/esqueci-senha-email",
+          "merge": true,
+          "sha": "9f92f87",
+          "hora": "21:21"
+        },
+        {
+          "autor": "Matheus-Allvz",
+          "data": "2026-12-10T00:21:04Z",
+          "mensagem": "docs(aracne): track the PRDs, ADRs, tasks and board cards of features 001 and 003 to 006",
+          "merge": false,
+          "sha": "f523db0",
+          "hora": "21:21"
+        },
+        {
+          "autor": "Matheus-Allvz",
+          "data": "2026-12-10T00:21:01Z",
+          "mensagem": "docs: record NEW-11 to NEW-13, D-36 to D-38 and mark NEW-09 as implemented and published",
+          "merge": false,
+          "sha": "e19e2bc",
+          "hora": "21:21"
+        },
+        {
+          "autor": "Matheus-Allvz",
+          "data": "2026-12-10T00:21:01Z",
+          "mensagem": "docs(new-12,new-13): track the tasks.md of features 004 and 005 as written by the planning",
+          "merge": false,
+          "sha": "346586c",
+          "hora": "21:21"
+        },
+        {
+          "autor": "Matheus-Allvz",
+          "data": "2026-12-10T00:21:01Z",
+          "mensagem": "docs(new-11): track the 003 tasks and cancel T-006 to T-012, revoked by D-37",
+          "merge": false,
+          "sha": "16bc133",
+          "hora": "21:21"
+        },
+        {
+          "autor": "Matheus-Allvz",
+          "data": "2026-12-10T00:21:01Z",
+          "mensagem": "docs(specs): mark the finished tasks of features 001 and 002 as done",
+          "merge": false,
+          "sha": "196039e",
+          "hora": "21:21"
+        },
+        {
+          "autor": "Matheus-Allvz",
+          "data": "2026-12-10T00:21:01Z",
+          "mensagem": "chore: ignore the Aracne state folders and keep the spec folder tracked",
+          "merge": false,
+          "sha": "e687211",
+          "hora": "21:21"
+        }
+      ],
+      "erro": null,
+      "ultimo": {
+        "data": "2026-12-10T00:50:30Z",
+        "sha": "25eb8e4"
+      }
+    },
+    "fornecimento-produtos": {
+      "repo": "davicalvarenga/Sistema-MicServ-SD",
+      "commits": [
+        {
+          "autor": "Davi Coelho de Alvarenga",
+          "data": "2026-12-10T00:38:51Z",
+          "mensagem": "Consumidor Kafka não para em falha e documentação de empresa_cadastrada (#70)",
+          "merge": false,
+          "sha": "5fa0f9a",
+          "hora": "21:38"
+        }
+      ],
+      "erro": null,
+      "ultimo": {
+        "data": "2026-12-10T00:38:51Z",
+        "sha": "5fa0f9a"
+      }
+    },
+    "mercado-negociacao-pedidos": {
+      "repo": "brunnoalexcson/portal-b2b-mercado-negociacao-pedidos",
+      "commits": [],
+      "erro": null,
+      "ultimo": {
+        "data": "2026-12-08T00:20:17Z",
+        "sha": "349225b"
+      }
+    },
+    "compra-demanda": {
+      "repo": "LuccaStuart/portal-b2b-compra-demanda",
+      "commits": [],
+      "erro": null,
+      "ultimo": {
+        "data": "2026-12-06T20:47:52Z",
+        "sha": "f1586a2"
+      }
+    },
+    "logistica-transporte": {
+      "repo": "ArrozbR/portal-b2b-logistica-transporte",
+      "commits": [
+        {
+          "autor": "ArrozbR",
+          "data": "2026-12-09T22:18:25Z",
+          "mensagem": "docs: ESP-LOG-001 1.14 e ESP-TRP-001 1.10 no modelo do banco do grupo de Banco",
+          "merge": false,
+          "sha": "e5f4719",
+          "hora": "19:18"
+        },
+        {
+          "autor": "ArrozbR",
+          "data": "2026-12-09T22:17:39Z",
+          "mensagem": "feat: persistência no modelo 010 do banco do grupo de Banco, com ids UUID (L25)",
+          "merge": false,
+          "sha": "1a56b9b",
+          "hora": "19:17"
+        }
+      ],
+      "erro": null,
+      "ultimo": {
+        "data": "2026-12-09T22:18:25Z",
+        "sha": "e5f4719"
+      }
+    },
+    "ux-ui": {
+      "repo": "HugoParzival007/portal-b2b-UI-UX",
+      "commits": [],
+      "erro": null,
+      "ultimo": {
+        "data": "2026-12-07T15:19:37Z",
+        "sha": "b0e76c0"
+      }
+    },
+    "banco-de-dados": {
+      "repo": "zzMaverick/BDSD",
+      "commits": [
+        {
+          "autor": "Rafael Miranda",
+          "data": "2026-12-10T01:22:51Z",
+          "mensagem": "Merge pull request #32 from zzMaverick/docs/formalizacao-requisitos-issue-1",
+          "merge": true,
+          "sha": "ee0e2e0",
+          "hora": "22:22"
+        },
+        {
+          "autor": "Rael",
+          "data": "2026-12-10T01:20:06Z",
+          "mensagem": "docs: esclarece a validação do CA-050 revisado",
+          "merge": false,
+          "sha": "e334f01",
+          "hora": "22:20"
+        },
+        {
+          "autor": "Rafaella Agapito",
+          "data": "2026-12-10T00:11:30Z",
+          "mensagem": "docs: atualiza README com requisitos revisados",
+          "merge": false,
+          "sha": "dc30dd3",
+          "hora": "21:11"
+        },
+        {
+          "autor": "Rafaella Agapito",
+          "data": "2026-12-09T23:56:26Z",
+          "mensagem": "docs: atualiza registro da revisao dos requisitos",
+          "merge": false,
+          "sha": "effa489",
+          "hora": "20:56"
+        },
+        {
+          "autor": "Rafaella Agapito",
+          "data": "2026-12-09T23:32:27Z",
+          "mensagem": "docs: atualiza DR-BD-002 para versao 1.1",
+          "merge": false,
+          "sha": "8ca76ad",
+          "hora": "20:32"
+        },
+        {
+          "autor": "Rafaella Agapito",
+          "data": "2026-12-09T23:10:05Z",
+          "mensagem": "Merge pull request #31 from zzMaverick/docs/revisao-requisitos-issue-1",
+          "merge": true,
+          "sha": "996b713",
+          "hora": "20:10"
+        },
+        {
+          "autor": "Rafaella Agapito",
+          "data": "2026-12-09T22:54:36Z",
+          "mensagem": "docs: referencia revisao de requisitos no README",
+          "merge": false,
+          "sha": "e393062",
+          "hora": "19:54"
+        },
+        {
+          "autor": "Rafaella Agapito",
+          "data": "2026-12-09T22:46:41Z",
+          "mensagem": "docs: registra revisao do RNF-002 e CA-050",
+          "merge": false,
+          "sha": "87249cf",
+          "hora": "19:46"
+        }
+      ],
+      "erro": null,
+      "ultimo": {
+        "data": "2026-12-10T01:22:51Z",
+        "sha": "ee0e2e0"
+      }
+    },
+    "infraestrutura": {
+      "repo": "Printf-PedroCardoso/portal-b2b-kit-infra",
+      "commits": [],
+      "erro": null,
+      "ultimo": {
+        "data": "2026-12-08T21:38:22Z",
+        "sha": "3b69e72"
+      }
+    }
+  }
+}

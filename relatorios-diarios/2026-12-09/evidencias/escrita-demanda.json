@@ -1,0 +1,27 @@
+{
+  "quando": "2026-12-09T23:02:02-03:00",
+  "produto_usado": "965bcc12-1f20-4cf7-bdfa-c4489ef17ceb",
+  "demanda_id": null,
+  "etapas": [
+    {
+      "etapa": "criar",
+      "status": 500,
+      "ms": 807,
+      "corpo": {
+        "tipo": "objeto",
+        "chaves": [
+          "correlationId",
+          "detail",
+          "instance",
+          "status",
+          "title",
+          "type"
+        ],
+        "correlationId": "None",
+        "title": "Internal Server Error",
+        "detail": "Erro interno",
+        "status": "500"
+      }
+    }
+  ]
+}
