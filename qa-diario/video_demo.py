@@ -33,6 +33,8 @@ CSS_JS = """
    #qa-painel h3{margin:0 0 6px;font:bold 13px Menlo,monospace;color:#fff}
    #qa-painel .l{border-bottom:1px solid #2a2a2a;padding:3px 0;white-space:pre-wrap;word-break:break-all}
    #qa-painel .ok{color:#5fd35f}#qa-painel .er{color:#ff6b6b}#qa-painel .wa{color:#f0c040}#qa-painel .src{color:#888}
+   #qa-painel .hl{background:#f7e15a;color:#000!important;border-left:6px solid #ff9900;padding-left:4px}#qa-painel .hl span{color:#000!important;font-weight:bold}
+   #qa-leg .seta{color:#c60;font-weight:bold}
    #qa-leg{position:fixed;left:12px;bottom:12px;width:calc(100vw - %(P)dpx - 24px);background:#fff;color:#000;border:2px solid #000;font:15px/1.4 Menlo,monospace;padding:8px 12px;z-index:2147483647;box-sizing:border-box}
    #qa-leg b{display:block}`;
   document.head.appendChild(st);
@@ -45,8 +47,8 @@ CSS_JS = """
   const p = document.getElementById('qa-painel'), l = document.getElementById('qa-leg');
   if (!p || !l) return;
   p.innerHTML = '<h3>BACK-END · requisições reais (AWS)</h3>' + s.linhas.map(x =>
-     `<div class="l"><span class="src">${x.hora} ${x.origem}</span> <span class="${x.cls}">${x.metodo} ${x.rota} → ${x.status}</span>${x.ms!=null?' <span class=src>'+x.ms+'ms</span>':''}${x.det?'\\n  '+x.det:''}</div>`).join('');
-  l.innerHTML = s.leg ? `<b>${s.leg[0]}</b>${s.leg[1]||''}` : '';
+     `<div class="l${x.hl?' hl':''}">${x.hl?'▶ ':''}<span class="src">${x.hora} ${x.origem}</span> <span class="${x.cls}">${x.metodo} ${x.rota} → ${x.status}</span>${x.ms!=null?' <span class=src>'+x.ms+'ms</span>':''}${x.det?'\\n  '+x.det:''}</div>`).join('');
+  l.innerHTML = s.leg ? `<b>${s.leg[0]}</b>${s.leg[1]||''}${s.nhl?`<br><span class=seta>▶ ${s.nhl} requisição(ões) desta etapa destacada(s) em amarelo no painel →</span>`:''}` : '';
   l.style.display = s.leg ? 'block' : 'none';
  };
  document.addEventListener('DOMContentLoaded', add); setInterval(add, 300);
@@ -54,17 +56,44 @@ CSS_JS = """
 """ % {"P": PAINEL}
 
 
+EDGE = str(Path.home() / ".local/bin/edge-tts")
+VOZ = "pt-BR-ThalitaMultilingualNeural"
+
+
+def falar(titulo, texto):
+    import re
+    t = f"{titulo.split('·')[0].strip().capitalize()}. {titulo.split('·', 1)[1].strip() if '·' in titulo else ''}. {texto}"
+    t = re.sub(r"(GET|POST|DELETE|PUT|PATCH) /[^\s,.:;]+", lambda m: {"GET": "consulta", "POST": "envio", "DELETE": "exclusão"}.get(m.group(1), m.group(1)), t)
+    t = re.sub(r"→ ?(\d{3})", r", resposta \1", t)
+    t = re.sub(r"[0-9a-f]{8}…", "", t)
+    t = re.sub(r"(\d+)/(\d+)", r"\1 de \2", t).replace(": UP", ": no ar").replace(" UP:", " no ar:").replace("(escrita real)", "")
+    t = t.replace("/", " ").replace("{id}", "").replace("+", " e ").replace("TON", "toneladas").replace(" CX", " caixas")
+    t = t.replace("QA", "Q A").replace("AWS", "A W S").replace("API", "A P I")
+    return re.sub(r"\s+", " ", t).strip()
+
+
+def tts(texto, mp3):
+    import subprocess
+    r = subprocess.run([EDGE, "--voice", VOZ, "--rate", "+8%", "--text", texto, "--write-media", str(mp3)], capture_output=True)
+    if r.returncode or not mp3.exists():
+        return None
+    d = subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", str(mp3)], capture_output=True, text=True)
+    return float(d.stdout.strip() or 0)
+
+
 class Demo:
     def __init__(self, pg):
         self.pg, self.linhas, self.leg, self.n, self.roteiro = pg, [], None, 0, []
         self.quadros = []  # (arquivo, instante)
+        self.audios, self.marca, self.desconto = [], 0, 0.0
+        (SAIDA / "audio").mkdir(parents=True, exist_ok=True)
         (SAIDA / "quadros").mkdir(parents=True, exist_ok=True)
 
     def quadro(self):
         arq = SAIDA / "quadros" / f"{len(self.quadros):05d}.jpg"
         try:
             self.pg.screenshot(path=str(arq), type="jpeg", quality=80)
-            self.quadros.append((arq, time.monotonic()))
+            self.quadros.append((arq, time.monotonic() - self.desconto))
         except Exception:
             pass
 
@@ -83,7 +112,8 @@ class Demo:
 
     def desenhar(self):
         try:
-            self.pg.evaluate("s => window.__qaDesenhar && window.__qaDesenhar(s)", {"linhas": self.linhas[-22:], "leg": self.leg})
+            self.pg.evaluate("s => window.__qaDesenhar && window.__qaDesenhar(s)",
+                             {"linhas": self.linhas[-22:], "leg": self.leg, "nhl": sum(1 for x in self.linhas if x.get("hl"))})
         except Exception:
             pass
         self.quadro()
@@ -94,11 +124,25 @@ class Demo:
                             "rota": rota.replace(BASE, ""), "status": status, "ms": ms, "det": det[:150], "cls": cls})
         self.desenhar()
 
-    def legenda(self, titulo, texto, espera=4.5):
+    def legenda(self, titulo, texto, espera=4.5, fala=None):
+        novas = self.linhas[self.marca:]
+        if novas:
+            for x in self.linhas:
+                x["hl"] = False
+            for x in novas:
+                x["hl"] = True
+        self.marca = len(self.linhas)
+        fala = fala or falar(titulo, texto)
+        mp3 = SAIDA / "audio" / f"{len(self.audios):02d}.mp3"
+        t_tts = time.monotonic()
+        dur = tts(fala, mp3)
+        self.desconto += time.monotonic() - t_tts
         self.leg = (titulo, texto)
         self.desenhar()
-        self.roteiro.append({"hora": datetime.now(TZ).isoformat(timespec="seconds"), "titulo": titulo, "texto": texto})
-        self.esperar(espera * 1000)
+        if dur:
+            self.audios.append((mp3, time.monotonic() - self.desconto))
+        self.roteiro.append({"hora": datetime.now(TZ).isoformat(timespec="seconds"), "titulo": titulo, "texto": texto, "fala": fala})
+        self.esperar(max(espera, (dur or 0) + 0.8) * 1000)
 
     def print(self, nome):
         self.n += 1
@@ -331,6 +375,16 @@ def main():
         import subprocess
         subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-f", "concat", "-safe", "0", "-i", str(lst),
                         "-vf", "fps=10,format=yuv420p", "-c:v", "libx264", "-crf", "24", "-movflags", "+faststart",
+                        str(SAIDA / "video-mudo.mp4")], check=True)
+        t0 = d.quadros[0][1]
+        ent, filt = [], []
+        for i, (a, t) in enumerate(d.audios):
+            ent += ["-i", str(a)]
+            ms = max(int((t - t0) * 1000), 0)
+            filt.append(f"[{i + 1}:a]adelay={ms}|{ms}[a{i}]")
+        mix = ";".join(filt) + ";" + "".join(f"[a{i}]" for i in range(len(d.audios))) + f"amix=inputs={len(d.audios)}:normalize=0[aout]"
+        subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", str(SAIDA / "video-mudo.mp4"), *ent, "-filter_complex", mix,
+                        "-map", "0:v", "-map", "[aout]", "-c:v", "copy", "-c:a", "aac", "-b:a", "128k", "-shortest",
                         str(SAIDA / "demo-portal-b2b.mp4")], check=True)
         (SAIDA / "roteiro.json").write_text(json.dumps(d.roteiro, ensure_ascii=False, indent=1))
         print("ok", SAIDA)
