@@ -78,7 +78,7 @@ def falar(titulo, texto):
         ("AUTENTICAÇÃO · PROVA 2", "O teste troca o perfil da sessão e confirma quem está conectado. Tudo certo."),
         ("PRODUTOS · PROVA 1", f"Produtos. O catálogo retornou {num()} produtos, vindos do banco de dados."),
         ("PRODUTOS · PROVA 2", "O detalhe de um produto também foi encontrado."),
-        ("FORNECIMENTOS · TELA", "O portal abre a vitrine de um produto ofertado. Observe as chamadas no painel."),
+        ("FORNECIMENTOS · TELA", "Fornecimentos. Agora com a conta de vendedor: desde as dezenove horas, esta tela busca produtos e fornecimentos direto nos serviços. Observe as chamadas no painel."),
         ("FORNECIMENTOS · PROVA 1", f"Fornecimentos. O vendedor tem {num()} ofertas cadastradas."),
         ("FORNECIMENTOS · PROVA 2", f"Conferimos {par()} ofertas: todas apontam para produtos que existem no serviço de produtos."),
         ("COMPRA E DEMANDA · PROVA 1", "Compra e demanda. O teste criou uma demanda nova, e o servidor confirmou a criação." if ok else "Compra e demanda. A criação da demanda falhou."),
@@ -202,7 +202,14 @@ def main():
         def api(metodo, rota, tk=None, origem="teste", **kw):
             h = {"Authorization": f"Bearer {tk}"} if tk else {}
             t0 = time.perf_counter()
-            r = cli.request(metodo, BASE + rota, headers=h, **kw)
+            for tentativa in range(3):
+                try:
+                    r = cli.request(metodo, BASE + rota, headers=h, **kw)
+                    break
+                except httpx.TransportError:
+                    if tentativa == 2:
+                        raise
+                    time.sleep(2)
             ms = round((time.perf_counter() - t0) * 1000)
             try:
                 j = r.json()
@@ -288,10 +295,32 @@ def main():
         tk_v = token("vendedor", "SUPPLIER")
         s, j = api("GET", "/api/v1/fornecimentos", tk_v)
         fs = lista(j)
-        if fs:
-            d.legenda("FORNECIMENTOS · tela da vitrine do produto", "O portal abre a vitrine de um produto ofertado; veja no painel as chamadas que o navegador faz.", 1)
-            d.tela(f"/mercado/produtos/{fs[0]['produto_id']}/ofertas")
+        # Tela de Fornecimentos com a conta de vendedor (integrada às APIs no commit 86477f0, 10/12 19:02)
+        ctx_v = b.new_context(ignore_https_errors=True, viewport={"width": W, "height": H}, device_scale_factor=1)
+        ctx_v.add_init_script(CSS_JS)
+        pg_v = ctx_v.new_page()
+        pg_v.on("response", on_resp)
+        pg_c, d.pg = d.pg, pg_v
+        try:
+            d.tela("/")
+            pg_v.fill("input[type=email], input[name=email], #email", P["vendedor"]["email"])
+            pg_v.fill("input[type=password]", P["vendedor"]["senha"])
+            pg_v.click("button[type=submit], button:has-text('Entrar')")
+            d.esperar(3000)
+            if pg_v.get_by_text("Escolha o contexto").count():
+                bt = pg_v.locator("button").filter(has_text="—")
+                a = bt.filter(has_text="Fornecedor")
+                (a.first if a.count() else bt.first).click()
+                d.esperar(2500)
+            d.tela("/fornecimentos")
             d.esperar(1500)
+            d.legenda("FORNECIMENTOS · tela do fornecedor (integrada às APIs às 19h)",
+                      "Login como vendedor. A tela Fornecimentos agora busca produtos e fornecimentos direto nas APIs; veja as chamadas do portal no painel.")
+            d.print("fornecimentos-tela-vendedor")
+        finally:
+            d.pg = pg_c
+            ctx_v.close()
+        d.desenhar()
         d.legenda("FORNECIMENTOS · prova 1: ofertas do fornecedor", f"GET /api/v1/fornecimentos (vendedor) → {s}: {len(fs)} fornecimentos.")
         lig = sum(1 for f in fs[:5] if produto_existe(f.get("produto_id")))
         fs_n = min(len(fs), 5)

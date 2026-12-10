@@ -37,3 +37,7 @@
 {"quando": "2026-12-10T18:49:52-03:00", "acao": "cancelado", "tipo": "demanda", "id": "43e3f730-56b2-42cd-a20f-05b8a7ce831d", "origem": "video_demo.py", "status_http": 204}
 {"quando": "2026-12-10T19:24:53-03:00", "acao": "criado", "tipo": "demanda", "id": "751d5a88-380c-44d0-85da-d79b4c3c44b7", "origem": "video_demo.py", "status_http": 201}
 {"quando": "2026-12-10T19:28:12-03:00", "acao": "cancelado", "tipo": "demanda", "id": "751d5a88-380c-44d0-85da-d79b4c3c44b7", "origem": "video_demo.py", "status_http": 204}
+{"quando": "2026-12-10T20:03:46-03:00", "acao": "criado", "tipo": "demanda", "id": "d19fc80e-10c0-467b-a342-17e90cb48ba6", "origem": "video_demo.py", "status_http": 201}
+{"quando": "2026-12-10T20:07:21-03:00", "acao": "cancelado", "tipo": "demanda", "id": "d19fc80e-10c0-467b-a342-17e90cb48ba6", "origem": "limpeza manual após falha de rede no video_demo.py (Claude)", "status_http": 204}
+{"quando": "2026-12-10T20:10:38-03:00", "acao": "criado", "tipo": "demanda", "id": "e08a0fcf-ffb4-44ed-870c-74c28a093187", "origem": "video_demo.py", "status_http": 201}
+{"quando": "2026-12-10T20:13:53-03:00", "acao": "cancelado", "tipo": "demanda", "id": "e08a0fcf-ffb4-44ed-870c-74c28a093187", "origem": "video_demo.py", "status_http": 204}
