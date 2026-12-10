@@ -10,3 +10,4 @@ Gravado pelo Claude (agente de IA) com o script `qa-diario/video_demo.py`, no am
 - Limite: banco e Redpanda ficam em rede privada da AWS; não aparecem diretamente no vídeo.
 
 Arquivos: `demo-portal-b2b-frontend-backend-elevenlabs.mp4`, `prints/` (um print por etapa), `roteiro.json` (legendas e falas com horário).
+- Edição: trechos com tela parada e sem narração por mais de 1,2 s foram encurtados (6 min → 3 min). Nenhuma fala nem mudança de tela foi cortada.
