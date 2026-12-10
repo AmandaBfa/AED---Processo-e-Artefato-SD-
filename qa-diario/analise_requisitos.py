@@ -52,7 +52,7 @@ conflito([(INF, "INF-06")], "Infraestrutura × Banco de Dados",
 conflito([(INF, "RFI-09.3"), ("Fornecimento e Produtos", "RNF-05"), ("Pedidos", "RNF-05"), ("Negociação", "RNF-11"),
           ("Banco de Dados", "RNF-002"), ("Banco de Dados", "RF-001")],
          "Infraestrutura × Banco de Dados × serviços",
-         "Organização do banco: 1 schema por serviço (RFI-09.3, D-02, Fornecimento, Pedidos, Demanda) × modelo único no schema public (README da Infra, BDSD) × 9 bancos separados (BDSD RNF-002, que o próprio BDSD marca como não atendido).")
+         "Organização do banco: 1 schema por serviço (RFI-09.3, D-02, Fornecimento, Pedidos, Demanda) × modelo único no schema public (README da Infra, BDSD) × BDSD v1.1 (09/12): banco compartilhado com permissões por serviço, mas o script de permissões da Infra libera todo o public a todos (reteste do CA-050).")
 conflito([(INF, "RF-17"), (INF, "RNF-05")], "Infraestrutura × todos os serviços",
          "Saúde: RF-17 pede GET /health com {\"status\":\"UP\"}; RNF-05 pede /health/live e /health/ready; os serviços usam /health e /health/ready.")
 conflito([(INF, "RF-13"), (INF, "RFI-05"), (INF, "SW-08"), ("Fornecimento e Produtos", "RNF-15"),

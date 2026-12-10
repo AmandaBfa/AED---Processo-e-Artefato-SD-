@@ -1,0 +1,21 @@
+servico;tipo;operacao;esperado;obtido;resultado;detalhe
+svc_usuarios;credencial;SELECT 1;BLOQUEADO;BLOQUEADO;OK;psql: error: connection to server at "172.17.0.2", port 5432 failed: FATAL:  password authentication failed for user "svc_usuarios" 
+svc_usuarios;credencial;SELECT current_user;PERMITIDO;PERMITIDO;OK;svc_usuarios 
+svc_usuarios;proprio;SELECT count(*) FROM usuarios."__EFMigrationsHistory";PERMITIDO;PERMITIDO;OK;3 
+svc_pedidos;proprio;SELECT count(*) FROM pedidos.pedido_temporario;PERMITIDO;PERMITIDO;OK;0 
+svc_logistica;proprio;SELECT count(*) FROM logistica.entrega;PERMITIDO;PERMITIDO;OK;0 
+svc_produtos;proprio;UPDATE public.produto SET nome = nome;PERMITIDO;PERMITIDO;OK;UPDATE 0 
+svc_pedidos;proprio;UPDATE public.pedido SET status = status;PERMITIDO;PERMITIDO;OK;UPDATE 0 
+svc_logistica;outro_schema;SELECT count(*) FROM pedidos.pedido_temporario;BLOQUEADO;BLOQUEADO;OK;ERROR:  permission denied for schema pedidos LINE 1: SELECT count(*) FROM pedidos.pedido_temporario                              ^ 
+svc_mercado;outro_schema;SELECT count(*) FROM usuarios.user_account;BLOQUEADO;BLOQUEADO;OK;ERROR:  permission denied for schema usuarios LINE 1: SELECT count(*) FROM usuarios.user_account                              ^ 
+svc_produtos;outro_schema;DELETE FROM fornecimentos.oferta WHERE false;BLOQUEADO;BLOQUEADO;OK;ERROR:  permission denied for table oferta 
+svc_demanda;outro_schema;SELECT count(*) FROM logistica.entrega;BLOQUEADO;BLOQUEADO;OK;ERROR:  permission denied for schema logistica LINE 1: SELECT count(*) FROM logistica.entrega                              ^ 
+svc_usuarios;public_outro_dominio;SELECT count(*) FROM public.pedido;BLOQUEADO;PERMITIDO;FALHA;0 
+svc_usuarios;public_outro_dominio;UPDATE public.pedido SET status = status;BLOQUEADO;PERMITIDO;FALHA;UPDATE 0 
+svc_logistica;public_outro_dominio;DELETE FROM public.produto WHERE false;BLOQUEADO;PERMITIDO;FALHA;DELETE 0 
+svc_transportadoras;public_outro_dominio;UPDATE public.empresa SET status = status;BLOQUEADO;PERMITIDO;FALHA;UPDATE 0 
+svc_demanda;public_outro_dominio;DELETE FROM public.pedido WHERE false;BLOQUEADO;PERMITIDO;FALHA;DELETE 0 
+svc_mercado;public_outro_dominio;UPDATE public.cotacao_frete SET status = status;BLOQUEADO;PERMITIDO;FALHA;UPDATE 0 
+svc_produtos;public_outro_dominio;DELETE FROM public.empresa WHERE false;BLOQUEADO;PERMITIDO;FALHA;DELETE 0 
+svc_negociacao;public_outro_dominio;UPDATE public.demanda SET status = status;BLOQUEADO;PERMITIDO;FALHA;UPDATE 0 
+svc_mercado;outro_schema;INSERT INTO fornecimentos.fornecimento_oferta SELECT * FROM fornecimentos.fornecimento_oferta WHERE false;CONFIRMAR;PERMITIDO;FALHA;INSERT 0 0 

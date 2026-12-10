@@ -1,0 +1,349 @@
+CREATE ROLE
+CREATE ROLE
+CREATE ROLE
+CREATE ROLE
+CREATE ROLE
+CREATE ROLE
+CREATE ROLE
+CREATE ROLE
+CREATE ROLE
+CREATE ROLE
+00_criar_roles (Infra) rc=0
+BEGIN
+SET
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+COMMIT
+01_estrutura (BDSD) rc=0
+BEGIN
+INSERT 0 3
+COMMIT
+02_carga_perfis (BDSD) rc=0
+BEGIN
+psql:/bdsd/migrations/001_schema_usuarios.sql:3: WARNING:  there is already a transaction in progress
+CREATE SCHEMA
+SET
+CREATE TABLE
+DO
+DO
+DO
+DO
+DO
+DO
+DO
+DO
+DO
+DO
+DO
+DO
+DO
+DO
+DO
+DO
+DO
+DO
+DO
+DO
+DO
+DO
+DO
+DO
+DO
+DO
+DO
+DO
+DO
+DO
+DO
+DO
+DO
+DO
+DO
+DO
+DO
+DO
+DO
+DO
+DO
+DO
+DO
+DO
+DO
+DO
+COMMIT
+WARNING:  there is no transaction in progress
+migrations/001_schema_usuarios.sql rc=0
+psql:/bdsd/migrations/002_add_user_provisioning.sql:5: WARNING:  there is already a transaction in progress
+BEGIN
+SET
+ALTER TABLE
+ALTER TABLE
+psql:/bdsd/migrations/002_add_user_provisioning.sql:18: NOTICE:  constraint "ck_user_account_temporary_password" of relation "user_account" does not exist, skipping
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+UPDATE 1
+INSERT 0 1
+COMMIT
+WARNING:  there is no transaction in progress
+migrations/002_add_user_provisioning.sql rc=0
+BEGIN
+psql:/bdsd/migrations/003_permissoes_usuarios.sql:4: WARNING:  there is already a transaction in progress
+GRANT
+REVOKE
+DO
+REVOKE
+DO
+DO
+COMMIT
+WARNING:  there is no transaction in progress
+migrations/003_permissoes_usuarios.sql rc=0
+psql:/bdsd/migrations/004_permissao_leitura_historico_ef.sql:4: WARNING:  there is already a transaction in progress
+BEGIN
+DO
+COMMIT
+WARNING:  there is no transaction in progress
+migrations/004_permissao_leitura_historico_ef.sql rc=0
+DO
+migrations/005_pedidos.sql rc=0
+BEGIN
+SET
+psql:/bdsd/migrations/006_negociacao.sql:3: WARNING:  there is already a transaction in progress
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+DO
+COMMIT
+WARNING:  there is no transaction in progress
+migrations/006_negociacao.sql rc=0
+psql:/bdsd/migrations/007_demanda_schema.sql:9: WARNING:  there is already a transaction in progress
+BEGIN
+DO
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE INDEX
+DO
+COMMIT
+WARNING:  there is no transaction in progress
+migrations/007_demanda_schema.sql rc=0
+BEGIN
+psql:/bdsd/migrations/008_fornecimentos.sql:8: WARNING:  there is already a transaction in progress
+DO
+CREATE TABLE
+CREATE INDEX
+CREATE TABLE
+CREATE FUNCTION
+CREATE TRIGGER
+CREATE TABLE
+DO
+COMMIT
+WARNING:  there is no transaction in progress
+migrations/008_fornecimentos.sql rc=0
+BEGIN
+psql:/bdsd/migrations/009_pedido_temporario.sql:7: WARNING:  there is already a transaction in progress
+DO
+CREATE TABLE
+DO
+COMMIT
+WARNING:  there is no transaction in progress
+migrations/009_pedido_temporario.sql rc=0
+BEGIN
+psql:/bdsd/migrations/010_logistica_transportadoras.sql:9: WARNING:  there is already a transaction in progress
+DO
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE INDEX
+CREATE INDEX
+CREATE TABLE
+CREATE INDEX
+CREATE TABLE
+CREATE TABLE
+CREATE INDEX
+CREATE TABLE
+CREATE TABLE
+CREATE INDEX
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE INDEX
+CREATE TABLE
+CREATE INDEX
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE INDEX
+CREATE TABLE
+CREATE TABLE
+DO
+COMMIT
+WARNING:  there is no transaction in progress
+migrations/010_logistica_transportadoras.sql rc=0
+BEGIN
+psql:/bdsd/migrations/011_mercado_provisorio.sql:16: WARNING:  there is already a transaction in progress
+DO
+CREATE TABLE
+CREATE TABLE
+CREATE INDEX
+CREATE TABLE
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE INDEX
+CREATE INDEX
+CREATE TABLE
+CREATE TABLE
+CREATE INDEX
+CREATE INDEX
+CREATE TABLE
+CREATE INDEX
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE INDEX
+CREATE TABLE
+INSERT 0 1
+DO
+RESET
+COMMIT
+WARNING:  there is no transaction in progress
+migrations/011_mercado_provisorio.sql rc=0
+BEGIN
+psql:/bdsd/migrations/012_produto_detalhe.sql:7: WARNING:  there is already a transaction in progress
+DO
+CREATE TABLE
+DO
+RESET
+COMMIT
+WARNING:  there is no transaction in progress
+migrations/012_produto_detalhe.sql rc=0
+psql:/bdsd/migrations/013_leitura_ofertas_produtos.sql:7: WARNING:  there is already a transaction in progress
+BEGIN
+DO
+COMMIT
+WARNING:  there is no transaction in progress
+migrations/013_leitura_ofertas_produtos.sql rc=0
+psql:/bdsd/migrations/014_schema_negociacao.sql:15: WARNING:  there is already a transaction in progress
+BEGIN
+DO
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE INDEX
+DO
+COMMIT
+WARNING:  there is no transaction in progress
+migrations/014_schema_negociacao.sql rc=0
+psql:/bdsd/migrations/015_identity_grava_empresa.sql:10: WARNING:  there is already a transaction in progress
+BEGIN
+DO
+COMMIT
+WARNING:  there is no transaction in progress
+migrations/015_identity_grava_empresa.sql rc=0
+psql:/bdsd/migrations/016_carga_empresas_identity.sql:21: WARNING:  there is already a transaction in progress
+BEGIN
+ set_config 
+------------
+ true
+(1 row)
+
+INSERT 0 0
+INSERT 0 0
+DO
+psql:/bdsd/migrations/016_carga_empresas_identity.sql:60: NOTICE:  Carga de empresas: 0 tenant(s) no Identity, 0 em public.empresa.
+ set_config 
+------------
+ 
+(1 row)
+
+COMMIT
+WARNING:  there is no transaction in progress
+migrations/016_carga_empresas_identity.sql rc=0
+BEGIN
+GRANT
+GRANT
+GRANT
+GRANT
+ALTER DEFAULT PRIVILEGES
+ALTER DEFAULT PRIVILEGES
+COMMIT
+01_roles_e_permissoes (Infra) rc=0

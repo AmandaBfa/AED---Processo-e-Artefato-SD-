@@ -4,7 +4,7 @@ Gerado em 2026-11-30. Severidade segundo o roteiro de QA (Crítica, Alta, Média
 
 | ID | Título | Severidade | Requisito |
 | --- | --- | --- | --- |
-| F-001 | CA-050 / RNF-002 — isolamento em nove bancos com credenciais próprias não implementado | Alta | RNF-002 / CA-050 (crítico) |
+| F-001 | CA-050 / RNF-002 — v1.1: tabelas de `public` liberadas a todos os serviços (antes: nove bancos não implementados) | Alta | RNF-002 / CA-050 (crítico) |
 | F-002 | `SHA256SUMS.txt` não confere para `README.md` e `evidencias/matriz_aceitacao.csv` | Baixa | Documentação (rastreabilidade das evidências) |
 | F-003 | Executor entregue possui desvio não documentado (variável que desativa a guarda de root) e a evidência foi gerada com adaptador de UID | Baixa | Documentação / reprodutibilidade |
 | F-004 | Scripts 01/02/03 dependem de `ON_ERROR_STOP` externo; sem ele o `psql` encerra com código 0 mesmo após erro | Informativa | Seção 3 (em erro, interromper e não anunciar conclusão) |
@@ -13,6 +13,8 @@ Gerado em 2026-11-30. Severidade segundo o roteiro de QA (Crítica, Alta, Média
 | F-007 | Lacunas de regras de negócio da especificação aceitam dados semanticamente estranhos | Informativa | Seções 6 e 7 (contrato explícito) |
 
 ## F-001 — CA-050 / RNF-002 — isolamento em nove bancos com credenciais próprias não implementado
+
+> **Atualização de 09/12/2026 — reteste no critério v1.1.** O grupo de BD revisou o RNF-002 e o CA-050 (PR #32, commit `ee0e2e0`): banco compartilhado, com credenciais e permissões por serviço. O Claude (agente de IA), a pedido do QA, retestou nesse critério. **Continua não atendido:** os schemas de domínio estão isolados, mas o `01_roles_e_permissoes.sql` da Infra concede SELECT, INSERT, UPDATE e DELETE em todas as tabelas de `public` aos 9 serviços. Também faltam a matriz de permissões aprovada e o RLS de Demanda nas migrations. Detalhes e evidências: [reteste-ca050-v1.1](reteste-ca050-v1.1/README.md). Responsáveis: BD e Infra. O texto abaixo é o registro original, do critério v1.0.
 
 - **Componente afetado:** Arquitetura do banco (modelo relacional único `portal_b2b`)
 - **Requisito relacionado:** RNF-002 / CA-050 (crítico)
