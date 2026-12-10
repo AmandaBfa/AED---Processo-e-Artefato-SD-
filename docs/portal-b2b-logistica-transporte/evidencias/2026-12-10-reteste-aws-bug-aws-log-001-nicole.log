@@ -1,0 +1,67 @@
+=== RETESTE AO VIVO SOMENTE LEITURA NA AWS — BUG-AWS-LOG-001 / ISSUE #8 (10/12/2026) ===
+Data/Hora:          2026-12-10 16:16 -03:00
+Responsavel QA:     Nicole Gomes C Yssob
+Ambiente:           AWS Integracao (https://portal-b2b-integracao-alb-846612406.us-east-2.elb.amazonaws.com)
+Versao na AWS:      Deploy de 09/12 apos commit 1a56b9b (origem atual na main: 15cdb38; copia local QA na main ainda em 810f6af)
+Referencia:         ArrozbR/portal-b2b-logistica-transporte#8, relatorios-diarios/2026-12-09/grupos/logistica-transporte-2026-12-09.md
+Operacoes:          Somente leitura (68 verificacoes GET + login/switch-context). Nenhum dado criado/alterado/excluido. Sem UX/UI. Sem credenciais ou tokens.
+
+--- 1. PRONTIDAO DOS SERVICOS (GET /health/ready?full=true) ---
+[APROVADO] HTTP 200 | status=READY (686 ms)
+- database:                    UP (RDS reachable)
+- logistica-service:8108:      UP (HTTP 200)
+- transportadoras-service:8109: UP (HTTP 200)
+
+--- 2. ACESSO SEM LOGIN (3/3 APROVADOS — 401 NAO_AUTENTICADO) ---
+[APROVADO] GET /api/v1/transportadoras        -> HTTP 401 | codigo=NAO_AUTENTICADO | correlationId=10481a0ada7672bf2be744a11240dd11
+[APROVADO] GET /api/v1/logistica/entregas     -> HTTP 401 | codigo=NAO_AUTENTICADO | correlationId=02ff80aa877c33bfe0b4918bcb9dfa95
+[APROVADO] GET /api/v1/logistica/solicitacoes -> HTTP 401 | codigo=NAO_AUTENTICADO | correlationId=2af969d5e2f9071153a3073b4a5d7606
+
+--- 3. SEM CONTEXTO (12/12 APROVADOS — 403 CONTEXTO_NAO_SELECIONADO) ---
+[APROVADO] administrador, vendedor, comprador e transportador sem contexto nas 3 rotas -> 12/12 HTTP 403 CONTEXTO_NAO_SELECIONADO.
+
+--- 4. CONTROLE DE ACESSO DA RODADA DIARIA (5/5 APROVADOS — 403 PERFIL_NAO_PERMITIDO) ---
+[APROVADO] administrador (TENANT_ADMIN) nas 3 rotas -> 3/3 HTTP 403 PERFIL_NAO_PERMITIDO (e097ffb064bf4bd27711c4f567eae675, 980198833a777b9ea036c0e320218972, 0a4ea5024e5014745b3160bea17ad40e)
+[APROVADO] transportador (CARRIER) em /logistica/entregas e /logistica/solicitacoes -> 2/2 HTTP 403 PERFIL_NAO_PERMITIDO (d64ed1c89eaea26c7946c06e50af69b0, d4f2327efc38cd956b0189ec19bfff2b)
+
+--- 5. RETESTE DAS 16 ROTAS AUTENTICADAS DA RODADA DIARIA (ANTES HTTP 500 -> AGORA 16/16 HTTP 200) ---
+[APROVADO] #01 administrador (Matriz / BUYER)    | GET /api/v1/transportadoras        -> HTTP 200 | itens=0 | X-Correlation-Id=845d4abb572b9bca62ad2dc9bae0f445
+[APROVADO] #02 administrador (Matriz / BUYER)    | GET /api/v1/logistica/entregas     -> HTTP 200 | itens=0 | X-Correlation-Id=ff1612cb5a5d41614d74898f25c1e33d
+[APROVADO] #03 administrador (Matriz / BUYER)    | GET /api/v1/logistica/solicitacoes -> HTTP 200 | itens=0 | X-Correlation-Id=acf481b7910aa17198d7a024ea3d650d
+[APROVADO] #04 administrador (Matriz / SUPPLIER) | GET /api/v1/transportadoras        -> HTTP 200 | itens=0 | X-Correlation-Id=9cf4f5e5b5530a047af7d6725b5db5c0
+[APROVADO] #05 administrador (Matriz / SUPPLIER) | GET /api/v1/logistica/entregas     -> HTTP 200 | itens=0 | X-Correlation-Id=bfddd1ab6c95a357964fee72ed8b01ab
+[APROVADO] #06 administrador (Matriz / SUPPLIER) | GET /api/v1/logistica/solicitacoes -> HTTP 200 | itens=1 | X-Correlation-Id=700d357da15a12c4615c09c1756b4462
+[APROVADO] #07 vendedor      (Matriz / SUPPLIER) | GET /api/v1/transportadoras        -> HTTP 200 | itens=0 | X-Correlation-Id=479e99feb737a69f707694c32fb579d9
+[APROVADO] #08 vendedor      (Matriz / SUPPLIER) | GET /api/v1/logistica/entregas     -> HTTP 200 | itens=0 | X-Correlation-Id=a5e67477eb4c32fae7500fb3de00a081
+[APROVADO] #09 vendedor      (Matriz / SUPPLIER) | GET /api/v1/logistica/solicitacoes -> HTTP 200 | itens=1 | X-Correlation-Id=72809096c0eb5eb35360e5ce2b6a2e2b
+[APROVADO] #10 comprador     (Filial / BUYER)    | GET /api/v1/transportadoras        -> HTTP 200 | itens=0 | X-Correlation-Id=17e22bf7e2c704e8293ccee507ecc3f2
+[APROVADO] #11 comprador     (Filial / BUYER)    | GET /api/v1/logistica/entregas     -> HTTP 200 | itens=0 | X-Correlation-Id=263292e4245b261e77ddd4bf056b1f41
+[APROVADO] #12 comprador     (Filial / BUYER)    | GET /api/v1/logistica/solicitacoes -> HTTP 200 | itens=1 | X-Correlation-Id=64c207d6a64bb0ff706843aac38be1da
+[APROVADO] #13 comprador     (Matriz / BUYER)    | GET /api/v1/transportadoras        -> HTTP 200 | itens=0 | X-Correlation-Id=336e527fd20b2871c805ac805978bdbf
+[APROVADO] #14 comprador     (Matriz / BUYER)    | GET /api/v1/logistica/entregas     -> HTTP 200 | itens=0 | X-Correlation-Id=4198f469166a11bbd70fb1eeb3788861
+[APROVADO] #15 comprador     (Matriz / BUYER)    | GET /api/v1/logistica/solicitacoes -> HTTP 200 | itens=0 | X-Correlation-Id=21fddd7ae5c42b7aa6ade0d91ec3540d
+[APROVADO] #16 transportador (Transp / CARRIER)  | GET /api/v1/transportadoras        -> HTTP 200 | itens=0 | X-Correlation-Id=89aa7f8a60d4de195cb1be9c9a81b544
+
+--- 6. RETESTE DAS 9 ROTAS ADICIONAIS QUE DAVAM HTTP 500 (AGORA 9/9 APROVADAS, ZERO 500) ---
+[APROVADO] CARRIER-01 | transportador (CARRIER) | GET /api/v1/transportadoras/minha                                           -> HTTP 404 | codigo=SEM_TRANSPORTADORA          | correlationId=7f34356f706901ebfbaafee078ca75b0
+[APROVADO] CARRIER-02 | transportador (CARRIER) | GET /api/v1/transportadoras/solicitacoes                                    -> HTTP 403 | codigo=SEM_TRANSPORTADORA          | correlationId=5b841ecb76b86c60111af8243adcfebf
+[APROVADO] CARRIER-03 | transportador (CARRIER) | GET /api/v1/transportadoras/ranking                                         -> HTTP 200 | itens=0, total=0                   | X-Correlation-Id=40e63a76f160e4297dae8753611e1966
+[APROVADO] CARRIER-04 | transportador (CARRIER) | GET /api/v1/transportadoras/00000000-0000-0000-0000-000000000000/motoristas -> HTTP 404 | codigo=TRANSPORTADORA_NAO_ENCONTRADA | correlationId=f9ceddd86503a02e7e367273595b69c9
+[APROVADO] CARRIER-05 | transportador (CARRIER) | GET /api/v1/transportadoras/00000000-0000-0000-0000-000000000000/veiculos   -> HTTP 404 | codigo=TRANSPORTADORA_NAO_ENCONTRADA | correlationId=ec132377e640c9afdae59cdddb81a6b1
+[APROVADO] READ-01    | comprador (BUYER)       | GET /api/v1/transportadoras/ranking                                         -> HTTP 200 | itens=0, total=0                   | X-Correlation-Id=cbb8811a1dc855e89ec1e4d13edde6ea
+[APROVADO] FLOW-01    | comprador (BUYER)       | GET /api/v1/logistica/solicitacoes/00000000-0000-0000-0000-000000000000/comparacao -> HTTP 404 | codigo=SOLICITACAO_NAO_ENCONTRADA | correlationId=dce11c60aaa26cf74e36ceeb2528d0ad
+[APROVADO] FLOW-02    | comprador (BUYER)       | GET /api/v1/logistica/entregas/00000000-0000-0000-0000-000000000000/rastreio        -> HTTP 404 | codigo=ENTREGA_NAO_ENCONTRADA     | correlationId=0843c383e0ca45e56d9e6e5e04245184
+[APROVADO] FLOW-03    | comprador (BUYER)       | GET /api/v1/logistica/pedidos/00000000-0000-0000-0000-000000000000/entrega          -> HTTP 404 | codigo=ENTREGA_NAO_ENCONTRADA     | correlationId=50d47767352ef124ba96ddfd0f2ed875
+
+--- 7. REGRESSAO RBAC CRUZADO, NOTIFICACOES, RELOGIO, VALIDACAO 422 E X-Correlation-Id (21/21 APROVADOS) ---
+[APROVADO] CARRIER-06, CARRIER-08, RBAC-01..06 -> 8/8 HTTP 403 PERFIL_NAO_PERMITIDO
+[APROVADO] READ-02 (comprador) e READ-03 (vendedor) GET /api/v1/logistica/notificacoes -> HTTP 200 (itens=1, total=1)
+[APROVADO] CARRIER-07 e READ-04 GET /api/v1/logistica/relogio -> HTTP 200
+[APROVADO] VAL-01..03 e INV-01..05 -> 8/8 HTTP 422 DADOS_INVALIDOS em RFC 7807 (VAL-01..03 ecoaram exatamente qa-reteste-2026-12-10-val01..03)
+[INFO]     UP-01 GET /api/v1/pedidos (Filial / BUYER) -> HTTP 200 | itens=1, total=1 | X-Correlation-Id=8793f0944bf0601f12ff143e6abb0e99
+
+--- VEREDITO FINAL ---
+Total: 68/68 verificacoes aprovadas na AWS (0 erros HTTP 500).
+BUG-AWS-LOG-001 (Issue #8): CORRIGIDO E VALIDADO.
+Bonus validado ao vivo: isolamento multi-tenant de solicitacoes (Filial BUYER ve 1 solicitacao, Matriz BUYER ve 0; Matriz SUPPLIER ve 1 solicitacao e 1 notificacao).
+Ressalva externa remanescente (nao defeito de Logistica): 0 transportadoras homologadas na AWS (SEM_TRANSPORTADORA para CARRIER) devido a dependencia aberta na Issue #7 / Identity-Service#40 (gravacao em public.empresa).

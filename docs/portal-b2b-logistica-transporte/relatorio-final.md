@@ -7,7 +7,7 @@
 - **Entrega sob teste:** Grupo 5 — Logística e Transporte ([ArrozbR/portal-b2b-logistica-transporte](https://github.com/ArrozbR/portal-b2b-logistica-transporte))
 - **Repositório de QA:** [AmandaBfa/AED---Processo-e-Artefato-SD-](https://github.com/AmandaBfa/AED---Processo-e-Artefato-SD-)
 - **Responsável pela auditoria:** Nicole Gomes C Yssob (Grupo de Teste/QA)
-- **Datas das avaliações:** Rodada 1 em 04/12/2026 (`a3c25a2`); Rodada 2 (Reteste limpo local) em 07/12/2026 (`810f6af`); **Rodada 3 (Validação ao vivo AWS — somente leitura + auditoria de contratos inter-grupos) em 09/12/2026 (`810f6af`)**
+- **Datas das avaliações:** Rodada 1 em 04/12/2026 (`a3c25a2`); Rodada 2 (Reteste limpo local) em 07/12/2026 (`810f6af`); Rodada 3 (Validação ao vivo AWS + auditoria de contratos) em 09/12/2026 (`810f6af`); **Rodada 4 (Reteste ao vivo AWS — Issue #8) em 10/12/2026 (deploy pós-`1a56b9b`)**
 
 ## 2. Objetivo da avaliação
 
@@ -94,7 +94,7 @@ Requisitos reais documentados em `ESP-LOG-001` v1.12 (`RF-01` a `RF-21`, `RN-01`
 
 Detalhamento completo em [registro-de-falhas.md](./registro-de-falhas.md):
 
-1. **`BUG-AWS-LOG-001` (Crítica — Aberto em 09/12, ambiente AWS):** erro interno HTTP 500 (`ERRO_INTERNO`) em 25 chamadas autenticadas na AWS (16 da rodada diária + 9 rotas adicionais/fluxo) sobre `transportadoras.transportadora` e `logistica.solicitacao_frete`, com causa raiz comprovada na divergência de schema com a migração `010_logistica_transportadoras.sql` do `BDSD` (`L25`), enquanto `logistica.notificacao` e `logistica.relogio` responderam HTTP 200.
+1. **`BUG-AWS-LOG-001` (Crítica — Corrigido e validado em 10/12, ambiente AWS):** erro interno HTTP 500 (`ERRO_INTERNO`) em 25 chamadas autenticadas na AWS (09/12, `810f6af`) por divergência com a migração `010_logistica_transportadoras.sql` do `BDSD` (`L25`); corrigido no commit `1a56b9b` (`ADR-032`, deploy em 09/12 às 22:18 UTC) e **validado ao vivo em 10/12/2026 com 68/68 verificações aprovadas e 0 erros HTTP 500** (Issue #8 encerrada).
 2. **`BUG-LOG-001` (Crítica — Corrigido e validado em 07/12):** build limpo com HTTP 500 por dependências não fixadas resolvido por `comum/versoes-fixas.txt`, limites superiores + `opentelemetry-api<1.46` em `pyproject.toml` e `pip install -c` nos `Dockerfile`.
 3. **`BUG-LOG-002` (Média — Aberto):** violação dos thresholds de latência `p95` nos dois cenários `k6` no ambiente local WSL2 (3,72 GiB RAM), mantendo `0,00%` de erros HTTP, `100%` de checks e `0` duplicações.
 4. **`BUG-LOG-003` (Baixa — Corrigido e validado em 07/12):** divergências de contagem de testes, escopo documental em `ESP-LOG-001` §5 e explicação dos thresholds de escrita totalmente corrigidas.
@@ -120,6 +120,14 @@ Em 09/12/2026 (15:45–17:20 BRT), foram executadas **68 verificações somente 
 - **Dependência upstream:** `GET /api/v1/pedidos` respondeu `200` com `total=0` (somado ao HTTP 500 em Compra e Demanda), bloqueando testes manuais ponta a ponta na AWS.
 - **Auditoria de contratos de eventos:** confirmou compatibilidade entre Logística (`810f6af`) e Pedidos (`349225b`) no tópico `pedido_atualizado` (`CANCELADO`) — descartando o Conflito #1 de `docs/plano-qa-diario/analise-requisitos.md` como **falso positivo** (`pedido_cancelado` é apenas tabela interna) — e confirmou que os 4 tópicos extras de Logística já estão provisionados pela Infraestrutura (`CONTRACTS.md` e `init_topics.sh` em `3b69e72`).
 
+### 13.2 Reteste ao vivo na AWS após correção de `BUG-AWS-LOG-001` (10/12/2026 — deploy pós-`1a56b9b`)
+
+Após o commit `1a56b9b` (adaptação ao modelo `010` do `BDSD`, `L25`/`ADR-032`) e o relatório automático de 09/12 indicar **`APROVADO`** (`26/26`), o QA executou em 10/12/2026 (16:16 BRT) o reteste ao vivo completo das **68 verificações somente leitura** na AWS:
+- **68/68 verificações aprovadas (`0` erros HTTP 500):** todas as **16 rotas da rodada diária** responderam `HTTP 200` e todas as **9 rotas adicionais** da Issue #8 responderam conforme especificação (`/ranking` `200`, `/minha` `404 SEM_TRANSPORTADORA`, `/transportadoras/solicitacoes` `403 SEM_TRANSPORTADORA`, `/motoristas` e `/veiculos` `404 TRANSPORTADORA_NAO_ENCONTRADA`, `/comparacao` `404 SOLICITACAO_NAO_ENCONTRADA`, `/rastreio` e `/pedidos/{id}/entrega` `404 ENTREGA_NAO_ENCONTRADA`).
+- **Isolamento multi-tenant comprovado ao vivo:** com `1` pedido real em `pedidos-service` (`GET /api/v1/pedidos` → `total=1`), `GET /api/v1/logistica/solicitacoes` retornou `1` item para `Filial BUYER` e `Matriz SUPPLIER` (além de `1` notificação para ambos) e `0` itens para `Matriz BUYER`.
+- **Nenhuma regressão** em saúde (`200 UP`), `401` (3/3), `403` sem contexto (12/12), `403` RBAC (13/13), `422` RFC 7807 (8/8), eco de `X-Correlation-Id` (3/3), `/notificacoes` (`200`) e `/relogio` (`200`).
+- **Ressalva externa remanescente (`IMP-EXT-001`):** `0` transportadoras homologadas na AWS (`SEM_TRANSPORTADORA` para `CARRIER`) por dependência aberta na Issue #7 / `Identity-Service#40` (`public.empresa`).
+
 ## 14. Resultados dos testes de carga (Reteste 07/12/2026 — `810f6af`)
 
 Executados em rede Docker local isolada (`qa-logistica-nicole-r2_default`, Docker Desktop WSL2 8 CPUs / 3,722 GiB RAM):
@@ -134,7 +142,7 @@ Em relação à Rodada 1, o cenário de escrita concluiu mais iterações (`412`
 ## 15. Limitações e impedimentos
 
 - **`IMP-INFRA-001` (Infraestrutura):** kit compartilhado na `main` QA (`afa8bf3`) não inicia o Redpanda localmente no Windows; testes validados no `docker-compose.yml` próprio do módulo.
-- **`IMP-EXT-001` (Inter-grupos):** embora autenticação RS256 real (`Identity-Service`), provisionamento dos 4 tópicos extras (Infraestrutura `3b69e72`) e contrato de cancelamento `pedido_atualizado` (Pedidos `349225b`) já tenham sido validados em 09/12, a convergência de schema com o `BDSD` (`010_logistica_transportadoras.sql`, `L25` → `BUG-AWS-LOG-001`) e a disponibilidade de demandas/pedidos na AWS (`pedidos-service` com `total=0`; Compra e Demanda com HTTP 500) seguem bloqueando o fluxo ponta a ponta na nuvem.
+- **`IMP-EXT-001` (Inter-grupos):** após a correção `1a56b9b` (`BUG-AWS-LOG-001` resolvido e validado em 10/12), autenticação RS256, persistência no modelo `010` do RDS, 4 tópicos na Infra, contrato `pedido_atualizado` e criação de solicitação integrada a `pedidos-service` foram validados na AWS; permanece pendente apenas o cadastro de empresas em `public.empresa` (Issue #7 / `Identity-Service#40`, causando `0` transportadoras homologadas na AWS) e o HTTP 500 em Compra e Demanda.
 
 ## 16. Riscos identificados
 
@@ -150,15 +158,18 @@ Em relação à Rodada 1, o cenário de escrita concluiu mais iterações (`412`
 
 ## 18. Conclusão
 
-**Classificação geral da entrega (commit `810f6af`):**
-- **Ambiente local isolado (07/12/2026):** **Aprovado com ressalvas**.
-- **Ambiente AWS de integração (08–09/12/2026):** **RECUSADO** *(classificação oficial do relatório diário, confirmada ao vivo em 09/12 por `BUG-AWS-LOG-001` / `L25`)*.
+**Classificação geral da entrega:**
+- **Ambiente AWS de integração (relatório diário de 09/12 e reteste ao vivo em 10/12/2026 — deploy pós-`1a56b9b`):** **APROVADO** *(evolução de `RECUSADO` para `APROVADO` após correção e validação de `BUG-AWS-LOG-001` com **68/68** verificações aprovadas e **0 erros HTTP 500**)*.
+- **Ambiente local isolado (07/12/2026 — commit `810f6af`):** **Aprovado com ressalvas**.
 
-**Justificativa objetiva:** no ambiente local em build limpo sem cache, o defeito crítico de build (`BUG-LOG-001`) e as divergências documentais (`BUG-LOG-003`) foram corrigidos e validados, com **252/252 testes automatizados aprovados** e ressalvas limitadas ao `BUG-LOG-002` (`p95` sob carga em WSL2). Na AWS de integração, porém, apesar de saúde, autenticação RS256, RBAC, validação `422`, `X-Correlation-Id`, `/notificacoes` e `/relogio` funcionarem integralmente (43/43), **25 rotas autenticadas dependentes de tabelas renomeadas na migração `BDSD` (`L25`) falham com HTTP 500 (`BUG-AWS-LOG-001`)**, mantendo a entrega **RECUSADA** no ambiente integrado até a convergência de schema entre Logística e `BDSD`.
+**Justificativa objetiva:** os bloqueadores críticos `BUG-LOG-001` (build limpo local) e **`BUG-AWS-LOG-001` (persistência no modelo `010` do RDS na AWS, Issue #8)**, além das divergências documentais (`BUG-LOG-003`), foram todos **corrigidos e validados** com evidências reproduzíveis (**252/252** testes automatizados locais em `810f6af` + **68/68** verificações ao vivo na AWS em 10/12/2026, incluindo isolamento multi-tenant real). Mantêm-se apenas a ressalva local de desempenho `BUG-LOG-002` (`p95` sob carga em WSL2, com `0%` de erro HTTP e `0` duplicações) e dependências externas fora do escopo do grupo (`IMP-INFRA-001` e `IMP-EXT-001`, especialmente homologação de transportadora em `public.empresa` via Issue #7 / `Identity-Service#40`).
 
 ## 19. Referências às evidências
 
 - Documentos consolidados: `registro-de-falhas.md`, `matriz-de-rastreabilidade.csv`, `status-report-logistica-transporte.md`, `LEIA-ME-testes.md`, `testes/test_complementares_qa.py`.
+- **Evidências da Rodada 4 (10/12/2026 — deploy AWS pós-`1a56b9b`, reteste `BUG-AWS-LOG-001` / Issue #8):**
+  - `evidencias/2026-12-10-reteste-aws-bug-aws-log-001-nicole.log`
+  - `relatorios-diarios/2026-12-09/grupos/logistica-transporte-2026-12-09.md`
 - **Evidências da Rodada 3 (09/12/2026 — `810f6af`, validação ao vivo AWS somente leitura e auditoria de contratos):**
   - `evidencias/2026-12-09-validacao-aws-leitura-nicole.log`
   - `evidencias/2026-12-09-validacao-aws-rotas-carrier-nicole.log`
