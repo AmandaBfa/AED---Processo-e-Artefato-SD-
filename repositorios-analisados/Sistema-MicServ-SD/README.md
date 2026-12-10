@@ -22,7 +22,7 @@ O grupo se integra por eventos com os serviços de outros grupos da turma:
 
 | Grupo | Serviços | Integração com o nosso grupo |
 |---|---|---|
-| Autenticação (Equipe A) | `usuarios-service` (Identity-Service) | Token JWT RS256 validado em cada requisição; grava as empresas em `public.empresa` |
+| Autenticação (Equipe A) | `usuarios-service` (Identity-Service) | Token JWT RS256 validado em cada requisição. Publica `empresa_cadastrada`, que o `fornecimentos-service` consome para gravar a empresa em `public.empresa` |
 | Compra e Demanda | `demanda-service` | Consome `produto_cadastrado` |
 | Mercado, Negociação/Leilão e Pedidos | `mercado-service`, `negociacao-service`, `pedidos-service` | Mercado consome os nossos eventos. Pedidos publica os eventos que reservam e liberam estoque |
 | Logística/Transporte | `logistica-service`, `transportadoras-service` | Usa o tipo de transporte do produto |
@@ -40,7 +40,8 @@ O grupo se integra por eventos com os serviços de outros grupos da turma:
 | `fornecimento_atualizado`, `estoque_atualizado` | `fornecimentoId` | Publica |
 | `reserva_estoque_recusada` | `pedidoId` | Publica quando não há saldo para o pedido |
 | `pedido_criado`, `pedido_atualizado` | `pedidoId` | Consome, para reservar, liberar ou dar baixa no estoque |
-| `produtos.dlt`, `fornecimentos.dlt` | a do evento original | Publica as mensagens que falharam após 3 tentativas |
+| `empresa_cadastrada` | `tenantId` | Consome (Fornecimentos), para gravar a empresa e seus perfis em `public.empresa` |
+| `produtos.dlt`, `fornecimentos.dlt` | a do evento original | Publica as mensagens inválidas ou que falharam no processamento (hoje na 1ª falha; ver seção 14 do Relatório Técnico) |
 
 Os tópicos e o envelope dos eventos seguem o catálogo do kit de integração. O conteúdo de cada evento está no [Contrato de Eventos](docs/contrato-eventos.md).
 
@@ -48,8 +49,8 @@ Os tópicos e o envelope dos eventos seguem o catálogo do kit de integração. 
 
 | Documento | Conteúdo |
 |---|---|
-| [Documento de Requisitos](docs/documento-de-requisitos.md) | Requisitos funcionais e não funcionais, regras de negócio, casos de uso e critérios de aceitação. Referência do Grupo de Teste (QA). Versão 0.19 |
-| [Relatório Técnico](docs/relatorio-tecnico.md) | Arquitetura, implementação, análise do kit de infraestrutura e registro de cada decisão técnica com a sua justificativa. Versão 0.22 |
+| [Documento de Requisitos](docs/documento-de-requisitos.md) | Requisitos funcionais e não funcionais, regras de negócio, casos de uso e critérios de aceitação. Referência do Grupo de Teste (QA). Versão 0.20 |
+| [Relatório Técnico](docs/relatorio-tecnico.md) | Arquitetura, implementação, análise do kit de infraestrutura e registro de cada decisão técnica com a sua justificativa. Versão 0.23 |
 | [Contrato de Eventos](docs/contrato-eventos.md) | Conteúdo de cada evento publicado e consumido, com [JSON Schemas](docs/contratos/schemas/) e [exemplos](docs/contratos/exemplos/) |
 | [ESP-PRD-001: Produtos](docs/especificacoes/ESP-PRD-001_Produtos.md) e [ESP-FRN-001: Fornecimentos](docs/especificacoes/ESP-FRN-001_Fornecimentos.md) | Especificações de cada serviço no modelo ERS-LLM do Grupo de Teste, para validação do QA e geração de código com LLM |
 | [Banco](docs/banco/README.md) | Como os serviços usam o banco do grupo de Banco de Dados e os scripts que entregamos a eles (as sugestões 03 e 04 viraram as migrations 013 e 016 do BDSD) |
@@ -58,22 +59,19 @@ Os tópicos e o envelope dos eventos seguem o catálogo do kit de integração. 
 
 ## Situação atual
 
-Situação em 07/12/2026 (detalhes no [Status Report 03](docs/status-reports/status-report-03.md)):
+Situação em 10/12/2026 (baseada no [Status Report 03](docs/status-reports/status-report-03.md) de 07/12 e nas atualizações posteriores):
 
 - Os dois serviços estão no ambiente de integração da AWS, com deploy automático: testes, varredura do Trivy e atualização de um servidor por vez.
-- Testes automatizados sobre o mesmo SQL do banco da AWS: 77 no `produtos-service` e 128 no `fornecimentos-service`. Teste de ponta a ponta com duas instâncias de cada serviço: 26 de 26 verificações.
-- Na AWS, a oferta depende de a empresa estar em `public.empresa`, o que depende do Identity-Service.
+- Testes automatizados sobre o mesmo SQL do banco da AWS: 78 no `produtos-service` e 130 no `fornecimentos-service` (09/12/2026). Teste de ponta a ponta com duas instâncias de cada serviço: 26 de 26 verificações.
+- Na AWS, a oferta depende de a empresa estar em `public.empresa`. Desde 08/12/2026, o `fornecimentos-service` grava a empresa ao consumir `empresa_cadastrada` do Identity-Service, que deixou de gravar nessa tabela (Identity-Service#40, BDSD#27).
 
 Issues ainda abertas:
 
 | Issue | Assunto |
 |---|---|
-| [#5](https://github.com/davicalvarenga/Sistema-MicServ-SD/issues/5) | Modelo de dados do fornecimento (P-20, com o professor) |
-| [#7](https://github.com/davicalvarenga/Sistema-MicServ-SD/issues/7) | Pedido de fornecimento entre fornecedor e grupo (P-13, com o professor) |
-| [#10](https://github.com/davicalvarenga/Sistema-MicServ-SD/issues/10) | Decisões internas do grupo |
 | [#12](https://github.com/davicalvarenga/Sistema-MicServ-SD/issues/12) | Kit de infraestrutura (falta o K15) |
 | [#22](https://github.com/davicalvarenga/Sistema-MicServ-SD/issues/22) | Protótipo do UX/UI diverge da API |
-| [#30](https://github.com/davicalvarenga/Sistema-MicServ-SD/issues/30) | Formato do corpo de erro |
+| [#69](https://github.com/davicalvarenga/Sistema-MicServ-SD/issues/69) | Troca da senha temporária do usuário de teste no Identity |
 
 ## Tecnologias
 

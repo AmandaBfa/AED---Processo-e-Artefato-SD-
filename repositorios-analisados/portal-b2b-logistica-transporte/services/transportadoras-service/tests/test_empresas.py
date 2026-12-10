@@ -24,8 +24,35 @@ def test_empresa_com_escopo_carrier_vira_transportadora_real():
 
 
 def test_aceita_so_os_campos_em_snake_case():
-    so_snake = {"tenant_id": "t-1", "legal_name": "Transportes Um", "scopes": ["BUYER", "CARRIER"]}
+    so_snake = {"tenant_id": "01900000-0000-7000-8000-000000000031", "legal_name": "Transportes Um",
+                "scopes": ["BUYER", "CARRIER"]}
     assert transportadora_da_empresa(so_snake)["nome"] == "Transportes Um"
+
+
+# empresa_atualizada (EV-06): escopos como objetos, inclusive os inativos.
+def _escopos_ev06(*itens: tuple[str, bool]) -> list[dict]:
+    return [{"scope": s, "is_active": ativo, "isActive": ativo} for s, ativo in itens]
+
+
+def test_ev06_com_carrier_ativo_vira_transportadora_real():
+    ev06 = AGROLOG | {"schemaVersion": 1, "branchType": "HQ",
+                      "scopes": _escopos_ev06(("CARRIER", True), ("TENANT_ADMIN", True))}
+    assert transportadora_da_empresa(ev06)["id"] == "01900000-0000-7000-8000-000000000030"
+
+
+def test_ev06_so_com_is_active_em_camel_case():
+    ev06 = AGROLOG | {"scopes": [{"scope": "CARRIER", "isActive": True}]}
+    assert transportadora_da_empresa(ev06)["nome"] == "AgroLog Transportes e Cargas Ltda"
+
+
+@pytest.mark.parametrize("escopos", [
+    [{"scope": "CARRIER", "is_active": False, "isActive": False}, {"scope": "BUYER", "is_active": True}],
+    [{"scope": "TENANT_ADMIN", "is_active": True}],
+    [{"is_active": True}],
+    [42],
+])
+def test_ev06_sem_carrier_ativo_e_ignorado(escopos):
+    assert transportadora_da_empresa(AGROLOG | {"scopes": escopos}) is None
 
 
 @pytest.mark.parametrize("mudanca", [{"scopes": ["BUYER", "SUPPLIER"]}, {"status": "SUSPENDED"}])
@@ -38,6 +65,7 @@ def test_empresa_que_nao_transporta_ou_suspensa_e_ignorada(mudanca):
     {"scopes": ["CARRIER"], "legalName": "X"},                   # sem tenantId
     {"scopes": ["CARRIER"], "tenantId": "t-1"},                  # sem legalName
     {"scopes": ["CARRIER"], "tenantId": "x" * 65, "legalName": "X"},
+    {"scopes": ["CARRIER"], "tenantId": "t-1", "legalName": "X"},  # não é UUID: não existe em public.empresa (L25)
 ])
 def test_empresa_incompleta_vai_para_a_dlt(payload):
     with pytest.raises(EventoInvalido):

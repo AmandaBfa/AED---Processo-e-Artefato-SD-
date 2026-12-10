@@ -2,7 +2,8 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import http from 'node:http';
 import { createAuthProxy } from '../auth-proxy.mjs';
-import { perfilOf } from '../public/js/auth.js';
+import { perfilOf, problemaSenha, detect, loginUrl, destinoSeguro } from '../public/js/auth.js';
+import { createServer } from '../server.js';
 
 // Identity-Service falso: mesmo formato observado na instância real (login, switch-context, me, refresh, logout).
 function fakeIdentity({ expireFirstAccess = false } = {}) {
@@ -13,8 +14,14 @@ function fakeIdentity({ expireFirstAccess = false } = {}) {
     calls.push({ p, method, auth: headers.Authorization, body: b });
     const json = (status, data) => ({ status, text: async () => JSON.stringify(data) });
     if (p === '/api/v1/auth/login') {
+      if (b.password === 'Temporaria#123') return json(403, { code: 'ERR-AUTH-011', detail: 'Troca de palavra-passe obrigatória' });
       if (b.password !== 'ok') return json(422, { code: 'ERR-VAL-003', detail: 'Política violada' });
       return json(200, { access_token: access, refresh_token: 'rt-1', refresh_expires_in: 604800, user: { id: 'u1' }, available_contexts: [{ tenant_id: 't1', available_scopes: ['BUYER'] }, { tenant_id: 't2', available_scopes: ['BUYER'] }] });
+    }
+    if (p === '/api/v1/auth/change-password') {
+      if (b.current_password !== 'Temporaria#123') return json(401, { code: 'ERR-AUTH-001', detail: 'Credenciais inválidas' });
+      if (b.new_password.length < 12) return json(422, { code: 'ERR-VAL-003', detail: 'Política violada' });
+      return { status: 204, text: async () => '' };
     }
     if (p === '/api/v1/auth/refresh') { if (revoked) return json(401, { code: 'ERR-AUTH-002' }); access = 'tmp-2'; expired = false; return json(200, { access_token: access, refresh_token: 'rt-2' }); }
     if (headers.Authorization !== `Bearer ${access}` || expired || revoked) return json(401, { code: 'ERR-AUTH-002' });
@@ -53,6 +60,33 @@ test('login com senha inválida repassa o erro do Identity e não cria sessão',
   assert.equal(r.status, 422); assert.equal((await r.json()).code, 'ERR-VAL-003');
   assert.equal(r.headers.get('set-cookie'), null);
 }));
+
+test('primeiro acesso: login com senha temporária repassa 403 ERR-AUTH-011 sem criar sessão', () => withProxy({}, async base => {
+  const r = await post(base, '/api/auth/login', { email: 'a@b.c', password: 'Temporaria#123' });
+  assert.equal(r.status, 403); assert.equal((await r.json()).code, 'ERR-AUTH-011');
+  assert.equal(r.headers.get('set-cookie'), null);
+}));
+
+test('change-password: anônima, só as 3 chaves, 204 sem cookie; erros do Identity passam; corpo inválido dá 400', () => withProxy({}, async (base, id) => {
+  const ok = await post(base, '/api/auth/change-password', { email: 'a@b.c', current_password: 'Temporaria#123', new_password: 'Nova#Senha2026', extra: 1 });
+  assert.equal(ok.status, 204); assert.equal(await ok.text(), ''); assert.equal(ok.headers.get('set-cookie'), null);
+  const call = id.calls.at(-1);
+  assert.equal(call.p, '/api/v1/auth/change-password'); assert.equal(call.method, 'POST'); assert.equal(call.auth, undefined);
+  assert.deepEqual(call.body, { email: 'a@b.c', current_password: 'Temporaria#123', new_password: 'Nova#Senha2026' });
+  const r401 = await post(base, '/api/auth/change-password', { email: 'a@b.c', current_password: 'errada', new_password: 'Nova#Senha2026' });
+  assert.equal(r401.status, 401); assert.equal((await r401.json()).code, 'ERR-AUTH-001');
+  const r422 = await post(base, '/api/auth/change-password', { email: 'a@b.c', current_password: 'Temporaria#123', new_password: 'curta' });
+  assert.equal(r422.status, 422); assert.equal((await r422.json()).code, 'ERR-VAL-003');
+  assert.equal((await post(base, '/api/auth/change-password', { email: 'a@b.c', new_password: 'x' })).status, 400);
+  assert.equal(id.calls.length, 3, 'corpo inválido não chega ao Identity');
+}));
+
+test('política da senha nova no navegador espelha a do Identity', () => {
+  assert.equal(problemaSenha('Nova#Senha2026', 'Temporaria#123'), '');
+  assert.equal(problemaSenha('Ção#senha2026', 'x'), '', 'maiúscula acentuada vale, como no char.IsUpper do Identity');
+  for (const s of ['Senhaé2026abc', 'Curta#1a', 'semmaiuscula#2026', 'SEMMINUSCULA#2026', 'SemNumero#Aqui', 'SemEspecial2026', 'A1#' + 'a'.repeat(126)]) assert.match(problemaSenha(s, 'x'), /política/, s);
+  assert.match(problemaSenha('Nova#Senha2026', 'Nova#Senha2026'), /diferente/);
+});
 
 test('login sem JSON válido responde 400', () => withProxy({}, async base => {
   const r = await fetch(base + '/api/auth/login', { method: 'POST', headers: { 'Content-Type': 'text/plain' }, body: 'x' });
@@ -145,7 +179,7 @@ test('logística: repassa só as leituras permitidas, com o token da sessão, se
     assert.equal(r.status, 200); assert.deepEqual(await r.json(), { items: [] });
     assert.equal((await get(`${ENTREGA}/rastreio`)).status, 200);
     assert.equal((await get(ENTREGA)).status, 200);
-    for (const p of ['/api/logistica/admin/relogio', '/api/logistica/entregas/x/rastreio', `${ENTREGA}/documentos/cte`]) assert.equal((await get(p)).status, 404, p);
+    for (const p of ['/api/logistica/admin/relogio', '/api/logistica/entregas/x/rastreio', `${ENTREGA}/documentos/xml`]) assert.equal((await get(p)).status, 404, p);
     assert.equal((await get('/api/logistica/relogio', 'POST')).status, 404);
     assert.deepEqual(calls.map(c => c.url), [
       'http://log.test/api/v1/logistica/entregas?page=1&size=20',
@@ -168,6 +202,101 @@ test('logística: erro do grupo 5 é repassado; fora do ar vira 502; sem LOGISTI
   const handle = createAuthProxy({ base: 'http://identity.test', logisticaBase: '', fetchFn: async () => { throw Error('não deve chamar'); } });
   assert.equal(handle.logistica, false);
   assert.equal(await handle({ method: 'GET', headers: {}, url: '/api/logistica/relogio' }, null, '/api/logistica/relogio'), false);
+  assert.equal(await handle({ method: 'GET', headers: {}, url: '/api/transportadoras/solicitacoes' }, null, '/api/transportadoras/solicitacoes'), false);
+});
+
+// Na AWS o transportadoras-service tem outro endereço (TRANSPORTADORAS_BASE_URL); a logística segue no seu.
+test('transportadoras: com transportadorasBase, só /api/transportadoras/* vai para lá', async () => {
+  const id = fakeIdentity(), urls = [];
+  const fetchFn = (url, opts) => (url.startsWith('http://identity.test') ? id.fetchFn(url, opts) : (urls.push(url), { status: 200, text: async () => '{}' }));
+  const handle = createAuthProxy({ base: 'http://identity.test', logisticaBase: 'http://log.test', transportadorasBase: 'http://trp.test', fetchFn });
+  const srv = http.createServer(async (req, res) => { if (!(await handle(req, res, new URL(req.url, 'http://x').pathname))) { res.writeHead(404); res.end(); } });
+  await new Promise(r => srv.listen(0, '127.0.0.1', r));
+  const base = `http://127.0.0.1:${srv.address().port}`;
+  try {
+    const Cookie = sidFrom(await post(base, '/api/auth/login', { email: 'a@b.c', password: 'ok' }));
+    for (const p of ['/api/transportadoras/ranking', '/api/logistica/relogio']) assert.equal((await fetch(base + p, { headers: { Cookie } })).status, 200);
+    assert.deepEqual(urls, ['http://trp.test/api/v1/transportadoras/ranking', 'http://log.test/api/v1/logistica/relogio']);
+  } finally { srv.close(); }
+});
+
+// Issue #20, item 6: ocorrência (POST com corpo) e documento em PDF passado como bytes, sem virar JSON.
+test('logística: ocorrência segue com corpo; PDF passa como bytes com nome saneado; erro do PDF continua JSON', async () => {
+  const calls = [];
+  const pdf = Buffer.from('%PDF-1.4 demo');
+  await withLogistica(async (url, { method, headers, body }) => {
+    calls.push({ url, method, accept: headers.Accept, body: body && JSON.parse(body) });
+    const h = (ct, cd) => ({ get: (k) => ({ 'content-type': ct, 'content-disposition': cd })[k.toLowerCase()] });
+    if (url.endsWith('/documentos/cte')) return { status: 200, headers: h('application/pdf', 'inline; filename="cte-PED-1001.pdf"'), arrayBuffer: async () => pdf };
+    if (url.endsWith('/documentos/romaneio')) return { status: 200, headers: h('application/pdf', 'attachment; filename="x\r\ny.pdf"'), arrayBuffer: async () => pdf };
+    if (url.endsWith('/comprovante-coleta')) return { status: 409, headers: h('application/problem+json'), text: async () => '{"codigo":"DOCUMENTO_INDISPONIVEL"}' };
+    return { status: 201, text: async () => '{"id":"o1"}' };
+  }, async (base) => {
+    const sid = sidFrom(await post(base, '/api/auth/login', { email: 'a@b.c', password: 'ok' }));
+    const r = await post(base, `${ENTREGA}/ocorrencias`, { tipo: 'AVARIA', descricao: 'Lona rasgada' }, sid);
+    assert.equal(r.status, 201); assert.deepEqual(calls[0].body, { tipo: 'AVARIA', descricao: 'Lona rasgada' });
+    const d = await fetch(base + `${ENTREGA}/documentos/cte`, { headers: { Cookie: sid } });
+    assert.equal(d.status, 200); assert.equal(d.headers.get('content-type'), 'application/pdf');
+    assert.equal(d.headers.get('content-disposition'), 'inline; filename="cte-PED-1001.pdf"');
+    assert.deepEqual(Buffer.from(await d.arrayBuffer()), pdf);
+    assert.equal(calls[1].accept, 'application/pdf');
+    const rom = await fetch(base + `${ENTREGA}/documentos/romaneio`, { headers: { Cookie: sid } });
+    assert.equal(rom.headers.get('content-disposition'), 'inline', 'nome fora do padrão não passa');
+    const c = await fetch(base + `${ENTREGA}/documentos/comprovante-coleta`, { headers: { Cookie: sid } });
+    assert.equal(c.status, 409); assert.equal((await c.json()).codigo, 'DOCUMENTO_INDISPONIVEL');
+  });
+});
+
+// Issue #20: telas de Fretes. Escritas (POST/PATCH) com corpo e Idempotency-Key, e /api/transportadoras/* na mesma origem.
+const SOL = 'e4914b16-7f69-5c4b-ada6-0250677f823a';
+test('fretes: escolha, notificações e cotação seguem com método, corpo, query filtrada e Idempotency-Key', async () => {
+  const calls = [];
+  await withLogistica(async (url, { method, headers, body }) => { calls.push({ url, method, idem: headers['Idempotency-Key'], body, auth: headers.Authorization }); return { status: 200, text: async () => '{"ok":true}' }; }, async base => {
+    const sid = sidFrom(await post(base, '/api/auth/login', { email: 'a@b.c', password: 'ok' }));
+    const req = (p, method = 'GET', body, headers = {}) => fetch(base + p, { method, headers: { Cookie: sid, ...(body && { 'Content-Type': 'application/json' }), ...headers }, body: body && JSON.stringify(body) });
+    const ok = async (r) => { assert.equal(r.status, 200); assert.deepEqual(await r.json(), { ok: true }); };
+    await ok(await req(`/api/logistica/solicitacoes/${SOL}/selecionar-frete`, 'POST', { modo: 'AUTOMATICO' }, { 'Idempotency-Key': 'k-1' }));
+    await ok(await req(`/api/logistica/solicitacoes/${SOL}/selecionar-frete`, 'POST', { modo: 'AUTOMATICO' }, { 'Idempotency-Key': 'x'.repeat(101) }));
+    await ok(await req('/api/logistica/solicitacoes?status=COTADA&pedido_id=PED-1&x=1'));
+    await ok(await req(`/api/logistica/solicitacoes/${SOL}/comparacao`));
+    await ok(await req('/api/logistica/pedidos/PED-1001/entrega'));
+    await ok(await req('/api/logistica/notificacoes?lida=false&page=1'));
+    await ok(await req(`/api/logistica/notificacoes/${SOL}`, 'PATCH', { lida: true }));
+    await ok(await req('/api/logistica/notificacoes/marcar-todas-lidas', 'POST', {}));
+    await ok(await req('/api/transportadoras/solicitacoes?todas=true&status=X'));
+    await ok(await req(`/api/transportadoras/solicitacoes/${SOL}/cotacoes`, 'POST', { valor: 5000, dataEntregaPrevista: '2026-11-17', validaAte: '2026-11-10' }));
+    await ok(await req('/api/transportadoras/ranking?tipoCarga=GRANEL&size=50&x=1'));
+    await ok(await req('/api/transportadoras/minha'));
+    await ok(await req('/api/transportadoras/transp-rodovia/veiculos'));
+    await ok(await req(`/api/transportadoras/transp-rodovia/motoristas/${SOL}`, 'PUT', { nome: 'Roberto' }));
+    await ok(await req(`/api/transportadoras/transp-rodovia/veiculos/${SOL}`, 'DELETE'));
+    const n = calls.length;
+    assert.equal((await req('/api/logistica/notificacoes/marcar-todas-lidas', 'POST')).status, 400, 'POST sem JSON');
+    for (const [p, m] of [[`/api/logistica/solicitacoes/${SOL}/selecionar-frete`, 'GET'], [`/api/logistica/notificacoes/${SOL}`, 'DELETE'], ['/api/logistica/notificacoes/x', 'PATCH'],
+      ['/api/logistica/pedidos/a%2F..%2Fadmin/entrega', 'GET'], ['/api/transportadoras/transp-1', 'GET'], ['/api/transportadoras/transp-1/motoristas/x', 'PUT'], ['/api/transportadoras/transp-1/frota', 'GET'], ['/api/transportadoras/transp-1/motoristas', 'DELETE'], ['/api/transportadoras/solicitacoes/x/cotacoes', 'POST'], [`/api/transportadoras/solicitacoes/${SOL}/cotacoes`, 'PUT']]) {
+      assert.equal((await req(p, m, m === 'GET' || m === 'DELETE' ? undefined : {})).status, 404, `${m} ${p}`);
+    }
+    assert.equal(calls.length, n, 'nada fora da lista chega ao grupo 5');
+    const L = 'http://log.test/api/v1/logistica', T = 'http://log.test/api/v1/transportadoras';
+    assert.deepEqual(calls.map(c => [c.method, c.url, c.idem ?? null, c.body ?? null]), [
+      ['POST', `${L}/solicitacoes/${SOL}/selecionar-frete`, 'k-1', '{"modo":"AUTOMATICO"}'],
+      ['POST', `${L}/solicitacoes/${SOL}/selecionar-frete`, null, '{"modo":"AUTOMATICO"}'],
+      ['GET', `${L}/solicitacoes?status=COTADA&pedido_id=PED-1`, null, null],
+      ['GET', `${L}/solicitacoes/${SOL}/comparacao`, null, null],
+      ['GET', `${L}/pedidos/PED-1001/entrega`, null, null],
+      ['GET', `${L}/notificacoes?lida=false&page=1`, null, null],
+      ['PATCH', `${L}/notificacoes/${SOL}`, null, '{"lida":true}'],
+      ['POST', `${L}/notificacoes/marcar-todas-lidas`, null, '{}'],
+      ['GET', `${T}/solicitacoes?todas=true`, null, null],
+      ['POST', `${T}/solicitacoes/${SOL}/cotacoes`, null, '{"valor":5000,"dataEntregaPrevista":"2026-11-17","validaAte":"2026-11-10"}'],
+      ['GET', `${T}/ranking?tipoCarga=GRANEL&size=50`, null, null],
+      ['GET', `${T}/minha`, null, null],
+      ['GET', `${T}/transp-rodovia/veiculos`, null, null],
+      ['PUT', `${T}/transp-rodovia/motoristas/${SOL}`, null, '{"nome":"Roberto"}'],
+      ['DELETE', `${T}/transp-rodovia/veiculos/${SOL}`, null, null],
+    ]);
+    assert.ok(calls.every(c => c.auth === 'Bearer tmp-1'), 'usa o token da sessão');
+  });
 });
 
 // Repasse de Demandas (issue #14): lista fechada GET/POST /api/demandas e GET/DELETE /api/demandas/{id}, origem DEMANDA_BASE_URL.
@@ -251,4 +380,139 @@ test('demandas: token expirado é renovado uma vez e o cookie é regravado', asy
     assert.equal(tentativas, 2);
     assert.match(r.headers.get('set-cookie'), /^s=/, 'tokens renovados voltam no cookie');
   });
+});
+
+// Repasse de Pedidos (issue #24): 4 rotas fechadas, query por rota, origem PEDIDOS_BASE_URL. Pelo server.js inteiro,
+// para cobrir também o desvio de /api/pedidos ao proxy e o /api/auth/mode.
+const PED_ID = '0ae0a84f-4d62-43de-9b48-71978a47fd48';
+async function withPedidos(pedFetch, fn, { pedidosBase = 'http://ped.test' } = {}) {
+  const id = fakeIdentity();
+  const fetchFn = (url, o) => (url.startsWith('http://ped.test') ? pedFetch(url, o) : id.fetchFn(url, o));
+  const srv = createServer({ auth: createAuthProxy({ base: 'http://identity.test', pedidosBase, fetchFn }) }).listen(0, '127.0.0.1');
+  await new Promise((r) => srv.once('listening', r));
+  const base = `http://127.0.0.1:${srv.address().port}`;
+  try { await fn(base); } finally { srv.close(); }
+}
+
+test('pedidos: repassa as 4 rotas com o token da sessão, só a query de cada rota, corpo e Idempotency-Key', async () => {
+  const calls = [];
+  await withPedidos(async (url, { method, headers, body }) => {
+    calls.push({ url, method, auth: headers.Authorization, idem: headers['Idempotency-Key'], body: body && JSON.parse(body) });
+    return { status: 200, text: async () => (method === 'PUT' ? JSON.stringify({ pedidoId: PED_ID, status: 'AGUARDANDO_FRETE' }) : '{"items":[],"page":1,"size":5,"total":0}') };
+  }, async (base) => {
+    assert.equal((await (await fetch(base + '/api/auth/mode')).json()).pedidos, true);
+    const semSessao = await fetch(base + '/api/pedidos', { redirect: 'manual' });
+    assert.equal(semSessao.status, 401); assert.equal((await semSessao.json()).code, 'ERR-AUTH-002');
+    const sid = sidFrom(await post(base, '/api/auth/login', { email: 'a@b.c', password: 'ok' }));
+    const req = (p, method = 'GET', body, headers = {}) => fetch(base + p, { method, headers: { Cookie: sid, ...headers, ...(body && { 'Content-Type': 'application/json' }) }, body: body && JSON.stringify(body) });
+    assert.equal((await req(`/api/pedidos?page=2&size=5&status=VENDA_CONCLUIDA&negociacaoId=${PED_ID}&compradorId=x`)).status, 200);
+    assert.equal((await req(`/api/pedidos/${PED_ID}?size=1`)).status, 200);
+    assert.equal((await req(`/api/pedidos/${PED_ID}/historico?size=100&status=x`)).status, 200);
+    const destino = { cidade: 'Anápolis', uf: 'GO', dataEntregaDesejada: '2026-12-20' };
+    const put = await req(`/api/pedidos/${PED_ID}/destino?x=1`, 'PUT', destino, { 'Idempotency-Key': 'b7c1e2d4-0000-4000-8000-000000000001' });
+    assert.equal(put.status, 200); assert.equal((await put.json()).status, 'AGUARDANDO_FRETE');
+    assert.deepEqual(calls.map((c) => `${c.method} ${c.url}`), [
+      `GET http://ped.test/api/v1/pedidos?page=2&size=5&status=VENDA_CONCLUIDA&negociacaoId=${PED_ID}`,
+      `GET http://ped.test/api/v1/pedidos/${PED_ID}`,
+      `GET http://ped.test/api/v1/pedidos/${PED_ID}/historico?size=100`,
+      `PUT http://ped.test/api/v1/pedidos/${PED_ID}/destino`,
+    ]);
+    assert.deepEqual(calls[3].body, destino);
+    assert.equal(calls[3].idem, 'b7c1e2d4-0000-4000-8000-000000000001');
+    assert.ok(calls.every((c) => c.auth === 'Bearer tmp-1'), 'usa o token da sessão');
+  });
+});
+
+test('pedidos: fora da lista não chega ao serviço; problem+json passa; fora do ar vira 502; sem PEDIDOS_BASE_URL fica desligado', async () => {
+  let down = false;
+  const calls = [];
+  await withPedidos(async (url) => {
+    calls.push(url);
+    if (down) throw Error('down');
+    return { status: 422, text: async () => JSON.stringify({ status: 422, codigo: 'VALIDACAO_INVALIDA', detail: 'UF inválida', instance: `/api/v1/pedidos/${PED_ID}/destino` }) };
+  }, async (base) => {
+    const sid = sidFrom(await post(base, '/api/auth/login', { email: 'a@b.c', password: 'ok' }));
+    const req = (p, method = 'GET') => fetch(base + p, { method, redirect: 'manual', headers: { Cookie: sid } });
+    for (const [p, m] of [['/api/pedidos', 'POST'], [`/api/pedidos/${PED_ID}`, 'PUT'], [`/api/pedidos/${PED_ID}`, 'DELETE'], [`/api/pedidos/${PED_ID}/destino`, 'GET'],
+      ['/api/pedidos/PD-4578', 'GET'], [`/api/pedidos/${PED_ID}/frete`, 'GET'], ['/api/pedidosx', 'GET'], ['/api/pedidos/../demandas', 'GET']]) {
+      assert.notEqual((await req(p, m)).status, 200, `${m} ${p}`);
+    }
+    assert.equal(calls.length, 0, 'nada fora da lista chega ao serviço');
+    const put = await fetch(`${base}/api/pedidos/${PED_ID}/destino`, { method: 'PUT', headers: { Cookie: sid, 'Content-Type': 'text/plain' }, body: 'x' });
+    assert.equal(put.status, 400);
+    const r = await fetch(`${base}/api/pedidos/${PED_ID}/destino`, { method: 'PUT', headers: { Cookie: sid, 'Content-Type': 'application/json' }, body: '{"cidade":"X","uf":"ZZ"}' });
+    assert.equal(r.status, 422); assert.equal((await r.json()).codigo, 'VALIDACAO_INVALIDA');
+    down = true;
+    assert.equal((await req('/api/pedidos')).status, 502);
+  });
+  await withPedidos(async () => { throw Error('não deve chamar'); }, async (base) => {
+    assert.equal((await (await fetch(base + '/api/auth/mode')).json()).pedidos, false);
+    assert.equal((await fetch(base + '/api/pedidos', { redirect: 'manual' })).status, 302, 'sem o serviço, /api/pedidos é página comum');
+  }, { pedidosBase: '' });
+});
+
+// Issue #22: com AUTH_MODE=identity, sem sessão o servidor não entrega a shell nem as fixtures.
+test('identity: páginas sem sessão vão para /login; shell e fixtures só com sessão', async () => {
+  const id = fakeIdentity();
+  const srv = createServer({ auth: createAuthProxy({ base: 'http://identity.test', fetchFn: id.fetchFn }) }).listen(0, '127.0.0.1');
+  await new Promise((r) => srv.once('listening', r));
+  const base = `http://127.0.0.1:${srv.address().port}`;
+  const get = (p, cookie) => fetch(base + p, { redirect: 'manual', headers: cookie ? { Cookie: cookie } : {} });
+  try {
+    for (const [p, loc] of [['/', '/login'], ['/dashboard', '/login?next=%2Fdashboard'], ['/pedidos?x=1', '/login?next=%2Fpedidos%3Fx%3D1'], ['/rota/inexistente', '/login?next=%2Frota%2Finexistente']]) {
+      const r = await get(p);
+      assert.equal(r.status, 302, p); assert.equal(r.headers.get('location'), loc, p);
+      assert.doesNotMatch(await r.text(), /perfil-select/, p);
+    }
+    const fx = await get('/fixtures.json');
+    assert.equal(fx.status, 401); assert.equal((await fx.json()).code, 'ERR-AUTH-002');
+    // Lista de permitidos: arquivo fora de /js e /css não sai sem sessão, nem com outra grafia.
+    for (const p of ['/index.html', '/%69ndex.html', '/FIXTURES.json', '/fixtures%2Ejson', '/login.html', '/JS/app.js']) {
+      const r = await get(p);
+      assert.equal(r.status, 401, p); assert.doesNotMatch(await r.text(), /perfil-select|"natureza"/, p);
+    }
+    const lg = await get('/login?next=%2Fpedidos');
+    assert.equal(lg.status, 200);
+    const html = await lg.text();
+    assert.match(html, /id="auth-root"/); assert.match(html, /\/js\/login\.js/);
+    assert.doesNotMatch(html, /perfil-select|class="topbar"|id="sidebar"|fixtures\.json/);
+    for (const a of ['/js/login.js', '/js/auth.js', '/css/app.css']) assert.equal((await get(a)).status, 200, a);
+    assert.equal((await get('/dashboard', 's=forjado123')).status, 302, 'cookie adulterado não abre a shell');
+    const cookie = sidFrom(await post(base, '/api/auth/login', { email: 'a@b.c', password: 'ok' }));
+    const dash = await get('/dashboard', cookie);
+    assert.equal(dash.status, 200); assert.match(await dash.text(), /<main id="main-content"/);
+    assert.equal((await get('/fixtures.json', cookie)).status, 200);
+  } finally { srv.close(); }
+});
+
+test('modo demo: /login não existe e páginas seguem abertas', async () => {
+  const srv = createServer({ auth: null }).listen(0, '127.0.0.1');
+  await new Promise((r) => srv.once('listening', r));
+  const base = `http://127.0.0.1:${srv.address().port}`;
+  try {
+    assert.equal((await fetch(base + '/dashboard', { redirect: 'manual' })).status, 200);
+    assert.equal((await fetch(base + '/login', { redirect: 'manual' })).status, 404);
+  } finally { srv.close(); }
+});
+
+test('detect é fail-closed: só {"mode":"demo"} explícito abre o demo', async () => {
+  const real = globalThis.fetch;
+  const resp = (status, body, type = 'application/json') => new Response(typeof body === 'string' ? body : JSON.stringify(body), { status, headers: { 'Content-Type': type } });
+  const com = (fn) => { globalThis.fetch = async (u) => fn(String(u)); return detect(); };
+  try {
+    await assert.rejects(com(() => { throw new TypeError('bloqueado'); }), 'falha de rede');
+    await assert.rejects(com(() => resp(500, { erro: 1 })), 'status de erro');
+    await assert.rejects(com(() => resp(200, '<!doctype html>', 'text/html')), 'HTML no lugar do JSON');
+    await assert.rejects(com(() => resp(200, { mode: 'outro' })), 'modo desconhecido');
+    assert.equal(await com(() => resp(200, { mode: 'demo' })), undefined);
+    assert.deepEqual(await com((u) => (u.endsWith('/mode') ? resp(200, { mode: 'identity', logistica: true }) : resp(401, { code: 'ERR-AUTH-002' }))), { me: null, logistica: true, pedidos: false });
+    assert.equal((await com((u) => (u.endsWith('/mode') ? resp(200, { mode: 'identity', pedidos: true }) : resp(401, {})))).pedidos, true);
+  } finally { globalThis.fetch = real; }
+});
+
+test('loginUrl e destinoSeguro: volta só para caminho do próprio portal', () => {
+  assert.equal(loginUrl('/'), '/login');
+  assert.equal(loginUrl('/pedidos?x=1'), '/login?next=%2Fpedidos%3Fx%3D1');
+  assert.equal(destinoSeguro('/pedidos?x=1', '/d'), '/pedidos?x=1');
+  for (const ruim of [null, '', 'https://mal.example', '//mal.example', '/\\mal.example', '/\t/mal.example', 'javascript:alert(1)', 'pedidos']) assert.equal(destinoSeguro(ruim, '/d'), '/d', String(ruim));
 });

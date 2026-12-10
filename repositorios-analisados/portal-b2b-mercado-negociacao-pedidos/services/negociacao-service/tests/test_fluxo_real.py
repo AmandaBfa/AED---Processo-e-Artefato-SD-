@@ -28,9 +28,8 @@ D = Decimal
 COMPRADOR, COMPRADOR_B, FORNECEDOR, FORNECEDOR_A, FORNECEDOR_B = (str(uuid4()) for _ in range(5))
 # produto da carga da demo (demo/init.sql); o produto_id tem FK para public.produto
 PRODUTO = "d0000000-0000-4000-8000-000000000002"
-OFERTA = f"oferta-x-{SUFIXO}"
-OFERTA_A = f"oferta-a-{SUFIXO}"
-OFERTA_B = f"oferta-b-{SUFIXO}"
+# ofertas desta execução, gravadas pela fixture: o vínculo de fornecimentos.fornecimento_oferta tem FK para elas
+OFERTA, OFERTA_A, OFERTA_B = (str(uuid4()) for _ in range(3))
 DEMANDA, DEMANDA_B = str(uuid4()), str(uuid4())
 
 
@@ -91,7 +90,8 @@ def confirmacao_reserva(negociacao_id: str, pedido_id: str, event_id: str | None
     }, event_id=event_id)
 
 
-def recusa_reserva(negociacao_id: str, pedido_id: str, fornecimento_id: str = OFERTA) -> dict:
+def recusa_reserva(negociacao_id: str, pedido_id: str, fornecimento_id: str = OFERTA,
+                   event_id: str | None = None) -> dict:
     return evento("pedido_atualizado", "pedidos-service", pedido_id, {
         "pedidoId": pedido_id,
         "negociacaoId": negociacao_id,
@@ -100,7 +100,7 @@ def recusa_reserva(negociacao_id: str, pedido_id: str, fornecimento_id: str = OF
         "statusAnterior": "CRIADO",
         "reservaSituacao": "RECUSADA",
         "versao": 2,
-    })
+    }, event_id=event_id)
 
 
 def leilao_iniciado(negociacao_id: str, duracao: timedelta = timedelta(hours=2)) -> dict:
@@ -227,6 +227,9 @@ def aguardar_prontidao():
         for demanda, comprador in ((DEMANDA, COMPRADOR), (DEMANDA_B, COMPRADOR_B)):
             conexao.execute("INSERT INTO public.demanda (id, comprador_id, produto_id, quantidade_desejada) "
                             "VALUES (%s, %s, %s, 50)", (demanda, comprador, PRODUTO))
+        for oferta, fornecedor in ((OFERTA, FORNECEDOR), (OFERTA_A, FORNECEDOR_A), (OFERTA_B, FORNECEDOR_B)):
+            conexao.execute("INSERT INTO fornecimentos.oferta (id, fornecedor_id, produto_id, preco_unitario, "
+                            "quantidade) VALUES (%s, %s, %s, 130, 1000)", (oferta, fornecedor, PRODUTO))
     esperar(lambda: httpx.get(f"{API}/health/ready", timeout=3).status_code == 200, limite=60)
 
 
@@ -325,6 +328,34 @@ def test_compra_imediata_com_cinco_entregas_repetidas():
         assert total_processados == 1
 
 
+def test_ca55_cinco_entregas_da_mesma_recusa_fecham_a_direta_uma_vez():
+    """CA-55: o mesmo pedido_atualizado RECUSADA produzido 5 vezes → em até 10 s, 1 negociacao_fechada e 1 processed_events."""
+    negociacao_id = str(uuid4())
+    jwt_comprador = token(COMPRADOR, "BUYER")
+    publicar(modo_direta(negociacao_id, compra_imediata=False))
+    aberta = esperar(
+        lambda: loads(r.text) if (r := get_negociacao(negociacao_id, jwt_comprador)).status_code == 200 else None,
+    )
+    assert (aberta["status"], aberta["reservaSituacao"]) == ("ABERTO", "PENDENTE")
+
+    event_id = str(uuid4())
+    publicar(*([recusa_reserva(negociacao_id, str(uuid4()), event_id=event_id)] * 5))
+
+    # 10 s: limite do CA-55, contado a partir da produção das 5 mensagens
+    esperar(lambda: loads(get_negociacao(negociacao_id, jwt_comprador).text)["status"] == "RECUSADO", limite=10)
+    fechamentos = ler(
+        "negociacao_fechada", lambda v: v.get("aggregateId") == negociacao_id, limite=10, esperar_extras=1.5,
+    )
+    assert [(f["payload"]["status"], f["payload"]["alocacoes"]) for _, f in fechamentos] == [("RECUSADO", [])]
+
+    with psycopg.connect(DSN) as conexao:
+        total_processados = conexao.execute(
+            "SELECT count(*) FROM negociacao.processed_events WHERE source = 'pedidos-service' AND event_id = %s",
+            (event_id,),
+        ).fetchone()[0]
+    assert total_processados == 1
+
+
 def test_direta_abre_com_demanda_fora_do_banco():
     negociacao_id = str(uuid4())
     mensagem = modo_direta(negociacao_id, compra_imediata=False)
@@ -343,6 +374,39 @@ def test_direta_abre_com_demanda_fora_do_banco():
             (negociacao_id,),
         ).fetchall()
     assert oferta == [(FORNECEDOR, 10, D("130.0000"), True, OFERTA)]
+
+
+def test_vinculo_liga_cada_fornecimento_a_oferta_na_direta_e_no_leilao():
+    direta_id, leilao_id = str(uuid4()), str(uuid4())
+    publicar(modo_direta(direta_id, compra_imediata=False), leilao_iniciado(leilao_id))
+    for negociacao_id in (direta_id, leilao_id):
+        esperar(lambda: get_negociacao(negociacao_id, token(COMPRADOR)).status_code == 200)
+
+    # a consulta que o Pedidos faz: do id da oferta nos eventos até a linha de public.fornecimento da negociação
+    with psycopg.connect(DSN) as conexao:
+        vinculos = conexao.execute(
+            "SELECT v.negociacao_id::text, v.oferta_id::text, f.fornecedor_id::text "
+            "FROM fornecimentos.fornecimento_oferta v JOIN public.fornecimento f ON f.id = v.fornecimento_id "
+            "WHERE f.negociacao_id IN (%s, %s)", (direta_id, leilao_id),
+        ).fetchall()
+    assert sorted(vinculos) == sorted([(direta_id, OFERTA, FORNECEDOR), (leilao_id, OFERTA_A, FORNECEDOR_A),
+                                       (leilao_id, OFERTA_B, FORNECEDOR_B)])
+
+
+def test_oferta_fora_de_fornecimentos_oferta_leva_a_abertura_para_a_dlt():
+    direta_id, leilao_id = str(uuid4()), str(uuid4())
+    direta, leilao = modo_direta(direta_id, compra_imediata=False), leilao_iniciado(leilao_id)
+    direta["payload"]["ofertas"][0]["fornecimentoId"] = str(uuid4())
+    leilao["payload"]["itens"][0]["fornecimentoId"] = str(uuid4())
+    publicar(direta, leilao)
+
+    for negociacao_id, mensagem in ((direta_id, direta), (leilao_id, leilao)):
+        [(_, dlt)] = ler("negociacao.dlt", lambda v: isinstance(o := v["payload"].get("originalEvent"), dict)
+                           and o.get("eventId") == mensagem["eventId"])
+        assert (dlt["payload"]["error"], dlt["payload"]["failedAtAttempt"]) == ("PROCESSAMENTO_FALHOU", 3)
+        assert "fornecimento_oferta_oferta_id_fkey" in dlt["payload"]["detalhe"]
+        # a transação desfeita não deixa a negociação aberta pela metade
+        assert get_negociacao(negociacao_id, token(COMPRADOR)).status_code == 404
 
 
 def test_proposta_de_empresa_fora_do_banco_responde_422():

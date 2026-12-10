@@ -40,13 +40,33 @@ URL base: `http://127.0.0.1:4178`. Rotas (NAV-01), todas recarregáveis:
 | Mercado: vitrine do produto (issue #5) | `/mercado/produtos/{produtoId}/ofertas` (opcional `?demandaId=`) | Comprador ou Fornecedor |
 | Mercado do fornecedor (issue #5) | `/mercado/fornecedor` | Fornecedor |
 | Negociações do Mercado, lista e detalhe (issue #5) | `/mercado/negociacoes` e `/mercado/negociacoes/{negociacaoId}` | Comprador ou Fornecedor |
-| Solicitações de frete | `/fretes/solicitacoes` | Transportadora |
+| Solicitações de frete (reais com `LOGISTICA_BASE_URL`: cargas e cotação do módulo de Transportadoras) | `/fretes/solicitacoes` | Transportadora |
 | Rastreamento | `/fretes/entregas/FR-1084` | Comprador |
 | Entregas reais, lista e rastreamento (grupo 5) | `/fretes/entregas` e `/fretes/entregas/{entregaId}` | Comprador |
+| Cotações de frete reais: lista, comparação e escolha (grupo 5) | `/fretes/cotacoes` e `/fretes/cotacoes/{solicitacaoId}` | Comprador |
+| Sino de notificações reais (grupo 5) | ícone 🔔 no topo | Comprador e fornecedor |
+| Link do pedido para a entrega real (grupo 5) | card “Entrega e frete” de `/pedidos/{pedidoId}` | Comprador |
+| Ranking de transportadoras (grupo 5) | `/fretes/ranking` | Comprador e transportadora |
+| Frota da transportadora: motoristas e veículos (grupo 5) | `/fretes/frota` | Transportadora |
+
+### Acesso com login real (issue #22)
+
+Só com `AUTH_MODE=identity` no servidor Node (AWS). Sem cookie de sessão válido, toda página responde `302` para `/login?next=<rota>`, uma página só com a tela de acesso: sem topbar, menu nem seletor de perfil. Arquivos fora de `/js/` e `/css/` (como `/index.html` e `/fixtures.json`) respondem `401`. Depois do login, o portal volta à rota de `next`, aceita só se for um caminho do próprio portal. O navegador é fail-closed: o modo demo só abre quando `/api/auth/mode` responde `{"mode":"demo"}`. Falha de rede, timeout, erro ou resposta inesperada mostram "não foi possível confirmar o acesso" com "Tentar novamente". A shell fica escondida até o modo ser confirmado. Na Vercel as páginas saem estáticas (o `vercel.json` reescreve `/login` para `/login.html`), sem a barreira `302`; lá vale só o fail-closed do navegador.
+
+### Primeiro acesso com senha temporária (issue #21)
+
+Só com login real (`AUTH_MODE=identity`). Quando o login responde `403 ERR-AUTH-011`, a tela de acesso abre "Defina sua nova senha" com o e-mail preenchido; a senha temporária digitada no login segue só na memória da página. O servidor repassa `POST /api/auth/change-password` para `POST /api/v1/auth/change-password` do Identity, anônima, só com `email`, `current_password` e `new_password`. Depois do `204`, o portal entra de novo com a senha nova. Erros: `422 ERR-VAL-003` (política ou igual à atual), `401 ERR-AUTH-001` (temporária errada ou vencida: pedir outra ao administrador da empresa), `403 ERR-AUTH-004` (conta suspensa). A política (12 a 128 caracteres, maiúscula, minúscula, número e especial) também é conferida no navegador antes do envio.
 
 ### Rastreamento real (módulo de Logística do grupo 5)
 
-Só com login real: o servidor sobe com `AUTH_MODE=identity` e `LOGISTICA_BASE_URL` (a origem da API, sem `/api/v1/logistica`). O servidor repassa `GET /api/logistica/{relogio, entregas, entregas/{id}, entregas/{id}/rastreio}` com o token da sessão; o navegador não vê o token. Sem `LOGISTICA_BASE_URL`, o menu Fretes leva à entrega simulada FR-1084, como antes.
+Só com login real: o servidor sobe com `AUTH_MODE=identity` e `LOGISTICA_BASE_URL` (a origem da API, sem `/api/v1/logistica`). O servidor repassa ao grupo 5, com o token da sessão (o navegador não vê o token), só estas rotas (issue #20):
+
+| Proxy | Métodos e rotas |
+|---|---|
+| `/api/logistica/*` → `/api/v1/logistica/*` | `GET` `relogio`, `entregas`, `entregas/{id}`, `entregas/{id}/rastreio`, `entregas/{id}/ocorrencias`, `entregas/{id}/documentos/{cte,romaneio,nota-fiscal,comprovante-coleta}` (PDF), `solicitacoes`, `solicitacoes/{id}/comparacao`, `pedidos/{pedidoId}/entrega`, `notificacoes`; `POST` `solicitacoes/{id}/selecionar-frete`, `notificacoes/marcar-todas-lidas` (corpo `{}`), `entregas/{id}/ocorrencias`; `PATCH` `notificacoes/{id}` |
+| `/api/transportadoras/*` → `/api/v1/transportadoras/*` | `GET` `solicitacoes`, `ranking`, `minha`, `{transportadoraId}/motoristas`, `{transportadoraId}/veiculos`; `POST` `solicitacoes/{id}/cotacoes`, `{transportadoraId}/motoristas`, `{transportadoraId}/veiculos`; `PUT` e `DELETE` `{transportadoraId}/motoristas/{id}`, `{transportadoraId}/veiculos/{id}` |
+
+`POST`, `PATCH` e `PUT` exigem corpo JSON. Os documentos em PDF passam como bytes, com `Cache-Control: no-store`. O cabeçalho `Idempotency-Key` (obrigatório na escolha do frete) segue para o grupo 5. `/api/transportadoras/*` vai para `TRANSPORTADORAS_BASE_URL` (na AWS, `http://transportadoras-service:8109`, que o kit de infraestrutura já injeta no contêiner `frontends`); sem ela, vai para o `LOGISTICA_BASE_URL`, como no ambiente local do grupo 5, onde um endereço só responde os dois. Sem `LOGISTICA_BASE_URL`, o menu Fretes leva à entrega simulada FR-1084, como antes.
 
 - A tela consulta a cada 5 s (2 s com o relógio do módulo acelerado). Entre as consultas, o caminhão anda pela estimativa do grupo 5. A tela só mostra 100% com o status `ENTREGUE`. Num status final, a consulta para.
 - Se a API cair no meio, a tela mantém a última leitura com um aviso e tenta de novo. Se falhar na primeira leitura, a tela mostra o erro e um link para a entrega simulada.
@@ -71,6 +91,19 @@ Só com login real e `DEMANDA_BASE_URL` (a origem do demanda-service, sem `/api/
 | `DELETE /api/demandas/{uuid}` | `DELETE /api/v1/demandas/{uuid}` |
 
 Qualquer outro método ou caminho não é repassado. Status e corpo do serviço (incluindo `problem+json`) passam como vieram; sem sessão, 401 `ERR-AUTH-002`; serviço fora do ar, 502 `ERR-UPSTREAM`. `/api/auth/mode` informa `demandas: true` quando o repasse está ligado.
+
+### Repasse de Pedidos (pedidos-service, issue #24)
+
+Só com login real e `PEDIDOS_BASE_URL` (a origem do pedidos-service, sem `/api/v1/pedidos`). Com ele, a tela de Pedidos sai do mock da aba e chama `/api/pedidos/*` na mesma origem; o servidor põe o token da sessão. O prefixo não é `/api/v1/*` porque o nginx da frente, na AWS, leva `/api/v1/*` direto aos serviços, sem o token do cookie.
+
+| Navegador | pedidos-service |
+|---|---|
+| `GET /api/pedidos?page&size&status&negociacaoId` | `GET /api/v1/pedidos` |
+| `GET /api/pedidos/{uuid}` | `GET /api/v1/pedidos/{uuid}` |
+| `GET /api/pedidos/{uuid}/historico?page&size` | `GET /api/v1/pedidos/{uuid}/historico` |
+| `PUT /api/pedidos/{uuid}/destino` (JSON e `Idempotency-Key`) | `PUT /api/v1/pedidos/{uuid}/destino` |
+
+Cada rota leva só a sua query (o serviço responde 422 a qualquer outra); o resto não é repassado. Erros do serviço passam como vieram; sem sessão, 401; fora do ar, 502. `/api/auth/mode` informa `pedidos: true` quando o repasse está ligado.
 
 ### Fornecimentos (ESP-FRN-001 e ESP-PRD-001, issue #22 do grupo de Fornecimento)
 
@@ -167,6 +200,9 @@ produto/
   server.js                servidor estático local (PORT, padrão 4178)
   package.json             scripts start / test / test:e2e
   public/index.html        shell (cabeçalho, menu, faixa de demonstração)
+  public/login.html        tela de acesso do modo identity (/login, issue #22)
+  public/js/auth.js        login, troca de senha e detecção do modo (fail-closed)
+  public/js/login.js       página /login: login e volta à rota pedida
   public/css/app.css       tokens QUAL-01 e layout responsivo
   public/js/logic.js       regras puras (centavos, milésimos, datas, filtros, validações)
   public/js/core.js        estado em memória, mocks, relógio, diálogos, avisos

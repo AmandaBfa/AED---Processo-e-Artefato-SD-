@@ -412,7 +412,7 @@ $$\text{Rede} \longrightarrow \text{RDS PostgreSQL} \longrightarrow \text{Redpan
 flowchart TD
   Step1["1. Declaração do Incidente\n(Líder de Infraestrutura assume o comando)"] --> Step2["2. Restauração da Rede (VPC, Subnets, SGs, Rotas)\n`terraform apply -target=module.network`"]
   Step2 --> Step3["3. Restauração do RDS Multi-AZ\nPoint-in-Time Recovery ou Snapshot Recente\nValidação de Schemas e Roles"]
-  Step3 --> Step4["4. Restauração do Cluster Redpanda e Redis\nSubida dos 3 brokers (rp-0, rp-1, rp-2) e Redis\nCriação dos 29 tópicos + 9 DLTs e validação do ISR=3"]
+  Step3 --> Step4["4. Restauração do Cluster Redpanda e Redis\nSubida dos 3 brokers (rp-0, rp-1, rp-2) e Redis\nCriação dos 30 tópicos + 9 DLTs e validação do ISR=3"]
   Step4 --> Step5["5. Deploy das Instâncias de Aplicação\nExecução dos Jobs de Migração (portal_ddl)\nSubida dos 9 microsserviços e 7 front-ends"]
   Step5 --> Step6["6. Habilitação do ALB e Verificação de Borda\nChecagem profunda /health/ready\nLiberação do DNS Route 53"]
   Step6 --> Step7["7. Encerramento do Incidente e Post-Mortem\nEmissão de relatório técnico"]
@@ -442,7 +442,7 @@ flowchart TD
      ```bash
      rpk cluster info --brokers localhost:19092
      ```
-   - Executar o job de criação e verificação dos **29 tópicos oficiais** (15 de negócio de `CT-E09` + 14 extensões documentadas em `CONTRACTS.md`) com fator de replicação 3, `min.insync.replicas=2`, `max.message.bytes=262144`, Schema Registry em modo `BACKWARD` e TLS + SASL/SCRAM-SHA-256 via `scripts/aws-setup-redpanda-cluster.sh` e `scripts/init_topics.sh`, além de validar o serviço Redis (`6379`) na instância `compute_msg`.
+   - Executar o job de criação e verificação dos **30 tópicos oficiais** (15 de negócio de `CT-E09` + 15 extensões documentadas em `CONTRACTS.md`) com fator de replicação 3, `min.insync.replicas=2`, `max.message.bytes=262144`, Schema Registry em modo `BACKWARD` e TLS + SASL/SCRAM-SHA-256 via `scripts/aws-setup-redpanda-cluster.sh` e `scripts/init_topics.sh`, além de validar o serviço Redis (`6379`) na instância `compute_msg`.
 5. **Deploy das Aplicações e Migrações:**
    - Executar os jobs de migração do repositório `zzMaverick/BDSD` via `scripts/aws-init-rds.sh` / `scripts/aws-migrate-rds.sh`.
    - Inicializar os containers de aplicação via `scripts/deploy.sh` (PoC local) ou `docker-compose.aws.yml --profile redpanda-cluster` + CI/CD rolling update (`app1` → `app2`, `RFI-15`).
@@ -481,7 +481,7 @@ Para comprovar objetivamente o requisito **RNF-37 (RTO ≤ 60 min)** em ambiente
 #### Registro Formal de Decisões e Desvios Técnicos (`R6`, Seção 14):
 - **Região AWS `us-east-2` vs `us-east-1` (`RES-02`):** adotada `us-east-2` (Ohio) por restrição de SCP da conta AWS acadêmica, preservando a mesma tabela de preços de `us-east-1` e o orçamento de US$ 500/mês.
 - **PostgreSQL 17 + Modelo `BDSD` (`public`) vs PG 16 / 9 Schemas (`INF-06`, `RES-08`, `D-02`):** atualizado para PostgreSQL 17 (RDS e local `postgres:17.6-alpine`) com estrutura física gerenciada pelo Grupo de Banco de Dados em [`zzMaverick/BDSD`](https://github.com/zzMaverick/BDSD) (schema `public` + `migrations/` versionadas), mantendo as 9 roles DML dedicadas (`svc_*`) e o isolamento lógico por domínio. O script legado de 9 schemas permanece arquivado em `database/01-init.legacy.sql`.
-- **29 Tópicos no Redpanda vs 15 (`CT-E09`):** os 15 tópicos oficiais de negócio permanecem integralmente criados com 3 partições e RF=3, acrescidos de 14 tópicos operacionais solicitados pelas equipes (issues #2, #3, #5, #8, #9 e #10), todos documentados em `CONTRACTS.md`.
+- **30 Tópicos no Redpanda vs 15 (`CT-E09`):** os 15 tópicos oficiais de negócio permanecem integralmente criados com 3 partições e RF=3, acrescidos de 15 tópicos operacionais solicitados pelas equipes (issues #2, #3, #5, #8, #9, #10 e #15 — sendo `empresa_atualizada` com `cleanup.policy=compact`), todos documentados em `CONTRACTS.md`.
 - **Demarcação de Jurisdição da Infraestrutura:** formalizada em [`docs/JURISDICAO-INFRA-E-DEMARCACAO-REQUISITOS.md`](JURISDICAO-INFRA-E-DEMARCACAO-REQUISITOS.md) e na Seção 4.3 de [`docs/03-REQUISITOS-PORTAL-B2B-v1.0.md`](03-REQUISITOS-PORTAL-B2B-v1.0.md).
 
 ---
@@ -502,13 +502,13 @@ A estimativa considera operação contínua (730 horas/mês) na região `us-east
 | **RDS Backups** | Armazenamento de Backup Adicional | 50 GB | US$ 0,095/GB | US$ 4,75 | Retenção contínua de 7 dias (além do free tier de storage). |
 | **Load Balancer (ALB)** | Application Load Balancer + LCUs básicas | 1 | US$ 22,50 (base + 1 LCU) | US$ 22,50 | Tráfego web com SSL offloading. |
 | **NAT Gateway** | 1 NAT Gateway em `us-east-2a` + Processamento de Dados | 1 | US$ 32,85 (base) + US$ 9,00 (dados) | US$ 41,85 | Premissa PA-01: 1 NAT compartilhado em ambiente controlado. |
-| **AWS Secrets Manager** | Segredos armazenados + Requisições de API | 4 segredos | US$ 0,40 / segredo | US$ 2,10 | `database`, `auth-jwt`, `redpanda` e `redis` por ambiente. |
+| **AWS Secrets Manager** | Segredos armazenados + Requisições de API | 5 segredos | US$ 0,40 / segredo | US$ 2,50 | `database`, `auth-jwt`, `redpanda`, `redis` e `usuarios-email` por ambiente. |
 | **Amazon CloudWatch** | Logs ingeridos (10 GB) + Métricas + Alarmes | Diversos | US$ 0,50/GB logs + US$ 0,10/alarme | US$ 12,00 | 30 dias de retenção com expiração automática. |
 | **AWS WAF** | Web ACL + 2 Regras Gerenciadas + Requisições | 1 Web ACL | US$ 5,00 (ACL) + US$ 2,00 (regras) + US$ 6,00 | US$ 13,00 | Inspeção na borda contra injeções e bots. |
 | **Amazon Route 53** | Hosted Zone pública + Consultas DNS | 1 | US$ 0,50 / zona | US$ 1,50 | Roteamento do domínio para o ALB. |
 | **Amazon ECR** | Armazenamento de imagens de containers | 20 GB | US$ 0,10 / GB | US$ 2,00 | 9 serviços + 7 front-ends compilados. |
 | **Transferência de Dados** | Egress para a Internet | 100 GB | US$ 0,09 / GB | US$ 9,00 | Volume médio de tráfego de saída. |
-| **TOTAL ESTIMADO** | | | | **US$ 421,00** | **Margem de segurança: US$ 79,00 (15,8% abaixo de US$ 500)** |
+| **TOTAL ESTIMADO** | | | | **US$ 421,40** | **Margem de segurança: US$ 78,60 (15,7% abaixo de US$ 500)** |
 
 ---
 
@@ -534,7 +534,7 @@ Conforme regras **R1** e **R2**, todas as definições operacionais não explici
 - **PA-03:** O roteamento de DNS público é implementado no Amazon Route 53 utilizando registros de Alias (tipo A) vinculados diretamente ao DNS estável do Application Load Balancer (ALB).
 - **PA-04:** Os 7 front-ends estáticos React/Vite são compilados em builds multi-estágio e empacotados em imagens com Nginx Alpine, executando localmente dentro das instâncias EC2 e servidos através dos subcaminhos oficiais sob o gateway reverso.
 - **PA-05:** A autenticação oficial do Identity-Service ([`Matheus-Allvz/Identity-Service`](https://github.com/Matheus-Allvz/Identity-Service)) utiliza JWT assinado com algoritmo assimétrico RS256 e exposição da chave pública em `/.well-known/jwks.json` (roteada pelo Gateway). O segredo padrão provisionado no módulo `modules/secrets` (`auth-jwt`) e no kit local utiliza `HS256` (`jwt_secret_key`) como baseline compatível para testes locais e serviços que ainda não migraram para JWKS/RS256.
-- **PA-06:** O Schema Registry embutido do cluster Redpanda (porta 18081) opera com política `BACKWARD` cobrindo os **29 tópicos oficiais** (15 de negócio + 14 extensões documentadas em `CONTRACTS.md`).
+- **PA-06:** O Schema Registry embutido do cluster Redpanda (porta 18081) opera com política `BACKWARD` cobrindo os **30 tópicos oficiais** (15 de negócio + 15 extensões documentadas em `CONTRACTS.md`).
 - **PA-07:** Para o quórum Raft do Redpanda, os nós `rp-0` e `rp-1` residem respectivamente nas instâncias `app1` e `app2`, enquanto `rp-2` opera na instância dedicada de mensageria, assegurando fator de replicação 3 e ISR mínimo de 2 (RNF-42).
 - **PA-08:** O banco físico RDS PostgreSQL 17 mantém o banco lógico único `portal_b2b`, inicializado e versionado via [`zzMaverick/BDSD`](https://github.com/zzMaverick/BDSD) no schema `public` (com migrations incrementais). Cada microsserviço conecta-se com sua credencial DML dedicada (`svc_*`), respeitando o isolamento lógico entre domínios.
 - **PA-09:** A criação e alteração de tabelas e índices é vedada em tempo de execução para os microsserviços, sendo executada exclusivamente pelo pipeline de migrations do `zzMaverick/BDSD` (`scripts/aws-migrate-rds.sh` via SSM na `app1`) e pela role `portal_ddl` (SW-06, RFI-09.2).

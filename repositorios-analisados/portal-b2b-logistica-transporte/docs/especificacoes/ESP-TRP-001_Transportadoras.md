@@ -5,7 +5,7 @@
 | Campo | Valor |
 |---|---|
 | Identificador | ESP-TRP-001 |
-| Versão | 1.8 |
+| Versão | 1.12 |
 | Status | Em revisão (aguarda o gate G1 do grupo de Teste e Qualidade) |
 | Serviço / Bounded context | `transportadoras-service`: transportadoras homologadas, frota, cotação, escala e viagem simulada. Grupo 5 (Logística e Transporte) do Portal B2B Distribuído |
 | Autores (PO / Dev / QA) | Grupo 5 — Logística e Transporte (PO e Dev). Revisão de QA: grupo de Teste e Qualidade |
@@ -70,7 +70,7 @@ Telas ─► gateway ─REST /api/v1/transportadoras►│ transportadoras-servi
 
 | Termo | Definição precisa |
 |---|---|
-| Transportadora | Empresa homologada, identificada por `id` (ex.: `"transp-economica"`), ligada a uma empresa do portal por `empresa_id`. |
+| Transportadora | Empresa homologada, identificada por `id` (UUID; ex.: `"e0000000-0000-4000-8000-000000000002"`, a Econômica, apelido `transp-economica` nos CAs), ligada a uma empresa do portal (`public.empresa`) por `empresa_id`. Nas transportadoras do seed e nas criadas pelo `empresa_cadastrada`, `id` = `empresa_id`. |
 | Transportadora simulada | `simulada` = true: cota sozinha. Não simulada (`transp-rodovia`): só cota pela API (cotação digitada). As duas têm viagem simulada. |
 | Atende a carga | `tipo_carga` ∈ `tipos_carga` da transportadora **e** (`ufs_atendidas` é `null` **ou** a UF de origem e a de destino estão em `ufs_atendidas`). |
 | Categoria da CNH | Ordem A < B < C < D < E. O motorista pode dirigir o veículo se a categoria dele for maior ou igual à `categoria_cnh_exigida` do veículo. |
@@ -103,11 +103,11 @@ Telas ─► gateway ─REST /api/v1/transportadoras►│ transportadoras-servi
 | Linguagem / versão | Python 3.12 |
 | Framework | FastAPI com Pydantic v2 |
 | Dependências permitidas | As da ESP-LOG-001 (§5), sem `fpdf2`, nas versões de `comum/versoes-fixas.txt`. Nenhuma outra. |
-| Persistência | PostgreSQL, schema `transportadoras`, usuário `svc_transportadoras`, pool de no máximo 5 conexões por instância. Nenhum estado de negócio só em memória. |
+| Persistência | PostgreSQL no modelo do grupo de Banco de Dados (BDSD, migração 010; ESP-LOG-001 §5.2), usuário `svc_transportadoras`, pool de no máximo 5 conexões por instância. Transportadora em `public.transportadora` (nome e telefone em `public.empresa`) + `transportadoras.transportadora_detalhe`; cotação em `public.cotacao_frete` (gravada com status `EMITIDA`) + `transportadoras.cotacao_frete_detalhe`; a solicitação é lida de `public.solicitacao_frete` e `logistica.solicitacao_frete_detalhe` (não há cópia). As consultas ficam em `transportadoras/consultas.py`. Todo id é UUID: id que não é UUID responde 404 na rota e vai direto à DLT no evento. Nenhum estado de negócio só em memória. |
 | Instâncias | Duas cópias iguais (`transportadoras-1` na porta 8109 e `transportadoras-2` na 8119), com o mesmo banco. |
 | Estrutura de arquivos | `services/transportadoras-service/transportadoras/`: `__init__.py` (`SERVICO`, `SCHEMA`, `TOPICO_DLT`), `main.py`, `api.py`, `servico.py`, `cotacao.py` (motor de cotação, puro), `simulacao.py` (plano e passo da viagem, puros), `empresas.py` (transportadora real a partir do `empresa_cadastrada`, RF-14). DDL e seeds em `services/transportadoras-service/migracoes/NNN_*.sql`. |
 | Ponto de entrada | `uvicorn transportadoras.main:app --host 0.0.0.0 --port 8109`. O `lifespan` abre o pool e inicia três rotinas: consumidor, publicador da outbox e viagens (a cada 1 s). |
-| Configuração | As da ESP-LOG-001 (`DB_*`, `KAFKA_*`, `JWT_ALGORITHM`, `AUTH_JWKS_URL`, `JWT_JWKS_URL`, `JWKS_URL`, `JWT_ISSUER`, `JWT_AUDIENCE`, `JWT_SECRET_KEY`, `LOG_LEVEL`) e `RASTREIO_INTERVALO_SEGUNDOS` (30: o maior intervalo real entre dois passos da viagem, RN-26). |
+| Configuração | As da ESP-LOG-001 (`DB_*`, `KAFKA_*`, `JWT_ALGORITHM`, `AUTH_JWKS_URL`, `JWT_JWKS_URL`, `JWKS_URL`, `JWT_ISSUER`, `JWT_AUDIENCE`, `JWT_TOLERANCIA_SEGUNDOS`, `JWT_SECRET_KEY`, `LOG_LEVEL`) e `RASTREIO_INTERVALO_SEGUNDOS` (30: o maior intervalo real entre dois passos da viagem, RN-26). |
 | Formato de data/hora | Instante e Data. Na cotação digitada, `validaAte` sem fuso é lido no horário de Brasília, e só com a data (`AAAA-MM-DD`) vale até 23:59:59 desse dia em Brasília. |
 | Formato monetário | Valor monetário. |
 | Logs | JSON no stdout, como na ESP-LOG-001. Proibido `print()`. |
@@ -134,11 +134,11 @@ Os nomes abaixo são os da resposta da API (§7.2).
 
 | Atributo | Tipo | Obrigatório | Restrições / origem |
 |---|---|---|---|
-| id | string | Sim | Seed. |
-| nome | string | Sim | Seed. |
-| telefone_contato | string ou `null` | Não | Seed. |
-| ativa | booleano | Sim | Seed. Inativa não cota nem aparece no ranking. |
-| simulada | booleano | Sim | Seed. |
+| id | string | Sim | UUID (`public.transportadora`). Seed ou `empresa_cadastrada` (RN-24). |
+| nome | string | Sim | `public.empresa`: `nome_fantasia`, ou a `razao_social` sem ele. |
+| telefone_contato | string ou `null` | Não | `public.empresa.telefone`. |
+| ativa | booleano | Sim | `public.transportadora.ativa`. Inativa não cota nem aparece no ranking. |
+| simulada | booleano | Sim | `transportadoras.transportadora_detalhe`. |
 | tipos_carga | lista de enum | Sim | Seed; valores `GRANEL`, `REFRIGERADO`, `CARGA_SECA`, `PERIGOSO`. |
 | ufs_atendidas | lista de UF ou `null` | Não | Seed; `null` = todo o país. |
 | preco_minimo, tarifa_km, tarifa_ton | valor monetário | Sim | Seed (regra de cotação). |
@@ -151,7 +151,7 @@ Internos (não aparecem na API): `empresa_id`, `prob_atraso` (0 a 1), `fator_tip
 
 | Atributo | Tipo | Obrigatório | Restrições / origem |
 |---|---|---|---|
-| id | string | Sim | `"mot-"` + 10 dígitos hexadecimais, gerado no cadastro. |
+| id | string | Sim | UUID gerado pelo banco no cadastro. |
 | nome | string | Sim | 3 a 200 caracteres. |
 | telefone | string ou `null` | Não | Até 30 caracteres. |
 | cnh_numero | string | Sim | `^\d{11}$`. Única por transportadora (inclui desativados). |
@@ -164,7 +164,7 @@ Internos (não aparecem na API): `empresa_id`, `prob_atraso` (0 a 1), `fator_tip
 
 | Atributo | Tipo | Obrigatório | Restrições / origem |
 |---|---|---|---|
-| id | string | Sim | `"vei-"` + 10 dígitos hexadecimais. |
+| id | string | Sim | UUID gerado pelo banco no cadastro. |
 | placa | string | Sim | `^[A-Z]{3}\d[A-Z0-9]\d{2}$` (Mercosul ou antiga, sem traço). Única no serviço (inclui desativados e outras transportadoras). |
 | tipo | string | Sim | 2 a 30 caracteres (ex.: `"CARRETA_GRANELEIRA"`). |
 | capacidade_kg | número | Sim | > 0 e ≤ 80000. |
@@ -174,15 +174,15 @@ Internos (não aparecem na API): `empresa_id`, `prob_atraso` (0 a 1), `fator_tip
 
 #### SolicitacaoRecebida
 
-Cópia de `solicitacao_frete_criada`: `id` (= `solicitacaoFreteId`), `pedido_id`, `produto_nome`, `tipo_carga`, `peso_kg` (até 3 casas decimais, como o `pesoKg` do evento), `origem_cidade`, `origem_uf`, `origem_lat`, `origem_lon`, `destino_*`, `distancia_km`, `data_coleta_prevista`, `prazo_decisao_em`, `data_entrega_desejada` (data ou `null`; `dataEntregaDesejada` do evento). Mais: `status` (`"ABERTA"` ou `"ENCERRADA"`), `cancelada` (booleano), `transportadora_vencedora_id` (string ou `null`).
+Não é cópia: a solicitação é lida, a cada consulta, de `public.solicitacao_frete`, `logistica.solicitacao_frete_detalhe` (leitura dada pela 010), `public.pedido`, `public.produto` e `public.endereco`, as mesmas tabelas que a logística grava (ESP-LOG-001, §5.2). Campos: `id` (= `solicitacaoFreteId`), `pedido_id`, `produto_nome`, `tipo_carga`, `peso_kg` (até 3 casas decimais, como o `pesoKg` do evento), `origem_cidade`, `origem_uf`, `origem_lat`, `origem_lon`, `destino_*`, `distancia_km`, `data_coleta_prevista`, `prazo_decisao_em`, `data_entrega_desejada` (data ou `null`; `dataEntregaDesejada` do evento). Mais, calculados: `status` = `"ABERTA"` se a solicitação está `ABERTA`, `COTADA` ou `SEM_COTACAO` na logística e o pedido não está `CANCELADO`, senão `"ENCERRADA"`; `cancelada` = `public.pedido.status` `CANCELADO` ou solicitação `CANCELADA`; `transportadora_vencedora_id` = a transportadora da cotação escolhida pela logística (ou `null`); `recebida_em` = abertura da solicitação.
 
 #### CotacaoEmitida
 
-`id` (`cotacaoId`), `solicitacao_id`, `transportadora_id`, `preco`, `prazo_dias`, `data_entrega_prevista`, `valida_ate`, `origem_cotacao` (`"SIMULADA"` ou `"DIGITADA"`), `observacoes`, `usuario_id` (quem digitou), `emitida_em` (hora do módulo). Única por (solicitação, transportadora).
+`id` (`cotacaoId`), `solicitacao_id`, `transportadora_id`, `preco`, `prazo_dias`, `observacoes` (até 255 caracteres) e `emitida_em` (hora do módulo) em `public.cotacao_frete`, gravada com status `EMITIDA` (a logística depois a muda para `VALIDA` ou `RECUSADA_TARDE`); `data_entrega_prevista`, `valida_ate`, `origem_cotacao` (`"SIMULADA"` ou `"DIGITADA"`) e `usuario_id` (quem digitou) em `transportadoras.cotacao_frete_detalhe`. Única por (solicitação, transportadora): o id é calculado dos dois (glossário).
 
 #### Viagem
 
-`id` (UUID4), `entrega_id` (único), `pedido_id`, `solicitacao_id`, `transportadora_id`, `motorista_id`, `veiculo_id`, `rota` (pontos `[lat, lon]` pelas estradas, RN-25), `data_prometida`, `coleta_em`, `chegada_prevista`, `atraso_horas` (sorteado), `atraso_revelado`, `parada_publicada`, `marco_tempo`, `marco_progresso`, `progresso`, `sequencia` (último rastreio publicado), `status`, `proximo_passo_em` (hora real), `entregue_em`, `no_prazo`, `atraso_real_horas`. Não aparece na API; é observada pelos rastreios.
+`id` (UUID4), `entrega_id` (único), `solicitacao_id`, `motorista_id`, `veiculo_id`, `rota` (pontos `[lat, lon]` pelas estradas, RN-25), `data_prometida`, `coleta_em`, `chegada_prevista`, `atraso_horas` (sorteado), `atraso_revelado`, `parada_publicada`, `marco_tempo`, `marco_progresso`, `progresso`, `sequencia` (último rastreio publicado), `status`, `proximo_passo_em` (hora real), `entregue_em`. Calculados na consulta: `pedido_id` (da solicitação), `transportadora_id` (do motorista), `no_prazo` e `atraso_real_horas` (de `entregue_em` e `data_prometida`, pelo limite do prazo do glossário). Não aparece na API; é observada pelos rastreios.
 
 ### 6.2 Estados e transições
 
@@ -190,9 +190,11 @@ Cópia de `solicitacao_frete_criada`: `id` (= `solicitacaoFreteId`), `pedido_id`
 
 | Estado atual | Evento | Condição | Próximo estado |
 |---|---|---|---|
-| (inexistente) | `solicitacao_frete_criada` válida | `id` ainda não recebido | ABERTA |
-| ABERTA, ENCERRADA | `frete_selecionado` | — | ENCERRADA, com `transportadora_vencedora_id` |
-| ABERTA, ENCERRADA | `pedido_atualizado` CANCELADO | — | ENCERRADA, com `cancelada` = true |
+| (inexistente) | A logística grava a solicitação | — | ABERTA |
+| ABERTA | A logística grava a escolha (status `SELECIONADA`) ou encerra a solicitação | — | ENCERRADA, com `transportadora_vencedora_id` quando houve escolha |
+| ABERTA, ENCERRADA | Pedido `CANCELADO` em `public.pedido`, ou solicitação `CANCELADA` | — | ENCERRADA, com `cancelada` = true |
+
+O estado é calculado das tabelas da logística e do grupo de Pedidos (§6.1); este serviço não o grava.
 
 **Viagem**
 
@@ -210,6 +212,8 @@ ENTREGUE e CANCELADA são finais. Sem frota livre na escala, não há viagem: pu
 **Motorista e veículo:** ativo ↔ em viagem (reserva na escala; liberação na entrega ou no cancelamento); ativo → inativo (API-13 ou API-17, só fora de viagem). Inativo é final.
 
 ## 7. Contratos de interface
+
+Nos exemplos, os ids de transportadora, motorista, veículo e pedido aparecem pelos apelidos do §8.0; no ambiente, são UUIDs.
 
 ### 7.1 Autenticação e contexto da requisição
 
@@ -348,7 +352,7 @@ Requisição:
 ```json
 {"valor": 5800.00, "dataEntregaPrevista": "2026-11-17", "validaAte": "2026-11-10T18:00:00Z", "observacoes": "Coleta pela manhã"}
 ```
-- `valor`: número de 0.01 a 10000000 (R$), com no máximo 2 casas decimais; fora disso → 422 `DADOS_INVALIDOS`. `dataEntregaPrevista`: data. `validaAte`: instante (sem fuso = Brasília) ou só a data (`"2026-11-10"` = 23:59:59 desse dia em Brasília, `"2026-11-11T02:59:59.000Z"`), que é o que a tela envia ("último dia" da proposta). `observacoes`: opcional, até 500 caracteres; vazio vira `null`.
+- `valor`: número de 0.01 a 10000000 (R$), com no máximo 2 casas decimais; fora disso → 422 `DADOS_INVALIDOS`. `dataEntregaPrevista`: data. `validaAte`: instante (sem fuso = Brasília) ou só a data (`"2026-11-10"` = 23:59:59 desse dia em Brasília, `"2026-11-11T02:59:59.000Z"`), que é o que a tela envia ("último dia" da proposta). `observacoes`: opcional, até 255 caracteres (o tamanho da coluna de `public.cotacao_frete`); vazio vira `null`.
 - `dataEntregaPrevista` depois da `data_entrega_desejada` da carga é aceita: a data é um desejo do comprador, que decide na comparação. A tela pede confirmação antes de enviar.
 
 Resposta 201:
@@ -372,7 +376,7 @@ Mesmo objeto de um item da API-04.
 
 #### API-10 e API-14 — Listar motoristas e veículos
 
-Todos os da transportadora (ativos e inativos), motoristas por `nome` e veículos por `placa`, crescentes. Itens como as respostas da API-11 e da API-15.
+Todos os da transportadora (ativos e inativos), motoristas por `nome` e veículos por `placa`, crescentes. Lista paginada como as outras (`?page=&size=`): `{"items": [...], "page": 1, "size": 10, "total": 2}` (`size` padrão 10, máximo 100), com cada item igual à resposta da API-11 (motorista) ou da API-15 (veículo). Desativar (API-13 e API-17) é definitivo: a API-12 e a API-16 não mudam `ativo`, e o item desativado continua contando na unicidade da CNH e da placa (RN-18).
 
 #### API-11 e API-12 — Cadastrar e alterar motorista
 
@@ -382,7 +386,7 @@ Requisição (igual nas duas):
 ```
 Resposta (201 no cadastro, 200 na alteração):
 ```json
-{"id": "mot-8cd7aab104", "nome": "Teste ESP", "telefone": "(41) 90000-0000", "cnh_numero": "99999999999",
+{"id": "3f6c1a2e-8b4d-4e9a-9c1f-2d7e5b8a4c60", "nome": "Teste ESP", "telefone": "(41) 90000-0000", "cnh_numero": "99999999999",
  "cnh_categoria": "E", "cnh_validade": "2030-01-31", "ativo": true, "em_viagem": false}
 ```
 A alteração troca todos os campos do corpo e não muda `ativo`. A CNH completa só sai nas rotas de frota (RNF-11).
@@ -395,13 +399,13 @@ Requisição:
 ```
 Resposta (201 ou 200):
 ```json
-{"id": "vei-971d41534b", "placa": "TST9Z99", "tipo": "CARRETA_SIDER", "capacidade_kg": 28000.0,
+{"id": "7a2e9c4b-1d5f-4b8e-a3c6-9e0f2b7d5a18", "placa": "TST9Z99", "tipo": "CARRETA_SIDER", "capacidade_kg": 28000.0,
  "tipos_carga": ["CARGA_SECA"], "categoria_cnh_exigida": "E", "ativo": true, "em_viagem": false}
 ```
 
 #### API-13 e API-17 — Desativar motorista e veículo
 
-Sem corpo. Resposta 200: `{"id": "mot-8cd7aab104", "ativo": false}`. Desativar um item já inativo responde 200 com o mesmo corpo. O histórico das viagens é mantido.
+Sem corpo. Resposta 200: `{"id": "3f6c1a2e-8b4d-4e9a-9c1f-2d7e5b8a4c60", "ativo": false}`. Desativar um item já inativo responde 200 com o mesmo corpo. O histórico das viagens é mantido.
 
 ### 7.3 Eventos consumidos
 
@@ -414,10 +418,13 @@ Envelope e validação como na ESP-LOG-001 (§7.3).
 | `pedido_atualizado` | Pedidos | `pedidoId` | RF-10 | DLT |
 | `relogio_ajustado` | `logistica-service` | `"relogio"` | RF-11 | DLT |
 | `empresa_cadastrada` | Autenticação (Identity-Service) | `tenantId` | RF-14 | DLT |
+| `empresa_atualizada` | Autenticação (Identity-Service) | `tenantId` | RF-14 | DLT |
 
 Os campos e exemplos de `solicitacao_frete_criada`, `frete_selecionado` e `relogio_ajustado` estão na ESP-LOG-001 (§7.4), que é a fonte da verdade desses tópicos; os de `pedido_atualizado`, na ESP-LOG-001 (§7.3). Os campos obrigatórios de `solicitacao_frete_criada` são `solicitacaoFreteId`, `pedidoId`, `tipoCarga`, `pesoKg` (> 0), `origem` e `destino` (`cidade`, `uf`, `lat` de −90 a 90, `lon` de −180 a 180), `distanciaKm` (≥ 0), `dataColetaPrevista`, `prazoDecisaoEm` e `status` (`"ABERTA"`); `produtoNome` é opcional.
 
 `empresa_cadastrada` (Identity-Service, `EventOutbox.cs`): envelope do kit com `source` `"identity-service"`; o `payload` traz `tenantId`, `groupId`, `cnpj`, `legalName`, `branchType`, `geoLat`, `geoLng`, `status`, `scopes` (lista de escopos: `BUYER`, `SUPPLIER`, `CARRIER`, `TENANT_ADMIN`) e `createdAt`, com cópia em snake_case (`tenant_id`, `legal_name`…) e cópia dos campos na raiz do envelope. Este serviço usa `scopes`, `status`, `tenantId` (ou `tenant_id`) e `legalName` (ou `legal_name`).
+
+`empresa_atualizada` (EV-06 do Identity-Service, `Alinhamento-Ecossistema-B2B.md` §3.17): o estado completo da empresa, publicado no cadastro, na suspensão e na reativação, mais uma carga inicial com uma mensagem por empresa que já existia. O tópico é compactado por `tenantId`, e o serviço o lê desde o começo. Mesmo envelope e mesmos campos do `empresa_cadastrada`, com duas diferenças: `scopes` é a lista completa de objetos `{scope, is_active, isActive}`, inclusive os inativos, e o `payload` traz `schemaVersion` e `updatedAt`. Vale o escopo com `is_active` (ou `isActive`) `true`; sem os dois, o escopo conta como ativo. O tratamento é o mesmo do `empresa_cadastrada` (RN-24).
 
 Exemplo de `frete_selecionado` recebido (FS-1 do §8.0):
 ```json
@@ -434,7 +441,7 @@ Exemplo de `frete_selecionado` recebido (FS-1 do §8.0):
     "solicitacaoFreteId": "5c0e7b9a-3d2f-4e8a-9b1c-7f6a2d4e8c10",
     "entregaId": "e7a41c22-6b0d-4f3e-8a5c-1d9b2e7f4a63",
     "tentativa": 1,
-    "cotacaoId": "3996972a-f710-5b2d-bb56-e01716c4cf05",
+    "cotacaoId": "09544f88-9d44-558d-8739-f6b48ddc6fa0",
     "transportadoraId": "transp-economica",
     "preco": 6156.86,
     "prazoDias": 8,
@@ -476,7 +483,7 @@ Exemplo `cotacao_recebida` (C-ECO de SF-1):
   "correlationId": "3e46ad25-60ba-46b7-abe1-250ad2717009",
   "aggregateId": "5c0e7b9a-3d2f-4e8a-9b1c-7f6a2d4e8c10",
   "payload": {
-    "cotacaoId": "3996972a-f710-5b2d-bb56-e01716c4cf05",
+    "cotacaoId": "09544f88-9d44-558d-8739-f6b48ddc6fa0",
     "solicitacaoFreteId": "5c0e7b9a-3d2f-4e8a-9b1c-7f6a2d4e8c10",
     "transportadoraId": "transp-economica",
     "transportadoraNome": "Econômica Transportes",
@@ -531,6 +538,8 @@ Os CAs são verificados como caixa-preta no ambiente do `docker-compose.yml`, co
 
 **S0 — ambiente.** Recém-criado, com os seeds do Apêndice A, nenhuma viagem e relógio sem ajuste.
 
+**Ids e dados prévios (desde a 1.10).** Os nomes curtos dos CAs são apelidos de UUIDs (ESP-LOG-001, §8.0): `transp-expressa` a `transp-rodovia` (e `emp-transp-*`) = `e0000000-0000-4000-8000-00000000000N`, N = 1 a 6 na ordem da tabela do Apêndice A; motoristas `mot-<sigla>-<n>` = `d1000000-0000-4000-8000-0000000000XY` e veículos `vei-<sigla>-<n>` = `d2000000-0000-4000-8000-0000000000XY`, com X = 1 (exp), 2 (eco), 3 (gra), 4 (fri), 5 (per), 6 (rod) e Y = n; `PED-10NN` = `9ed00000-0000-4000-8000-0000000010NN`. A solicitação precisa existir em `public.solicitacao_frete` antes do `solicitacao_frete_criada` (senão → DLT `"Solicitação <id> não existe em public.solicitacao_frete"`): o jeito simples é publicar o pedido para a logística, que grava a solicitação e publica o evento; com isso o `solicitacaoFreteId` é gerado, e o `cotacaoId` segue a fórmula do glossário. Os `cotacaoId` das tabelas dos CAs valem para os ids de SF-n fixos, gravados à mão, e mudaram nesta versão porque o `transportadoraId` virou UUID. `frete_selecionado` com `transportadoraId` que não é UUID (`transp-teste-a`) vai para a DLT, e não é mais ignorado. O cancelamento (RN-20) aparece como `cancelada` quando a logística marca a solicitação `CANCELADA` ou o grupo de Pedidos marca `public.pedido` `CANCELADO`.
+
 **T0 — hora de referência.** As solicitações são consumidas com a hora do módulo em `2026-11-10T12:00:00.000Z` (terça-feira); a escala de FS-1 acontece em `2026-11-10T12:05:00.300Z`. O relógio só anda para a frente (ESP-LOG-001, Q-02): em outro horário, confira as mesmas relações.
 
 **Usuários** (tokens como na ESP-LOG-001):
@@ -572,19 +581,19 @@ Cenário: Três cotações para o granel de Sorriso a Santos
   Quando SF-1 é publicada
   Então em até 5 s há exatamente 3 mensagens em "cotacao_recebida" com chave igual ao id de SF-1 e correlationId igual ao de SF-1:
     | transportadoraId  | cotacaoId                            | preco   | prazoDias | dataEntregaPrevista |
-    | transp-expressa   | c5d00486-d2af-5884-8ed9-0a0dafa8c84d | 9026.18 | 4         | 2026-11-17          |
-    | transp-economica  | 3996972a-f710-5b2d-bb56-e01716c4cf05 | 6156.86 | 8         | 2026-11-23          |
-    | transp-graneleira | 1613289a-100e-598d-bc42-9b1f9f1d2293 | 7113.3  | 5         | 2026-11-18          |
+    | transp-expressa   | 2182fc05-93f2-5f07-bb55-b8253a17200a | 9026.18 | 4         | 2026-11-17          |
+    | transp-economica  | 09544f88-9d44-558d-8739-f6b48ddc6fa0 | 6156.86 | 8         | 2026-11-23          |
+    | transp-graneleira | e4914b16-7f69-5c4b-ada6-0250677f823a | 7113.3  | 5         | 2026-11-18          |
   E cada payload tem transportadoraNome da tabela do Apêndice A, validaAte "2026-11-11T00:00:00.000Z", origemCotacao "SIMULADA" e observacoes null
 
 # CA-02
 Cenário: Só quem atende e tem frota
   Quando SF-2 é publicada
-  Então há exatamente 1 cotação: transp-expressa, preco 5851.34, prazoDias 3, dataEntregaPrevista "2026-11-16", cotacaoId "1dde1f52-d7cf-5007-ac83-2ae1b0c3dc16" (a Econômica não tem veículo de carga seca para 20 t, a Graneleira não leva carga seca e a Rodovia não é simulada)
+  Então há exatamente 1 cotação: transp-expressa, preco 5851.34, prazoDias 3, dataEntregaPrevista "2026-11-16", cotacaoId "8961b145-838a-5558-8303-518eef615a7d" (a Econômica não tem veículo de carga seca para 20 t, a Graneleira não leva carga seca e a Rodovia não é simulada)
   Quando SF-3 é publicada
   Então em 5 s não há nenhuma cotação para SF-3 (a Frio Sul não tem veículo para 30 t)
   Quando SF-4 é publicada
-  Então há exatamente 1 cotação: transp-perigosos, preco 18677.95, prazoDias 7, dataEntregaPrevista "2026-11-20", cotacaoId "9ef07023-8d02-5c4a-aad6-4360b0a261b6"
+  Então há exatamente 1 cotação: transp-perigosos, preco 18677.95, prazoDias 7, dataEntregaPrevista "2026-11-20", cotacaoId "8d866bdf-96d0-5c6a-b0d0-8fc08157f93d"
   Quando SF-5 é publicada
   Então há exatamente 2 cotações: transp-expressa (10301.08, 5 dias, "2026-11-18") e transp-economica (7029.16, 9 dias, "2026-11-24"); a Graneleira não atende a BA
 
@@ -739,7 +748,7 @@ Cenário: Datas inválidas
 
 # CA-17
 Cenário: Corpo inválido
-  Quando U-ROD envia qualquer corpo entre: valor 0; valor 10000000.01; sem dataEntregaPrevista; dataEntregaPrevista "17/11/2026"; sem validaAte; observacoes com 501 caracteres
+  Quando U-ROD envia qualquer corpo entre: valor 0; valor 10000000.01; sem dataEntregaPrevista; dataEntregaPrevista "17/11/2026"; sem validaAte; observacoes com 256 caracteres
   Então a resposta é 422 com codigo "DADOS_INVALIDOS"
 
 # CA-18
@@ -800,7 +809,7 @@ Cenário: Listar, cadastrar, alterar e desativar
   Quando U-ROD consulta a API-10 de "transp-rodovia"
   Então a resposta é 200 com total 2 e items mot-rod-1 (Eduardo Pereira) e mot-rod-2 (Juliana Martins), com ativo true e em_viagem false
   Quando U-ROD envia a API-11 com o corpo do exemplo
-  Então a resposta é 201 com id no formato ^mot-[0-9a-f]{10}$ e os demais campos do exemplo
+  Então a resposta é 201 com id UUID (gerado pelo banco) e os demais campos do exemplo
   Quando U-ROD envia a API-12 desse motorista com nome "Teste ESP 2"
   Então a resposta é 200 com nome "Teste ESP 2" e ativo true
   Quando U-ROD envia a API-13 desse motorista, duas vezes
@@ -848,7 +857,7 @@ Cenário: Validação, dono e viagem
 # CA-24
 Cenário: Cadastrar, alterar e desativar
   Quando U-ROD envia a API-15 com o corpo do exemplo
-  Então a resposta é 201 com id no formato ^vei-[0-9a-f]{10}$ e os demais campos do exemplo
+  Então a resposta é 201 com id UUID (gerado pelo banco) e os demais campos do exemplo
   Quando U-ROD envia a API-15 sem categoriaCnhExigida
   Então a resposta é 201 com categoria_cnh_exigida "E"
   Quando U-ROD envia a API-17 do veículo criado
@@ -904,17 +913,19 @@ Cenário: Mensagens que não geram viagem
   Dado FS-1 escalada
   Quando FS-1 é publicado de novo com outro eventId
   Então não há segunda viagem nem segundo "VIAGEM_ALOCADA" para a entrega
-  Quando é publicado um frete_selecionado de SF-2 com transportadoraId "transp-teste-a" (não pertence a este serviço)
+  Quando a logística escolhe para SF-2 a cotação de "transp-teste-a" (UUID de uma transportadora que não é deste serviço) e publica o frete_selecionado
   Então não há viagem nem rastreio para ele e nenhuma mensagem em "transportadoras.dlt"
-  E, se U-ROD não cotou SF-2, SF-2 sai da API-07 de U-ROD e aparece com todas=true e situacao "ENCERRADA"
-  Quando é publicado um frete_selecionado com transportadoraId "transp-economica" e solicitacaoFreteId "nao-existe"
-  Então há uma mensagem em "transportadoras.dlt" com failedAtAttempt 1 e error "Solicitação desconhecida: nao-existe"
+  E, se U-ROD não cotou SF-2, SF-2 sai da API-07 de U-ROD e aparece com todas=true e situacao "ENCERRADA" (a situação sai da escolha gravada pela logística)
+  Quando é publicado um frete_selecionado com transportadoraId "transp-economica" e solicitacaoFreteId "00000000-0000-4000-8000-000000000000"
+  Então há uma mensagem em "transportadoras.dlt" com failedAtAttempt 1 e error "Solicitação desconhecida: 00000000-0000-4000-8000-000000000000"
+  Quando o transportadoraId é "transp-teste" (texto que não é UUID)
+  Então há uma mensagem em "transportadoras.dlt" com failedAtAttempt 1 e error "transportadoraId não é um UUID: 'transp-teste'"
   Quando é publicado um frete_selecionado com criterio "SORTEIO"
   Então há uma mensagem em "transportadoras.dlt" com error começando com "Payload de frete_selecionado fora do contrato:"
 
 # CA-31
 Cenário: Cancelamento que chega antes da escolha
-  Dado SF-4 recebida e o pedido_atualizado {"pedidoId": "PED-1004", "status": "CANCELADO"} consumido
+  Dado SF-4 recebida e o pedido PED-1004 cancelado: public.pedido com status "CANCELADO" (o grupo de Pedidos grava antes de publicar) e o pedido_atualizado {"pedidoId": "PED-1004", "status": "CANCELADO"} consumido
   Quando é publicado o frete_selecionado de SF-4 com transportadoraId "transp-perigosos"
   Então não há viagem nem rastreio para ele
   E os veículos e motoristas de transp-perigosos continuam com em_viagem false
@@ -1032,18 +1043,29 @@ Cenário: DLT do serviço
 ### RF-14 — Transportadora real a partir do cadastro da Autenticação
 
 - **Prioridade:** Should
-- **Enunciado (EARS):** Quando um `empresa_cadastrada` válido trouxer o escopo `CARRIER` e `status` `ACTIVE`, o serviço deve registrar uma transportadora real (`simulada` false) com `id` e `empresa_id` iguais ao `tenantId` e o nome igual ao `legalName`, com a regra de cotação padrão; se a transportadora já existir, deve só atualizar o nome.
+- **Enunciado (EARS):** Quando um `empresa_cadastrada` válido trouxer o escopo `CARRIER` e `status` `ACTIVE`, o serviço deve registrar uma transportadora real (`simulada` false) com `id` e `empresa_id` iguais ao `tenantId` e o nome de `public.empresa`, com a regra de cotação padrão; se a transportadora já existir, nada deve mudar. Se a empresa ainda não estiver em `public.empresa`, o serviço deve tentar o evento de novo antes de mandá-lo à DLT.
 - **Regras aplicáveis:** RN-22, RN-24
-- **Interface:** tópico `empresa_cadastrada`, API-05
+- **Interface:** tópicos `empresa_cadastrada` e `empresa_atualizada`, API-05
 
 ```gherkin
 # CA-43
 Cenário: Empresa transportadora cadastrada na Autenticação
+  Dado a empresa "0190a000-0000-7000-8000-000000000099" em public.empresa, com razao_social "Transportes Teste Ltda" (gravada pelo fornecimentos-service, que consome o mesmo evento)
   Quando é publicado um empresa_cadastrada com tenantId "0190a000-0000-7000-8000-000000000099", legalName "Transportes Teste Ltda", status "ACTIVE" e scopes ["CARRIER"]
   Então existe a transportadora "0190a000-0000-7000-8000-000000000099", com empresa_id igual, nome "Transportes Teste Ltda", simulada false, tipos_carga com os 4 tipos e regra de cotação com km_por_dia 600
   E um usuário com token CARRIER e tenant_id "0190a000-0000-7000-8000-000000000099" recebe 200 na API-05 com esse nome
   Quando o mesmo evento é publicado com outro eventId e legalName "Transportes Teste S.A."
-  Então a transportadora continua uma só, com o nome "Transportes Teste S.A."
+  Então a transportadora continua uma só e o nome não muda: o nome é o de public.empresa
+  Quando é publicado um empresa_cadastrada com scopes ["CARRIER"] de um tenantId UUID novo, e a empresa só é gravada em public.empresa 0,5 s depois
+  Então a transportadora desse tenantId é criada e nada vai para "transportadoras.dlt"
+  Quando é publicado um empresa_cadastrada com scopes ["CARRIER"] e um tenantId UUID que nunca chega a public.empresa
+  Então, depois de 1 s, 2 s e 4 s de espera, há uma mensagem em "transportadoras.dlt" com failedAtAttempt 4 e error contendo "A empresa <tenantId> ainda não está em public.empresa", e nenhuma transportadora é criada
+  Quando é publicado um empresa_cadastrada com scopes ["CARRIER"] e tenantId "emp-teste"
+  Então há uma mensagem em "transportadoras.dlt" com failedAtAttempt 1 e nenhuma transportadora é criada
+  Quando é publicado um empresa_atualizada (EV-06) de um tenantId UUID novo, que está em public.empresa, com scopes [{"scope": "CARRIER", "is_active": true}, {"scope": "TENANT_ADMIN", "is_active": true}]
+  Então a transportadora desse tenantId é criada, real e com km_por_dia 600, e o empresa_cadastrada da mesma empresa, publicado depois, não cria outra
+  Quando é publicado um empresa_atualizada com scopes [{"scope": "CARRIER", "is_active": false}, {"scope": "BUYER", "is_active": true}]
+  Então o evento é processado e nenhuma transportadora é criada
 
 # CA-44
 Cenário: Empresa que não transporta, suspensa ou incompleta
@@ -1057,16 +1079,16 @@ Cenário: Empresa que não transporta, suspensa ou incompleta
 
 | ID | Regra | Exemplo concreto |
 |---|---|---|
-| RN-01 | Só cotam automaticamente as transportadoras `ativa` **e** `simulada`, na ordem do `id`, e só uma vez por solicitação: um `solicitacaoFreteId` já recebido não gera cotação nova. | CA-05. |
+| RN-01 | Só cotam automaticamente as transportadoras `ativa` **e** `simulada`, na ordem do `id`, e só uma vez por solicitação: um `solicitacaoFreteId` já recebido não gera cotação nova (a cotação já está em `public.cotacao_frete`, com o mesmo id). A solicitação precisa estar em `public.solicitacao_frete` (a logística a grava antes de publicar): sem ela → DLT `"Solicitação <id> não existe em public.solicitacao_frete"`. A cotação é gravada em `public.cotacao_frete` com status `EMITIDA`, na mesma transação do evento. | CA-05. |
 | RN-02 | A transportadora precisa atender a carga (glossário): tipo de carga e, se `ufs_atendidas` não for `null`, as duas UFs. | Graneleira (MT, GO, MS, SP, PR) não cota para Salvador/BA. |
 | RN-03 | A transportadora precisa ter frota livre compatível na hora do módulo (D20). Quem não tem não cota e não recebe aviso. | CA-02 (Econômica, SF-2), CA-04. |
 | RN-04 | Preço = `max(preco_minimo; (tarifa_km × distancia_km + tarifa_ton × peso_kg ÷ 1000) × fator_tipo_carga)`, ao centavo, meio para cima. Prazo = `prazo_base_dias + teto(distancia_km ÷ km_por_dia)` dias úteis. | Econômica, SF-1: 2,60 × 2091,1 + 30 × 24 = 6156,86; 2 + teto(5,23) = 8. Segura, SF-4: (5,20 × 2091,1 + 80 × 10) × 1,60 = 18677,952 → 18677,95. |
 | RN-05 | `dataEntregaPrevista` = `dataColetaPrevista` + prazo em dias úteis. `validaAte` da cotação automática = `prazoDecisaoEm` da solicitação, como recebido. `cotacaoId` = UUID5 (glossário). | Coleta quarta 2026-11-11 + 8 dias úteis = segunda 2026-11-23. |
-| RN-06 | `transportadoraNome` vai no evento; `observacoes` é `null` na cotação automática. | CA-01. |
+| RN-06 | `transportadoraNome` (de `public.empresa`) vai no evento; `observacoes` é `null` na cotação automática e tem até 255 caracteres na digitada. | CA-01. |
 | RN-07 | Cotação digitada: a transportadora é a da empresa do usuário, ativa (simulada ou não); sem ela → 403 `SEM_TRANSPORTADORA`. Solicitação inexistente → 404. Carga não atendida → 403 `CARGA_INCOMPATIVEL`. Solicitação `ENCERRADA`, ou `agora > prazo_decisao_em` → 409 `SOLICITACAO_ENCERRADA`. Já cotada pela transportadora (automática ou digitada) → 409 `COTACAO_JA_ENVIADA`. | CA-18, CA-19. |
 | RN-08 | Cotação digitada: `prazoDias` = dias úteis entre `data_coleta_prevista` e `dataEntregaPrevista`; < 1 → 422 `PRAZO_INVALIDO`. A data de entrega pode cair num fim de semana e pode passar da `data_entrega_desejada`. `validaAte` só com a data = 23:59:59 desse dia em Brasília. `validaAte` ≤ hora do módulo → 422 `VALIDADE_INVALIDA`. Sem frota livre compatível → 422 `SEM_FROTA_LIVRE`. `validaAte` sem fuso = Brasília. | Coleta 2026-11-11, entrega 2026-11-17 → 4 dias. |
 | RN-09 | A cotação digitada tem `origemCotacao` `"DIGITADA"`, guarda `usuario_id` (`sub`) e publica `cotacao_recebida` como a automática. | CA-14. |
-| RN-10 | Escala: se a transportadora do `frete_selecionado` não está neste serviço → ignorado (sem viagem, sem rastreio, sem DLT). Se já existe viagem para o `entregaId` → ignorado. Se a solicitação não existe → DLT `"Solicitação desconhecida: <id>"`. Se o pedido foi cancelado → sem viagem. Em todos os casos, a solicitação recebida (se existir) fica `ENCERRADA` com `transportadora_vencedora_id`. | CA-30, CA-31. |
+| RN-10 | Escala: `transportadoraId`, `solicitacaoFreteId`, `entregaId` ou `pedidoId` que não é UUID → DLT direto. Se a transportadora do `frete_selecionado` não está neste serviço → ignorado (sem viagem, sem rastreio, sem DLT). Se já existe viagem para o `entregaId` → ignorado. Se a solicitação não existe → DLT `"Solicitação desconhecida: <id>"`. Se o pedido foi cancelado (`cancelada`, RN-20) → sem viagem. A solicitação aparece `ENCERRADA` com `transportadora_vencedora_id` pela escolha que a logística gravou (`cotacao_escolhida_id`), sem gravação neste serviço. | CA-30, CA-31. |
 | RN-11 | Sorteio e reserva: os veículos livres compatíveis, em ordem de `id`, são embaralhados com a semente; para cada veículo, os motoristas livres que podem dirigi-lo, em ordem de `id`, são embaralhados com a semente; vale o primeiro par que se consegue reservar. Sem par: `VIAGEM_RECUSADA` com `motivo` `"SEM_VEICULO"` se não havia veículo livre compatível, senão `"SEM_MOTORISTA"`. A viagem é agendada com `sequencia` 1, com a rota da RN-25 e o primeiro passo depois do intervalo da RN-26. | CA-27, CA-29. |
 | RN-12 | Passo: em `AGENDADA`, só publica `COLETA_REALIZADA` (com `ocorridoEm` = coleta) quando `agora ≥ coleta_em`. Em `EM_TRANSITO`, calcula o progresso e publica, nesta ordem: `PARADA` ao passar de 0,45 (uma vez, com o instante em que teria acontecido); `PREVISAO_ATUALIZADA` ao passar de 0,60 se o atraso sorteado for > 0 (uma vez; nova previsão = anterior + atraso; o marco passa a ser o progresso atual, no máximo 0,95); e então `ENTREGA_REALIZADA` se o progresso chegou a 1, ou `POSICAO`. Cada rastreio soma 1 à `sequencia`. Com o relógio muito acelerado, um passo pode publicar vários rastreios. | CA-28. |
 | RN-13 | Entrega: `ocorridoEm` = chegada prevista; `noPrazo` e `atrasoHoras` pelo limite do prazo (glossário); a viagem vai a `ENTREGUE` e o motorista e o veículo são liberados na mesma transação. | FS-1: chegada 24/11 19:36 UTC, limite 24/11 03:00 UTC → 16.6 h. |
@@ -1074,13 +1096,13 @@ Cenário: Empresa que não transporta, suspensa ou incompleta
 | RN-15 | Cargas da API-07: tipo de carga ∈ `tipos_carga` da transportadora do usuário **e** (sem `ufs_atendidas` **ou** as duas UFs nelas) **e** (`todas=true` **ou** (`status` `ABERTA` **e** `prazo_decisao_em` > agora) **ou** a transportadora cotou). Ordem: `data_coleta_prevista` decrescente, depois o recebimento decrescente, depois `id`. Empresa sem transportadora → 403 `SEM_TRANSPORTADORA`. | CA-11, CA-13. |
 | RN-16 | `situacao`, na ordem: `cancelada` → `"CANCELADA"`; vencedora = a transportadora do usuário → `"VENCEU"`; outra vencedora → `"OUTRA_VENCEU"` se cotou, senão `"ENCERRADA"`; `ABERTA` e `prazo_decisao_em` > agora → `"COTACAO_ENVIADA"` se cotou, senão `"ACEITANDO_COTACOES"`; senão `"ENCERRADA"`. `pode_cotar` = `situacao` é `"ACEITANDO_COTACOES"`. | CA-12. |
 | RN-17 | Ranking (API-06), só ativas: `entregas` = viagens `ENTREGUE`; `no_prazo` = entregues no prazo; `pct_no_prazo` = `no_prazo ÷ entregas` (4 casas) ou `null`; `atraso_medio_horas` = média de `atraso_real_horas` das entregues (1 casa) ou `null`; `vezes_escolhida` = viagens agendadas (qualquer status); `cotacoes` = cotações emitidas; `preco_medio_t_km` = média de `preco ÷ (peso_kg ÷ 1000 × distancia_km)` (4 casas) ou `null`. Com `tipoCarga`, todas as contagens só consideram solicitações desse tipo. Ordem: `pct_no_prazo` decrescente (sem histórico por último), `entregas` decrescente, `nome`. `posicao` = 1 + deslocamento da página + índice. | CA-09, CA-10. |
-| RN-18 | Frota: só o dono da frota (glossário) usa as API-10 a API-17. Transportadora inexistente → 404 `TRANSPORTADORA_NAO_ENCONTRADA`; de outra empresa → 403 `OUTRA_TRANSPORTADORA`. CNH única por transportadora e placa única no serviço, contando os desativados, no cadastro e na alteração (a do próprio item não conta) → 409. | CA-22, CA-25. |
+| RN-18 | Frota: só o dono da frota (glossário) usa as API-10 a API-17. Transportadora inexistente ou id que não é UUID → 404 `TRANSPORTADORA_NAO_ENCONTRADA` (motorista e veículo: o 404 deles); de outra empresa → 403 `OUTRA_TRANSPORTADORA`. CNH única por transportadora e placa única no serviço, contando os desativados, no cadastro e na alteração (a do próprio item não conta) → 409. | CA-22, CA-25. |
 | RN-19 | Desativar exige que o item não esteja em viagem (409 `MOTORISTA_EM_VIAGEM` / `VEICULO_EM_VIAGEM`); a desativação é definitiva e repeti-la responde 200. Alterar um item em viagem é permitido e não afeta a viagem em andamento. | CA-21, CA-26. |
-| RN-20 | Cancelamento: só age com `novoStatus` (ou `status`) `CANCELADO`, sem diferenciar maiúsculas. As solicitações recebidas do pedido ficam `ENCERRADA` e `cancelada`; as viagens `AGENDADA` ou `EM_TRANSITO` ficam `CANCELADA`, com a frota liberada. Nenhum rastreio é publicado. | CA-33. |
+| RN-20 | Cancelamento: só age com `novoStatus` (ou `status`) `CANCELADO`, sem diferenciar maiúsculas. As solicitações do pedido aparecem `ENCERRADA` e `cancelada` quando `public.pedido` está `CANCELADO` (o grupo de Pedidos grava antes de publicar) ou a logística marcou a solicitação `CANCELADA`: este serviço não grava nada na solicitação; as viagens `AGENDADA` ou `EM_TRANSITO` ficam `CANCELADA`, com a frota liberada. Nenhum rastreio é publicado. | CA-33. |
 | RN-21 | Relógio: grava o estado de `relogio_ajustado` só se a `versao` for maior que a gravada; mensagem repetida ou atrasada não muda nada. Quando grava, as viagens `AGENDADA` e `EM_TRANSITO` com o próximo passo no futuro passam a dar o próximo passo na hora, já na velocidade nova (RN-26). | CA-34, CA-46. |
 | RN-22 | Consumo: idempotente por `eventId`, com retentativas e DLT como na RN-30 da ESP-LOG-001, no tópico `transportadoras.dlt`. | CA-36. |
 | RN-23 | Requisição com erro (qualquer 4xx) não altera estado, não grava cotação nem evento. | CA-20. |
-| RN-24 | `empresa_cadastrada` (D28): empresa com `CARRIER` em `scopes` e `status` `ACTIVE` (ausente vale `ACTIVE`) vira transportadora com `id` = `empresa_id` = `tenantId` (ou `tenant_id`, até 64 caracteres), `nome` = `legalName` (ou `legal_name`) sem espaços nas pontas e até 200 caracteres, `simulada` false (cota digitando, RF-05), `tipos_carga` com os 4 tipos (o evento não informa quais cargas ela leva; só cota o que a frota comporta), `ufs_atendidas` nulo, `prob_atraso` 0.100 e regra de cotação padrão (`preco_minimo` 1000.00, `tarifa_km` 3.20, `tarifa_ton` 40.00, `km_por_dia` 600, `prazo_base_dias` 1; só o `km_por_dia` é usado, na viagem). Evento da mesma empresa com outro `eventId`: só atualiza o nome. Sem `CARRIER` ou com outro `status`: ignorado. Sem `scopes` (lista), sem `tenantId` ou sem `legalName`: DLT direto. Motoristas e veículos são cadastrados pela própria transportadora (RF-06, RF-07). | AgroLog (`CARRIER`) → transportadora real. CA-43, CA-44. |
+| RN-24 | `empresa_cadastrada` e `empresa_atualizada` (D28; o EV-06 traz `scopes` como objetos, e vale o escopo ativo): empresa com `CARRIER` em `scopes` e `status` `ACTIVE` (ausente vale `ACTIVE`) vira transportadora com `id` = `empresa_id` = `tenantId` (ou `tenant_id`; UUID, senão DLT), gravada em `public.transportadora` (modal `RODOVIARIO`) e `transportadoras.transportadora_detalhe`. A empresa precisa estar em `public.empresa`, que o fornecimentos-service grava ao consumir o mesmo evento (BDSD#27): se ainda não está lá, o evento é tentado de novo (1 s, 2 s e 4 s) e só então vai para a DLT (`failedAtAttempt` 4, `"A empresa <id> ainda não está em public.empresa"`); o `nome` é o de lá (`nome_fantasia` ou `razao_social`), e o `legalName` (ou `legal_name`) só é conferido como presente; `simulada` false (cota digitando, RF-05), `tipos_carga` com os 4 tipos (o evento não informa quais cargas ela leva; só cota o que a frota comporta), `ufs_atendidas` nulo, `prob_atraso` 0.100 e regra de cotação padrão (`preco_minimo` 1000.00, `tarifa_km` 3.20, `tarifa_ton` 40.00, `km_por_dia` 600, `prazo_base_dias` 1; só o `km_por_dia` é usado, na viagem). Evento da mesma empresa com outro `eventId`: nada muda (o nome é o de `public.empresa`). Se a empresa já tem uma transportadora com outro id (criada por outro grupo), vale essa. Sem `CARRIER` ou com outro `status`: ignorado. Sem `scopes` (lista), sem `tenantId` ou sem `legalName`: DLT direto. Motoristas e veículos são cadastrados pela própria transportadora (RF-06, RF-07). | AgroLog (`CARRIER`) → transportadora real. CA-43, CA-44. |
 | RN-25 | Rota (D9): o caminho mais curto, em km de estrada, pelos trechos de `comum/comum/dados/estradas.json` (traçado do OSRM sobre o OpenStreetMap entre cada cidade do Apêndice A da ESP-LOG-001 e as 5 vizinhas mais próximas, gerado uma vez pela ferramenta `gerar_estradas`). Começa no ponto da origem e termina no do destino da tabela. Sem caminho, ou com caminho mais longo que 2 vezes a `distancia_km` (travessia de balsa), a rota é a linha reta de 60 pontos. Preço e prazo continuam pela `distancia_km` (RN-02). | Sorriso a Santos: 216 pontos, ~2.115 km. Belém a Macapá: linha reta. CA-27, CA-46. |
 | RN-26 | Intervalo do passo da viagem (D10): `max(2, min(RASTREIO_INTERVALO_SEGUNDOS, 1800 ÷ fator))` segundos reais, ou seja, 30 min da hora do módulo, com no mínimo 2 s e no máximo 30 s reais. | Fator 1 → 30 s; 360 → 5 s; 3600 → 2 s. CA-28, CA-46. |
 
@@ -1246,6 +1268,10 @@ O CA-28 vem depois do CA-27 no RF-09 porque depende da escala. Os atributos inte
 
 | Versão | Data | Autor | Mudança |
 |---|---|---|---|
+| 1.12 | 2026-12-10 | Grupo 5 | O serviço também lê o `empresa_atualizada` (EV-06 do Identity-Service, ligado na AWS em 10/12 com uma carga inicial das empresas que já existiam): o mesmo tratamento do `empresa_cadastrada`, com `scopes` como objetos `{scope, is_active}` (§6, RF-14, CA-43, RN-24). Assim, a empresa transportadora que já existia na AWS também vira transportadora. |
+| 1.11 | 2026-12-10 | Grupo 5 | Quem grava `public.empresa` passou a ser o fornecimentos-service, ao consumir o mesmo `empresa_cadastrada` (BDSD#27; o Identity-Service não grava fora do schema dele). Os dois consumidores correm juntos: empresa que ainda não está em `public.empresa` agora é tentada de novo (1 s, 2 s e 4 s) antes da DLT, que passa a ter `failedAtAttempt` 4 (RF-14, CA-43, RN-24). RF-14 corrigido: transportadora que já existe não muda (o CA-43 já dizia isso). API-10 e API-14: formato da lista e desativação definitiva escritos (pergunta do UX na issue #20 deles). Migração 021 do grupo de Banco (RLS por serviço no `public`, no RDS desde 10/12) conferida com o código: nenhuma mudança. |
+| 1.10 | 2026-12-09 | Grupo 5 | Banco do grupo de Banco de Dados (BDSD, migração 010; L25, ADR-032), como na ESP-LOG-001 1.14. §5: transportadora e cotação no `public`, solicitação lida do `public` (sem cópia), ids UUID (motorista e veículo gerados pelo banco). §8.0: apelidos dos ids e dados prévios. O nome da transportadora vem de `public.empresa`: um segundo `empresa_cadastrada` não muda nada (RN-24); `tenantId` precisa ser UUID e a empresa precisa estar em `public.empresa`. `observacoes` até 255 caracteres. §6.1 e §6.2: solicitação lida e estado calculado; nome e telefone da transportadora de `public.empresa`; viagem sem `pedido_id`, `transportadora_id`, `no_prazo` e `atraso_real_horas` gravados. RN-01, RN-06, RN-10, RN-18, RN-20 e RN-24 ajustadas. CA-01 e CA-02 com os `cotacaoId` novos; CA-30 (id que não é UUID → DLT), CA-31 e CA-43 reescritos; ids de motorista e veículo UUID no RF-06 e no RF-07. |
+| 1.9 | 2026-12-07 | Grupo 5 | A mesma mudança da ESP-LOG-001 1.13 (pacote `comum`): tolerância de relógio de 60 s no token (`JWT_TOLERANCIA_SEGUNDOS`). |
 | 1.8 | 2026-12-07 | Grupo 5 | A mesma mudança da ESP-LOG-001 1.12 (pacote `comum`): versões exatas das dependências (BUG-LOG-001 do QA) e o JWKS que a Infra injeta na AWS (`JWT_JWKS_URL`) tentado primeiro. A estrutura de arquivos lista `empresas.py`. `GET /health/live`, igual ao `/health` (API-01, CA-35). Sem mudança de campo, código de erro ou evento. |
 | 1.7 | 2026-12-03 | Grupo 5 | A mesma mudança da ESP-LOG-001 1.11 (pacote `comum`): vários endereços de JWKS, tentados em ordem (L23), e conexão com o Redpanda com TLS e usuário/senha por `KAFKA_SECURITY_PROTOCOL` (L22). Sem mudança de rota, campo, código de erro ou evento. |
 | 1.6 | 2026-11-30 | Grupo 5 | Token: a mesma regra da ESP-LOG-001 1.10 (o pacote `comum` é compartilhado). O RS256 do Identity-Service vale qualquer que seja `JWT_ALGORITHM`, para o login funcionar na AWS, que injeta `HS256` por padrão (L18). |
