@@ -1,0 +1,84 @@
+{
+  "quando": "2026-12-10T16:13:42-03:00",
+  "produto_usado": "965bcc12-1f20-4cf7-bdfa-c4489ef17ceb",
+  "demanda_id": "a01f8f9b-e75e-466c-8e06-afdcf7e71627",
+  "etapas": [
+    {
+      "etapa": "criar",
+      "status": 201,
+      "ms": 192,
+      "corpo": {
+        "tipo": "objeto",
+        "chaves": [
+          "canceladaEm",
+          "compradorId",
+          "criadoEm",
+          "criadoPor",
+          "demandaId",
+          "destino",
+          "frequencia",
+          "frequenciaSegundos",
+          "prazoDesejado",
+          "precoMaximo",
+          "produtoId",
+          "quantidade",
+          "status",
+          "tipo",
+          "unidade"
+        ],
+        "status": "ATIVA"
+      }
+    },
+    {
+      "etapa": "ler a demanda criada",
+      "status": 200,
+      "ms": 186,
+      "corpo": {
+        "tipo": "objeto",
+        "chaves": [
+          "canceladaEm",
+          "compradorId",
+          "criadoEm",
+          "criadoPor",
+          "demandaId",
+          "destino",
+          "frequencia",
+          "frequenciaSegundos",
+          "prazoDesejado",
+          "precoMaximo",
+          "produtoId",
+          "quantidade",
+          "status",
+          "tipo",
+          "unidade"
+        ],
+        "status": "ATIVA"
+      }
+    },
+    {
+      "etapa": "listar demandas",
+      "status": 200,
+      "ms": 184,
+      "corpo": {
+        "tipo": "objeto",
+        "chaves": [
+          "items",
+          "page",
+          "size",
+          "total"
+        ],
+        "itens": 2
+      }
+    },
+    {
+      "etapa": "cancelar",
+      "status": 204,
+      "ms": 185,
+      "corpo": {
+        "tipo": "texto",
+        "tamanho": 0,
+        "inicio": ""
+      }
+    }
+  ]
+}
