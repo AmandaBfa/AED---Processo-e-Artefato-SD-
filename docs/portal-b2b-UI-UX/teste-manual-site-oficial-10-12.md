@@ -2,10 +2,10 @@
 
 - **Quem testou:** Lavínia Maria Moreira Silva (com apoio de automação de navegador)
 - **Ambiente:** https://portal-b2b.printf-pedro.com.br (certificado HTTPS válido)
-- **Versão publicada:** commit `86477f0` (Eduardo, 10/12, 19:02). Os arquivos `app.js`, `core.js`, `pages.js` e `auth.js` servidos pelo site são idênticos aos do commit (SHA-256 conferido).
+- **Versão publicada:** commit `86477f0` (Eduardo, 10/12, 19:02) nos passos 1 a 30; commit `89ee896` (20:01) no reteste dos passos 31 a 35. Os arquivos `app.js`, `core.js`, `pages.js` e `auth.js` servidos pelo site são idênticos aos do commit (SHA-256 conferido).
 - **Repasses ligados** (`/api/auth/mode`): identity, logistica, demandas, pedidos, produtos e fornecimentos
 - **Navegador:** navegador do app Claude (Chromium), 1280 × 800 e 320 × 700
-- **Horário:** das 19h10 às 19h30, aproximadamente
+- **Horário:** das 19h10 às 19h30 e reteste às 20h10, aproximadamente
 - **Contas:** administrador, comprador, vendedor e transportador (senhas não registradas). A primeira rodada de telas do papel Comprador foi feita com a conta de administrador, no contexto Comprador; depois a conta de comprador foi conferida
 - **Sem gravação de dados:** nenhum cadastro, cotação, alteração ou marcação foi enviado aos serviços. Os formulários foram testados só com envio vazio, barrado no navegador antes de qualquer chamada
 
@@ -44,6 +44,20 @@
 | 29 | Largura 320: Produtos | Sem rolagem lateral | Cabeçalho, filtros e botão cabem | OK | — |
 | 30 | Sair e usar o “voltar” | Não mostrar o portal | Volta para o login com `next` da tela | OK | — |
 | — | Falhas simuladas (leitura, listas vazias, envio, mapa) | — | Painel “Controles do demo” removido | NÃO EXECUTÁVEL (F-18) | — |
+
+## Reteste às 20h (commit `89ee896`)
+
+O Eduardo publicou o `89ee896` (“integradas telas de Demandas e Dashboard à API real”, issue #31). O `app.js` servido pelo site já tinha o código novo. Reteste com a conta de comprador (Matriz):
+
+| Passo | O que foi feito | Esperado | Obtido | Resultado | Evidência |
+|---|---|---|---|---|---|
+| 31 | Visão geral | Indicadores da empresa | Indicadores lidos de Demandas, Pedidos e Logística (1 demanda ativa, 0 pedidos, 0 cotações, 0 entregas); “Demandas recentes” com a demanda real. Status aparece como `ATIVA`, em maiúsculas | OK, com observação (F-23). Substitui o passo 10 | [print](evidencias/site-comprador-visao-geral-real.jpg) |
+| 32 | Demandas (lista nova, `/demandas`) | Lista do serviço | “Dados reais do serviço de Demandas”, 1 demanda, com Detalhes e Cancelar | OK | [print](evidencias/site-comprador-demandas-reais.jpg) |
+| 33 | Nova demanda | Publicar no serviço de Demandas | Tela diz “publicação no serviço de Demandas”; produtos vêm do catálogo real; data mínima pelo relógio real | OK. Substitui o passo 13 (F-20 corrigida) | — |
+| 34 | Nova demanda vazia | Mensagens por campo, nada enviado | “Corrija 5 campos”, com mensagem junto de cada campo; nenhum POST | OK | [print](evidencias/site-comprador-nova-demanda-vazia.jpg) |
+| 35 | Mercado e Negociações | Dados dos serviços | Continuam sem chamada de API (mock) | Fictício | — |
+
+O botão “Cancelar” da lista de Demandas exclui a demanda no serviço real. Não foi clicado.
 
 ## Falhas novas
 

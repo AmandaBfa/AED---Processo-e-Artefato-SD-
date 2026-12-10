@@ -1,10 +1,10 @@
 # Status Report — Testes do Frontend (Portal B2B UX/UI)
 
-**Grupo:** Testes / QA · **Entrega testada:** frontend do Portal B2B (grupo de UX/UI) · **Reteste:** 10/12/2026, sobre os commits `48000cd` e `86477f0`, com `080ffc7` como comparação · **Teste manual no site oficial:** 10/12/2026 · **Rodadas anteriores:** 29/11, 06/12, 07/12 (commit `b0e76c0`) e teste manual na AWS em 08/12
+**Grupo:** Testes / QA · **Entrega testada:** frontend do Portal B2B (grupo de UX/UI) · **Reteste:** 10/12/2026, sobre os commits `48000cd`, `86477f0` e `89ee896`, com `080ffc7` como comparação · **Teste manual no site oficial:** 10/12/2026 · **Rodadas anteriores:** 29/11, 06/12, 07/12 (commit `b0e76c0`) e teste manual na AWS em 08/12
 
 **Responsável pela auditoria:** Lavínia Maria Moreira Silva
 
-**Endereço avaliado:** https://portal-b2b.printf-pedro.com.br (site oficial, publica o commit `86477f0`, com todos os repasses ligados: Identity, Logística, Demandas, Pedidos, Produtos e Fornecimentos)
+**Endereço avaliado:** https://portal-b2b.printf-pedro.com.br (site oficial, publica o commit `89ee896`, com todos os repasses ligados: Identity, Logística, Demandas, Pedidos, Produtos e Fornecimentos)
 
 Versão em PDF: [`status-report-testes-frontend.pdf`](status-report-testes-frontend.pdf) · Análise dos commits: [`analise-commits-10-12.md`](analise-commits-10-12.md) · Teste no site oficial: [`teste-manual-site-oficial-10-12.md`](teste-manual-site-oficial-10-12.md)
 
@@ -12,34 +12,36 @@ Versão em PDF: [`status-report-testes-frontend.pdf`](status-report-testes-front
 
 | Item | Status | Situação |
 |---|---|---|
-| **Status geral** | 🟡 AMARELO | O site oficial funciona com as quatro contas, e Produtos, Fornecimentos, Pedidos e Fretes já usam dados reais. Continuam: testes automáticos travados (F-18), faixa de aviso que diz que nada é real (F-19) e Demanda, Mercado, Negociações e Visão geral fictícios |
-| Qualidade do produto | ⚪ NÃO MEDIDA | Os 66 critérios não rodam desde `48000cd` (F-18). Última medição: 99,2% em 07/12 |
-| Teste manual no site oficial | 🟡 AMARELO | 30 passos com as 4 contas: 16 OK, 5 OK com observação, 6 falharam (F-09, F-13, F-15, F-16, F-19 e F-22) e 3 mostraram telas ainda fictícias; as falhas simuladas não puderam ser testadas (F-18). Transportadora testada pela primeira vez no ambiente publicado |
-| Dados fictícios | 🟡 AMARELO | 6 áreas reais (Produtos, Fornecimentos, Pedidos, Fretes, Frota e sino); 4 fictícias (Visão geral, Demanda, Mercado e Negociações) |
-| Novidades de 10/12 | 🟡 AMARELO | Casos N10: 2 de 5 em `86477f0`. O sino apagado em `48000cd` voltou em `86477f0` (F-17 corrigida) |
+| **Status geral** | 🟡 AMARELO | O site oficial funciona com as quatro contas, e quase todo o portal já usa dados reais (só Mercado e Negociações continuam fictícios). Continuam: faixa de aviso que diz que nada é real (F-19) e defeitos visuais de média prioridade. Os testes automáticos estão travados (F-18), mas isso não afeta o site |
+| Qualidade do produto | ⚪ NÃO MEDIDA | Os roteiros dos 66 critérios dependem de um gancho de teste que saiu em `48000cd` (F-18, baixa: não afeta o site). Última medição: 99,2% em 07/12; nesta rodada, a avaliação foi manual no site oficial |
+| Teste manual no site oficial | 🟡 AMARELO | 30 passos com as 4 contas: 16 OK, 5 OK com observação, 6 falharam (F-09, F-13, F-15, F-16, F-19 e F-22) e 3 mostraram telas ainda fictícias; as falhas simuladas não puderam ser testadas (F-18). Transportadora testada pela primeira vez no ambiente publicado. No reteste das 20h (`89ee896`), mais 5 passos: Visão geral, Demandas e Nova demanda já reais |
+| Dados fictícios | 🟡 AMARELO | 8 áreas reais (Visão geral, Produtos, Fornecimentos, Demandas, Pedidos, Fretes, Frota e sino); 2 fictícias (Mercado e Negociações), além das rotas históricas |
+| Novidades de 10/12 | 🟡 AMARELO | Casos N10: 3 de 5 em `89ee896`. O sino voltou em `86477f0` (F-17 corrigida) e a Nova demanda passou a usar o serviço real em `89ee896` (F-20 corrigida) |
 | Rastreamento e repasses (06 e 07/12) | 🟢 VERDE | 22 de 23, o mesmo resultado de 07/12. No site, as entregas carregam: o erro 500 da Logística de 08/12 não se repetiu |
 | Login | 🟢 VERDE | No site: as 4 contas entram, “Sair” e “voltar” protegidos, `next` funciona. Automatizado: 8 de 10 (LOG-04 e LOG-10 procuram o seletor de perfil, que saiu) |
-| Regras novas do professor | 🔴 VERMELHO | 0 de 6 casos executáveis desde `48000cd` (6 de 6 em `080ffc7`). No site, o administrador da empresa cadastra e altera ofertas |
+| Regras novas do professor | ⚪ NÃO MEDIDA | Os 6 casos automáticos dependem do gancho removido (F-18); em `080ffc7` passavam 6 de 6. No site oficial, o administrador da empresa cadastra e altera ofertas, e os indicadores separam ofertas zeradas e sem preço |
 
-**Pendências:** gancho de testes (F-18), faixa de aviso (F-12 e F-19), Nova demanda sem o serviço real (F-20), filtro de categoria (F-22), tabela de cargas da transportadora (F-24), textos técnicos e ambíguos (F-23 e F-25), revisão dos critérios de Fornecimentos às validações novas e as pendências anteriores: acessibilidade e idioma do mapa, mapa dependente de internet externa, login com campos vazios, selo cortado, concordância e rolagem em 320 px.
+**Pendências para a apresentação:** faixa de aviso (F-12 e F-19), Mercado e Negociações ainda fictícios, filtro de categoria (F-22), tabela de cargas da transportadora (F-24), textos técnicos e ambíguos (F-23 e F-25) e as pendências anteriores: acessibilidade e idioma do mapa, mapa dependente de internet externa, login com campos vazios, selo cortado, concordância e rolagem em 320 px.
+
+**Pendências internas dos testes (baixa urgência):** gancho de testes removido (F-18) e revisão dos critérios de Fornecimentos às validações novas.
 
 ## 2. Indicadores
 
 | Conformidade | Passos no site oficial | Contas testadas | Falhas novas em 10/12 | Pendências abertas |
 |:---:|:---:|:---:|:---:|:---:|
-| **não medida** (última: 99,2%) | **21 de 30** OK ou OK com observação | **4 de 4** | **9** (F-17 a F-25; F-17 já corrigida) | **17** |
+| **não medida** (última: 99,2%) | **21 de 30** OK ou OK com observação | **4 de 4** | **9** (F-17 a F-25; F-17 e F-20 já corrigidas) | **16** |
 
-| Roteiro | `080ffc7` | `48000cd` | `86477f0` (site oficial) |
-|---|:---:|:---:|:---:|
-| Testes do próprio projeto (`npm test`) | 104 de 104 | 104 de 104 | 107 de 107 |
-| Regras novas do professor (`npm run complementares`) | 6 de 6 | **0 de 6** | **0 de 6** |
-| Fornecimentos (`npm run fornecimentos`) | 16 de 16 | **não executa** | **não executa** |
-| Login (`npm run login`) | 10 de 10 | 8 de 10 | 8 de 10 |
-| Rastreamento e repasses (`npm run novidades`) | — | 22 de 23 | 22 de 23 |
-| Novidades de 10/12 (`npm run novidades-10-12`) | 2 de 5 | 1 de 5 | 2 de 5 |
-| 66 critérios (`instrumentos-r5-ajustados/`) | — | **não executa** | **não executa** (os 12 blocos GLOBAL param em 30 s) |
+| Roteiro | `080ffc7` | `48000cd` | `86477f0` | `89ee896` (site oficial) |
+|---|:---:|:---:|:---:|:---:|
+| Testes do próprio projeto (`npm test`) | 104 de 104 | 104 de 104 | 107 de 107 | 109 de 109 |
+| Regras novas do professor (`npm run complementares`) | 6 de 6 | **0 de 6** | **0 de 6** | não reexecutado (mesma causa) |
+| Fornecimentos (`npm run fornecimentos`) | 16 de 16 | **não executa** | **não executa** | não reexecutado (mesma causa) |
+| Login (`npm run login`) | 10 de 10 | 8 de 10 | 8 de 10 | não reexecutado |
+| Rastreamento e repasses (`npm run novidades`) | — | 22 de 23 | 22 de 23 | não reexecutado |
+| Novidades de 10/12 (`npm run novidades-10-12`) | 2 de 5 | 1 de 5 | 2 de 5 | 3 de 5 |
+| 66 critérios (`instrumentos-r5-ajustados/`) | — | **não executa** | **não executa** (os 12 blocos GLOBAL param em 30 s) | não reexecutado (mesma causa) |
 
-Em `48000cd` e `86477f0`, os erros são todos do mesmo tipo: o roteiro espera `window.portalDemo` ou `#perfil-select` por 30 s e desiste. Na mesma máquina e com os mesmos roteiros, a versão `080ffc7` passa. O problema não é do ambiente de teste.
+O `89ee896` não devolveu o `window.portalDemo`, então os roteiros que dependem dele não foram rodados de novo. Em `48000cd` e `86477f0`, os erros são todos do mesmo tipo: o roteiro espera `window.portalDemo` ou `#perfil-select` por 30 s e desiste. Na mesma máquina e com os mesmos roteiros, a versão `080ffc7` passa. O problema não é do ambiente de teste.
 
 ### Última medição dos 66 critérios (07/12)
 
@@ -65,8 +67,8 @@ O único critério abaixo de 1 é o UX-GLB-10 (nota 0,5): o mapa do rastreamento
 | Critérios com nota máxima | 61 de 66 | 65 de 66 | 65 de 66 | não medido |
 | Regras novas atendidas | 2 de 4 | 4 de 4 | 4 de 4 | não verificável automaticamente |
 | Testes de login | — | 10 de 10 | 10 de 10 | 8 de 10 (automatizado); 4 de 4 contas no site |
-| Áreas com dados reais | 0 | 0 | 1 (Entregas) | 6 (Produtos, Fornecimentos, Pedidos, Fretes, Frota e sino) |
-| Falhas abertas | 7 | 4 | 5 (1 nova: F-12) | 17 (8 novas abertas: F-18 a F-25) |
+| Áreas com dados reais | 0 | 0 | 1 (Entregas) | 8 (Visão geral, Produtos, Fornecimentos, Demandas, Pedidos, Fretes, Frota e sino) |
+| Falhas abertas | 7 | 4 | 5 (1 nova: F-12) | 16 (7 novas abertas: F-18, F-19 e F-21 a F-25) |
 
 ## 4. Como os testes foram feitos
 
@@ -78,7 +80,7 @@ O único critério abaixo de 1 é o UX-GLB-10 (nota 0,5): o mapa do rastreamento
 6. **Casos complementares.** 8 casos para as regras de negócio atualizadas pelo professor, 10 para o login, 23 para as novidades de 06 e 07/12 e 5 para as de 10/12.
 7. **Endereço público.** Em 06/12, os arquivos publicados no Vercel foram comparados com o repositório: eram idênticos. O login foi testado de duas formas: localmente, com um Identity-Service simulado (casos LOG), e no próprio Vercel, com as contas de demonstração do Identity-Service (casos VP). A senha foi digitada pelo testador; ela não aparece em nenhum documento.
 8. **Comparação de versões (10/12).** Cada roteiro rodou em três versões: `080ffc7`, `48000cd` e `86477f0`. Assim se separa o que é defeito novo do produto do que é problema do ambiente de teste.
-9. **Site oficial (10/12).** Os arquivos servidos por https://portal-b2b.printf-pedro.com.br foram comparados com o `86477f0` (SHA-256 idêntico). O teste manual percorreu as telas com as quatro contas, olhando as chamadas de rede de cada tela para separar dados reais de fictícios. Nenhum dado foi gravado nos serviços: os formulários foram testados só com envio vazio.
+9. **Site oficial (10/12).** Os arquivos servidos por https://portal-b2b.printf-pedro.com.br foram comparados com o `86477f0` (SHA-256 idêntico); às 20h, o `app.js` servido já tinha o código do `89ee896`. O teste manual percorreu as telas com as quatro contas, olhando as chamadas de rede de cada tela para separar dados reais de fictícios. Nenhum dado foi gravado nos serviços: os formulários foram testados só com envio vazio.
 
 ## 5. Novidades de 10/12
 
@@ -91,16 +93,18 @@ O único critério abaixo de 1 é o UX-GLB-10 (nota 0,5): o mapa do rastreamento
 | PR #29 (`a6a8bcf`) | Transportadoras no próprio endereço e frota paginada | Sim: passos 23 a 25 do site |
 | `48000cd` (Eduardo) | Remove o seletor de perfil e o painel “Controles do demo”; apaga junto o sino | Sim: N10-02 e N10-05; causa F-17 e F-18 |
 | `86477f0` (Eduardo) | Devolve o sino; tela nova de Produtos e Fornecimentos com os serviços reais (issue #30); validações novas | Sim: N10-01 e passos 11, 12 e 19 a 21 do site; F-17 corrigida |
+| `abe07ab` (Eduardo) | Sem `IDENTITY_BASE_URL`, o servidor usa o Identity da AWS por padrão | Sem efeito nas telas |
+| `89ee896` (Eduardo) | Demandas (lista, detalhe, cancelar e Nova demanda) e Visão geral nas APIs reais (issue #31) | Sim: N10-04 e passos 31 a 35 do site; F-20 corrigida |
 
 Detalhes de cada commit em [`analise-commits-10-12.md`](analise-commits-10-12.md). Os casos N10 rodam localmente, com Identity-Service e Logística simulados ([`testes/novidades-10-12.cjs`](testes/novidades-10-12.cjs)).
 
-| Caso | O que verifica | `080ffc7` | `48000cd` | `86477f0` |
-|---|---|---|---|---|
-| N10-01 | Sino de notificações reais visível para o comprador, com contador de não lidas | Passou | **Falhou (F-17)** | Passou |
-| N10-02 | Com login real, cabeçalho sem seletor de perfil e sem “Controles do demo” | Falhou | Passou | Passou |
-| N10-03 | Faixa de aviso coerente com a tela de Entregas, que lê o grupo 5 | **Falhou (F-12)** | **Falhou (F-19)** | **Falhou (F-19)** |
-| N10-04 | Nova demanda publica pelo repasse `/api/demandas` (inspeção de código) | **Falhou (F-20)** | **Falhou (F-20)** | **Falhou (F-20)** |
-| N10-05 | Gancho de automação `window.portalDemo` disponível para os roteiros | Passou | **Falhou (F-18)** | **Falhou (F-18)** |
+| Caso | O que verifica | `080ffc7` | `48000cd` | `86477f0` | `89ee896` |
+|---|---|---|---|---|---|
+| N10-01 | Sino de notificações reais visível para o comprador, com contador de não lidas | Passou | **Falhou (F-17)** | Passou | Passou |
+| N10-02 | Com login real, cabeçalho sem seletor de perfil e sem “Controles do demo” | Falhou | Passou | Passou | Passou |
+| N10-03 | Faixa de aviso coerente com a tela de Entregas, que lê o grupo 5 | **Falhou (F-12)** | **Falhou (F-19)** | **Falhou (F-19)** | **Falhou (F-19)** |
+| N10-04 | Nova demanda publica pelo repasse `/api/demandas` (inspeção de código) | **Falhou (F-20)** | **Falhou (F-20)** | **Falhou (F-20)** | Passou |
+| N10-05 | Gancho de automação `window.portalDemo` disponível para os roteiros | Passou | **Falhou (F-18)** | **Falhou (F-18)** | **Falhou (F-18)** |
 
 <div class="bloco">
 <p><b>F-17: o sino de notificações sumiu</b></p>
@@ -111,14 +115,14 @@ Detalhes de cada commit em [`analise-commits-10-12.md`](analise-commits-10-12.md
 
 ## 6. Dados fictícios por tela
 
-Confirmado no site oficial em 10/12, com todos os repasses ligados, olhando as chamadas de rede de cada tela.
+Confirmado no site oficial em 10/12, com todos os repasses ligados, olhando as chamadas de rede de cada tela. Situação depois do `89ee896` (reteste das 20h).
 
 | Tela | Dados | Real? |
 |---|---|---|
-| Visão geral | Fixture: indicadores de abril/2025 | Não |
+| Visão geral | Demandas, Pedidos e Logística (até `86477f0`: fixture de abril/2025) | **Sim** |
 | Produtos | Serviço de Produtos (18 produtos) | **Sim** |
 | Fornecimentos | Serviço de Fornecimentos (7 ofertas), com “Dados reais do serviço de Fornecimentos” | **Sim** |
-| Nova demanda | Memória da aba, relógio de 14/04/2025; o repasse ao serviço existe, mas a tela não usa (F-20) | Não |
+| Demandas e Nova demanda | Serviço de Demandas (até `86477f0`: memória da aba, F-20) | **Sim** |
 | Mercado | Mock, sem chamada de API | Não |
 | Negociações | Mock, sem chamada de API (negociações de 20/11/2026) | Não |
 | Pedidos | Serviço de Pedidos (5 pedidos para o vendedor) | **Sim** |
@@ -232,12 +236,13 @@ Capturados em 07/12 com o frontend rodando localmente (commit `b0e76c0`) e servi
 
 ## 10. Teste manual no site oficial (10/12)
 
-Feito no navegador do app Claude, com as quatro contas, sobre o `86477f0`. Roteiro completo, com os 30 passos e as evidências, em [`teste-manual-site-oficial-10-12.md`](teste-manual-site-oficial-10-12.md).
+Feito no navegador do app Claude, com as quatro contas, sobre o `86477f0` (passos 1 a 30) e, no reteste das 20h, sobre o `89ee896` com a conta de comprador (passos 31 a 35). Roteiro completo, com os 35 passos e as evidências, em [`teste-manual-site-oficial-10-12.md`](teste-manual-site-oficial-10-12.md).
 
 | Área | Resultado |
 |---|---|
 | Login, contexto, sessão, Sair e `next` | Passou, com observação (F-09) |
 | Cabeçalho e sino | Passou (F-17 corrigida) |
+| Visão geral, Demandas e Nova demanda (reteste das 20h, `89ee896`) | Passou: dados reais e formulário vazio barrado (F-20 corrigida) |
 | Faixa de aviso | <strong>Falhou (F-19)</strong> |
 | Produtos e Fornecimentos (vendedor e administrador) | Passou, com observação (F-22) |
 | Pedidos (comprador, vendedor e administrador) | Passou, com observação (F-23) |
@@ -330,9 +335,9 @@ Feito no Edge, com as contas de comprador e administrador. Roteiro completo, com
 | F-15 | Rolagem lateral em 320 px na tela de troca de perfil | Aberta (confirmada no site oficial) |
 | F-16 | Zoom do mapa em inglês | Aberta (confirmada no site oficial) |
 | F-17 | Sino de notificações reais apagado | **Corrigida em `86477f0`** |
-| F-18 | Sem `window.portalDemo` e o seletor de perfil, o E2E do projeto e os nossos roteiros não rodam | **Nova, alta** |
+| F-18 | Sem `window.portalDemo` e o seletor de perfil, o E2E do projeto e os nossos roteiros não rodam | Nova, baixa (só afeta os testes) |
 | F-19 | Faixa diz “Nenhuma transação, envio” em telas que gravam nos serviços reais | **Nova, média** |
-| F-20 | Nova demanda não usa o repasse ao demanda-service | **Nova, média** |
+| F-20 | Nova demanda não usa o repasse ao demanda-service | **Corrigida em `89ee896`** |
 | F-21 | Arquivo `pedidos-ajustes.patch` solto na raiz e protótipo histórico alterado | **Nova, baixa** |
 | F-22 | Filtro de categoria sem as categorias reais do catálogo | **Nova, média** |
 | F-23 | Identificadores técnicos na tela | **Nova, baixa** |
@@ -423,35 +428,38 @@ Capturas de 07/12, com o frontend rodando localmente. A F-11 não tem print: só
 
 ## 15. Próximos passos
 
+Em ordem de urgência para a reta final.
+
 | # | Ação | Responsável |
 |---|---|---|
-| 1 | Manter `window.portalDemo` só no modo demo, ou combinar outra forma de simular falhas (F-18) | Grupo de UX/UI e Grupo de Teste |
-| 2 | Adaptar LOG-04 e LOG-10 à tela sem seletor de perfil | Grupo de Teste |
-| 3 | Rever UX-FOR-05, UX-FOR-06 e os casos IMP às validações novas de Fornecimentos | Grupo de Teste |
-| 4 | Criar casos para Produtos, Pedidos reais, Fretes do grupo 5 e troca de senha temporária | Grupo de Teste |
-| 5 | Ajustar a faixa de aviso por tela (F-12 e F-19) | Grupo de UX/UI |
-| 6 | Ligar a Nova demanda ao demanda-service (F-20) | Grupo de UX/UI |
-| 7 | Montar o filtro de categoria com as categorias do catálogo (F-22) | Grupo de UX/UI |
-| 8 | Mostrar Situação e Ação da tabela de cargas sem rolagem (F-24) e trocar “venceu” por “foi escolhida” (F-25) | Grupo de UX/UI |
-| 9 | Usar o mesmo código de pedido na lista e nas notificações e nomes legíveis para tipos de veículo (F-23) | Grupo de UX/UI e grupo 5 |
-| 10 | Corrigir a acessibilidade e o idioma do mapa (F-08 e F-16) | Grupo de UX/UI |
-| 11 | Corrigir o selo cortado, a rolagem em 320 px e a concordância (F-13 a F-15) | Grupo de UX/UI |
-| 12 | Indicar o campo vazio na tela de login, em português do Brasil (F-09) | Grupo de UX/UI |
-| 13 | Guardar uma cópia local da biblioteca do mapa (F-07) | Grupo de UX/UI |
-| 14 | Remover o `pedidos-ajustes.patch` da raiz (F-21) | Grupo de UX/UI |
-| 15 | Fazer merge do PR automático das cópias de QA (a cópia do frontend está em `080ffc7`) | Grupo de Teste |
+| 1 | Ajustar a faixa de aviso por tela (F-12 e F-19) | Grupo de UX/UI |
+| 2 | Ligar Mercado e Negociações aos serviços reais | Grupo de UX/UI |
+| 3 | Montar o filtro de categoria com as categorias do catálogo (F-22) | Grupo de UX/UI |
+| 4 | Mostrar Situação e Ação da tabela de cargas sem rolagem (F-24) e trocar “venceu” por “foi escolhida” (F-25) | Grupo de UX/UI |
+| 5 | Corrigir o selo cortado, a rolagem em 320 px e a concordância (F-13 a F-15) | Grupo de UX/UI |
+| 6 | Usar o mesmo código de pedido na lista e nas notificações e nomes legíveis para status e tipos de veículo (F-23) | Grupo de UX/UI e grupo 5 |
+| 7 | Corrigir a acessibilidade e o idioma do mapa (F-08 e F-16) | Grupo de UX/UI |
+| 8 | Indicar o campo vazio na tela de login, em português do Brasil (F-09) | Grupo de UX/UI |
+| 9 | Guardar uma cópia local da biblioteca do mapa (F-07) | Grupo de UX/UI |
+| 10 | Remover o `pedidos-ajustes.patch` da raiz (F-21) | Grupo de UX/UI |
+| 11 | Adaptar os nossos roteiros ao login real com serviços simulados, sem depender de `window.portalDemo` (F-18) | Grupo de Teste |
+| 12 | Adaptar LOG-04 e LOG-10 à tela sem seletor de perfil | Grupo de Teste |
+| 13 | Rever UX-FOR-05, UX-FOR-06 e os casos IMP às validações novas de Fornecimentos | Grupo de Teste |
+| 14 | Criar casos para Produtos, Demandas, Pedidos reais, Fretes do grupo 5 e troca de senha temporária | Grupo de Teste |
+| 15 | Avisar o grupo de UX/UI que o E2E do próprio projeto depende do gancho removido (F-18) | Grupo de Teste |
+| 16 | Fazer merge do PR automático das cópias de QA (a cópia do frontend está em `080ffc7`) | Grupo de Teste |
 
 ## 16. Riscos
 
 | Risco | Efeito | Tratamento |
 |---|---|---|
 | Commits direto na main, sem PR | Funcionalidade apagada e devolvida no mesmo dia (F-17); mudanças sem revisão no site oficial | Pedir que as mudanças passem por PR, como as do Hugo |
-| Roteiros de teste presos ao painel do demo | Sem medida de conformidade até a apresentação | Itens 1 a 3 dos próximos passos |
-| Faixa de aviso desatualizada | Usuário pensa que uma ação real é simulação | Item 5 |
+| Roteiros de teste presos ao painel do demo | Sem medida automática de conformidade até a apresentação (o site em si não é afetado) | Avaliação manual no site oficial nesta rodada; adaptar os roteiros ao login real (itens 11 a 14) |
+| Faixa de aviso desatualizada | Usuário pensa que uma ação real é simulação | Item 1 dos próximos passos |
 | Dados de teste de outros grupos no catálogo real | Nomes como “Fumaca Leite UHT Editado d22753” aparecem na apresentação | Combinar com os grupos uma limpeza antes da apresentação |
-| Telas ainda fictícias ao lado de telas reais | Visão geral mostra números de abril/2025 enquanto Pedidos mostra pedidos de hoje | Ligar as telas restantes ou avisar no roteiro da apresentação |
+| Telas ainda fictícias ao lado de telas reais | Mercado e Negociações mostram negociações de novembro vindas do mock, ao lado de demandas e pedidos reais | Ligar as telas restantes ou avisar no roteiro da apresentação |
 | Mapa depende de um serviço de internet externo | Sem conexão, o mapa não aparece | Cópia local da biblioteca |
 
 ## 17. Conclusão
 
-O site oficial (https://portal-b2b.printf-pedro.com.br) publica o commit `86477f0` e funciona com as quatro contas, incluindo a transportadora, testada pela primeira vez no ambiente publicado. O principal ponto do último status report avançou bastante: Produtos, Fornecimentos, Pedidos, Fretes, Frota e o sino agora usam os serviços reais, e o erro 500 da Logística de 08/12 não se repetiu. Continuam fictícias a Visão geral, a Nova demanda, o Mercado e as Negociações, e a faixa de aviso ainda diz que nada é real, até sobre pedidos e cotações reais. O sino apagado às 17:34 voltou às 19:02, mas o gancho de que dependem os testes automáticos não voltou; por isso a conformidade não pôde ser medida. O teste manual encontrou quatro falhas novas de média e baixa prioridade (F-22 a F-25) e confirmou as anteriores do mapa, do login, do selo e da tela em 320 px. O status geral fica amarelo até o grupo de UX/UI resolver F-18 e F-19 e as telas restantes deixarem de usar dados fictícios.
+O site oficial (https://portal-b2b.printf-pedro.com.br) publica o commit `89ee896` e funciona com as quatro contas, incluindo a transportadora, testada pela primeira vez no ambiente publicado. O principal ponto do último status report foi quase todo resolvido ao longo do dia: Visão geral, Produtos, Fornecimentos, Demandas, Pedidos, Fretes, Frota e o sino agora usam os serviços reais, e o erro 500 da Logística de 08/12 não se repetiu. Só Mercado e Negociações (e as rotas históricas) continuam fictícios, mas a faixa de aviso ainda diz que nada é real, até sobre pedidos, demandas e cotações reais. Duas falhas novas do dia já foram corrigidas (o sino, F-17, e a Nova demanda, F-20). O gancho de que dependem os testes automáticos não voltou, então a conformidade não foi medida pelos roteiros; isso não afeta o site, e nesta rodada a avaliação foi feita manualmente no site oficial. O teste manual encontrou quatro falhas novas de média e baixa prioridade (F-22 a F-25) e confirmou as anteriores do mapa, do login, do selo e da tela em 320 px. O status geral fica amarelo até o grupo de UX/UI ajustar a faixa de aviso (F-19) e ligar Mercado e Negociações.

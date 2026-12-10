@@ -1,6 +1,6 @@
 # Registro de falhas — Frontend do Portal B2B (UX/UI)
 
-Rodada de 29/11/2026, reteste de 06/12/2026 (commit `2273610`), reteste de 07/12/2026 (commit `b0e76c0`), teste manual na AWS em 08/12/2026 ([roteiro e resultados](teste-manual-aws-08-12.md)) reteste de 10/12/2026 (commits `48000cd` e `86477f0`, comparados com `080ffc7`; [análise dos commits](analise-commits-10-12.md)) e teste manual no site oficial em 10/12/2026 (https://portal-b2b.printf-pedro.com.br, versão `86477f0`; [roteiro e resultados](teste-manual-site-oficial-10-12.md)). Endereço avaliado: https://portal-b2b-ui-ux-public.vercel.app/. Responsável pela correção: grupo de UX/UI.
+Rodada de 29/11/2026, reteste de 06/12/2026 (commit `2273610`), reteste de 07/12/2026 (commit `b0e76c0`), teste manual na AWS em 08/12/2026 ([roteiro e resultados](teste-manual-aws-08-12.md)) reteste de 10/12/2026 (commits `48000cd` e `86477f0`, comparados com `080ffc7`; [análise dos commits](analise-commits-10-12.md)) e teste manual no site oficial em 10/12/2026 (https://portal-b2b.printf-pedro.com.br, versões `86477f0` e `89ee896`; [roteiro e resultados](teste-manual-site-oficial-10-12.md)). Endereço avaliado: https://portal-b2b-ui-ux-public.vercel.app/. Responsável pela correção: grupo de UX/UI.
 
 | ID | Prioridade | Falha | Critério ou caso | Situação |
 |---|---|---|---|---|
@@ -21,9 +21,9 @@ Rodada de 29/11/2026, reteste de 06/12/2026 (commit `2273610`), reteste de 07/12
 | F-15 | Média | Rolagem lateral em 320 px na tela de troca de perfil | UX-GLB-11 | **Aberta** (confirmada no site oficial em 10/12) |
 | F-16 | Baixa | Botões de zoom do mapa em inglês | Idioma | **Aberta** (confirmada no site oficial em 10/12) |
 | F-17 | Alta | O sino de notificações reais foi apagado no mesmo dia em que foi criado | N10-01 | Corrigida em `86477f0` (verificada no site oficial em 10/12) |
-| F-18 | Alta | Sem `window.portalDemo` e o seletor de perfil, o E2E do projeto e os roteiros de QA não rodam | N10-05, IMP-01 a 06, UX-FOR, LOG-04, LOG-10 | **Nova, aberta** |
+| F-18 | Baixa | Sem `window.portalDemo` e o seletor de perfil, o E2E do projeto e os roteiros de QA não rodam (só afeta os testes) | N10-05, IMP-01 a 06, UX-FOR, LOG-04, LOG-10 | **Nova, aberta** |
 | F-19 | Média | A faixa diz “Nenhuma transação, envio” em telas que agora gravam nos serviços reais | N10-03 | **Nova, aberta** (confirmada no site oficial em 10/12) |
-| F-20 | Média | A Nova demanda não usa o repasse ao demanda-service | N10-04 | **Nova, aberta** (confirmada no site oficial em 10/12) |
+| F-20 | Média | A Nova demanda não usa o repasse ao demanda-service | N10-04 | Corrigida em `89ee896` (verificada no site oficial em 10/12) |
 | F-21 | Baixa | Arquivo `pedidos-ajustes.patch` solto na raiz e protótipo histórico alterado | Repositório | **Nova, aberta** |
 | F-22 | Média | Filtro de categoria com lista fixa que não tem categorias reais do catálogo | Site oficial, passo 12 | **Nova, aberta** |
 | F-23 | Baixa | Identificadores técnicos na tela (UUID de empresas, código do pedido diferente entre lista e notificações, `CARRETA_GRANELEIRA`) | Site oficial, passos 8, 16 e 24 | **Nova, aberta** |
@@ -125,11 +125,12 @@ Rodada de 29/11/2026, reteste de 06/12/2026 (commit `2273610`), reteste de 07/12
 
 ### F-18 — E2E do projeto e roteiros de QA sem como rodar
 
-- **Prioridade:** Alta (impede medir a conformidade)
+- **Prioridade:** Baixa. Não aparece para quem usa o portal nem no site oficial; afeta só os testes automáticos (do grupo de UX/UI e do QA) e impede medir a conformidade com os roteiros atuais.
+- **Tratamento previsto pelo QA:** adaptar os nossos roteiros ao login real com serviços simulados, como já faz `rastreamento-e-repasses.cjs`, sem depender do gancho. Fica como aviso ao grupo de UX/UI, porque o E2E do próprio projeto também depende dele.
 - **Onde:** commit `48000cd`. Saíram `window.portalDemo` (gancho de automação) e `#perfil-select`.
 - **Efeito no projeto:** `test/e2e/cdp.mjs` espera `window.portalDemo` antes de cada tela, e `test/e2e/run-e2e.mjs` usa `switchProfile`, `setMock`, `reset` e `#perfil-select`. O E2E do próprio grupo de UX/UI não roda.
 - **Efeito no QA (reexecução de 10/12):** em `48000cd`, `casos-complementares.cjs` dá erro em IMP-01 a IMP-06, `checagem-fornecimentos.cjs` não executa, `login-identity.cjs` dá erro em LOG-04 e LOG-10, e os 66 critérios (`instrumentos-r5-ajustados/`) usam o mesmo gancho. Em `080ffc7`, com o mesmo Chrome, tudo passa (6 de 6, 16 de 16 e 10 de 10). Os passos 16 a 19 do teste manual de 08/12 (falhas simuladas) também não podem mais ser refeitos.
-- **Reteste em `86477f0`:** continua. O commit editou `test/e2e/run-e2e.mjs` e manteve as chamadas a `window.portalDemo`. Nos roteiros de QA: os 12 blocos GLOBAL param depois de esperar `window.portalDemo` por 30 s, IMP-01 a IMP-06 e LOG-04 e LOG-10 dão erro, e `checagem-fornecimentos.cjs` não executa.
+- **Reteste em `86477f0` e `89ee896`:** continua. O commit editou `test/e2e/run-e2e.mjs` e manteve as chamadas a `window.portalDemo`. Nos roteiros de QA: os 12 blocos GLOBAL param depois de esperar `window.portalDemo` por 30 s, IMP-01 a IMP-06 e LOG-04 e LOG-10 dão erro, e `checagem-fornecimentos.cjs` não executa.
 - **Sugestão:** manter `window.portalDemo` só no modo demo (sem `AUTH_MODE`), ou combinar com o Grupo de Teste outra forma de simular falhas. Adaptar LOG-04 e LOG-10 à tela sem seletor.
 
 ### F-19 — Faixa de aviso desmente as telas reais
@@ -142,16 +143,6 @@ Rodada de 29/11/2026, reteste de 06/12/2026 (commit `2273610`), reteste de 07/12
 - **Efeito:** o usuário pode achar que uma ação real é só simulação.
 - **Evidência:** [`evidencias/F-19-faixa-em-entregas-reais.png`](evidencias/F-19-faixa-em-entregas-reais.png). No site oficial em 10/12, a faixa aparece sobre um pedido real ([print](evidencias/site-F-19-pedido-real-com-faixa.jpg)), sobre “Dados reais do serviço de Fornecimentos” e sobre a tela da transportadora que diz “A cotação enviada aqui é real”.
 - **Sugestão:** faixa por tela, ou um texto que diga quais telas são reais.
-
-### F-20 — Nova demanda não usa o demanda-service
-
-- **Prioridade:** Média
-- **Onde:** `public/js/pages.js` (publicação da demanda) e `auth-proxy.mjs` (repasse `/api/demandas`, issue #14).
-- **Como verificar:** caso N10-04 (inspeção de código).
-- **Esperado:** com o repasse ligado, publicar envia `POST /api/demandas`.
-- **Obtido:** o servidor tem o repasse e informa `demandas: true` em `/api/auth/mode` (também no site oficial), mas nenhum arquivo em `public/js` chama `/api/demandas`. A publicação grava na memória da aba com ID `DEMO-DEM-001` e o aviso “Nenhum fornecedor real foi acionado”.
-- **Site oficial (10/12):** a tela ainda diz “Os dados ficam apenas nesta aba (demonstração)” e usa o relógio fictício de 14/04/2025.
-- **Sugestão:** ligar a tela ao repasse como foi feito com Pedidos (`pedidosReal`).
 
 ### F-21 — Arquivo solto e protótipo histórico alterado
 
@@ -175,7 +166,7 @@ Rodada de 29/11/2026, reteste de 06/12/2026 (commit `2273610`), reteste de 07/12
 
 - **Prioridade:** Baixa
 - **Onde:** Pedidos, sino de notificações e Minha frota.
-- **Obtido no site oficial:** empresas aparecem como “…7f8dd09e (comprador 01a252e8-941f-…)”; a lista chama o pedido de “Pedido 8a47fd48” (fim do identificador), mas a notificação fala do “pedido 0ae0a84f-4d62-43de-9b48-71978a47fd48” (identificador completo), e o usuário não consegue ligar um ao outro; o tipo de veículo aparece como `CARRETA_GRANELEIRA`.
+- **Obtido no site oficial:** status de demanda aparece como `ATIVA` (enum em maiúsculas) na Visão geral e na lista de Demandas; empresas aparecem como “…7f8dd09e (comprador 01a252e8-941f-…)”; a lista chama o pedido de “Pedido 8a47fd48” (fim do identificador), mas a notificação fala do “pedido 0ae0a84f-4d62-43de-9b48-71978a47fd48” (identificador completo), e o usuário não consegue ligar um ao outro; o tipo de veículo aparece como `CARRETA_GRANELEIRA`.
 - **Causa:** a API de pedidos devolve só identificadores (o próprio portal avisa); o texto das notificações vem pronto do grupo 5.
 - **Evidência:** [print](evidencias/site-sino-vendedor-notificacoes-reais.jpg), [print](evidencias/site-transportador-frota.jpg)
 - **Sugestão:** usar o mesmo código curto do pedido nos dois lugares e mostrar o tipo do veículo com nome legível.
@@ -201,6 +192,7 @@ Rodada de 29/11/2026, reteste de 06/12/2026 (commit `2273610`), reteste de 07/12
 
 | ID | Corrigido em | Verificado por |
 |---|---|---|
+| F-20 | `89ee896` (Eduardo, 10/12, 20:01): Nova demanda e lista `/demandas` no serviço de Demandas (issue #31) | N10-04 aprovado em `89ee896`; no site oficial, a lista mostra “Dados reais do serviço de Demandas” e a Nova demanda diz “publicação no serviço de Demandas”. Evidência: [`evidencias/site-comprador-demandas-reais.jpg`](evidencias/site-comprador-demandas-reais.jpg) |
 | F-17 | `86477f0` (Eduardo, 10/12, 19:02): sino e bloco “Sino (issue #20)” restaurados | N10-01 aprovado em `86477f0`; no site oficial, o sino mostrou as notificações reais do vendedor. Evidência: [`evidencias/site-sino-vendedor-notificacoes-reais.jpg`](evidencias/site-sino-vendedor-notificacoes-reais.jpg); antes e depois do apagamento: [`F-17-sino-antes-080ffc7.png`](evidencias/F-17-sino-antes-080ffc7.png), [`F-17-sino-depois-48000cd.png`](evidencias/F-17-sino-depois-48000cd.png) |
 | F-10 | Contas de demonstração do Identity-Service (comprador, fornecedor, transportador e administrador da AgroBrasil) | Login real no Vercel com Fornecedor, Comprador e Administrador; casos VP-01 a VP-10 no relatório. Sugestão: indicar no README qual conta usar |
 | F-01 | Retirada do ar do endereço antigo (verificada em 06/12) | `https://portal-b2b-ui-ux.vercel.app/` responde 404 e não mostra mais o protótipo |

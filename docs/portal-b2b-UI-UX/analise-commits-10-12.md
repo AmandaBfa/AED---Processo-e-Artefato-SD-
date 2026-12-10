@@ -2,7 +2,7 @@
 
 - **Quem analisou:** Lavínia Maria Moreira Silva (com apoio de análise de código)
 - **Repositório:** `HugoParzival007/portal-b2b-UI-UX`, branch `main`
-- **Commits analisados:** de `4176636` (12:19) a `86477f0` (19:02), 23 commits: PRs #23, #25, #26, #28 e #29 e dois commits diretos do Eduardo (`48000cd` e `86477f0`)
+- **Commits analisados:** de `4176636` (12:19) a `89ee896` (20:01), 25 commits: PRs #23, #25, #26, #28 e #29 e quatro commits diretos do Eduardo (`48000cd`, `86477f0`, `abe07ab` e `89ee896`)
 - **Escopo:** `projeto-final/` (é o que o `Dockerfile` publica na AWS)
 - **Teste ao vivo:** feito no site oficial https://portal-b2b.printf-pedro.com.br, que publica o `86477f0` ([roteiro e resultados](teste-manual-site-oficial-10-12.md)). O endereço `*.elb.amazonaws.com` do ALB foi recusado pelo navegador por certificado inválido; o site oficial tem certificado válido.
 
@@ -55,7 +55,7 @@ Para saber quais repasses estão ligados na AWS, basta abrir `/api/auth/mode` lo
 | ID | Prioridade | Falha |
 |---|---|---|
 | F-17 | Alta | O sino de notificações reais, criado hoje (`e1ee669`), foi apagado em `48000cd` |
-| F-18 | Alta | Sem `window.portalDemo` e `#perfil-select`, o E2E não roda e os passos 16 a 19 do teste de 08/12 não podem ser repetidos |
+| F-18 | Baixa | Sem `window.portalDemo` e `#perfil-select`, o E2E não roda e os passos 16 a 19 do teste de 08/12 não podem ser repetidos |
 | F-19 | Média | A faixa de aviso diz "Nenhuma transação, envio" mas Pedidos, cotação, escolha de frete e frota agora gravam de verdade (agrava F-12) |
 | F-20 | Média | O servidor repassa `/api/demandas` ao demanda-service (issue #14), mas a tela de Nova demanda nunca chama esse endereço |
 | F-21 | Baixa | `pedidos-ajustes.patch` commitado solto na raiz; o mesmo commit alterou o protótipo histórico da raiz, que o README chama de "intacto" |
@@ -73,7 +73,8 @@ Para saber quais repasses estão ligados na AWS, basta abrir `/api/auth/mode` lo
 - **Onde:** `48000cd`; `test/e2e/cdp.mjs` (linha 75) espera `window.portalDemo` antes de cada tela; `test/e2e/run-e2e.mjs` usa `portalDemo.switchProfile`, `setMock`, `reset` e `#perfil-select`.
 - **Efeito:** a suíte E2E do próprio Hugo para em espera em todas as telas. Para o nosso grupo, os passos 16 (falha de leitura), 17 (listas vazias), 18 (falha de envio) e 19 (mapa indisponível) do teste manual de 08/12 dependiam do painel que saiu. O código das falhas simuladas (`state.mocks`) continua lá, mas sem como ligar.
 - **Confirmado na reexecução de 10/12:** os nossos roteiros também param. Em `48000cd`, `casos-complementares.cjs` dá erro em IMP-01 a IMP-06, `checagem-fornecimentos.cjs` não executa e `login-identity.cjs` dá erro em LOG-04 e LOG-10. Os 66 critérios (`instrumentos-r5-ajustados/`) usam o mesmo gancho. Em `080ffc7`, com o mesmo Chrome, tudo passa (6 de 6, 16 de 16 e 10 de 10).
-- **Sugestão:** manter o gancho `window.portalDemo` só no modo demo (sem `AUTH_MODE`) ou atualizar o E2E. Combinar com o Hugo como os estados de erro passam a ser testados.
+- **Prioridade:** baixa. Não afeta o usuário nem o site oficial; afeta só os testes automáticos.
+- **Sugestão:** manter o gancho `window.portalDemo` só no modo demo (sem `AUTH_MODE`) ou atualizar o E2E. Do lado do QA, adaptar os roteiros ao login real.
 
 ### F-19 — Faixa de aviso desatualizada (agrava F-12)
 
@@ -149,4 +150,15 @@ Situação dos dados fictícios no site oficial (todas as rotas de repasse ligad
 | Pedidos | Serviço de Pedidos |
 | Entregas, cotações, ranking, solicitações, frota e sino | Módulos do grupo 5 |
 | NG-2048, FR-1084 e PD-4578 | Fixtures (rotas históricas) |
+
+## Atualização: commits `abe07ab` (19:19) e `89ee896` (20:01)
+
+| Commit | Mudança | Efeito no teste |
+|---|---|---|
+| `abe07ab` | Sem `IDENTITY_BASE_URL`, o servidor passa a usar o Identity da AWS (`portal-b2b.printf-pedro.com.br`) em vez de `identity.matheus-alves.dev` | Sem efeito nas telas. Os roteiros de QA sempre definem `IDENTITY_BASE_URL` para o Identity simulado |
+| `89ee896` | Demandas (lista `/demandas`, detalhe, cancelar e Nova demanda) e Visão geral ligadas às APIs reais (issue #31) | **F-20 corrigida.** N10-04 passa. Visão geral e Demanda saem da lista de telas fictícias |
+
+Verificação em `89ee896`: `npm test` 109 de 109; casos N10 3 de 5 (falham N10-03, F-19, e N10-05, F-18). O site oficial publica o `89ee896`: o `app.js` servido tem o menu Demandas apontando para `/demandas`.
+
+Telas ainda fictícias depois do `89ee896`: Mercado, Negociações e as rotas históricas NG-2048, FR-1084 e PD-4578.
 
