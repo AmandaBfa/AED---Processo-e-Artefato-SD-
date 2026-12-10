@@ -194,6 +194,65 @@ def prints(destino, personas):
     return out
 
 
+# Telas do portal e a área de negócio que cada uma mostra. Ignora chamadas globais (login, notificações).
+TELAS_AREAS = [
+    ("vendedor", "Fornecedor", "/fornecimentos", "Produtos e Fornecimentos"),
+    ("comprador", "Comprador", "/pedidos", "Pedidos"),
+    ("comprador", "Comprador", "/fretes/entregas", "Fretes"),
+    ("comprador", "Comprador", "/fretes/cotacoes", "Fretes"),
+    ("comprador", "Comprador", "/demandas/nova", "Demanda"),
+    ("comprador", "Comprador", "/mercado/negociacoes", "Mercado"),
+    ("vendedor", "Fornecedor", "/mercado/fornecedor", "Mercado"),
+    ("comprador", "Comprador", "/negociacoes", "Negociações"),
+]
+
+
+def telas_api(personas):
+    """Abre cada tela do portal logado e registra as chamadas de API de negócio que o navegador faz."""
+    from playwright.sync_api import sync_playwright
+    P = {p["perfil"]: p for p in personas}
+    out = []
+    with sync_playwright() as pw:
+        nav = pw.chromium.launch(channel="chrome", headless=True)
+        for perfil in dict.fromkeys(t[0] for t in TELAS_AREAS):
+            if perfil not in P:
+                continue
+            alvo = next(t[1] for t in TELAS_AREAS if t[0] == perfil)
+            pg = nav.new_context(ignore_https_errors=True).new_page()
+            chamadas = []
+            pg.on("response", lambda r: chamadas.append(f"{r.request.method} {r.url.replace(BASE, '').split('?')[0]} {r.status}")
+                  if "/api/" in r.url else None)
+            try:
+                pg.goto(BASE + "/", wait_until="load", timeout=45000)
+                pg.fill("input[type=email], input[name=email], #email", P[perfil]["email"], timeout=8000)
+                pg.fill("input[type=password]", P[perfil]["senha"], timeout=8000)
+                pg.click("button[type=submit], button:has-text('Entrar')", timeout=8000)
+                pg.wait_for_timeout(3500)
+                if pg.get_by_text("Escolha o contexto").count():
+                    bt = pg.locator("button").filter(has_text="—")
+                    a = bt.filter(has_text=alvo)
+                    (a.first if a.count() else bt.first).click(timeout=8000)
+                    pg.wait_for_timeout(3000)
+            except Exception as e:
+                out.append({"perfil": perfil, "erro": str(e)[:200]})
+                continue
+            for per, _, rota, area in TELAS_AREAS:
+                if per != perfil:
+                    continue
+                chamadas.clear()
+                try:
+                    pg.goto(BASE + rota, wait_until="load", timeout=30000)
+                    pg.wait_for_timeout(3500)
+                except Exception as e:
+                    out.append({"perfil": perfil, "rota": rota, "area": area, "erro": str(e)[:200]})
+                    continue
+                neg = sorted({c for c in chamadas if not c.split()[1].startswith(("/api/auth", "/api/logistica/notificacoes"))})
+                out.append({"perfil": perfil, "rota": rota, "area": area, "chamadas": neg,
+                            "usa_api": any(c.endswith(tuple(f" {x}" for x in range(200, 300))) for c in neg)})
+        nav.close()
+    return out
+
+
 def main():
     dia = sys.argv[1] if len(sys.argv) > 1 else datetime.now(TZ).date().isoformat()
     pasta = RAIZ / "dados-brutos" / dia
@@ -224,6 +283,7 @@ def main():
 
     try:
         rel["telas"] = prints(pasta / "prints", personas)
+        rel["telas_api"] = telas_api(personas)
     except Exception as e:
         rel["telas"] = [{"erro": f"{type(e).__name__}: {e}"[:300]}]
 

@@ -2,7 +2,7 @@
 <p class='meta'>PUC Goiás · Ciência da Computação · Sistemas Distribuídos · Professor: André Luiz Barreto Esperidião<br>Grupo de QA: Amanda Barbosa Ferreira Agapito, Matheus Silva Pains, Antônio Calixto da Silva, Gabriel Jonas Lucio, Igor Nascimento Balduíno, Igor Santos Chediack Pimenta Bueno, Kayky Momoli, Lavínia Maria Moreira Silva, Nicole Gomes C Yssob</p>
 
 ## 1. Resumo
-Em 10/12/2026 (quinta-feira), a rodada automatizada do QA (scripts criados e executados pelo Claude, agente de IA) testou o ambiente de integração da AWS e o banco recriado do zero. Os 8 grupos fizeram **89 commits** na branch principal. 9 de 9 microsserviços responderam à verificação de saúde. Das **160 verificações**, 153 passaram, 0 falharam, 6 pedem atenção e 1 ficaram inconclusivas ou sem teste automático.
+Em 10/12/2026 (quinta-feira), a rodada automatizada do QA (scripts criados e executados pelo Claude, agente de IA) testou o ambiente de integração da AWS e o banco recriado do zero. Os 8 grupos fizeram **89 commits** na branch principal. 9 de 9 microsserviços responderam à verificação de saúde. Das **166 verificações**, 156 passaram, 0 falharam, 9 pedem atenção e 1 ficaram inconclusivas ou sem teste automático.
 
 ## 2. Situação por grupo
 | Grupo | Situação | Commits | Passou | Falhou |
@@ -12,7 +12,7 @@ Em 10/12/2026 (quinta-feira), a rodada automatizada do QA (scripts criados e exe
 | Mercado, Negociação e Pedidos | <span class='st-v'>APROVADO</span> | 8 | 27 | 0 |
 | Compra e Demanda | <span class='st-v'>APROVADO</span> | 4 | 10 | 0 |
 | Logística/Transporte | <span class='st-v'>APROVADO</span> | 7 | 26 | 0 |
-| UX/UI | <span class='st-a'>ATENÇÃO</span> | 21 | 5 | 0 |
+| UX/UI | <span class='st-a'>ATENÇÃO</span> | 21 | 8 | 0 |
 | Banco de Dados | <span class='st-v'>APROVADO</span> | 11 | 25 | 0 |
 | Infraestrutura | <span class='st-a'>ATENÇÃO</span> | 9 | 9 | 0 |
 
@@ -28,7 +28,7 @@ Em 10/12/2026 (quinta-feira), a rodada automatizada do QA (scripts criados e exe
 | Troca de empresa e perfil | 7 de 7 |
 | Gravar dados de negócio (criar demanda) | Passou |
 | Login pelo portal web | 4 de 4 contas |
-| Portal web mostra dados das APIs | Não: dados de negócio ainda fictícios |
+| Portal web mostra dados das APIs | Em parte: A faixa ainda diz que os dados são fictícios, mas Produtos e Fornecimentos, Pedidos, Fretes já vêm das APIs; Mercado, Demanda, Negociações ainda não. |
 
 ## 4. Principais falhas encontradas
 Nenhuma falha automática neste dia.
@@ -36,7 +36,7 @@ Nenhuma falha automática neste dia.
 ## 5. Evolução em relação ao dia anterior
 - Corrigido desde ontem: **4**
 - Quebrou desde ontem: **0**
-- Verificações novas: **32**
+- Verificações novas: **38**
 
 ## 6. Commits por grupo no dia
 | Grupo | Commits | Último commit |
@@ -73,6 +73,20 @@ Nenhuma falha automática neste dia.
 | 16:32:39 | CANCELADO | demanda | c60b04ef-69d3-493d-a5dd-2ad796ec62db | comprador | DELETE /api/v1/demandas/c60b04ef-69d3-493d-a5dd-2ad796ec62db |  |
 | 17:29:26 | CRIADO | demanda | f7fffb77-ce30-4be7-8be9-08b2784fb308 | comprador | POST /api/v1/demandas |  |
 | 17:29:26 | CANCELADO | demanda | f7fffb77-ce30-4be7-8be9-08b2784fb308 | comprador | DELETE /api/v1/demandas/f7fffb77-ce30-4be7-8be9-08b2784fb308 | O serviço não apaga: muda o status para CANCELADA. |
+| 18:10:24 | criado |  | — |  |  |  |
+| 18:11:39 | cancelado |  | — |  |  |  |
+| 18:12:08 | criado |  | 6dbca355-56af-4efc-a184-fd31d5bc44b2 |  |  |  |
+| 18:12:08 | cancelado |  | 6dbca355-56af-4efc-a184-fd31d5bc44b2 |  |  |  |
+| 18:13:24 | criado |  | 6f618f81-52fb-47a3-9917-142dec033719 |  |  |  |
+| 18:14:39 | cancelado |  | 6f618f81-52fb-47a3-9917-142dec033719 |  |  |  |
+| 18:19:00 | criado |  | 0131e1ab-0670-41a0-bf4f-548c4f153d7a |  |  |  |
+| 18:20:32 | cancelado |  | 0131e1ab-0670-41a0-bf4f-548c4f153d7a |  |  |  |
+| 18:34:57 | criado |  | ae38efe4-ddc0-4281-9523-dc4e6813b13e |  |  |  |
+| 18:41:22 | cancelado |  | ae38efe4-ddc0-4281-9523-dc4e6813b13e |  |  |  |
+| 18:46:28 | criado |  | 43e3f730-56b2-42cd-a20f-05b8a7ce831d |  |  |  |
+| 18:49:52 | cancelado |  | 43e3f730-56b2-42cd-a20f-05b8a7ce831d |  |  |  |
+| 19:24:53 | criado |  | 751d5a88-380c-44d0-85da-d79b4c3c44b7 |  |  |  |
+| 19:28:12 | cancelado |  | 751d5a88-380c-44d0-85da-d79b4c3c44b7 |  |  |  |
 
 ## 9. Metodologia e limitações
 - A rodada da AWS roda às 23:00, porque o ambiente é desligado às 00:00. Os relatórios do dia são gerados às 00:01.

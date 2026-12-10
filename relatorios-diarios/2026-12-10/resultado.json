@@ -1,6 +1,6 @@
 {
   "dia": "2026-12-10",
-  "gerado_em": "2026-12-10T17:30:15-03:00",
+  "gerado_em": "2026-12-10T20:00:49-03:00",
   "status": {
     "autenticacao": "amarelo",
     "fornecimento-produtos": "verde",
@@ -929,7 +929,55 @@
       "grupo": "ux-ui",
       "titulo": "Portal mostra dados reais dos microsserviços",
       "status": "aviso",
-      "detalhe": "O login é real (Identity-Service), mas a tela avisa: \"Dados de negócio fictícios, guardados só na memória desta aba\". Produtos, fornecimentos, demandas e fretes mostrados no portal ainda não vêm das APIs.",
+      "detalhe": "A faixa ainda diz que os dados são fictícios, mas Produtos e Fornecimentos, Pedidos, Fretes já vêm das APIs; Mercado, Demanda, Negociações ainda não.",
+      "como_reproduzir": "Logar no portal, abrir cada tela com o DevTools (aba Network) e ver se há chamadas /api/ de negócio"
+    },
+    {
+      "id": "portal:api:Produtos e Fornecimentos",
+      "grupo": "ux-ui",
+      "titulo": "Tela de Produtos e Fornecimentos usa a API real",
+      "status": "passou",
+      "detalhe": "/fornecimentos: GET /api/fornecimentos 200, GET /api/produtos 200",
+      "como_reproduzir": ""
+    },
+    {
+      "id": "portal:api:Mercado",
+      "grupo": "ux-ui",
+      "titulo": "Tela de Mercado usa a API real",
+      "status": "aviso",
+      "detalhe": "/mercado/fornecedor: nenhuma chamada de API; /mercado/negociacoes: nenhuma chamada de API",
+      "como_reproduzir": ""
+    },
+    {
+      "id": "portal:api:Pedidos",
+      "grupo": "ux-ui",
+      "titulo": "Tela de Pedidos usa a API real",
+      "status": "passou",
+      "detalhe": "/pedidos: GET /api/pedidos 200",
+      "como_reproduzir": ""
+    },
+    {
+      "id": "portal:api:Fretes",
+      "grupo": "ux-ui",
+      "titulo": "Tela de Fretes usa a API real",
+      "status": "passou",
+      "detalhe": "/fretes/entregas: GET /api/logistica/entregas 200; /fretes/cotacoes: GET /api/logistica/solicitacoes 200",
+      "como_reproduzir": ""
+    },
+    {
+      "id": "portal:api:Demanda",
+      "grupo": "ux-ui",
+      "titulo": "Tela de Demanda usa a API real",
+      "status": "aviso",
+      "detalhe": "/demandas/nova: nenhuma chamada de API",
+      "como_reproduzir": ""
+    },
+    {
+      "id": "portal:api:Negociações",
+      "grupo": "ux-ui",
+      "titulo": "Tela de Negociações usa a API real",
+      "status": "aviso",
+      "detalhe": "/negociacoes: nenhuma chamada de API",
       "como_reproduzir": ""
     },
     {

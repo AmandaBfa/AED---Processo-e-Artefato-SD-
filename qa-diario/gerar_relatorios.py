@@ -172,10 +172,28 @@ def verificacoes(aws, escrita):
             "passou" if entrou else ("inconclusivo" if t.get("erro") else "falhou"),
             (f"Chegou em `{t.get('url_final')}` — {t.get('titulo')}{ctx_txt}." if entrou else (t.get("erro") or "Continuou na tela de login.")),
             f"Abrir {BASE}, entrar com a conta {perfil}")
-    if any(t.get("aviso_demo") for t in telas):
+    ta = [t for t in ((aws or {}).get("telas_api") or []) if t.get("area")]
+    if ta:
+        areas = {}
+        for t in ta:
+            areas.setdefault(t["area"], []).append(t)
+        reais = [a for a, ts in areas.items() if any(t.get("usa_api") for t in ts)]
+        demo = [a for a, ts in areas.items() if not any(t.get("usa_api") for t in ts)]
+        faixa = any(t.get("aviso_demo") for t in telas)
+        det = (("A faixa ainda diz que os dados são fictícios, mas " if faixa else "") +
+               (f"{', '.join(reais)} já vêm das APIs" if reais else "nenhuma área vem das APIs") +
+               (f"; {', '.join(demo)} ainda não." if demo else "."))
+        add("ux-ui", "portal:demo", "Portal mostra dados reais dos microsserviços", "passou" if not demo else "aviso", det,
+            "Logar no portal, abrir cada tela com o DevTools (aba Network) e ver se há chamadas /api/ de negócio")
+        for area, ts in areas.items():
+            ok = any(t.get("usa_api") for t in ts)
+            add("ux-ui", f"portal:api:{area}", f"Tela de {area} usa a API real",
+                "passou" if ok else "aviso",
+                "; ".join(f"{t['rota']}: {', '.join(t.get('chamadas') or []) or 'nenhuma chamada de API'}" for t in ts)[:300])
+    elif any(t.get("aviso_demo") for t in telas):
         add("ux-ui", "portal:demo", "Portal mostra dados reais dos microsserviços", "aviso",
             "O login é real (Identity-Service), mas a tela avisa: \"Dados de negócio fictícios, guardados só na memória desta aba\". "
-            "Produtos, fornecimentos, demandas e fretes mostrados no portal ainda não vêm das APIs.")
+            "Não foi possível conferir tela por tela quais áreas já usam as APIs.")
 
     # Escrita
     if escrita:
@@ -406,7 +424,8 @@ def rel_professor(dia, por_grupo, commits, mud, logs, aws, telas):
     integ.append(("Gravar dados de negócio (criar demanda)", ROTULO[esc["status"]] if esc else "Não testado"))
     pl = [x for x in total if x["id"].startswith("portal:login:")]
     integ.append(("Login pelo portal web", f"{sum(1 for x in pl if x['status'] == 'passou')} de {len(pl)} contas"))
-    integ.append(("Portal web mostra dados das APIs", "Não: dados de negócio ainda fictícios" if any(x["id"] == "portal:demo" for x in total) else "Sim"))
+    pdemo = next((x for x in total if x["id"] == "portal:demo"), None)
+    integ.append(("Portal web mostra dados das APIs", "Sim" if not pdemo or pdemo["status"] == "passou" else f"Em parte: {pdemo['detalhe']}"))
     md += [tabela(integ, ["Item", "Situação"]), ""]
     falhas = [x for x in total if x["status"] == "falhou"]
     md += ["## 4. Principais falhas encontradas"]

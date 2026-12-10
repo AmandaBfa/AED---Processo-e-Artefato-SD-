@@ -3308,5 +3308,72 @@
       "erros_console": []
     }
   ],
-  "fim": "2026-12-10T17:29:24-03:00"
+  "fim": "2026-12-10T17:29:24-03:00",
+  "telas_api": [
+    {
+      "perfil": "vendedor",
+      "rota": "/fornecimentos",
+      "area": "Produtos e Fornecimentos",
+      "chamadas": [
+        "GET /api/fornecimentos 200",
+        "GET /api/produtos 200"
+      ],
+      "usa_api": true
+    },
+    {
+      "perfil": "vendedor",
+      "rota": "/mercado/fornecedor",
+      "area": "Mercado",
+      "chamadas": [],
+      "usa_api": false
+    },
+    {
+      "perfil": "comprador",
+      "rota": "/pedidos",
+      "area": "Pedidos",
+      "chamadas": [
+        "GET /api/pedidos 200"
+      ],
+      "usa_api": true
+    },
+    {
+      "perfil": "comprador",
+      "rota": "/fretes/entregas",
+      "area": "Fretes",
+      "chamadas": [
+        "GET /api/logistica/entregas 200"
+      ],
+      "usa_api": true
+    },
+    {
+      "perfil": "comprador",
+      "rota": "/fretes/cotacoes",
+      "area": "Fretes",
+      "chamadas": [
+        "GET /api/logistica/solicitacoes 200"
+      ],
+      "usa_api": true
+    },
+    {
+      "perfil": "comprador",
+      "rota": "/demandas/nova",
+      "area": "Demanda",
+      "chamadas": [],
+      "usa_api": false
+    },
+    {
+      "perfil": "comprador",
+      "rota": "/mercado/negociacoes",
+      "area": "Mercado",
+      "chamadas": [],
+      "usa_api": false
+    },
+    {
+      "perfil": "comprador",
+      "rota": "/negociacoes",
+      "area": "Negociações",
+      "chamadas": [],
+      "usa_api": false
+    }
+  ]
 }
