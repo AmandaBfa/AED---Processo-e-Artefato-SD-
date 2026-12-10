@@ -1,0 +1,798 @@
+{
+  "coletado_em": "2026-12-10T17:29:46-03:00",
+  "dia": "2026-12-10",
+  "grupos": {
+    "autenticacao": {
+      "repo": "Matheus-Allvz/Identity-Service",
+      "commits": [
+        {
+          "autor": "Matheus Alves",
+          "data": "2026-12-10T15:34:15Z",
+          "mensagem": "Merge pull request #68 from Matheus-Allvz/docs/c-108-remetente-por-ambiente",
+          "merge": true,
+          "sha": "26f2fe5",
+          "hora": "12:34"
+        },
+        {
+          "autor": "Matheus Alves",
+          "data": "2026-12-10T15:33:52Z",
+          "mensagem": "Merge pull request #67 from Matheus-Allvz/docs/c-109-q4-forwarded",
+          "merge": true,
+          "sha": "3815734",
+          "hora": "12:33"
+        },
+        {
+          "autor": "Matheus-Allvz",
+          "data": "2026-12-10T15:32:00Z",
+          "mensagem": "docs(reset): sender display name may differ per environment",
+          "merge": false,
+          "sha": "a62f213",
+          "hora": "12:32"
+        },
+        {
+          "autor": "Matheus-Allvz",
+          "data": "2026-12-10T15:30:59Z",
+          "mensagem": "docs(reset): record Q-4 (X-Forwarded-For) as fixed on AWS and pending on the VPS",
+          "merge": false,
+          "sha": "a4fdbfe",
+          "hora": "12:30"
+        },
+        {
+          "autor": "Matheus Alves",
+          "data": "2026-12-10T13:28:52Z",
+          "mensagem": "Merge pull request #66 from Matheus-Allvz/docs/c-104-guia-front",
+          "merge": true,
+          "sha": "956bd09",
+          "hora": "10:28"
+        },
+        {
+          "autor": "Matheus-Allvz",
+          "data": "2026-12-10T13:27:51Z",
+          "mensagem": "docs(front): clarify password reset edge cases",
+          "merge": false,
+          "sha": "1f9b19c",
+          "hora": "10:27"
+        },
+        {
+          "autor": "Matheus-Allvz",
+          "data": "2026-12-10T13:25:40Z",
+          "mensagem": "docs(front): integration guide for the front team (login, first access, password reset, errors)",
+          "merge": false,
+          "sha": "a1e6fc4",
+          "hora": "10:25"
+        },
+        {
+          "autor": "Matheus Alves",
+          "data": "2026-12-10T13:07:38Z",
+          "mensagem": "Merge pull request #65 from Matheus-Allvz/docs/c-085-t011-done",
+          "merge": true,
+          "sha": "19624b7",
+          "hora": "10:07"
+        },
+        {
+          "autor": "Matheus-Allvz",
+          "data": "2026-12-10T13:07:23Z",
+          "mensagem": "docs(new-12): T-011 status doing, since only the VPS is done",
+          "merge": false,
+          "sha": "a55a2ce",
+          "hora": "10:07"
+        },
+        {
+          "autor": "Matheus-Allvz",
+          "data": "2026-12-10T13:06:37Z",
+          "mensagem": "docs(new-12): mark T-011 done on the VPS and record the AWS as pending",
+          "merge": false,
+          "sha": "11314ed",
+          "hora": "10:06"
+        },
+        {
+          "autor": "Matheus Alves",
+          "data": "2026-12-10T12:38:44Z",
+          "mensagem": "Merge pull request #64 from Matheus-Allvz/feat/c-084-compose-empresa-event",
+          "merge": true,
+          "sha": "14103e5",
+          "hora": "09:38"
+        },
+        {
+          "autor": "Matheus-Allvz",
+          "data": "2026-12-10T12:37:27Z",
+          "mensagem": "fix(compose): pass EMPRESA_EVENT_ENABLED and EMPRESA_EVENT_INITIAL_LOAD to the container (off by default)",
+          "merge": false,
+          "sha": "13ec067",
+          "hora": "09:37"
+        },
+        {
+          "autor": "Matheus Alves",
+          "data": "2026-12-10T12:30:34Z",
+          "mensagem": "Merge pull request #63 from Matheus-Allvz/docs/c-102-env-esqueci-senha",
+          "merge": true,
+          "sha": "bee1ed3",
+          "hora": "09:30"
+        },
+        {
+          "autor": "Matheus-Allvz",
+          "data": "2026-12-10T12:30:29Z",
+          "mensagem": "docs(reset): make the enabled-switch check case and space tolerant",
+          "merge": false,
+          "sha": "70dd4e6",
+          "hora": "09:30"
+        },
+        {
+          "autor": "Matheus-Allvz",
+          "data": "2026-12-10T12:29:37Z",
+          "mensagem": "docs(reset): password reset variables go in the Identity .env, not the gateway's",
+          "merge": false,
+          "sha": "44b5502",
+          "hora": "09:29"
+        },
+        {
+          "autor": "Matheus Alves",
+          "data": "2026-12-10T11:42:14Z",
+          "mensagem": "Merge pull request #62 from Matheus-Allvz/fix/c-096-compose-reset-env",
+          "merge": true,
+          "sha": "36e3bca",
+          "hora": "08:42"
+        },
+        {
+          "autor": "Matheus-Allvz",
+          "data": "2026-12-10T11:38:53Z",
+          "mensagem": "fix(compose): pass the password reset variables to the VPS container",
+          "merge": false,
+          "sha": "d0558ba",
+          "hora": "08:38"
+        },
+        {
+          "autor": "Matheus Alves",
+          "data": "2026-12-10T10:57:19Z",
+          "mensagem": "Merge pull request #61 from Matheus-Allvz/docs/c-081-troca-senha-demo",
+          "merge": true,
+          "sha": "4cd7c0b",
+          "hora": "07:57"
+        },
+        {
+          "autor": "Matheus-Allvz",
+          "data": "2026-12-10T10:56:53Z",
+          "mensagem": "docs: move the spec workspace to the new Tekumi folder",
+          "merge": false,
+          "sha": "185852a",
+          "hora": "07:56"
+        },
+        {
+          "autor": "Matheus Alves",
+          "data": "2026-12-10T10:55:54Z",
+          "mensagem": "Merge pull request #55 from Matheus-Allvz/feat/ma/empresa-evento-cdc",
+          "merge": true,
+          "sha": "d220637",
+          "hora": "07:55"
+        },
+        {
+          "autor": "Matheus-Allvz",
+          "data": "2026-12-10T10:55:12Z",
+          "mensagem": "merge: bring main (NEW-11 closure, PR #59) into the NEW-12 trunk (C-083)",
+          "merge": true,
+          "sha": "68de1a5",
+          "hora": "07:55"
+        },
+        {
+          "autor": "Matheus-Allvz",
+          "data": "2026-12-10T10:47:43Z",
+          "mensagem": "merge: bring the Microsoft.Bcl.Cryptography 10.0.16 pin (PR #60) into the NEW-12 trunk (C-083)",
+          "merge": true,
+          "sha": "b4037f8",
+          "hora": "07:47"
+        },
+        {
+          "autor": "Matheus-Allvz",
+          "data": "2026-12-10T10:47:42Z",
+          "mensagem": "merge: bring main (NEW-13) into the NEW-12 trunk; keep both startup blocks in Program.cs and both rows in the tracking docs (NEW-12, C-083)",
+          "merge": true,
+          "sha": "7a50ce3",
+          "hora": "07:47"
+        },
+        {
+          "autor": "Matheus-Allvz",
+          "data": "2026-12-10T10:46:37Z",
+          "mensagem": "fix(deps): pin Microsoft.Bcl.Cryptography 10.0.16 for GHSA-jhxf-6qff-p2jg",
+          "merge": false,
+          "sha": "8142d85",
+          "hora": "07:46"
+        },
+        {
+          "autor": "Matheus Alves",
+          "data": "2026-12-10T10:42:25Z",
+          "mensagem": "Merge pull request #59 from Matheus-Allvz/docs/ma/new-11-encerrada",
+          "merge": true,
+          "sha": "03ab3c7",
+          "hora": "07:42"
+        },
+        {
+          "autor": "Matheus-Allvz",
+          "data": "2026-12-10T10:39:10Z",
+          "mensagem": "docs(new-11): close feature 003 after BDSD#27, replaced by EV-06 from NEW-12 (D-39, C-091)",
+          "merge": false,
+          "sha": "815b6b3",
+          "hora": "07:39"
+        }
+      ],
+      "erro": null,
+      "ultimo": {
+        "data": "2026-12-10T15:34:15Z",
+        "sha": "26f2fe5"
+      }
+    },
+    "fornecimento-produtos": {
+      "repo": "davicalvarenga/Sistema-MicServ-SD",
+      "commits": [
+        {
+          "autor": "Rafael Miranda",
+          "data": "2026-12-10T19:40:19Z",
+          "mensagem": "Produtos consulta a movimentação pela função da migration 021 (#73)",
+          "merge": false,
+          "sha": "99a25ef",
+          "hora": "16:40"
+        },
+        {
+          "autor": "gvicentte",
+          "data": "2026-12-10T13:25:55Z",
+          "mensagem": "Alinha README e cabeçalho do Relatório Técnico às atualizações recentes",
+          "merge": false,
+          "sha": "520e590",
+          "hora": "10:25"
+        },
+        {
+          "autor": "Davi Coelho de Alvarenga",
+          "data": "2026-12-10T10:28:50Z",
+          "mensagem": "Respostas do professor: P-13, P-20 e preço zero (#71)",
+          "merge": false,
+          "sha": "cc9ca7b",
+          "hora": "07:28"
+        }
+      ],
+      "erro": null,
+      "ultimo": {
+        "data": "2026-12-10T19:40:19Z",
+        "sha": "99a25ef"
+      }
+    },
+    "mercado-negociacao-pedidos": {
+      "repo": "brunnoalexcson/portal-b2b-mercado-negociacao-pedidos",
+      "commits": [
+        {
+          "autor": "Brunno Alexcson",
+          "data": "2026-12-10T20:05:12Z",
+          "mensagem": "fix(mercado): 404/422 avisam quando o dado ainda não chegou por evento (ESP v0.21)",
+          "merge": false,
+          "sha": "d006b70",
+          "hora": "17:05"
+        },
+        {
+          "autor": "Brunno Alexcson",
+          "data": "2026-12-10T17:18:17Z",
+          "mensagem": "feat(mercado): cliente HTTP para as telas do portal (UI-UX#24)",
+          "merge": false,
+          "sha": "86e2667",
+          "hora": "14:18"
+        },
+        {
+          "autor": "Caio Almeida",
+          "data": "2026-12-10T16:43:48Z",
+          "mensagem": "feat(negociacao): cliente HTTP para as telas do portal [skip ci]",
+          "merge": false,
+          "sha": "3943df4",
+          "hora": "13:43"
+        },
+        {
+          "autor": "Caio Almeida",
+          "data": "2026-12-10T16:39:38Z",
+          "mensagem": "test(negociacao): evidência do CA-55 e do CA-61 no modelo atual",
+          "merge": false,
+          "sha": "22f6203",
+          "hora": "13:39"
+        },
+        {
+          "autor": "Caio Almeida",
+          "data": "2026-12-10T16:27:16Z",
+          "mensagem": "docs(negociacao): enxugar o schema negociacao é tarefa da Negociação [skip ci]",
+          "merge": false,
+          "sha": "5a5d5e5",
+          "hora": "13:27"
+        },
+        {
+          "autor": "Caio Almeida",
+          "data": "2026-12-10T16:16:54Z",
+          "mensagem": "docs(negociacao): atualiza a documentação com a situação de 10/12 [skip ci]",
+          "merge": false,
+          "sha": "651e6a7",
+          "hora": "13:16"
+        },
+        {
+          "autor": "Caio Almeida",
+          "data": "2026-12-10T16:01:34Z",
+          "mensagem": "Merge branch 'feat/negociacao-vinculo-oferta'",
+          "merge": true,
+          "sha": "16f9e9f",
+          "hora": "13:01"
+        },
+        {
+          "autor": "Caio Almeida",
+          "data": "2026-12-10T16:01:30Z",
+          "mensagem": "docs(negociacao): #46 CA-57 conta a retomada a partir do /health/ready",
+          "merge": false,
+          "sha": "bddec3a",
+          "hora": "13:01"
+        }
+      ],
+      "erro": null,
+      "ultimo": {
+        "data": "2026-12-10T20:05:12Z",
+        "sha": "d006b70"
+      }
+    },
+    "compra-demanda": {
+      "repo": "LuccaStuart/portal-b2b-compra-demanda",
+      "commits": [
+        {
+          "autor": "Gabriel",
+          "data": "2026-12-10T14:28:29Z",
+          "mensagem": "Merge pull request #41 from LuccaStuart/docs-contratos-uuid",
+          "merge": true,
+          "sha": "fda6141",
+          "hora": "11:28"
+        },
+        {
+          "autor": "Gabriel",
+          "data": "2026-12-10T14:22:03Z",
+          "mensagem": "docs: exemplos de evento com UUID e documentacao do esquema oficial (closes #39)",
+          "merge": false,
+          "sha": "0c9c29d",
+          "hora": "11:22"
+        },
+        {
+          "autor": "Gabriel",
+          "data": "2026-12-10T03:37:05Z",
+          "mensagem": "Merge pull request #40 from LuccaStuart/corrige-banco-demanda",
+          "merge": true,
+          "sha": "11b4369",
+          "hora": "00:37"
+        },
+        {
+          "autor": "Gabriel",
+          "data": "2026-12-10T03:12:22Z",
+          "mensagem": "fix(demanda): adaptar ao esquema oficial do BDSD (closes #38)",
+          "merge": false,
+          "sha": "29e97d9",
+          "hora": "00:12"
+        }
+      ],
+      "erro": null,
+      "ultimo": {
+        "data": "2026-12-10T14:28:29Z",
+        "sha": "fda6141"
+      }
+    },
+    "logistica-transporte": {
+      "repo": "ArrozbR/portal-b2b-logistica-transporte",
+      "commits": [
+        {
+          "autor": "ArrozbR",
+          "data": "2026-12-10T20:14:40Z",
+          "mensagem": "docs: aprovação do QA na AWS (68 de 68, issue #8) e resposta do grupo de Banco sobre as transportadoras de demonstração",
+          "merge": false,
+          "sha": "1bcbf7d",
+          "hora": "17:14"
+        },
+        {
+          "autor": "ArrozbR",
+          "data": "2026-12-10T19:34:46Z",
+          "mensagem": "docs: empresa_atualizada (EV-06) no relatório, na análise do kit e na explicação 24",
+          "merge": false,
+          "sha": "34415de",
+          "hora": "16:34"
+        },
+        {
+          "autor": "ArrozbR",
+          "data": "2026-12-10T19:34:41Z",
+          "mensagem": "feat: transportadoras-service lê o empresa_atualizada (EV-06) e cria a transportadora das empresas que já existiam",
+          "merge": false,
+          "sha": "74a71c2",
+          "hora": "16:34"
+        },
+        {
+          "autor": "ArrozbR",
+          "data": "2026-12-10T19:19:11Z",
+          "mensagem": "docs: permissões da AWS só pela matriz da 021 (kit 58e29f7 e 024 do BDSD) e telas do UX no endereço certo",
+          "merge": false,
+          "sha": "6f5bef9",
+          "hora": "16:19"
+        },
+        {
+          "autor": "ArrozbR",
+          "data": "2026-12-10T18:19:14Z",
+          "mensagem": "docs: L26 (RLS da 021 e empresa pelo Fornecimentos), RN-08 explícita e situação de 10/12",
+          "merge": false,
+          "sha": "15cdb38",
+          "hora": "15:19"
+        },
+        {
+          "autor": "ArrozbR",
+          "data": "2026-12-10T18:19:13Z",
+          "mensagem": "chore: um deploy por vez e tentativa na tag da imagem nos workflows (issue #17 do kit)",
+          "merge": false,
+          "sha": "d489c0c",
+          "hora": "15:19"
+        },
+        {
+          "autor": "ArrozbR",
+          "data": "2026-12-10T18:19:12Z",
+          "mensagem": "fix: empresa_cadastrada tentado de novo quando a empresa ainda não está em public.empresa (L26)",
+          "merge": false,
+          "sha": "dac8a61",
+          "hora": "15:19"
+        }
+      ],
+      "erro": null,
+      "ultimo": {
+        "data": "2026-12-10T20:14:40Z",
+        "sha": "1bcbf7d"
+      }
+    },
+    "ux-ui": {
+      "repo": "HugoParzival007/portal-b2b-UI-UX",
+      "commits": [
+        {
+          "autor": "HugoParzival007",
+          "data": "2026-12-10T18:58:38Z",
+          "mensagem": "Merge pull request #29 from HugoParzival007/transportadoras-base-url",
+          "merge": true,
+          "sha": "080ffc7",
+          "hora": "15:58"
+        },
+        {
+          "autor": "HugoParzival007",
+          "data": "2026-12-10T18:52:29Z",
+          "mensagem": "fix(projeto-final): transportadoras no seu próprio endereço e frota paginada (issue #20)",
+          "merge": false,
+          "sha": "a6a8bcf",
+          "hora": "15:52"
+        },
+        {
+          "autor": "HugoParzival007",
+          "data": "2026-12-10T18:43:32Z",
+          "mensagem": "Merge pull request #28 from HugoParzival007/pedidos-api-real",
+          "merge": true,
+          "sha": "5cf616b",
+          "hora": "15:43"
+        },
+        {
+          "autor": "HugoParzival007",
+          "data": "2026-12-10T18:38:47Z",
+          "mensagem": "feat(projeto-final): tela de Pedidos na API real via repasse com token (issue #24)",
+          "merge": false,
+          "sha": "192feaa",
+          "hora": "15:38"
+        },
+        {
+          "autor": "HugoParzival007",
+          "data": "2026-12-10T18:27:34Z",
+          "mensagem": "Merge pull request #26 from HugoParzival007/login-servidor-fail-closed",
+          "merge": true,
+          "sha": "431264f",
+          "hora": "15:27"
+        },
+        {
+          "autor": "HugoParzival007",
+          "data": "2026-12-10T18:25:50Z",
+          "mensagem": "fix(projeto-final): corrige achados da revisão do PR #26",
+          "merge": false,
+          "sha": "430e8d3",
+          "hora": "15:25"
+        },
+        {
+          "autor": "HugoParzival007",
+          "data": "2026-12-10T18:21:46Z",
+          "mensagem": "fix(projeto-final): login no servidor e fim do fallback fail-open para demo (issue #22)",
+          "merge": false,
+          "sha": "4600f1d",
+          "hora": "15:21"
+        },
+        {
+          "autor": "HugoParzival007",
+          "data": "2026-12-10T18:09:48Z",
+          "mensagem": "Merge pull request #25 from HugoParzival007/primeiro-acesso-troca-senha",
+          "merge": true,
+          "sha": "835570f",
+          "hora": "15:09"
+        },
+        {
+          "autor": "HugoParzival007",
+          "data": "2026-12-10T18:08:38Z",
+          "mensagem": "fix(projeto-final): política de senha com letras acentuadas e sem corte em 128 (PR #25)",
+          "merge": false,
+          "sha": "64e4cb8",
+          "hora": "15:08"
+        },
+        {
+          "autor": "HugoParzival007",
+          "data": "2026-12-10T18:04:50Z",
+          "mensagem": "feat(projeto-final): primeiro acesso troca a senha temporária (issue #21)",
+          "merge": false,
+          "sha": "e061e11",
+          "hora": "15:04"
+        },
+        {
+          "autor": "HugoParzival007",
+          "data": "2026-12-10T17:55:56Z",
+          "mensagem": "Merge pull request #23 from HugoParzival007/logistica-fretes-repasse",
+          "merge": true,
+          "sha": "06f2d59",
+          "hora": "14:55"
+        },
+        {
+          "autor": "HugoParzival007",
+          "data": "2026-12-10T17:53:57Z",
+          "mensagem": "fix(projeto-final): corrige achados da revisão do PR #23",
+          "merge": false,
+          "sha": "5f8b5e1",
+          "hora": "14:53"
+        },
+        {
+          "autor": "HugoParzival007",
+          "data": "2026-12-10T17:41:32Z",
+          "mensagem": "docs(projeto-final): rotas do item 6 na tabela do repasse (issue #20)",
+          "merge": false,
+          "sha": "c4ec12e",
+          "hora": "14:41"
+        },
+        {
+          "autor": "HugoParzival007",
+          "data": "2026-12-10T17:41:12Z",
+          "mensagem": "feat(projeto-final): frota da transportadora pela API real (issue #20)",
+          "merge": false,
+          "sha": "1188ef2",
+          "hora": "14:41"
+        },
+        {
+          "autor": "HugoParzival007",
+          "data": "2026-12-10T17:34:59Z",
+          "mensagem": "feat(projeto-final): ranking de transportadoras pela API real (issue #20)",
+          "merge": false,
+          "sha": "d44383b",
+          "hora": "14:34"
+        },
+        {
+          "autor": "HugoParzival007",
+          "data": "2026-12-10T17:31:28Z",
+          "mensagem": "feat(projeto-final): ocorrências e documentos em PDF no rastreio real (issue #20)",
+          "merge": false,
+          "sha": "efa78fe",
+          "hora": "14:31"
+        },
+        {
+          "autor": "HugoParzival007",
+          "data": "2026-12-10T17:12:05Z",
+          "mensagem": "feat(projeto-final): pedido leva ao rastreio real da entrega (issue #20)",
+          "merge": false,
+          "sha": "e7bbca4",
+          "hora": "14:12"
+        },
+        {
+          "autor": "HugoParzival007",
+          "data": "2026-12-10T17:08:00Z",
+          "mensagem": "feat(projeto-final): sino com as notificações reais do módulo de Logística (issue #20)",
+          "merge": false,
+          "sha": "e1ee669",
+          "hora": "14:08"
+        },
+        {
+          "autor": "HugoParzival007",
+          "data": "2026-12-10T17:02:10Z",
+          "mensagem": "feat(projeto-final): comprador compara e escolhe o frete pela API real (issue #20)",
+          "merge": false,
+          "sha": "643aa7b",
+          "hora": "14:02"
+        },
+        {
+          "autor": "HugoParzival007",
+          "data": "2026-12-10T15:29:58Z",
+          "mensagem": "feat(projeto-final): tela de solicitações de frete da transportadora com a API real (issue #20)",
+          "merge": false,
+          "sha": "d73cac3",
+          "hora": "12:29"
+        },
+        {
+          "autor": "HugoParzival007",
+          "data": "2026-12-10T15:19:06Z",
+          "mensagem": "feat(projeto-final): repasse das telas de Fretes ao grupo 5 (issue #20)",
+          "merge": false,
+          "sha": "4176636",
+          "hora": "12:19"
+        }
+      ],
+      "erro": null,
+      "ultimo": {
+        "data": "2026-12-10T18:58:38Z",
+        "sha": "080ffc7"
+      }
+    },
+    "banco-de-dados": {
+      "repo": "zzMaverick/BDSD",
+      "commits": [
+        {
+          "autor": "Rafael Miranda",
+          "data": "2026-12-10T18:22:48Z",
+          "mensagem": "Merge pull request #38 from zzMaverick/codex/34-permissoes-empresa",
+          "merge": true,
+          "sha": "8648809",
+          "hora": "15:22"
+        },
+        {
+          "autor": "Rael",
+          "data": "2026-12-10T18:21:09Z",
+          "mensagem": "Preserva a leitura de empresa por coluna após os GRANTs da integração",
+          "merge": false,
+          "sha": "c840c21",
+          "hora": "15:21"
+        },
+        {
+          "autor": "Rafael Miranda",
+          "data": "2026-12-10T18:14:28Z",
+          "mensagem": "Merge pull request #37 from zzMaverick/codex/35-integridade-auditoria",
+          "merge": true,
+          "sha": "2b64d50",
+          "hora": "15:14"
+        },
+        {
+          "autor": "Rael",
+          "data": "2026-12-10T18:13:08Z",
+          "mensagem": "Protege os gatilhos da trilha de auditoria contra DDL de domínio",
+          "merge": false,
+          "sha": "55bb4ba",
+          "hora": "15:13"
+        },
+        {
+          "autor": "Luis",
+          "data": "2026-12-10T16:19:46Z",
+          "mensagem": "Merge pull request #36 from zzMaverick/dev",
+          "merge": true,
+          "sha": "500d5c2",
+          "hora": "13:19"
+        },
+        {
+          "autor": "Luis",
+          "data": "2026-12-10T16:16:32Z",
+          "mensagem": "docs: atualiza hash do README",
+          "merge": false,
+          "sha": "3f0a08f",
+          "hora": "13:16"
+        },
+        {
+          "autor": "Luis",
+          "data": "2026-12-10T15:55:49Z",
+          "mensagem": "docs: documenta a trilha de auditoria no README",
+          "merge": false,
+          "sha": "54e5a4e",
+          "hora": "12:55"
+        },
+        {
+          "autor": "Luis",
+          "data": "2026-12-10T14:43:10Z",
+          "mensagem": "Merge pull request #33 from zzMaverick/dev",
+          "merge": true,
+          "sha": "08bea7c",
+          "hora": "11:43"
+        },
+        {
+          "autor": "Luis Fernando",
+          "data": "2026-12-10T14:35:05Z",
+          "mensagem": "Merge remote-tracking branch 'origin/main' into dev",
+          "merge": true,
+          "sha": "1c3147c",
+          "hora": "11:35"
+        },
+        {
+          "autor": "Auditoria BDSD",
+          "data": "2026-12-10T14:13:10Z",
+          "mensagem": "feat(banco): trilha de auditoria por trigger (migration 022)",
+          "merge": false,
+          "sha": "fe58854",
+          "hora": "11:13"
+        },
+        {
+          "autor": "joaopedrolima",
+          "data": "2026-12-10T10:56:56Z",
+          "mensagem": "feat(banco): aplica RLS por serviço no public e integra migrations 017–021 (#25)",
+          "merge": false,
+          "sha": "a419e95",
+          "hora": "07:56"
+        }
+      ],
+      "erro": null,
+      "ultimo": {
+        "data": "2026-12-10T18:22:48Z",
+        "sha": "8648809"
+      }
+    },
+    "infraestrutura": {
+      "repo": "Printf-PedroCardoso/portal-b2b-kit-infra",
+      "commits": [
+        {
+          "autor": "Pedro Cardoso",
+          "data": "2026-12-10T19:09:26Z",
+          "mensagem": "fix(ci): recriar container gateway no rolling sync para recarregar bind mounts do nginx.aws.conf (issue #19)",
+          "merge": false,
+          "sha": "61d2afa",
+          "hora": "16:09"
+        },
+        {
+          "autor": "Pedro Cardoso",
+          "data": "2026-12-10T19:06:37Z",
+          "mensagem": "fix(infra): injetar PEDIDOS_BASE_URL (e demais servicos) no frontends e absolute_redirect off no Nginx AWS (issue #19)",
+          "merge": false,
+          "sha": "ccb0779",
+          "hora": "16:06"
+        },
+        {
+          "autor": "Pedro Cardoso",
+          "data": "2026-12-10T18:48:26Z",
+          "mensagem": "fix(ci): adicionar concurrency, GITHUB_RUN_ATTEMPT na tag ECR e flock no deploy (issue #17)",
+          "merge": false,
+          "sha": "64f18aa",
+          "hora": "15:48"
+        },
+        {
+          "autor": "Pedro Cardoso",
+          "data": "2026-12-10T18:47:56Z",
+          "mensagem": "fix(gateway): evitar duplicacao de X-Correlation-Id e ajustar validacao de borda (issue #16)",
+          "merge": false,
+          "sha": "9e89348",
+          "hora": "15:47"
+        },
+        {
+          "autor": "Pedro Cardoso",
+          "data": "2026-12-10T18:46:03Z",
+          "mensagem": "Merge pull request #18 from Rael-MiBo/codex/34-contrato-rls",
+          "merge": true,
+          "sha": "e9ebc9b",
+          "hora": "15:46"
+        },
+        {
+          "autor": "Rael",
+          "data": "2026-12-10T18:20:25Z",
+          "mensagem": "Preserva as permissões por coluna das tabelas com RLS",
+          "merge": false,
+          "sha": "58e29f7",
+          "hora": "15:20"
+        },
+        {
+          "autor": "Pedro Cardoso",
+          "data": "2026-12-10T17:25:44Z",
+          "mensagem": "docs(infra): atualizar contagem de 30 topicos, 5 segredos, dominio ACM e guias de deploy",
+          "merge": false,
+          "sha": "4864a8e",
+          "hora": "14:25"
+        },
+        {
+          "autor": "Pedro Cardoso",
+          "data": "2026-12-10T15:11:56Z",
+          "mensagem": "fix(infra): CORS Identity, X-Forwarded-For seguro, topico empresa_atualizada e hardening JWT (issues #11 #13 #14 #15)",
+          "merge": false,
+          "sha": "849af5d",
+          "hora": "12:11"
+        },
+        {
+          "autor": "Pedro Cardoso",
+          "data": "2026-12-10T12:16:41Z",
+          "mensagem": "fix(gateway): adicionar cabecalhos basicos de seguranca HTTP em todas as rotas",
+          "merge": false,
+          "sha": "1f6cc61",
+          "hora": "09:16"
+        }
+      ],
+      "erro": null,
+      "ultimo": {
+        "data": "2026-12-10T19:09:26Z",
+        "sha": "61d2afa"
+      }
+    }
+  }
+}

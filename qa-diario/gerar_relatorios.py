@@ -377,7 +377,7 @@ def rel_professor(dia, por_grupo, commits, mud, logs, aws, telas):
             "Grupo de QA: " + ", ".join(INTEGRANTES) + "</p>", ""]
     md = capa + [
         "## 1. Resumo",
-        f"Em {br(dia)}, o grupo de QA executou a rodada automatizada no ambiente de integração da AWS. "
+        f"Em {br(dia)}, a rodada automatizada do QA (scripts criados e executados pelo Claude, agente de IA) testou o ambiente de integração da AWS e o banco recriado do zero. "
         f"Os 8 grupos fizeram **{n_cm} commits** na branch principal. "
         f"{up} de {len(servs) or 9} microsserviços responderam à verificação de saúde. "
         f"Das **{len(total)} verificações**, {c['passou']} passaram, {c['falhou']} falharam, "
@@ -513,8 +513,9 @@ def main():
     aws = ler(bruto / "aws.json")
     escrita = ler(bruto / "escrita-demanda.json")
     seguranca = ler(bruto / "seguranca.json")
+    infrabd = ler(bruto / "infra-bd.json")
     commits = (ler(bruto / "commits.json") or {}).get("grupos", {})
-    vs = verificacoes(aws, escrita) + ((seguranca or {}).get("verificacoes") or [])
+    vs = verificacoes(aws, escrita) + ((seguranca or {}).get("verificacoes") or []) + ((infrabd or {}).get("verificacoes") or [])
     ontem = ler(SAIDA_RAIZ / (dia - timedelta(days=1)).isoformat() / "resultado.json")
     mud = comparar(vs, ontem)
 
@@ -525,9 +526,11 @@ def main():
     telas = [t for t in ((aws or {}).get("telas") or []) if t.get("arquivo")]
     for t in telas:
         shutil.copy2(bruto / "prints" / t["arquivo"], ev / t["arquivo"])
-    for nome in ("aws.json", "commits.json", "escrita-demanda.json", "seguranca.json"):
+    for nome in ("aws.json", "commits.json", "escrita-demanda.json", "seguranca.json", "infra-bd.json"):
         if (bruto / nome).exists():
             shutil.copy2(bruto / nome, ev / nome)
+    if (bruto / "banco").is_dir():
+        shutil.copytree(bruto / "banco", ev / "banco", dirs_exist_ok=True)
     logs = log_do_dia(dia)
 
     dia_str = dia.isoformat()

@@ -1,0 +1,94 @@
+{
+  "quando": "2026-12-10T17:29:34-03:00",
+  "dia": "2026-12-10",
+  "verificacoes": [
+    {
+      "id": "seg:login-sqli",
+      "grupo": "autenticacao",
+      "titulo": "Login recusa payloads de SQL Injection sem erro 500",
+      "status": "passou",
+      "detalhe": "Todos os payloads retornaram 400/401/422.",
+      "como_reproduzir": "POST /api/v1/auth/login com email \"' OR '1'='1\" e \"admin'--\""
+    },
+    {
+      "id": "seg:login-json-invalido",
+      "grupo": "autenticacao",
+      "titulo": "Login recusa JSON malformado com 400/422 (sem erro 500)",
+      "status": "passou",
+      "detalhe": "Respondeu 400.",
+      "como_reproduzir": "POST /api/v1/auth/login com corpo '{json-quebrado'"
+    },
+    {
+      "id": "seg:token-invalido",
+      "grupo": "autenticacao",
+      "titulo": "API recusa token malformado e JWT com alg:none (401)",
+      "status": "passou",
+      "detalhe": "Ambos recusados com 401.",
+      "como_reproduzir": "GET /api/v1/auth/me com Bearer inválido e JWT alg:none"
+    },
+    {
+      "id": "seg:rate-limit-login",
+      "grupo": "autenticacao",
+      "titulo": "Proteção contra tentativas repetidas de login (rate limit)",
+      "status": "aviso",
+      "detalhe": "6 tentativas seguidas sem 429 (respostas: [401, 401, 401, 401, 401, 401]); conferir política de rate limit.",
+      "como_reproduzir": "6x POST /api/v1/auth/login seguidos com e-mail fictício"
+    },
+    {
+      "id": "seg:enumeracao-usuario",
+      "grupo": "autenticacao",
+      "titulo": "Login não revela se o e-mail existe (resposta genérica)",
+      "status": "passou",
+      "detalhe": "Inexistente: 401 (Credenciais inválidas) | Existente com senha errada: 401 (Credenciais inválidas)",
+      "como_reproduzir": "Comparar POST /api/v1/auth/login com e-mail inexistente vs e-mail válido e senha errada"
+    },
+    {
+      "id": "seg:token-adulterado",
+      "grupo": "autenticacao",
+      "titulo": "API recusa JWT com assinatura adulterada (401)",
+      "status": "passou",
+      "detalhe": "Respondeu 401.",
+      "como_reproduzir": "Alterar a assinatura de um JWT válido e chamar GET /api/v1/auth/me"
+    },
+    {
+      "id": "seg:token-revogado",
+      "grupo": "autenticacao",
+      "titulo": "Token anterior é recusado após troca de contexto (401)",
+      "status": "passou",
+      "detalhe": "Token antigo respondeu 401 em /api/v1/auth/me.",
+      "como_reproduzir": "Fazer login, chamar switch-context e reutilizar o token antigo em GET /api/v1/auth/me"
+    },
+    {
+      "id": "seg:contexto-indevido",
+      "grupo": "autenticacao",
+      "titulo": "Vendedor não consegue trocar para escopo BUYER (403)",
+      "status": "passou",
+      "detalhe": "Respondeu 403: ERR-CTX-003",
+      "como_reproduzir": "Login como vendedor e POST /api/v1/auth/switch-context com target_scope=BUYER"
+    },
+    {
+      "id": "seg:escalacao-tenants",
+      "grupo": "autenticacao",
+      "titulo": "Comprador não acessa rota administrativa /api/v1/tenants (403/405)",
+      "status": "passou",
+      "detalhe": "Respondeu 405.",
+      "como_reproduzir": "GET /api/v1/tenants com token de comprador (BUYER)"
+    },
+    {
+      "id": "seg:produtos-sqli-xss",
+      "grupo": "fornecimento-produtos",
+      "titulo": "Busca de produtos trata ou bloqueia SQLi/XSS em query params (sem 500)",
+      "status": "passou",
+      "detalhe": "SQLi -> 200 | XSS -> 403 (403 indica bloqueio pelo WAF)",
+      "como_reproduzir": "GET /api/v1/produtos?q=' OR 1=1-- e ?q=<script>alert(1)</script>"
+    },
+    {
+      "id": "seg:headers-seguranca",
+      "grupo": "infraestrutura",
+      "titulo": "Gateway envia cabeçalhos básicos de segurança HTTP",
+      "status": "passou",
+      "detalhe": "Cabeçalhos presentes.",
+      "como_reproduzir": "curl -skI https://portal-b2b-integracao-alb-846612406.us-east-2.elb.amazonaws.com/health/ready"
+    }
+  ]
+}

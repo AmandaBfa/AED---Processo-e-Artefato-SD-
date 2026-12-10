@@ -1,0 +1,1296 @@
+{
+  "dia": "2026-12-10",
+  "gerado_em": "2026-12-10T17:30:15-03:00",
+  "status": {
+    "autenticacao": "amarelo",
+    "fornecimento-produtos": "verde",
+    "mercado-negociacao-pedidos": "verde",
+    "compra-demanda": "verde",
+    "logistica-transporte": "verde",
+    "ux-ui": "amarelo",
+    "banco-de-dados": "verde",
+    "infraestrutura": "amarelo"
+  },
+  "verificacoes": [
+    {
+      "id": "saude:fornecimentos-service",
+      "grupo": "fornecimento-produtos",
+      "titulo": "`fornecimentos-service` responde à verificação de saúde",
+      "status": "passou",
+      "detalhe": "fornecimentos-service:8103 HTTP 200",
+      "como_reproduzir": "GET https://portal-b2b-integracao-alb-846612406.us-east-2.elb.amazonaws.com/health/ready?full=true"
+    },
+    {
+      "id": "saude:usuarios-service",
+      "grupo": "autenticacao",
+      "titulo": "`usuarios-service` responde à verificação de saúde",
+      "status": "passou",
+      "detalhe": "usuarios-service:8101 HTTP 200",
+      "como_reproduzir": "GET https://portal-b2b-integracao-alb-846612406.us-east-2.elb.amazonaws.com/health/ready?full=true"
+    },
+    {
+      "id": "saude:demanda-service",
+      "grupo": "compra-demanda",
+      "titulo": "`demanda-service` responde à verificação de saúde",
+      "status": "passou",
+      "detalhe": "demanda-service:8104 HTTP 200",
+      "como_reproduzir": "GET https://portal-b2b-integracao-alb-846612406.us-east-2.elb.amazonaws.com/health/ready?full=true"
+    },
+    {
+      "id": "saude:produtos-service",
+      "grupo": "fornecimento-produtos",
+      "titulo": "`produtos-service` responde à verificação de saúde",
+      "status": "passou",
+      "detalhe": "produtos-service:8102 HTTP 200",
+      "como_reproduzir": "GET https://portal-b2b-integracao-alb-846612406.us-east-2.elb.amazonaws.com/health/ready?full=true"
+    },
+    {
+      "id": "saude:logistica-service",
+      "grupo": "logistica-transporte",
+      "titulo": "`logistica-service` responde à verificação de saúde",
+      "status": "passou",
+      "detalhe": "logistica-service:8108 HTTP 200",
+      "como_reproduzir": "GET https://portal-b2b-integracao-alb-846612406.us-east-2.elb.amazonaws.com/health/ready?full=true"
+    },
+    {
+      "id": "saude:mercado-service",
+      "grupo": "mercado-negociacao-pedidos",
+      "titulo": "`mercado-service` responde à verificação de saúde",
+      "status": "passou",
+      "detalhe": "mercado-service:8105 HTTP 200",
+      "como_reproduzir": "GET https://portal-b2b-integracao-alb-846612406.us-east-2.elb.amazonaws.com/health/ready?full=true"
+    },
+    {
+      "id": "saude:pedidos-service",
+      "grupo": "mercado-negociacao-pedidos",
+      "titulo": "`pedidos-service` responde à verificação de saúde",
+      "status": "passou",
+      "detalhe": "pedidos-service:8107 HTTP 200",
+      "como_reproduzir": "GET https://portal-b2b-integracao-alb-846612406.us-east-2.elb.amazonaws.com/health/ready?full=true"
+    },
+    {
+      "id": "saude:transportadoras-service",
+      "grupo": "logistica-transporte",
+      "titulo": "`transportadoras-service` responde à verificação de saúde",
+      "status": "passou",
+      "detalhe": "transportadoras-service:8109 HTTP 200",
+      "como_reproduzir": "GET https://portal-b2b-integracao-alb-846612406.us-east-2.elb.amazonaws.com/health/ready?full=true"
+    },
+    {
+      "id": "saude:negociacao-service",
+      "grupo": "mercado-negociacao-pedidos",
+      "titulo": "`negociacao-service` responde à verificação de saúde",
+      "status": "passou",
+      "detalhe": "negociacao-service:8106 HTTP 200",
+      "como_reproduzir": "GET https://portal-b2b-integracao-alb-846612406.us-east-2.elb.amazonaws.com/health/ready?full=true"
+    },
+    {
+      "id": "saude:database",
+      "grupo": "banco-de-dados",
+      "titulo": "Banco PostgreSQL (RDS) acessível",
+      "status": "passou",
+      "detalhe": "portal-b2b-integracao-rds.c5gmwksy22s1.us-east-2.rds.amazonaws.com:5432 reachable",
+      "como_reproduzir": ""
+    },
+    {
+      "id": "saude:redpanda",
+      "grupo": "infraestrutura",
+      "titulo": "Redpanda (Kafka) com brokers suficientes",
+      "status": "passou",
+      "detalhe": "3 de 3 brokers no ar (mínimo 2)",
+      "como_reproduzir": ""
+    },
+    {
+      "id": "saude:geral",
+      "grupo": "infraestrutura",
+      "titulo": "Verificação geral de prontidão (`/health/ready`)",
+      "status": "passou",
+      "detalhe": "status READY, nó 913 ms",
+      "como_reproduzir": ""
+    },
+    {
+      "id": "certificado",
+      "grupo": "infraestrutura",
+      "titulo": "Certificado HTTPS válido",
+      "status": "aviso",
+      "detalhe": "O certificado não é reconhecido pelo navegador (autoassinado). Quem acessa vê o aviso de conexão não segura.",
+      "como_reproduzir": "Abrir https://portal-b2b-integracao-alb-846612406.us-east-2.elb.amazonaws.com no navegador"
+    },
+    {
+      "id": "semlogin:/api/v1/auth/me",
+      "grupo": "autenticacao",
+      "titulo": "`/api/v1/auth/me` sem login responde 401",
+      "status": "passou",
+      "detalhe": "Respondeu 401.",
+      "como_reproduzir": "GET https://portal-b2b-integracao-alb-846612406.us-east-2.elb.amazonaws.com/api/v1/auth/me sem token"
+    },
+    {
+      "id": "semlogin:/api/v1/produtos",
+      "grupo": "fornecimento-produtos",
+      "titulo": "`/api/v1/produtos` sem login responde 401",
+      "status": "passou",
+      "detalhe": "Respondeu 401.",
+      "como_reproduzir": "GET https://portal-b2b-integracao-alb-846612406.us-east-2.elb.amazonaws.com/api/v1/produtos sem token"
+    },
+    {
+      "id": "semlogin:/api/v1/fornecimentos",
+      "grupo": "fornecimento-produtos",
+      "titulo": "`/api/v1/fornecimentos` sem login responde 401",
+      "status": "passou",
+      "detalhe": "Respondeu 401.",
+      "como_reproduzir": "GET https://portal-b2b-integracao-alb-846612406.us-east-2.elb.amazonaws.com/api/v1/fornecimentos sem token"
+    },
+    {
+      "id": "semlogin:/api/v1/demandas",
+      "grupo": "compra-demanda",
+      "titulo": "`/api/v1/demandas` sem login responde 401",
+      "status": "passou",
+      "detalhe": "Respondeu 401.",
+      "como_reproduzir": "GET https://portal-b2b-integracao-alb-846612406.us-east-2.elb.amazonaws.com/api/v1/demandas sem token"
+    },
+    {
+      "id": "semlogin:/api/v1/mercado/negociacoes",
+      "grupo": "mercado-negociacao-pedidos",
+      "titulo": "`/api/v1/mercado/negociacoes` sem login responde 401",
+      "status": "passou",
+      "detalhe": "Respondeu 401.",
+      "como_reproduzir": "GET https://portal-b2b-integracao-alb-846612406.us-east-2.elb.amazonaws.com/api/v1/mercado/negociacoes sem token"
+    },
+    {
+      "id": "semlogin:/api/v1/negociacoes",
+      "grupo": "mercado-negociacao-pedidos",
+      "titulo": "`/api/v1/negociacoes` sem login responde 401",
+      "status": "passou",
+      "detalhe": "Respondeu 401.",
+      "como_reproduzir": "GET https://portal-b2b-integracao-alb-846612406.us-east-2.elb.amazonaws.com/api/v1/negociacoes sem token"
+    },
+    {
+      "id": "semlogin:/api/v1/pedidos",
+      "grupo": "mercado-negociacao-pedidos",
+      "titulo": "`/api/v1/pedidos` sem login responde 401",
+      "status": "passou",
+      "detalhe": "Respondeu 401.",
+      "como_reproduzir": "GET https://portal-b2b-integracao-alb-846612406.us-east-2.elb.amazonaws.com/api/v1/pedidos sem token"
+    },
+    {
+      "id": "semlogin:/api/v1/transportadoras",
+      "grupo": "logistica-transporte",
+      "titulo": "`/api/v1/transportadoras` sem login responde 401",
+      "status": "passou",
+      "detalhe": "Respondeu 401.",
+      "como_reproduzir": "GET https://portal-b2b-integracao-alb-846612406.us-east-2.elb.amazonaws.com/api/v1/transportadoras sem token"
+    },
+    {
+      "id": "semlogin:/api/v1/logistica/entregas",
+      "grupo": "logistica-transporte",
+      "titulo": "`/api/v1/logistica/entregas` sem login responde 401",
+      "status": "passou",
+      "detalhe": "Respondeu 401.",
+      "como_reproduzir": "GET https://portal-b2b-integracao-alb-846612406.us-east-2.elb.amazonaws.com/api/v1/logistica/entregas sem token"
+    },
+    {
+      "id": "semlogin:/api/v1/logistica/solicitacoes",
+      "grupo": "logistica-transporte",
+      "titulo": "`/api/v1/logistica/solicitacoes` sem login responde 401",
+      "status": "passou",
+      "detalhe": "Respondeu 401.",
+      "como_reproduzir": "GET https://portal-b2b-integracao-alb-846612406.us-east-2.elb.amazonaws.com/api/v1/logistica/solicitacoes sem token"
+    },
+    {
+      "id": "semlogin:/.well-known/jwks.json",
+      "grupo": "infraestrutura",
+      "titulo": "`/.well-known/jwks.json` está publicado",
+      "status": "passou",
+      "detalhe": "Respondeu 200.",
+      "como_reproduzir": "GET https://portal-b2b-integracao-alb-846612406.us-east-2.elb.amazonaws.com/.well-known/jwks.json sem token"
+    },
+    {
+      "id": "login:administrador",
+      "grupo": "autenticacao",
+      "titulo": "Login da conta **administrador**",
+      "status": "passou",
+      "detalhe": "Respondeu 200.",
+      "como_reproduzir": "POST /api/v1/auth/login"
+    },
+    {
+      "id": "contexto:administrador:Matriz B2B Integracao:BUYER",
+      "grupo": "autenticacao",
+      "titulo": "Conta **administrador** entra em Matriz B2B Integracao como BUYER",
+      "status": "passou",
+      "detalhe": "Respondeu 200. ",
+      "como_reproduzir": "POST /api/v1/auth/switch-context"
+    },
+    {
+      "id": "contexto:administrador:Matriz B2B Integracao:SUPPLIER",
+      "grupo": "autenticacao",
+      "titulo": "Conta **administrador** entra em Matriz B2B Integracao como SUPPLIER",
+      "status": "passou",
+      "detalhe": "Respondeu 200. ",
+      "como_reproduzir": "POST /api/v1/auth/switch-context"
+    },
+    {
+      "id": "contexto:administrador:Matriz B2B Integracao:TENANT_ADMIN",
+      "grupo": "autenticacao",
+      "titulo": "Conta **administrador** entra em Matriz B2B Integracao como TENANT_ADMIN",
+      "status": "passou",
+      "detalhe": "Respondeu 200. ",
+      "como_reproduzir": "POST /api/v1/auth/switch-context"
+    },
+    {
+      "id": "login:vendedor",
+      "grupo": "autenticacao",
+      "titulo": "Login da conta **vendedor**",
+      "status": "passou",
+      "detalhe": "Respondeu 200.",
+      "como_reproduzir": "POST /api/v1/auth/login"
+    },
+    {
+      "id": "contexto:vendedor:Matriz B2B Integracao:SUPPLIER",
+      "grupo": "autenticacao",
+      "titulo": "Conta **vendedor** entra em Matriz B2B Integracao como SUPPLIER",
+      "status": "passou",
+      "detalhe": "Respondeu 200. ",
+      "como_reproduzir": "POST /api/v1/auth/switch-context"
+    },
+    {
+      "id": "login:comprador",
+      "grupo": "autenticacao",
+      "titulo": "Login da conta **comprador**",
+      "status": "passou",
+      "detalhe": "Respondeu 200.",
+      "como_reproduzir": "POST /api/v1/auth/login"
+    },
+    {
+      "id": "contexto:comprador:Filial B2B Integracao:BUYER",
+      "grupo": "autenticacao",
+      "titulo": "Conta **comprador** entra em Filial B2B Integracao como BUYER",
+      "status": "passou",
+      "detalhe": "Respondeu 200. ",
+      "como_reproduzir": "POST /api/v1/auth/switch-context"
+    },
+    {
+      "id": "contexto:comprador:Matriz B2B Integracao:BUYER",
+      "grupo": "autenticacao",
+      "titulo": "Conta **comprador** entra em Matriz B2B Integracao como BUYER",
+      "status": "passou",
+      "detalhe": "Respondeu 200. ",
+      "como_reproduzir": "POST /api/v1/auth/switch-context"
+    },
+    {
+      "id": "login:transportador",
+      "grupo": "autenticacao",
+      "titulo": "Login da conta **transportador**",
+      "status": "passou",
+      "detalhe": "Respondeu 200.",
+      "como_reproduzir": "POST /api/v1/auth/login"
+    },
+    {
+      "id": "contexto:transportador:Transportadora B2B Integracao:CARRIER",
+      "grupo": "autenticacao",
+      "titulo": "Conta **transportador** entra em Transportadora B2B Integracao como CARRIER",
+      "status": "passou",
+      "detalhe": "Respondeu 200. ",
+      "como_reproduzir": "POST /api/v1/auth/switch-context"
+    },
+    {
+      "id": "rota:administrador:sem contexto:/api/v1/auth/me",
+      "grupo": "autenticacao",
+      "titulo": "`GET /api/v1/auth/me` como **administrador** (sem contexto)",
+      "status": "passou",
+      "detalhe": "Respondeu 200.",
+      "como_reproduzir": "Login como administrador, entrar em sem contexto, chamar GET /api/v1/auth/me"
+    },
+    {
+      "id": "rota:administrador:Matriz B2B Integracao / BUYER:/api/v1/auth/me",
+      "grupo": "autenticacao",
+      "titulo": "`GET /api/v1/auth/me` como **administrador** (Matriz B2B Integracao / BUYER)",
+      "status": "passou",
+      "detalhe": "Respondeu 200.",
+      "como_reproduzir": "Login como administrador, entrar em Matriz B2B Integracao / BUYER, chamar GET /api/v1/auth/me"
+    },
+    {
+      "id": "rota:administrador:Matriz B2B Integracao / BUYER:/api/v1/produtos",
+      "grupo": "fornecimento-produtos",
+      "titulo": "`GET /api/v1/produtos` como **administrador** (Matriz B2B Integracao / BUYER)",
+      "status": "passou",
+      "detalhe": "Respondeu 200, 10 registro(s).",
+      "como_reproduzir": "Login como administrador, entrar em Matriz B2B Integracao / BUYER, chamar GET /api/v1/produtos"
+    },
+    {
+      "id": "rota:administrador:Matriz B2B Integracao / BUYER:/api/v1/fornecimentos",
+      "grupo": "fornecimento-produtos",
+      "titulo": "`GET /api/v1/fornecimentos` como **administrador** (Matriz B2B Integracao / BUYER)",
+      "status": "passou",
+      "detalhe": "Respondeu 200, 2 registro(s).",
+      "como_reproduzir": "Login como administrador, entrar em Matriz B2B Integracao / BUYER, chamar GET /api/v1/fornecimentos"
+    },
+    {
+      "id": "rota:administrador:Matriz B2B Integracao / BUYER:/api/v1/demandas",
+      "grupo": "compra-demanda",
+      "titulo": "`GET /api/v1/demandas` como **administrador** (Matriz B2B Integracao / BUYER)",
+      "status": "passou",
+      "detalhe": "Respondeu 200, 1 registro(s).",
+      "como_reproduzir": "Login como administrador, entrar em Matriz B2B Integracao / BUYER, chamar GET /api/v1/demandas"
+    },
+    {
+      "id": "rota:administrador:Matriz B2B Integracao / BUYER:/api/v1/mercado/negociacoes",
+      "grupo": "mercado-negociacao-pedidos",
+      "titulo": "`GET /api/v1/mercado/negociacoes` como **administrador** (Matriz B2B Integracao / BUYER)",
+      "status": "passou",
+      "detalhe": "Respondeu 200, 0 registro(s).",
+      "como_reproduzir": "Login como administrador, entrar em Matriz B2B Integracao / BUYER, chamar GET /api/v1/mercado/negociacoes"
+    },
+    {
+      "id": "rota:administrador:Matriz B2B Integracao / BUYER:/api/v1/negociacoes",
+      "grupo": "mercado-negociacao-pedidos",
+      "titulo": "`GET /api/v1/negociacoes` como **administrador** (Matriz B2B Integracao / BUYER)",
+      "status": "passou",
+      "detalhe": "Respondeu 200, 0 registro(s).",
+      "como_reproduzir": "Login como administrador, entrar em Matriz B2B Integracao / BUYER, chamar GET /api/v1/negociacoes"
+    },
+    {
+      "id": "rota:administrador:Matriz B2B Integracao / BUYER:/api/v1/pedidos",
+      "grupo": "mercado-negociacao-pedidos",
+      "titulo": "`GET /api/v1/pedidos` como **administrador** (Matriz B2B Integracao / BUYER)",
+      "status": "passou",
+      "detalhe": "Respondeu 200, 0 registro(s).",
+      "como_reproduzir": "Login como administrador, entrar em Matriz B2B Integracao / BUYER, chamar GET /api/v1/pedidos"
+    },
+    {
+      "id": "rota:administrador:Matriz B2B Integracao / BUYER:/api/v1/transportadoras",
+      "grupo": "logistica-transporte",
+      "titulo": "`GET /api/v1/transportadoras` como **administrador** (Matriz B2B Integracao / BUYER)",
+      "status": "passou",
+      "detalhe": "Respondeu 200, 1 registro(s).",
+      "como_reproduzir": "Login como administrador, entrar em Matriz B2B Integracao / BUYER, chamar GET /api/v1/transportadoras"
+    },
+    {
+      "id": "rota:administrador:Matriz B2B Integracao / BUYER:/api/v1/logistica/entregas",
+      "grupo": "logistica-transporte",
+      "titulo": "`GET /api/v1/logistica/entregas` como **administrador** (Matriz B2B Integracao / BUYER)",
+      "status": "passou",
+      "detalhe": "Respondeu 200, 0 registro(s).",
+      "como_reproduzir": "Login como administrador, entrar em Matriz B2B Integracao / BUYER, chamar GET /api/v1/logistica/entregas"
+    },
+    {
+      "id": "rota:administrador:Matriz B2B Integracao / BUYER:/api/v1/logistica/solicitacoes",
+      "grupo": "logistica-transporte",
+      "titulo": "`GET /api/v1/logistica/solicitacoes` como **administrador** (Matriz B2B Integracao / BUYER)",
+      "status": "passou",
+      "detalhe": "Respondeu 200, 0 registro(s).",
+      "como_reproduzir": "Login como administrador, entrar em Matriz B2B Integracao / BUYER, chamar GET /api/v1/logistica/solicitacoes"
+    },
+    {
+      "id": "rota:administrador:Matriz B2B Integracao / SUPPLIER:/api/v1/auth/me",
+      "grupo": "autenticacao",
+      "titulo": "`GET /api/v1/auth/me` como **administrador** (Matriz B2B Integracao / SUPPLIER)",
+      "status": "passou",
+      "detalhe": "Respondeu 200.",
+      "como_reproduzir": "Login como administrador, entrar em Matriz B2B Integracao / SUPPLIER, chamar GET /api/v1/auth/me"
+    },
+    {
+      "id": "rota:administrador:Matriz B2B Integracao / SUPPLIER:/api/v1/produtos",
+      "grupo": "fornecimento-produtos",
+      "titulo": "`GET /api/v1/produtos` como **administrador** (Matriz B2B Integracao / SUPPLIER)",
+      "status": "passou",
+      "detalhe": "Respondeu 200, 10 registro(s).",
+      "como_reproduzir": "Login como administrador, entrar em Matriz B2B Integracao / SUPPLIER, chamar GET /api/v1/produtos"
+    },
+    {
+      "id": "rota:administrador:Matriz B2B Integracao / SUPPLIER:/api/v1/fornecimentos",
+      "grupo": "fornecimento-produtos",
+      "titulo": "`GET /api/v1/fornecimentos` como **administrador** (Matriz B2B Integracao / SUPPLIER)",
+      "status": "passou",
+      "detalhe": "Respondeu 200, 6 registro(s).",
+      "como_reproduzir": "Login como administrador, entrar em Matriz B2B Integracao / SUPPLIER, chamar GET /api/v1/fornecimentos"
+    },
+    {
+      "id": "rota:administrador:Matriz B2B Integracao / SUPPLIER:/api/v1/demandas",
+      "grupo": "compra-demanda",
+      "titulo": "`GET /api/v1/demandas` como **administrador** (Matriz B2B Integracao / SUPPLIER)",
+      "status": "passou",
+      "detalhe": "Acesso negado a esse perfil (403): Escopo BUYER exigido",
+      "como_reproduzir": "Login como administrador, entrar em Matriz B2B Integracao / SUPPLIER, chamar GET /api/v1/demandas"
+    },
+    {
+      "id": "rota:administrador:Matriz B2B Integracao / SUPPLIER:/api/v1/mercado/negociacoes",
+      "grupo": "mercado-negociacao-pedidos",
+      "titulo": "`GET /api/v1/mercado/negociacoes` como **administrador** (Matriz B2B Integracao / SUPPLIER)",
+      "status": "passou",
+      "detalhe": "Respondeu 200, 4 registro(s).",
+      "como_reproduzir": "Login como administrador, entrar em Matriz B2B Integracao / SUPPLIER, chamar GET /api/v1/mercado/negociacoes"
+    },
+    {
+      "id": "rota:administrador:Matriz B2B Integracao / SUPPLIER:/api/v1/negociacoes",
+      "grupo": "mercado-negociacao-pedidos",
+      "titulo": "`GET /api/v1/negociacoes` como **administrador** (Matriz B2B Integracao / SUPPLIER)",
+      "status": "passou",
+      "detalhe": "Respondeu 200, 4 registro(s).",
+      "como_reproduzir": "Login como administrador, entrar em Matriz B2B Integracao / SUPPLIER, chamar GET /api/v1/negociacoes"
+    },
+    {
+      "id": "rota:administrador:Matriz B2B Integracao / SUPPLIER:/api/v1/pedidos",
+      "grupo": "mercado-negociacao-pedidos",
+      "titulo": "`GET /api/v1/pedidos` como **administrador** (Matriz B2B Integracao / SUPPLIER)",
+      "status": "passou",
+      "detalhe": "Respondeu 200, 4 registro(s).",
+      "como_reproduzir": "Login como administrador, entrar em Matriz B2B Integracao / SUPPLIER, chamar GET /api/v1/pedidos"
+    },
+    {
+      "id": "rota:administrador:Matriz B2B Integracao / SUPPLIER:/api/v1/transportadoras",
+      "grupo": "logistica-transporte",
+      "titulo": "`GET /api/v1/transportadoras` como **administrador** (Matriz B2B Integracao / SUPPLIER)",
+      "status": "passou",
+      "detalhe": "Respondeu 200, 1 registro(s).",
+      "como_reproduzir": "Login como administrador, entrar em Matriz B2B Integracao / SUPPLIER, chamar GET /api/v1/transportadoras"
+    },
+    {
+      "id": "rota:administrador:Matriz B2B Integracao / SUPPLIER:/api/v1/logistica/entregas",
+      "grupo": "logistica-transporte",
+      "titulo": "`GET /api/v1/logistica/entregas` como **administrador** (Matriz B2B Integracao / SUPPLIER)",
+      "status": "passou",
+      "detalhe": "Respondeu 200, 0 registro(s).",
+      "como_reproduzir": "Login como administrador, entrar em Matriz B2B Integracao / SUPPLIER, chamar GET /api/v1/logistica/entregas"
+    },
+    {
+      "id": "rota:administrador:Matriz B2B Integracao / SUPPLIER:/api/v1/logistica/solicitacoes",
+      "grupo": "logistica-transporte",
+      "titulo": "`GET /api/v1/logistica/solicitacoes` como **administrador** (Matriz B2B Integracao / SUPPLIER)",
+      "status": "passou",
+      "detalhe": "Respondeu 200, 1 registro(s).",
+      "como_reproduzir": "Login como administrador, entrar em Matriz B2B Integracao / SUPPLIER, chamar GET /api/v1/logistica/solicitacoes"
+    },
+    {
+      "id": "rota:administrador:Matriz B2B Integracao / TENANT_ADMIN:/api/v1/auth/me",
+      "grupo": "autenticacao",
+      "titulo": "`GET /api/v1/auth/me` como **administrador** (Matriz B2B Integracao / TENANT_ADMIN)",
+      "status": "passou",
+      "detalhe": "Respondeu 200.",
+      "como_reproduzir": "Login como administrador, entrar em Matriz B2B Integracao / TENANT_ADMIN, chamar GET /api/v1/auth/me"
+    },
+    {
+      "id": "rota:administrador:Matriz B2B Integracao / TENANT_ADMIN:/api/v1/produtos",
+      "grupo": "fornecimento-produtos",
+      "titulo": "`GET /api/v1/produtos` como **administrador** (Matriz B2B Integracao / TENANT_ADMIN)",
+      "status": "passou",
+      "detalhe": "Respondeu 200, 10 registro(s).",
+      "como_reproduzir": "Login como administrador, entrar em Matriz B2B Integracao / TENANT_ADMIN, chamar GET /api/v1/produtos"
+    },
+    {
+      "id": "rota:administrador:Matriz B2B Integracao / TENANT_ADMIN:/api/v1/fornecimentos",
+      "grupo": "fornecimento-produtos",
+      "titulo": "`GET /api/v1/fornecimentos` como **administrador** (Matriz B2B Integracao / TENANT_ADMIN)",
+      "status": "passou",
+      "detalhe": "Respondeu 200, 6 registro(s).",
+      "como_reproduzir": "Login como administrador, entrar em Matriz B2B Integracao / TENANT_ADMIN, chamar GET /api/v1/fornecimentos"
+    },
+    {
+      "id": "rota:administrador:Matriz B2B Integracao / TENANT_ADMIN:/api/v1/demandas",
+      "grupo": "compra-demanda",
+      "titulo": "`GET /api/v1/demandas` como **administrador** (Matriz B2B Integracao / TENANT_ADMIN)",
+      "status": "passou",
+      "detalhe": "Acesso negado a esse perfil (403): Escopo BUYER exigido",
+      "como_reproduzir": "Login como administrador, entrar em Matriz B2B Integracao / TENANT_ADMIN, chamar GET /api/v1/demandas"
+    },
+    {
+      "id": "rota:administrador:Matriz B2B Integracao / TENANT_ADMIN:/api/v1/mercado/negociacoes",
+      "grupo": "mercado-negociacao-pedidos",
+      "titulo": "`GET /api/v1/mercado/negociacoes` como **administrador** (Matriz B2B Integracao / TENANT_ADMIN)",
+      "status": "passou",
+      "detalhe": "Acesso negado a esse perfil (403): Você não tem permissão para esta operação.",
+      "como_reproduzir": "Login como administrador, entrar em Matriz B2B Integracao / TENANT_ADMIN, chamar GET /api/v1/mercado/negociacoes"
+    },
+    {
+      "id": "rota:administrador:Matriz B2B Integracao / TENANT_ADMIN:/api/v1/negociacoes",
+      "grupo": "mercado-negociacao-pedidos",
+      "titulo": "`GET /api/v1/negociacoes` como **administrador** (Matriz B2B Integracao / TENANT_ADMIN)",
+      "status": "passou",
+      "detalhe": "Acesso negado a esse perfil (403): Você não tem permissão para esta operação.",
+      "como_reproduzir": "Login como administrador, entrar em Matriz B2B Integracao / TENANT_ADMIN, chamar GET /api/v1/negociacoes"
+    },
+    {
+      "id": "rota:administrador:Matriz B2B Integracao / TENANT_ADMIN:/api/v1/pedidos",
+      "grupo": "mercado-negociacao-pedidos",
+      "titulo": "`GET /api/v1/pedidos` como **administrador** (Matriz B2B Integracao / TENANT_ADMIN)",
+      "status": "passou",
+      "detalhe": "Respondeu 200, 4 registro(s).",
+      "como_reproduzir": "Login como administrador, entrar em Matriz B2B Integracao / TENANT_ADMIN, chamar GET /api/v1/pedidos"
+    },
+    {
+      "id": "rota:administrador:Matriz B2B Integracao / TENANT_ADMIN:/api/v1/transportadoras",
+      "grupo": "logistica-transporte",
+      "titulo": "`GET /api/v1/transportadoras` como **administrador** (Matriz B2B Integracao / TENANT_ADMIN)",
+      "status": "passou",
+      "detalhe": "Acesso negado a esse perfil (403): O escopo TENANT_ADMIN administra a empresa e não usa o módulo de logística. Troque o contexto para BUYER, SUPPLIER ou CARRIER.",
+      "como_reproduzir": "Login como administrador, entrar em Matriz B2B Integracao / TENANT_ADMIN, chamar GET /api/v1/transportadoras"
+    },
+    {
+      "id": "rota:administrador:Matriz B2B Integracao / TENANT_ADMIN:/api/v1/logistica/entregas",
+      "grupo": "logistica-transporte",
+      "titulo": "`GET /api/v1/logistica/entregas` como **administrador** (Matriz B2B Integracao / TENANT_ADMIN)",
+      "status": "passou",
+      "detalhe": "Acesso negado a esse perfil (403): O escopo TENANT_ADMIN administra a empresa e não usa o módulo de logística. Troque o contexto para BUYER, SUPPLIER ou CARRIER.",
+      "como_reproduzir": "Login como administrador, entrar em Matriz B2B Integracao / TENANT_ADMIN, chamar GET /api/v1/logistica/entregas"
+    },
+    {
+      "id": "rota:administrador:Matriz B2B Integracao / TENANT_ADMIN:/api/v1/logistica/solicitacoes",
+      "grupo": "logistica-transporte",
+      "titulo": "`GET /api/v1/logistica/solicitacoes` como **administrador** (Matriz B2B Integracao / TENANT_ADMIN)",
+      "status": "passou",
+      "detalhe": "Acesso negado a esse perfil (403): O escopo TENANT_ADMIN administra a empresa e não usa o módulo de logística. Troque o contexto para BUYER, SUPPLIER ou CARRIER.",
+      "como_reproduzir": "Login como administrador, entrar em Matriz B2B Integracao / TENANT_ADMIN, chamar GET /api/v1/logistica/solicitacoes"
+    },
+    {
+      "id": "rota:vendedor:sem contexto:/api/v1/auth/me",
+      "grupo": "autenticacao",
+      "titulo": "`GET /api/v1/auth/me` como **vendedor** (sem contexto)",
+      "status": "passou",
+      "detalhe": "Respondeu 200.",
+      "como_reproduzir": "Login como vendedor, entrar em sem contexto, chamar GET /api/v1/auth/me"
+    },
+    {
+      "id": "rota:vendedor:Matriz B2B Integracao / SUPPLIER:/api/v1/auth/me",
+      "grupo": "autenticacao",
+      "titulo": "`GET /api/v1/auth/me` como **vendedor** (Matriz B2B Integracao / SUPPLIER)",
+      "status": "passou",
+      "detalhe": "Respondeu 200.",
+      "como_reproduzir": "Login como vendedor, entrar em Matriz B2B Integracao / SUPPLIER, chamar GET /api/v1/auth/me"
+    },
+    {
+      "id": "rota:vendedor:Matriz B2B Integracao / SUPPLIER:/api/v1/produtos",
+      "grupo": "fornecimento-produtos",
+      "titulo": "`GET /api/v1/produtos` como **vendedor** (Matriz B2B Integracao / SUPPLIER)",
+      "status": "passou",
+      "detalhe": "Respondeu 200, 10 registro(s).",
+      "como_reproduzir": "Login como vendedor, entrar em Matriz B2B Integracao / SUPPLIER, chamar GET /api/v1/produtos"
+    },
+    {
+      "id": "rota:vendedor:Matriz B2B Integracao / SUPPLIER:/api/v1/fornecimentos",
+      "grupo": "fornecimento-produtos",
+      "titulo": "`GET /api/v1/fornecimentos` como **vendedor** (Matriz B2B Integracao / SUPPLIER)",
+      "status": "passou",
+      "detalhe": "Respondeu 200, 6 registro(s).",
+      "como_reproduzir": "Login como vendedor, entrar em Matriz B2B Integracao / SUPPLIER, chamar GET /api/v1/fornecimentos"
+    },
+    {
+      "id": "rota:vendedor:Matriz B2B Integracao / SUPPLIER:/api/v1/demandas",
+      "grupo": "compra-demanda",
+      "titulo": "`GET /api/v1/demandas` como **vendedor** (Matriz B2B Integracao / SUPPLIER)",
+      "status": "passou",
+      "detalhe": "Acesso negado a esse perfil (403): Escopo BUYER exigido",
+      "como_reproduzir": "Login como vendedor, entrar em Matriz B2B Integracao / SUPPLIER, chamar GET /api/v1/demandas"
+    },
+    {
+      "id": "rota:vendedor:Matriz B2B Integracao / SUPPLIER:/api/v1/mercado/negociacoes",
+      "grupo": "mercado-negociacao-pedidos",
+      "titulo": "`GET /api/v1/mercado/negociacoes` como **vendedor** (Matriz B2B Integracao / SUPPLIER)",
+      "status": "passou",
+      "detalhe": "Respondeu 200, 4 registro(s).",
+      "como_reproduzir": "Login como vendedor, entrar em Matriz B2B Integracao / SUPPLIER, chamar GET /api/v1/mercado/negociacoes"
+    },
+    {
+      "id": "rota:vendedor:Matriz B2B Integracao / SUPPLIER:/api/v1/negociacoes",
+      "grupo": "mercado-negociacao-pedidos",
+      "titulo": "`GET /api/v1/negociacoes` como **vendedor** (Matriz B2B Integracao / SUPPLIER)",
+      "status": "passou",
+      "detalhe": "Respondeu 200, 4 registro(s).",
+      "como_reproduzir": "Login como vendedor, entrar em Matriz B2B Integracao / SUPPLIER, chamar GET /api/v1/negociacoes"
+    },
+    {
+      "id": "rota:vendedor:Matriz B2B Integracao / SUPPLIER:/api/v1/pedidos",
+      "grupo": "mercado-negociacao-pedidos",
+      "titulo": "`GET /api/v1/pedidos` como **vendedor** (Matriz B2B Integracao / SUPPLIER)",
+      "status": "passou",
+      "detalhe": "Respondeu 200, 4 registro(s).",
+      "como_reproduzir": "Login como vendedor, entrar em Matriz B2B Integracao / SUPPLIER, chamar GET /api/v1/pedidos"
+    },
+    {
+      "id": "rota:vendedor:Matriz B2B Integracao / SUPPLIER:/api/v1/transportadoras",
+      "grupo": "logistica-transporte",
+      "titulo": "`GET /api/v1/transportadoras` como **vendedor** (Matriz B2B Integracao / SUPPLIER)",
+      "status": "passou",
+      "detalhe": "Respondeu 200, 1 registro(s).",
+      "como_reproduzir": "Login como vendedor, entrar em Matriz B2B Integracao / SUPPLIER, chamar GET /api/v1/transportadoras"
+    },
+    {
+      "id": "rota:vendedor:Matriz B2B Integracao / SUPPLIER:/api/v1/logistica/entregas",
+      "grupo": "logistica-transporte",
+      "titulo": "`GET /api/v1/logistica/entregas` como **vendedor** (Matriz B2B Integracao / SUPPLIER)",
+      "status": "passou",
+      "detalhe": "Respondeu 200, 0 registro(s).",
+      "como_reproduzir": "Login como vendedor, entrar em Matriz B2B Integracao / SUPPLIER, chamar GET /api/v1/logistica/entregas"
+    },
+    {
+      "id": "rota:vendedor:Matriz B2B Integracao / SUPPLIER:/api/v1/logistica/solicitacoes",
+      "grupo": "logistica-transporte",
+      "titulo": "`GET /api/v1/logistica/solicitacoes` como **vendedor** (Matriz B2B Integracao / SUPPLIER)",
+      "status": "passou",
+      "detalhe": "Respondeu 200, 1 registro(s).",
+      "como_reproduzir": "Login como vendedor, entrar em Matriz B2B Integracao / SUPPLIER, chamar GET /api/v1/logistica/solicitacoes"
+    },
+    {
+      "id": "rota:comprador:sem contexto:/api/v1/auth/me",
+      "grupo": "autenticacao",
+      "titulo": "`GET /api/v1/auth/me` como **comprador** (sem contexto)",
+      "status": "passou",
+      "detalhe": "Respondeu 200.",
+      "como_reproduzir": "Login como comprador, entrar em sem contexto, chamar GET /api/v1/auth/me"
+    },
+    {
+      "id": "rota:comprador:Filial B2B Integracao / BUYER:/api/v1/auth/me",
+      "grupo": "autenticacao",
+      "titulo": "`GET /api/v1/auth/me` como **comprador** (Filial B2B Integracao / BUYER)",
+      "status": "passou",
+      "detalhe": "Respondeu 200.",
+      "como_reproduzir": "Login como comprador, entrar em Filial B2B Integracao / BUYER, chamar GET /api/v1/auth/me"
+    },
+    {
+      "id": "rota:comprador:Filial B2B Integracao / BUYER:/api/v1/produtos",
+      "grupo": "fornecimento-produtos",
+      "titulo": "`GET /api/v1/produtos` como **comprador** (Filial B2B Integracao / BUYER)",
+      "status": "passou",
+      "detalhe": "Respondeu 200, 10 registro(s).",
+      "como_reproduzir": "Login como comprador, entrar em Filial B2B Integracao / BUYER, chamar GET /api/v1/produtos"
+    },
+    {
+      "id": "rota:comprador:Filial B2B Integracao / BUYER:/api/v1/fornecimentos",
+      "grupo": "fornecimento-produtos",
+      "titulo": "`GET /api/v1/fornecimentos` como **comprador** (Filial B2B Integracao / BUYER)",
+      "status": "passou",
+      "detalhe": "Respondeu 200, 2 registro(s).",
+      "como_reproduzir": "Login como comprador, entrar em Filial B2B Integracao / BUYER, chamar GET /api/v1/fornecimentos"
+    },
+    {
+      "id": "rota:comprador:Filial B2B Integracao / BUYER:/api/v1/demandas",
+      "grupo": "compra-demanda",
+      "titulo": "`GET /api/v1/demandas` como **comprador** (Filial B2B Integracao / BUYER)",
+      "status": "passou",
+      "detalhe": "Respondeu 200, 5 registro(s).",
+      "como_reproduzir": "Login como comprador, entrar em Filial B2B Integracao / BUYER, chamar GET /api/v1/demandas"
+    },
+    {
+      "id": "rota:comprador:Filial B2B Integracao / BUYER:/api/v1/mercado/negociacoes",
+      "grupo": "mercado-negociacao-pedidos",
+      "titulo": "`GET /api/v1/mercado/negociacoes` como **comprador** (Filial B2B Integracao / BUYER)",
+      "status": "passou",
+      "detalhe": "Respondeu 200, 4 registro(s).",
+      "como_reproduzir": "Login como comprador, entrar em Filial B2B Integracao / BUYER, chamar GET /api/v1/mercado/negociacoes"
+    },
+    {
+      "id": "rota:comprador:Filial B2B Integracao / BUYER:/api/v1/negociacoes",
+      "grupo": "mercado-negociacao-pedidos",
+      "titulo": "`GET /api/v1/negociacoes` como **comprador** (Filial B2B Integracao / BUYER)",
+      "status": "passou",
+      "detalhe": "Respondeu 200, 4 registro(s).",
+      "como_reproduzir": "Login como comprador, entrar em Filial B2B Integracao / BUYER, chamar GET /api/v1/negociacoes"
+    },
+    {
+      "id": "rota:comprador:Filial B2B Integracao / BUYER:/api/v1/pedidos",
+      "grupo": "mercado-negociacao-pedidos",
+      "titulo": "`GET /api/v1/pedidos` como **comprador** (Filial B2B Integracao / BUYER)",
+      "status": "passou",
+      "detalhe": "Respondeu 200, 3 registro(s).",
+      "como_reproduzir": "Login como comprador, entrar em Filial B2B Integracao / BUYER, chamar GET /api/v1/pedidos"
+    },
+    {
+      "id": "rota:comprador:Filial B2B Integracao / BUYER:/api/v1/transportadoras",
+      "grupo": "logistica-transporte",
+      "titulo": "`GET /api/v1/transportadoras` como **comprador** (Filial B2B Integracao / BUYER)",
+      "status": "passou",
+      "detalhe": "Respondeu 200, 1 registro(s).",
+      "como_reproduzir": "Login como comprador, entrar em Filial B2B Integracao / BUYER, chamar GET /api/v1/transportadoras"
+    },
+    {
+      "id": "rota:comprador:Filial B2B Integracao / BUYER:/api/v1/logistica/entregas",
+      "grupo": "logistica-transporte",
+      "titulo": "`GET /api/v1/logistica/entregas` como **comprador** (Filial B2B Integracao / BUYER)",
+      "status": "passou",
+      "detalhe": "Respondeu 200, 0 registro(s).",
+      "como_reproduzir": "Login como comprador, entrar em Filial B2B Integracao / BUYER, chamar GET /api/v1/logistica/entregas"
+    },
+    {
+      "id": "rota:comprador:Filial B2B Integracao / BUYER:/api/v1/logistica/solicitacoes",
+      "grupo": "logistica-transporte",
+      "titulo": "`GET /api/v1/logistica/solicitacoes` como **comprador** (Filial B2B Integracao / BUYER)",
+      "status": "passou",
+      "detalhe": "Respondeu 200, 1 registro(s).",
+      "como_reproduzir": "Login como comprador, entrar em Filial B2B Integracao / BUYER, chamar GET /api/v1/logistica/solicitacoes"
+    },
+    {
+      "id": "rota:comprador:Matriz B2B Integracao / BUYER:/api/v1/auth/me",
+      "grupo": "autenticacao",
+      "titulo": "`GET /api/v1/auth/me` como **comprador** (Matriz B2B Integracao / BUYER)",
+      "status": "passou",
+      "detalhe": "Respondeu 200.",
+      "como_reproduzir": "Login como comprador, entrar em Matriz B2B Integracao / BUYER, chamar GET /api/v1/auth/me"
+    },
+    {
+      "id": "rota:comprador:Matriz B2B Integracao / BUYER:/api/v1/produtos",
+      "grupo": "fornecimento-produtos",
+      "titulo": "`GET /api/v1/produtos` como **comprador** (Matriz B2B Integracao / BUYER)",
+      "status": "passou",
+      "detalhe": "Respondeu 200, 10 registro(s).",
+      "como_reproduzir": "Login como comprador, entrar em Matriz B2B Integracao / BUYER, chamar GET /api/v1/produtos"
+    },
+    {
+      "id": "rota:comprador:Matriz B2B Integracao / BUYER:/api/v1/fornecimentos",
+      "grupo": "fornecimento-produtos",
+      "titulo": "`GET /api/v1/fornecimentos` como **comprador** (Matriz B2B Integracao / BUYER)",
+      "status": "passou",
+      "detalhe": "Respondeu 200, 2 registro(s).",
+      "como_reproduzir": "Login como comprador, entrar em Matriz B2B Integracao / BUYER, chamar GET /api/v1/fornecimentos"
+    },
+    {
+      "id": "rota:comprador:Matriz B2B Integracao / BUYER:/api/v1/demandas",
+      "grupo": "compra-demanda",
+      "titulo": "`GET /api/v1/demandas` como **comprador** (Matriz B2B Integracao / BUYER)",
+      "status": "passou",
+      "detalhe": "Respondeu 200, 1 registro(s).",
+      "como_reproduzir": "Login como comprador, entrar em Matriz B2B Integracao / BUYER, chamar GET /api/v1/demandas"
+    },
+    {
+      "id": "rota:comprador:Matriz B2B Integracao / BUYER:/api/v1/mercado/negociacoes",
+      "grupo": "mercado-negociacao-pedidos",
+      "titulo": "`GET /api/v1/mercado/negociacoes` como **comprador** (Matriz B2B Integracao / BUYER)",
+      "status": "passou",
+      "detalhe": "Respondeu 200, 0 registro(s).",
+      "como_reproduzir": "Login como comprador, entrar em Matriz B2B Integracao / BUYER, chamar GET /api/v1/mercado/negociacoes"
+    },
+    {
+      "id": "rota:comprador:Matriz B2B Integracao / BUYER:/api/v1/negociacoes",
+      "grupo": "mercado-negociacao-pedidos",
+      "titulo": "`GET /api/v1/negociacoes` como **comprador** (Matriz B2B Integracao / BUYER)",
+      "status": "passou",
+      "detalhe": "Respondeu 200, 0 registro(s).",
+      "como_reproduzir": "Login como comprador, entrar em Matriz B2B Integracao / BUYER, chamar GET /api/v1/negociacoes"
+    },
+    {
+      "id": "rota:comprador:Matriz B2B Integracao / BUYER:/api/v1/pedidos",
+      "grupo": "mercado-negociacao-pedidos",
+      "titulo": "`GET /api/v1/pedidos` como **comprador** (Matriz B2B Integracao / BUYER)",
+      "status": "passou",
+      "detalhe": "Respondeu 200, 0 registro(s).",
+      "como_reproduzir": "Login como comprador, entrar em Matriz B2B Integracao / BUYER, chamar GET /api/v1/pedidos"
+    },
+    {
+      "id": "rota:comprador:Matriz B2B Integracao / BUYER:/api/v1/transportadoras",
+      "grupo": "logistica-transporte",
+      "titulo": "`GET /api/v1/transportadoras` como **comprador** (Matriz B2B Integracao / BUYER)",
+      "status": "passou",
+      "detalhe": "Respondeu 200, 1 registro(s).",
+      "como_reproduzir": "Login como comprador, entrar em Matriz B2B Integracao / BUYER, chamar GET /api/v1/transportadoras"
+    },
+    {
+      "id": "rota:comprador:Matriz B2B Integracao / BUYER:/api/v1/logistica/entregas",
+      "grupo": "logistica-transporte",
+      "titulo": "`GET /api/v1/logistica/entregas` como **comprador** (Matriz B2B Integracao / BUYER)",
+      "status": "passou",
+      "detalhe": "Respondeu 200, 0 registro(s).",
+      "como_reproduzir": "Login como comprador, entrar em Matriz B2B Integracao / BUYER, chamar GET /api/v1/logistica/entregas"
+    },
+    {
+      "id": "rota:comprador:Matriz B2B Integracao / BUYER:/api/v1/logistica/solicitacoes",
+      "grupo": "logistica-transporte",
+      "titulo": "`GET /api/v1/logistica/solicitacoes` como **comprador** (Matriz B2B Integracao / BUYER)",
+      "status": "passou",
+      "detalhe": "Respondeu 200, 0 registro(s).",
+      "como_reproduzir": "Login como comprador, entrar em Matriz B2B Integracao / BUYER, chamar GET /api/v1/logistica/solicitacoes"
+    },
+    {
+      "id": "rota:transportador:sem contexto:/api/v1/auth/me",
+      "grupo": "autenticacao",
+      "titulo": "`GET /api/v1/auth/me` como **transportador** (sem contexto)",
+      "status": "passou",
+      "detalhe": "Respondeu 200.",
+      "como_reproduzir": "Login como transportador, entrar em sem contexto, chamar GET /api/v1/auth/me"
+    },
+    {
+      "id": "rota:transportador:Transportadora B2B Integracao / CARRIER:/api/v1/auth/me",
+      "grupo": "autenticacao",
+      "titulo": "`GET /api/v1/auth/me` como **transportador** (Transportadora B2B Integracao / CARRIER)",
+      "status": "passou",
+      "detalhe": "Respondeu 200.",
+      "como_reproduzir": "Login como transportador, entrar em Transportadora B2B Integracao / CARRIER, chamar GET /api/v1/auth/me"
+    },
+    {
+      "id": "rota:transportador:Transportadora B2B Integracao / CARRIER:/api/v1/produtos",
+      "grupo": "fornecimento-produtos",
+      "titulo": "`GET /api/v1/produtos` como **transportador** (Transportadora B2B Integracao / CARRIER)",
+      "status": "passou",
+      "detalhe": "Respondeu 200, 10 registro(s).",
+      "como_reproduzir": "Login como transportador, entrar em Transportadora B2B Integracao / CARRIER, chamar GET /api/v1/produtos"
+    },
+    {
+      "id": "rota:transportador:Transportadora B2B Integracao / CARRIER:/api/v1/fornecimentos",
+      "grupo": "fornecimento-produtos",
+      "titulo": "`GET /api/v1/fornecimentos` como **transportador** (Transportadora B2B Integracao / CARRIER)",
+      "status": "passou",
+      "detalhe": "Acesso negado a esse perfil (403): O escopo CARRIER não tem permissão para esta operação.",
+      "como_reproduzir": "Login como transportador, entrar em Transportadora B2B Integracao / CARRIER, chamar GET /api/v1/fornecimentos"
+    },
+    {
+      "id": "rota:transportador:Transportadora B2B Integracao / CARRIER:/api/v1/demandas",
+      "grupo": "compra-demanda",
+      "titulo": "`GET /api/v1/demandas` como **transportador** (Transportadora B2B Integracao / CARRIER)",
+      "status": "passou",
+      "detalhe": "Acesso negado a esse perfil (403): Escopo BUYER exigido",
+      "como_reproduzir": "Login como transportador, entrar em Transportadora B2B Integracao / CARRIER, chamar GET /api/v1/demandas"
+    },
+    {
+      "id": "rota:transportador:Transportadora B2B Integracao / CARRIER:/api/v1/mercado/negociacoes",
+      "grupo": "mercado-negociacao-pedidos",
+      "titulo": "`GET /api/v1/mercado/negociacoes` como **transportador** (Transportadora B2B Integracao / CARRIER)",
+      "status": "passou",
+      "detalhe": "Acesso negado a esse perfil (403): Você não tem permissão para esta operação.",
+      "como_reproduzir": "Login como transportador, entrar em Transportadora B2B Integracao / CARRIER, chamar GET /api/v1/mercado/negociacoes"
+    },
+    {
+      "id": "rota:transportador:Transportadora B2B Integracao / CARRIER:/api/v1/negociacoes",
+      "grupo": "mercado-negociacao-pedidos",
+      "titulo": "`GET /api/v1/negociacoes` como **transportador** (Transportadora B2B Integracao / CARRIER)",
+      "status": "passou",
+      "detalhe": "Acesso negado a esse perfil (403): Você não tem permissão para esta operação.",
+      "como_reproduzir": "Login como transportador, entrar em Transportadora B2B Integracao / CARRIER, chamar GET /api/v1/negociacoes"
+    },
+    {
+      "id": "rota:transportador:Transportadora B2B Integracao / CARRIER:/api/v1/pedidos",
+      "grupo": "mercado-negociacao-pedidos",
+      "titulo": "`GET /api/v1/pedidos` como **transportador** (Transportadora B2B Integracao / CARRIER)",
+      "status": "passou",
+      "detalhe": "Acesso negado a esse perfil (403): Você não tem permissão para esta operação.",
+      "como_reproduzir": "Login como transportador, entrar em Transportadora B2B Integracao / CARRIER, chamar GET /api/v1/pedidos"
+    },
+    {
+      "id": "rota:transportador:Transportadora B2B Integracao / CARRIER:/api/v1/transportadoras",
+      "grupo": "logistica-transporte",
+      "titulo": "`GET /api/v1/transportadoras` como **transportador** (Transportadora B2B Integracao / CARRIER)",
+      "status": "passou",
+      "detalhe": "Respondeu 200, 1 registro(s).",
+      "como_reproduzir": "Login como transportador, entrar em Transportadora B2B Integracao / CARRIER, chamar GET /api/v1/transportadoras"
+    },
+    {
+      "id": "rota:transportador:Transportadora B2B Integracao / CARRIER:/api/v1/logistica/entregas",
+      "grupo": "logistica-transporte",
+      "titulo": "`GET /api/v1/logistica/entregas` como **transportador** (Transportadora B2B Integracao / CARRIER)",
+      "status": "passou",
+      "detalhe": "Acesso negado a esse perfil (403): O perfil 'transportadora' não pode usar esta rota. Perfis permitidos: comprador, fornecedor, admin.",
+      "como_reproduzir": "Login como transportador, entrar em Transportadora B2B Integracao / CARRIER, chamar GET /api/v1/logistica/entregas"
+    },
+    {
+      "id": "rota:transportador:Transportadora B2B Integracao / CARRIER:/api/v1/logistica/solicitacoes",
+      "grupo": "logistica-transporte",
+      "titulo": "`GET /api/v1/logistica/solicitacoes` como **transportador** (Transportadora B2B Integracao / CARRIER)",
+      "status": "passou",
+      "detalhe": "Acesso negado a esse perfil (403): O perfil 'transportadora' não pode usar esta rota. Perfis permitidos: comprador, fornecedor, admin.",
+      "como_reproduzir": "Login como transportador, entrar em Transportadora B2B Integracao / CARRIER, chamar GET /api/v1/logistica/solicitacoes"
+    },
+    {
+      "id": "telas:inicio",
+      "grupo": "ux-ui",
+      "titulo": "Tela de entrada abre no computador e no celular",
+      "status": "passou",
+      "detalhe": "2 de 2 telas capturadas. Título: Entrar · Portal B2B.",
+      "como_reproduzir": ""
+    },
+    {
+      "id": "portal:login:administrador",
+      "grupo": "ux-ui",
+      "titulo": "Conta **administrador** entra no portal pela tela de login",
+      "status": "passou",
+      "detalhe": "Chegou em `/dashboard` — Visão geral · Portal B2B (demo) (escolheu Matriz B2B Integracao — Comprador).",
+      "como_reproduzir": "Abrir https://portal-b2b-integracao-alb-846612406.us-east-2.elb.amazonaws.com, entrar com a conta administrador"
+    },
+    {
+      "id": "portal:login:vendedor",
+      "grupo": "ux-ui",
+      "titulo": "Conta **vendedor** entra no portal pela tela de login",
+      "status": "passou",
+      "detalhe": "Chegou em `/fornecimentos/` — Fornecimentos · Portal B2B (demo).",
+      "como_reproduzir": "Abrir https://portal-b2b-integracao-alb-846612406.us-east-2.elb.amazonaws.com, entrar com a conta vendedor"
+    },
+    {
+      "id": "portal:login:comprador",
+      "grupo": "ux-ui",
+      "titulo": "Conta **comprador** entra no portal pela tela de login",
+      "status": "passou",
+      "detalhe": "Chegou em `/dashboard` — Visão geral · Portal B2B (demo) (escolheu Filial B2B Integracao — Comprador).",
+      "como_reproduzir": "Abrir https://portal-b2b-integracao-alb-846612406.us-east-2.elb.amazonaws.com, entrar com a conta comprador"
+    },
+    {
+      "id": "portal:login:transportador",
+      "grupo": "ux-ui",
+      "titulo": "Conta **transportador** entra no portal pela tela de login",
+      "status": "passou",
+      "detalhe": "Chegou em `/fretes/solicitacoes` — Solicitações de frete · Portal B2B (demo).",
+      "como_reproduzir": "Abrir https://portal-b2b-integracao-alb-846612406.us-east-2.elb.amazonaws.com, entrar com a conta transportador"
+    },
+    {
+      "id": "portal:demo",
+      "grupo": "ux-ui",
+      "titulo": "Portal mostra dados reais dos microsserviços",
+      "status": "aviso",
+      "detalhe": "O login é real (Identity-Service), mas a tela avisa: \"Dados de negócio fictícios, guardados só na memória desta aba\". Produtos, fornecimentos, demandas e fretes mostrados no portal ainda não vêm das APIs.",
+      "como_reproduzir": ""
+    },
+    {
+      "id": "escrita:demanda",
+      "grupo": "compra-demanda",
+      "titulo": "Comprador consegue criar uma demanda",
+      "status": "passou",
+      "detalhe": "POST /api/v1/demandas respondeu 201: ",
+      "como_reproduzir": "Login como comprador, entrar como BUYER, POST /api/v1/demandas com produto, unidade KG, quantidade 1.00 e destino GO"
+    },
+    {
+      "id": "bdsd:aceitacao",
+      "grupo": "banco-de-dados",
+      "titulo": "Scripts de aceitação do BDSD em banco descartável",
+      "status": "nao_testado",
+      "detalhe": "Ainda não automatizado na rodada diária; validação manual da dupla.",
+      "como_reproduzir": ""
+    },
+    {
+      "id": "seg:login-sqli",
+      "grupo": "autenticacao",
+      "titulo": "Login recusa payloads de SQL Injection sem erro 500",
+      "status": "passou",
+      "detalhe": "Todos os payloads retornaram 400/401/422.",
+      "como_reproduzir": "POST /api/v1/auth/login com email \"' OR '1'='1\" e \"admin'--\""
+    },
+    {
+      "id": "seg:login-json-invalido",
+      "grupo": "autenticacao",
+      "titulo": "Login recusa JSON malformado com 400/422 (sem erro 500)",
+      "status": "passou",
+      "detalhe": "Respondeu 400.",
+      "como_reproduzir": "POST /api/v1/auth/login com corpo '{json-quebrado'"
+    },
+    {
+      "id": "seg:token-invalido",
+      "grupo": "autenticacao",
+      "titulo": "API recusa token malformado e JWT com alg:none (401)",
+      "status": "passou",
+      "detalhe": "Ambos recusados com 401.",
+      "como_reproduzir": "GET /api/v1/auth/me com Bearer inválido e JWT alg:none"
+    },
+    {
+      "id": "seg:rate-limit-login",
+      "grupo": "autenticacao",
+      "titulo": "Proteção contra tentativas repetidas de login (rate limit)",
+      "status": "aviso",
+      "detalhe": "6 tentativas seguidas sem 429 (respostas: [401, 401, 401, 401, 401, 401]); conferir política de rate limit.",
+      "como_reproduzir": "6x POST /api/v1/auth/login seguidos com e-mail fictício"
+    },
+    {
+      "id": "seg:enumeracao-usuario",
+      "grupo": "autenticacao",
+      "titulo": "Login não revela se o e-mail existe (resposta genérica)",
+      "status": "passou",
+      "detalhe": "Inexistente: 401 (Credenciais inválidas) | Existente com senha errada: 401 (Credenciais inválidas)",
+      "como_reproduzir": "Comparar POST /api/v1/auth/login com e-mail inexistente vs e-mail válido e senha errada"
+    },
+    {
+      "id": "seg:token-adulterado",
+      "grupo": "autenticacao",
+      "titulo": "API recusa JWT com assinatura adulterada (401)",
+      "status": "passou",
+      "detalhe": "Respondeu 401.",
+      "como_reproduzir": "Alterar a assinatura de um JWT válido e chamar GET /api/v1/auth/me"
+    },
+    {
+      "id": "seg:token-revogado",
+      "grupo": "autenticacao",
+      "titulo": "Token anterior é recusado após troca de contexto (401)",
+      "status": "passou",
+      "detalhe": "Token antigo respondeu 401 em /api/v1/auth/me.",
+      "como_reproduzir": "Fazer login, chamar switch-context e reutilizar o token antigo em GET /api/v1/auth/me"
+    },
+    {
+      "id": "seg:contexto-indevido",
+      "grupo": "autenticacao",
+      "titulo": "Vendedor não consegue trocar para escopo BUYER (403)",
+      "status": "passou",
+      "detalhe": "Respondeu 403: ERR-CTX-003",
+      "como_reproduzir": "Login como vendedor e POST /api/v1/auth/switch-context com target_scope=BUYER"
+    },
+    {
+      "id": "seg:escalacao-tenants",
+      "grupo": "autenticacao",
+      "titulo": "Comprador não acessa rota administrativa /api/v1/tenants (403/405)",
+      "status": "passou",
+      "detalhe": "Respondeu 405.",
+      "como_reproduzir": "GET /api/v1/tenants com token de comprador (BUYER)"
+    },
+    {
+      "id": "seg:produtos-sqli-xss",
+      "grupo": "fornecimento-produtos",
+      "titulo": "Busca de produtos trata ou bloqueia SQLi/XSS em query params (sem 500)",
+      "status": "passou",
+      "detalhe": "SQLi -> 200 | XSS -> 403 (403 indica bloqueio pelo WAF)",
+      "como_reproduzir": "GET /api/v1/produtos?q=' OR 1=1-- e ?q=<script>alert(1)</script>"
+    },
+    {
+      "id": "seg:headers-seguranca",
+      "grupo": "infraestrutura",
+      "titulo": "Gateway envia cabeçalhos básicos de segurança HTTP",
+      "status": "passou",
+      "detalhe": "Cabeçalhos presentes.",
+      "como_reproduzir": "curl -skI https://portal-b2b-integracao-alb-846612406.us-east-2.elb.amazonaws.com/health/ready"
+    },
+    {
+      "id": "infrabd:http-para-https",
+      "grupo": "infraestrutura",
+      "titulo": "Acesso por HTTP é redirecionado para HTTPS",
+      "status": "passou",
+      "detalhe": "HTTP 301 → https://portal-b2b-integracao-alb-846612406.us-east-2.elb.amazonaws.com:443/",
+      "como_reproduzir": "curl -I http://portal-b2b-integracao-alb-846612406.us-east-2.elb.amazonaws.com/"
+    },
+    {
+      "id": "infrabd:componentes",
+      "grupo": "infraestrutura",
+      "titulo": "Todos os componentes no ar (9 serviços, banco e Redpanda)",
+      "status": "passou",
+      "detalhe": "serviços fora: nenhum; banco: UP; Redpanda: 3/3",
+      "como_reproduzir": "curl -k 'https://portal-b2b-integracao-alb-846612406.us-east-2.elb.amazonaws.com/health/ready?full=true'"
+    },
+    {
+      "id": "infrabd:redpanda-quorum",
+      "grupo": "infraestrutura",
+      "titulo": "Redpanda com todos os brokers alcançáveis",
+      "status": "passou",
+      "detalhe": "3/3 (mínimo 2)",
+      "como_reproduzir": ""
+    },
+    {
+      "id": "infrabd:latencia-health",
+      "grupo": "infraestrutura",
+      "titulo": "Verificação de saúde responde em menos de 2 s",
+      "status": "passou",
+      "detalhe": "1044 ms (interno: 119.3 ms)",
+      "como_reproduzir": ""
+    },
+    {
+      "id": "infrabd:balanceamento",
+      "grupo": "infraestrutura",
+      "titulo": "Load balancer distribui entre mais de uma instância",
+      "status": "passou",
+      "detalhe": "instâncias vistas em 8 chamadas: ['app1', 'app2']",
+      "como_reproduzir": "repetir curl -k https://portal-b2b-integracao-alb-846612406.us-east-2.elb.amazonaws.com/health/ready e olhar o campo node"
+    },
+    {
+      "id": "infrabd:rota-inexistente",
+      "grupo": "infraestrutura",
+      "titulo": "Rota inexistente da API responde 404/401, nunca 5xx",
+      "status": "aviso",
+      "detalhe": "HTTP 302",
+      "como_reproduzir": "curl -k https://portal-b2b-integracao-alb-846612406.us-east-2.elb.amazonaws.com/api/v1/rota-inexistente-qa"
+    },
+    {
+      "id": "infrabd:hsts",
+      "grupo": "infraestrutura",
+      "titulo": "HTTPS com cabeçalho Strict-Transport-Security",
+      "status": "aviso",
+      "detalhe": "ausente",
+      "como_reproduzir": ""
+    },
+    {
+      "id": "infrabd:certificado",
+      "grupo": "infraestrutura",
+      "titulo": "Certificado HTTPS válido (confiado pelo navegador)",
+      "status": "aviso",
+      "detalhe": "[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: Hostname mismatch, certificate is not valid for 'portal-b2b-integracao-alb-846612406.us-ea",
+      "como_reproduzir": ""
+    },
+    {
+      "id": "infrabd:migrations-sequencia",
+      "grupo": "banco-de-dados",
+      "titulo": "Migrations numeradas sem lacuna nem número repetido (24 arquivos)",
+      "status": "passou",
+      "detalhe": "lacunas: -; repetidos: -",
+      "como_reproduzir": ""
+    },
+    {
+      "id": "infrabd:rls-nas-migrations",
+      "grupo": "banco-de-dados",
+      "titulo": "RLS das tabelas compartilhadas está nas migrations (chega à AWS)",
+      "status": "passou",
+      "detalhe": "migrations com RLS: 001_schema_usuarios.sql, 021_rls_public_por_servico.sql",
+      "como_reproduzir": ""
+    },
+    {
+      "id": "infrabd:recriar-banco",
+      "grupo": "banco-de-dados",
+      "titulo": "Banco recriado do zero na ordem do deploy da AWS (29 scripts)",
+      "status": "passou",
+      "detalhe": "com erro: nenhum",
+      "como_reproduzir": "bash qa-diario/banco/recriar_banco.sh <pasta>"
+    },
+    {
+      "id": "infrabd:ca050:svc_usuarios:credencial:b1698e",
+      "grupo": "banco-de-dados",
+      "titulo": "CA-050 svc_usuarios: SELECT 1 → esperado BLOQUEADO",
+      "status": "passou",
+      "detalhe": "obtido BLOQUEADO: psql: error: connection to server at \"172.17.0.2\", port 5432 failed: FATAL:  password authentication failed fo",
+      "como_reproduzir": "bash qa-diario/banco/tentativas_rls.sh (com o banco recriado)"
+    },
+    {
+      "id": "infrabd:ca050:svc_pedidos:credencial:209693",
+      "grupo": "banco-de-dados",
+      "titulo": "CA-050 svc_pedidos: SELECT current_user → esperado PERMITIDO",
+      "status": "passou",
+      "detalhe": "obtido PERMITIDO: svc_pedidos ",
+      "como_reproduzir": "bash qa-diario/banco/tentativas_rls.sh (com o banco recriado)"
+    },
+    {
+      "id": "infrabd:ca050:svc_produtos:regra_negocio:73fe8b",
+      "grupo": "banco-de-dados",
+      "titulo": "CA-050 svc_produtos: UPDATE public.produto SET nome = nome → esperado BLOQUEADO",
+      "status": "passou",
+      "detalhe": "obtido BLOQUEADO: UPDATE 0 ",
+      "como_reproduzir": "bash qa-diario/banco/tentativas_rls.sh (com o banco recriado)"
+    },
+    {
+      "id": "infrabd:ca050:svc_demanda:proprio:6281dc",
+      "grupo": "banco-de-dados",
+      "titulo": "CA-050 svc_demanda: UPDATE public.demanda SET status = status → esperado PERMITIDO",
+      "status": "passou",
+      "detalhe": "obtido PERMITIDO: UPDATE 1 ",
+      "como_reproduzir": "bash qa-diario/banco/tentativas_rls.sh (com o banco recriado)"
+    },
+    {
+      "id": "infrabd:ca050:svc_produtos:proprio:ce8782",
+      "grupo": "banco-de-dados",
+      "titulo": "CA-050 svc_produtos: SELECT count(*) FROM public.produto → esperado PERMITIDO",
+      "status": "passou",
+      "detalhe": "obtido PERMITIDO: 1 ",
+      "como_reproduzir": "bash qa-diario/banco/tentativas_rls.sh (com o banco recriado)"
+    },
+    {
+      "id": "infrabd:ca050:svc_pedidos:proprio:8b91f9",
+      "grupo": "banco-de-dados",
+      "titulo": "CA-050 svc_pedidos: UPDATE public.pedido SET status = status → esperado PERMITIDO",
+      "status": "passou",
+      "detalhe": "obtido PERMITIDO: UPDATE 1 ",
+      "como_reproduzir": "bash qa-diario/banco/tentativas_rls.sh (com o banco recriado)"
+    },
+    {
+      "id": "infrabd:ca050:svc_demanda:proprio:68692f",
+      "grupo": "banco-de-dados",
+      "titulo": "CA-050 svc_demanda: SELECT count(*) FROM public.demanda → esperado PERMITIDO",
+      "status": "passou",
+      "detalhe": "obtido PERMITIDO: 1 ",
+      "como_reproduzir": "bash qa-diario/banco/tentativas_rls.sh (com o banco recriado)"
+    },
+    {
+      "id": "infrabd:ca050:svc_transportadoras:leitura_permitida:1d24f7",
+      "grupo": "banco-de-dados",
+      "titulo": "CA-050 svc_transportadoras: SELECT count(*) FROM public.pedido → esperado PERMITIDO",
+      "status": "passou",
+      "detalhe": "obtido PERMITIDO: 1 ",
+      "como_reproduzir": "bash qa-diario/banco/tentativas_rls.sh (com o banco recriado)"
+    },
+    {
+      "id": "infrabd:ca050:svc_logistica:outro_schema:f0d843",
+      "grupo": "banco-de-dados",
+      "titulo": "CA-050 svc_logistica: SELECT count(*) FROM pedidos.pedido_temporario → esperado BLOQUEADO",
+      "status": "passou",
+      "detalhe": "obtido BLOQUEADO: ERROR:  permission denied for schema pedidos LINE 1: SELECT count(*) FROM pedidos.pedido_temporario           ",
+      "como_reproduzir": "bash qa-diario/banco/tentativas_rls.sh (com o banco recriado)"
+    },
+    {
+      "id": "infrabd:ca050:svc_mercado:outro_schema:0ada36",
+      "grupo": "banco-de-dados",
+      "titulo": "CA-050 svc_mercado: SELECT count(*) FROM usuarios.user_account → esperado BLOQUEADO",
+      "status": "passou",
+      "detalhe": "obtido BLOQUEADO: ERROR:  permission denied for schema usuarios LINE 1: SELECT count(*) FROM usuarios.user_account              ",
+      "como_reproduzir": "bash qa-diario/banco/tentativas_rls.sh (com o banco recriado)"
+    },
+    {
+      "id": "infrabd:ca050:svc_demanda:outro_schema:925c5c",
+      "grupo": "banco-de-dados",
+      "titulo": "CA-050 svc_demanda: SELECT count(*) FROM logistica.entrega → esperado BLOQUEADO",
+      "status": "passou",
+      "detalhe": "obtido BLOQUEADO: ERROR:  permission denied for schema logistica LINE 1: SELECT count(*) FROM logistica.entrega                 ",
+      "como_reproduzir": "bash qa-diario/banco/tentativas_rls.sh (com o banco recriado)"
+    },
+    {
+      "id": "infrabd:ca050:svc_usuarios:public_outro_dominio:1d24f7",
+      "grupo": "banco-de-dados",
+      "titulo": "CA-050 svc_usuarios: SELECT count(*) FROM public.pedido → esperado BLOQUEADO",
+      "status": "passou",
+      "detalhe": "obtido BLOQUEADO: ERROR:  permission denied for table pedido ",
+      "como_reproduzir": "bash qa-diario/banco/tentativas_rls.sh (com o banco recriado)"
+    },
+    {
+      "id": "infrabd:ca050:svc_usuarios:public_outro_dominio:8b91f9",
+      "grupo": "banco-de-dados",
+      "titulo": "CA-050 svc_usuarios: UPDATE public.pedido SET status = status → esperado BLOQUEADO",
+      "status": "passou",
+      "detalhe": "obtido BLOQUEADO: ERROR:  permission denied for table pedido ",
+      "como_reproduzir": "bash qa-diario/banco/tentativas_rls.sh (com o banco recriado)"
+    },
+    {
+      "id": "infrabd:ca050:svc_logistica:public_outro_dominio:7e5304",
+      "grupo": "banco-de-dados",
+      "titulo": "CA-050 svc_logistica: DELETE FROM public.produto → esperado BLOQUEADO",
+      "status": "passou",
+      "detalhe": "obtido BLOQUEADO: ERROR:  permission denied for table produto ",
+      "como_reproduzir": "bash qa-diario/banco/tentativas_rls.sh (com o banco recriado)"
+    },
+    {
+      "id": "infrabd:ca050:svc_transportadoras:public_outro_dominio:8548ff",
+      "grupo": "banco-de-dados",
+      "titulo": "CA-050 svc_transportadoras: UPDATE public.empresa SET email = email → esperado BLOQUEADO",
+      "status": "passou",
+      "detalhe": "obtido BLOQUEADO: ERROR:  permission denied for table empresa ",
+      "como_reproduzir": "bash qa-diario/banco/tentativas_rls.sh (com o banco recriado)"
+    },
+    {
+      "id": "infrabd:ca050:svc_demanda:public_outro_dominio:f06a8b",
+      "grupo": "banco-de-dados",
+      "titulo": "CA-050 svc_demanda: DELETE FROM public.pedido → esperado BLOQUEADO",
+      "status": "passou",
+      "detalhe": "obtido BLOQUEADO: ERROR:  permission denied for table pedido ",
+      "como_reproduzir": "bash qa-diario/banco/tentativas_rls.sh (com o banco recriado)"
+    },
+    {
+      "id": "infrabd:ca050:svc_mercado:public_outro_dominio:1b884f",
+      "grupo": "banco-de-dados",
+      "titulo": "CA-050 svc_mercado: UPDATE public.cotacao_frete SET status = status → esperado BLOQUEADO",
+      "status": "passou",
+      "detalhe": "obtido BLOQUEADO: ERROR:  permission denied for table cotacao_frete ",
+      "como_reproduzir": "bash qa-diario/banco/tentativas_rls.sh (com o banco recriado)"
+    },
+    {
+      "id": "infrabd:ca050:svc_produtos:public_outro_dominio:e210c6",
+      "grupo": "banco-de-dados",
+      "titulo": "CA-050 svc_produtos: DELETE FROM public.empresa → esperado BLOQUEADO",
+      "status": "passou",
+      "detalhe": "obtido BLOQUEADO: ERROR:  permission denied for table empresa ",
+      "como_reproduzir": "bash qa-diario/banco/tentativas_rls.sh (com o banco recriado)"
+    },
+    {
+      "id": "infrabd:ca050:svc_negociacao:public_outro_dominio:6281dc",
+      "grupo": "banco-de-dados",
+      "titulo": "CA-050 svc_negociacao: UPDATE public.demanda SET status = status → esperado BLOQUEADO",
+      "status": "passou",
+      "detalhe": "obtido BLOQUEADO: ERROR:  permission denied for table demanda ",
+      "como_reproduzir": "bash qa-diario/banco/tentativas_rls.sh (com o banco recriado)"
+    },
+    {
+      "id": "infrabd:ca050:svc_pedidos:public_outro_dominio:a8f479",
+      "grupo": "banco-de-dados",
+      "titulo": "CA-050 svc_pedidos: DELETE FROM public.demanda → esperado BLOQUEADO",
+      "status": "passou",
+      "detalhe": "obtido BLOQUEADO: ERROR:  permission denied for table demanda ",
+      "como_reproduzir": "bash qa-diario/banco/tentativas_rls.sh (com o banco recriado)"
+    },
+    {
+      "id": "infrabd:matriz-aprovada",
+      "grupo": "banco-de-dados",
+      "titulo": "Permissões efetivas no public não vão além da matriz aprovada (#25, migration 021)",
+      "status": "passou",
+      "detalhe": "além da matriz: nada",
+      "como_reproduzir": ""
+    }
+  ]
+}

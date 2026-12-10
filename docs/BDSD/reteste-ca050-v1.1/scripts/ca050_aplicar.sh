@@ -12,7 +12,7 @@ run(){ local nome=$1; shift; docker exec "$@" >>"$L" 2>&1; echo "$nome rc=$?" | 
 run "00_criar_roles (Infra)" "${ENVS[@]}" qa-ca050 "${P[@]}" -f /kit/database/permissions/00_criar_roles.sql
 run "01_estrutura (BDSD)" qa-ca050 "${P[@]}" -f /bdsd/01_estrutura.sql
 run "02_carga_perfis (BDSD)" qa-ca050 "${P[@]}" -f /bdsd/02_carga_perfis.sql
-for f in $(ls "$2/migrations" | LC_ALL=C sort); do
+for f in $(ls "$2/migrations" | grep "\.sql$" | LC_ALL=C sort); do
   if grep -qi concurrently "$2/migrations/$f"; then o=(); else o=(--single-transaction); fi
   run "migrations/$f" qa-ca050 "${P[@]}" "${o[@]}" -f "/bdsd/migrations/$f"
 done
