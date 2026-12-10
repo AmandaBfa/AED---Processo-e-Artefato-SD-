@@ -1,0 +1,2 @@
+{"timestamp": "2026-12-10T21:45:58.443498+00:00", "level": "WARNING", "service": "telemetry", "correlationId": "none", "message": "OpenTelemetry nao inicializado (No module named 'pkg_resources'). Prosseguindo apenas com metricas Prometheus.", "logger": "telemetry"}
+{"timestamp": "2026-12-10T21:45:58.527368+00:00", "level": "WARNING", "service": "event-producer", "correlationId": "ae83459e-ac66-4f70-bfd5-75dc7d06c063", "message": "Kafka indisponivel localmente (No module named 'aiokafka'). Evento persistido no store in-memory.", "logger": "event-producer"}

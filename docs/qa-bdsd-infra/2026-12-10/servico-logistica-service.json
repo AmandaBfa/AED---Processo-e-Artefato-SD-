@@ -1,0 +1,137 @@
+[
+  {
+    "id": "logistica-service:/health",
+    "grupo": "Boilerplates locais",
+    "teste": "logistica-service: GET /health",
+    "status": "PASSOU",
+    "detalhe": "HTTP 200",
+    "requisito": "",
+    "prioridade": "Media"
+  },
+  {
+    "id": "logistica-service:/health/live",
+    "grupo": "Boilerplates locais",
+    "teste": "logistica-service: GET /health/live",
+    "status": "PASSOU",
+    "detalhe": "HTTP 200",
+    "requisito": "",
+    "prioridade": "Media"
+  },
+  {
+    "id": "logistica-service:/docs",
+    "grupo": "Boilerplates locais",
+    "teste": "logistica-service: GET /docs",
+    "status": "PASSOU",
+    "detalhe": "HTTP 200",
+    "requisito": "",
+    "prioridade": "Media"
+  },
+  {
+    "id": "logistica-service:/openapi.json",
+    "grupo": "Boilerplates locais",
+    "teste": "logistica-service: GET /openapi.json",
+    "status": "PASSOU",
+    "detalhe": "HTTP 200",
+    "requisito": "",
+    "prioridade": "Media"
+  },
+  {
+    "id": "logistica-service:/version",
+    "grupo": "Boilerplates locais",
+    "teste": "logistica-service: GET /version",
+    "status": "PASSOU",
+    "detalhe": "HTTP 200",
+    "requisito": "",
+    "prioridade": "Media"
+  },
+  {
+    "id": "logistica-service:readiness-True",
+    "grupo": "Boilerplates locais",
+    "teste": "logistica-service: Readiness com TCP simulado True",
+    "status": "PASSOU",
+    "detalhe": "HTTP 200; dependencias simuladas",
+    "requisito": "RNF-05",
+    "prioridade": "Media"
+  },
+  {
+    "id": "logistica-service:readiness-False",
+    "grupo": "Boilerplates locais",
+    "teste": "logistica-service: Readiness com TCP simulado False",
+    "status": "PASSOU",
+    "detalhe": "HTTP 503; dependencias simuladas",
+    "requisito": "RNF-05",
+    "prioridade": "Media"
+  },
+  {
+    "id": "logistica-service:correlation",
+    "grupo": "Boilerplates locais",
+    "teste": "logistica-service: Propaga correlation ID e nome do servico",
+    "status": "PASSOU",
+    "detalhe": "",
+    "requisito": "RF-15",
+    "prioridade": "Media"
+  },
+  {
+    "id": "logistica-service:metrics",
+    "grupo": "Boilerplates locais",
+    "teste": "logistica-service: Metricas com contador real e histograma",
+    "status": "PASSOU",
+    "detalhe": "",
+    "requisito": "RNF-31",
+    "prioridade": "Media"
+  },
+  {
+    "id": "logistica-service:auth",
+    "grupo": "Boilerplates locais",
+    "teste": "logistica-service: Rota de negocio recusa requisicao sem token",
+    "status": "FALHOU",
+    "detalhe": "GET /api/v1/logistica/solicitacoes sem Authorization -> 200. Avalia somente boilerplate do kit, nao API oficial implantada.",
+    "requisito": "CT-A02",
+    "prioridade": "Media"
+  },
+  {
+    "id": "logistica-service:404-problem",
+    "grupo": "Boilerplates locais",
+    "teste": "logistica-service: 404 usa application/problem+json",
+    "status": "FALHOU",
+    "detalhe": "HTTP 404; Content-Type=application/json",
+    "requisito": "CT-A03",
+    "prioridade": "Media"
+  },
+  {
+    "id": "logistica-service:422",
+    "grupo": "Boilerplates locais",
+    "teste": "logistica-service: Payload vazio rejeitado",
+    "status": "PASSOU",
+    "detalhe": "POST /api/v1/logistica/solicitacoes -> 422",
+    "requisito": "",
+    "prioridade": "Media"
+  },
+  {
+    "id": "logistica-service:422-problem",
+    "grupo": "Boilerplates locais",
+    "teste": "logistica-service: 422 usa application/problem+json",
+    "status": "FALHOU",
+    "detalhe": "Content-Type=application/json",
+    "requisito": "CT-A03",
+    "prioridade": "Media"
+  },
+  {
+    "id": "logistica-service:missing-body",
+    "grupo": "Boilerplates locais",
+    "teste": "logistica-service: Selecao sem corpo e sem cotacoes retorna erro 4xx",
+    "status": "FALHOU",
+    "detalhe": "HTTP 500",
+    "requisito": "RF-12",
+    "prioridade": "Media"
+  },
+  {
+    "id": "logistica-service:selection",
+    "grupo": "Boilerplates locais",
+    "teste": "logistica-service: Desempata menor preco por prazo",
+    "status": "PASSOU",
+    "detalhe": "",
+    "requisito": "",
+    "prioridade": "Media"
+  }
+]

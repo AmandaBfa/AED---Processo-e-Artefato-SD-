@@ -1,0 +1,133 @@
+2026-12-10 18:56:04.838 -03 [19616] LOG:  starting PostgreSQL 17.6 on x86_64-windows, compiled by msvc-19.44.35213, 64-bit
+2026-12-10 18:56:04.841 -03 [19616] LOG:  listening on IPv4 address "127.0.0.1", port 63612
+2026-12-10 18:56:04.969 -03 [25044] LOG:  database system was shut down at 2026-12-10 18:56:03 -03
+2026-12-10 18:56:05.049 -03 [19616] LOG:  database system is ready to accept connections
+2026-12-10 18:56:06.169 -03 [19616] LOG:  received SIGHUP, reloading configuration files
+2026-12-10 18:56:13.937 -03 [17468] LOG:  BDSD_AUDITORIA_DDL_RECUSADO login=portal_ddl papel=none comando=ALTER TABLE tabela=transportadoras.ci_integridade_trilha
+2026-12-10 18:56:13.937 -03 [17468] CONTEXT:  PL/pgSQL function auditoria.proteger_gatilhos() line 14 at RAISE
+	SQL statement "ALTER TABLE transportadoras.ci_integridade_trilha DISABLE TRIGGER USER"
+	PL/pgSQL function inline_code_block line 4 at SQL statement
+2026-12-10 18:56:13.937 -03 [17468] STATEMENT:  DO $dono$
+	BEGIN
+	    BEGIN
+	        ALTER TABLE transportadoras.ci_integridade_trilha DISABLE TRIGGER USER;
+	        RAISE EXCEPTION 'A proteção deveria ter recusado desligar a auditoria.';
+	    EXCEPTION WHEN insufficient_privilege THEN
+	        IF SQLERRM NOT LIKE 'DDL recusado:%ci_integridade_trilha%' THEN RAISE; END IF;
+	    END;
+	    BEGIN
+	        DROP TRIGGER zz_auditoria ON transportadoras.ci_integridade_trilha;
+	        RAISE EXCEPTION 'A proteção deveria ter preservado o gatilho de linha.';
+	    EXCEPTION WHEN insufficient_privilege THEN
+	        IF SQLERRM NOT LIKE 'DDL recusado:%ci_integridade_trilha%' THEN RAISE; END IF;
+	    END;
+	    BEGIN
+	        DROP TRIGGER zz_auditoria_truncate ON transportadoras.ci_integridade_trilha;
+	        RAISE EXCEPTION 'A proteção deveria ter preservado o gatilho de TRUNCATE.';
+	    EXCEPTION WHEN insufficient_privilege THEN
+	        IF SQLERRM NOT LIKE 'DDL recusado:%ci_integridade_trilha%' THEN RAISE; END IF;
+	    END;
+	END
+	$dono$;
+2026-12-10 18:56:13.940 -03 [17468] LOG:  BDSD_AUDITORIA_DDL_RECUSADO login=portal_ddl papel=none comando=DROP TRIGGER tabela=transportadoras.ci_integridade_trilha
+2026-12-10 18:56:13.940 -03 [17468] CONTEXT:  PL/pgSQL function auditoria.proteger_gatilhos() line 14 at RAISE
+	SQL statement "DROP TRIGGER zz_auditoria ON transportadoras.ci_integridade_trilha"
+	PL/pgSQL function inline_code_block line 10 at SQL statement
+2026-12-10 18:56:13.940 -03 [17468] STATEMENT:  DO $dono$
+	BEGIN
+	    BEGIN
+	        ALTER TABLE transportadoras.ci_integridade_trilha DISABLE TRIGGER USER;
+	        RAISE EXCEPTION 'A proteção deveria ter recusado desligar a auditoria.';
+	    EXCEPTION WHEN insufficient_privilege THEN
+	        IF SQLERRM NOT LIKE 'DDL recusado:%ci_integridade_trilha%' THEN RAISE; END IF;
+	    END;
+	    BEGIN
+	        DROP TRIGGER zz_auditoria ON transportadoras.ci_integridade_trilha;
+	        RAISE EXCEPTION 'A proteção deveria ter preservado o gatilho de linha.';
+	    EXCEPTION WHEN insufficient_privilege THEN
+	        IF SQLERRM NOT LIKE 'DDL recusado:%ci_integridade_trilha%' THEN RAISE; END IF;
+	    END;
+	    BEGIN
+	        DROP TRIGGER zz_auditoria_truncate ON transportadoras.ci_integridade_trilha;
+	        RAISE EXCEPTION 'A proteção deveria ter preservado o gatilho de TRUNCATE.';
+	    EXCEPTION WHEN insufficient_privilege THEN
+	        IF SQLERRM NOT LIKE 'DDL recusado:%ci_integridade_trilha%' THEN RAISE; END IF;
+	    END;
+	END
+	$dono$;
+2026-12-10 18:56:13.942 -03 [17468] LOG:  BDSD_AUDITORIA_DDL_RECUSADO login=portal_ddl papel=none comando=DROP TRIGGER tabela=transportadoras.ci_integridade_trilha
+2026-12-10 18:56:13.942 -03 [17468] CONTEXT:  PL/pgSQL function auditoria.proteger_gatilhos() line 14 at RAISE
+	SQL statement "DROP TRIGGER zz_auditoria_truncate ON transportadoras.ci_integridade_trilha"
+	PL/pgSQL function inline_code_block line 16 at SQL statement
+2026-12-10 18:56:13.942 -03 [17468] STATEMENT:  DO $dono$
+	BEGIN
+	    BEGIN
+	        ALTER TABLE transportadoras.ci_integridade_trilha DISABLE TRIGGER USER;
+	        RAISE EXCEPTION 'A proteção deveria ter recusado desligar a auditoria.';
+	    EXCEPTION WHEN insufficient_privilege THEN
+	        IF SQLERRM NOT LIKE 'DDL recusado:%ci_integridade_trilha%' THEN RAISE; END IF;
+	    END;
+	    BEGIN
+	        DROP TRIGGER zz_auditoria ON transportadoras.ci_integridade_trilha;
+	        RAISE EXCEPTION 'A proteção deveria ter preservado o gatilho de linha.';
+	    EXCEPTION WHEN insufficient_privilege THEN
+	        IF SQLERRM NOT LIKE 'DDL recusado:%ci_integridade_trilha%' THEN RAISE; END IF;
+	    END;
+	    BEGIN
+	        DROP TRIGGER zz_auditoria_truncate ON transportadoras.ci_integridade_trilha;
+	        RAISE EXCEPTION 'A proteção deveria ter preservado o gatilho de TRUNCATE.';
+	    EXCEPTION WHEN insufficient_privilege THEN
+	        IF SQLERRM NOT LIKE 'DDL recusado:%ci_integridade_trilha%' THEN RAISE; END IF;
+	    END;
+	END
+	$dono$;
+2026-12-10 18:56:16.403 -03 [26388] FATAL:  password authentication failed for user "svc_usuarios"
+2026-12-10 18:56:16.403 -03 [26388] DETAIL:  Connection matched file "C:/Users/antonio.calixo/Desktop/Repositorio/qa-validacao/resultados/rodada-02/banco-integrado-final/dados/pg_hba.conf" line 1: "host all all 127.0.0.1/32 scram-sha-256"
+2026-12-10 18:56:16.822 -03 [3772] FATAL:  password authentication failed for user "svc_produtos"
+2026-12-10 18:56:16.822 -03 [3772] DETAIL:  Connection matched file "C:/Users/antonio.calixo/Desktop/Repositorio/qa-validacao/resultados/rodada-02/banco-integrado-final/dados/pg_hba.conf" line 1: "host all all 127.0.0.1/32 scram-sha-256"
+2026-12-10 18:56:17.186 -03 [21480] FATAL:  password authentication failed for user "svc_fornecimentos"
+2026-12-10 18:56:17.186 -03 [21480] DETAIL:  Connection matched file "C:/Users/antonio.calixo/Desktop/Repositorio/qa-validacao/resultados/rodada-02/banco-integrado-final/dados/pg_hba.conf" line 1: "host all all 127.0.0.1/32 scram-sha-256"
+2026-12-10 18:56:17.583 -03 [17792] FATAL:  password authentication failed for user "svc_demanda"
+2026-12-10 18:56:17.583 -03 [17792] DETAIL:  Connection matched file "C:/Users/antonio.calixo/Desktop/Repositorio/qa-validacao/resultados/rodada-02/banco-integrado-final/dados/pg_hba.conf" line 1: "host all all 127.0.0.1/32 scram-sha-256"
+2026-12-10 18:56:17.916 -03 [23228] FATAL:  password authentication failed for user "svc_mercado"
+2026-12-10 18:56:17.916 -03 [23228] DETAIL:  Connection matched file "C:/Users/antonio.calixo/Desktop/Repositorio/qa-validacao/resultados/rodada-02/banco-integrado-final/dados/pg_hba.conf" line 1: "host all all 127.0.0.1/32 scram-sha-256"
+2026-12-10 18:56:18.231 -03 [21220] FATAL:  password authentication failed for user "svc_negociacao"
+2026-12-10 18:56:18.231 -03 [21220] DETAIL:  Connection matched file "C:/Users/antonio.calixo/Desktop/Repositorio/qa-validacao/resultados/rodada-02/banco-integrado-final/dados/pg_hba.conf" line 1: "host all all 127.0.0.1/32 scram-sha-256"
+2026-12-10 18:56:18.632 -03 [23996] FATAL:  password authentication failed for user "svc_pedidos"
+2026-12-10 18:56:18.632 -03 [23996] DETAIL:  Connection matched file "C:/Users/antonio.calixo/Desktop/Repositorio/qa-validacao/resultados/rodada-02/banco-integrado-final/dados/pg_hba.conf" line 1: "host all all 127.0.0.1/32 scram-sha-256"
+2026-12-10 18:56:18.922 -03 [23224] FATAL:  password authentication failed for user "svc_logistica"
+2026-12-10 18:56:18.922 -03 [23224] DETAIL:  Connection matched file "C:/Users/antonio.calixo/Desktop/Repositorio/qa-validacao/resultados/rodada-02/banco-integrado-final/dados/pg_hba.conf" line 1: "host all all 127.0.0.1/32 scram-sha-256"
+2026-12-10 18:56:19.196 -03 [23468] FATAL:  password authentication failed for user "svc_transportadoras"
+2026-12-10 18:56:19.196 -03 [23468] DETAIL:  Connection matched file "C:/Users/antonio.calixo/Desktop/Repositorio/qa-validacao/resultados/rodada-02/banco-integrado-final/dados/pg_hba.conf" line 1: "host all all 127.0.0.1/32 scram-sha-256"
+2026-12-10 18:56:19.329 -03 [24808] ERROR:  permission denied for table pedido
+2026-12-10 18:56:19.329 -03 [24808] STATEMENT:  BEGIN; SELECT count(*) FROM public.pedido; ROLLBACK;
+2026-12-10 18:56:19.519 -03 [7992] ERROR:  permission denied for schema pedidos at character 29
+2026-12-10 18:56:19.519 -03 [7992] STATEMENT:  BEGIN; SELECT count(*) FROM pedidos.pedido_temporario; ROLLBACK;
+2026-12-10 18:56:19.720 -03 [30676] ERROR:  permission denied for schema usuarios at character 29
+2026-12-10 18:56:19.720 -03 [30676] STATEMENT:  BEGIN; SELECT count(*) FROM usuarios.user_account; ROLLBACK;
+2026-12-10 18:56:19.907 -03 [8428] ERROR:  permission denied for schema logistica at character 29
+2026-12-10 18:56:19.907 -03 [8428] STATEMENT:  BEGIN; SELECT count(*) FROM logistica.entrega; ROLLBACK;
+2026-12-10 18:56:20.734 -03 [18588] ERROR:  permission denied for table pedido
+2026-12-10 18:56:20.734 -03 [18588] STATEMENT:  BEGIN; UPDATE public.pedido SET status=status RETURNING id; ROLLBACK;
+2026-12-10 18:56:20.933 -03 [18600] ERROR:  permission denied for table produto
+2026-12-10 18:56:20.933 -03 [18600] STATEMENT:  BEGIN; DELETE FROM public.produto RETURNING id; ROLLBACK;
+2026-12-10 18:56:21.119 -03 [17224] ERROR:  permission denied for table empresa
+2026-12-10 18:56:21.119 -03 [17224] STATEMENT:  BEGIN; UPDATE public.empresa SET email=email RETURNING id; ROLLBACK;
+2026-12-10 18:56:21.263 -03 [3012] ERROR:  permission denied for table pedido
+2026-12-10 18:56:21.263 -03 [3012] STATEMENT:  BEGIN; DELETE FROM public.pedido RETURNING id; ROLLBACK;
+2026-12-10 18:56:21.420 -03 [14340] ERROR:  permission denied for table cotacao_frete
+2026-12-10 18:56:21.420 -03 [14340] STATEMENT:  BEGIN; UPDATE public.cotacao_frete SET valor_frete=valor_frete RETURNING id; ROLLBACK;
+2026-12-10 18:56:21.552 -03 [21960] ERROR:  permission denied for table empresa
+2026-12-10 18:56:21.552 -03 [21960] STATEMENT:  BEGIN; DELETE FROM public.empresa RETURNING id; ROLLBACK;
+2026-12-10 18:56:21.726 -03 [5388] ERROR:  permission denied for table demanda
+2026-12-10 18:56:21.726 -03 [5388] STATEMENT:  BEGIN; UPDATE public.demanda SET status=status RETURNING id; ROLLBACK;
+2026-12-10 18:56:25.271 -03 [28116] ERROR:  duplicate key value violates unique constraint "perfil_nome_key"
+2026-12-10 18:56:25.271 -03 [28116] DETAIL:  Key (nome)=(QA_CONCORRENCIA_UNICO) already exists.
+2026-12-10 18:56:25.271 -03 [28116] STATEMENT:  INSERT INTO public.perfil (nome) VALUES ('QA_CONCORRENCIA_UNICO') RETURNING id
+2026-12-10 18:56:34.719 -03 [19616] LOG:  received fast shutdown request
+2026-12-10 18:56:34.722 -03 [19616] LOG:  aborting any active transactions
+2026-12-10 18:56:34.738 -03 [19616] LOG:  background worker "logical replication launcher" (PID 21720) exited with exit code 1
+2026-12-10 18:56:34.741 -03 [24824] LOG:  shutting down
+2026-12-10 18:56:34.745 -03 [24824] LOG:  checkpoint starting: shutdown immediate
+2026-12-10 18:56:36.860 -03 [24824] LOG:  checkpoint complete: wrote 4914 buffers (30.0%); 0 WAL file(s) added, 0 removed, 1 recycled; write=0.569 s, sync=1.527 s, total=2.119 s; sync files=2024, longest=0.011 s, average=0.001 s; distance=23118 kB, estimate=23118 kB; lsn=0/2C05D78, redo lsn=0/2C05D78
+2026-12-10 18:56:36.905 -03 [19616] LOG:  database system is shut down

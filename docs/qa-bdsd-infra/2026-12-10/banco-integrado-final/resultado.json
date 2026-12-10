@@ -1,0 +1,3386 @@
+[
+  {
+    "id": "BD-INT:apply-00_criar_roles.sql",
+    "grupo": "Integracao SQL",
+    "teste": "Aplica portal-b2b-kit-infra/database/permissions/00_criar_roles.sql",
+    "status": "PASSOU",
+    "detalhe": "Ordem roles Infra -> baseline e 24 migrations BDSD -> permissoes Infra; psql ON_ERROR_STOP=1.",
+    "requisito": "CA-050/DR-BD-002",
+    "prioridade": "Alta"
+  },
+  {
+    "id": "BD-INT:apply-01_estrutura.sql",
+    "grupo": "Integracao SQL",
+    "teste": "Aplica BDSD/01_estrutura.sql",
+    "status": "PASSOU",
+    "detalhe": "Ordem roles Infra -> baseline e 24 migrations BDSD -> permissoes Infra; psql ON_ERROR_STOP=1.",
+    "requisito": "CA-050/DR-BD-002",
+    "prioridade": "Alta"
+  },
+  {
+    "id": "BD-INT:apply-02_carga_perfis.sql",
+    "grupo": "Integracao SQL",
+    "teste": "Aplica BDSD/02_carga_perfis.sql",
+    "status": "PASSOU",
+    "detalhe": "Ordem roles Infra -> baseline e 24 migrations BDSD -> permissoes Infra; psql ON_ERROR_STOP=1.",
+    "requisito": "CA-050/DR-BD-002",
+    "prioridade": "Alta"
+  },
+  {
+    "id": "BD-INT:apply-001_schema_usuarios.sql",
+    "grupo": "Integracao SQL",
+    "teste": "Aplica BDSD/migrations/001_schema_usuarios.sql",
+    "status": "PASSOU",
+    "detalhe": "Ordem roles Infra -> baseline e 24 migrations BDSD -> permissoes Infra; psql ON_ERROR_STOP=1.",
+    "requisito": "CA-050/DR-BD-002",
+    "prioridade": "Alta"
+  },
+  {
+    "id": "BD-INT:apply-002_add_user_provisioning.sql",
+    "grupo": "Integracao SQL",
+    "teste": "Aplica BDSD/migrations/002_add_user_provisioning.sql",
+    "status": "PASSOU",
+    "detalhe": "Ordem roles Infra -> baseline e 24 migrations BDSD -> permissoes Infra; psql ON_ERROR_STOP=1.",
+    "requisito": "CA-050/DR-BD-002",
+    "prioridade": "Alta"
+  },
+  {
+    "id": "BD-INT:apply-003_permissoes_usuarios.sql",
+    "grupo": "Integracao SQL",
+    "teste": "Aplica BDSD/migrations/003_permissoes_usuarios.sql",
+    "status": "PASSOU",
+    "detalhe": "Ordem roles Infra -> baseline e 24 migrations BDSD -> permissoes Infra; psql ON_ERROR_STOP=1.",
+    "requisito": "CA-050/DR-BD-002",
+    "prioridade": "Alta"
+  },
+  {
+    "id": "BD-INT:apply-004_permissao_leitura_historico_ef.sql",
+    "grupo": "Integracao SQL",
+    "teste": "Aplica BDSD/migrations/004_permissao_leitura_historico_ef.sql",
+    "status": "PASSOU",
+    "detalhe": "Ordem roles Infra -> baseline e 24 migrations BDSD -> permissoes Infra; psql ON_ERROR_STOP=1.",
+    "requisito": "CA-050/DR-BD-002",
+    "prioridade": "Alta"
+  },
+  {
+    "id": "BD-INT:apply-005_pedidos.sql",
+    "grupo": "Integracao SQL",
+    "teste": "Aplica BDSD/migrations/005_pedidos.sql",
+    "status": "PASSOU",
+    "detalhe": "Ordem roles Infra -> baseline e 24 migrations BDSD -> permissoes Infra; psql ON_ERROR_STOP=1.",
+    "requisito": "CA-050/DR-BD-002",
+    "prioridade": "Alta"
+  },
+  {
+    "id": "BD-INT:apply-006_negociacao.sql",
+    "grupo": "Integracao SQL",
+    "teste": "Aplica BDSD/migrations/006_negociacao.sql",
+    "status": "PASSOU",
+    "detalhe": "Ordem roles Infra -> baseline e 24 migrations BDSD -> permissoes Infra; psql ON_ERROR_STOP=1.",
+    "requisito": "CA-050/DR-BD-002",
+    "prioridade": "Alta"
+  },
+  {
+    "id": "BD-INT:apply-007_demanda_schema.sql",
+    "grupo": "Integracao SQL",
+    "teste": "Aplica BDSD/migrations/007_demanda_schema.sql",
+    "status": "PASSOU",
+    "detalhe": "Ordem roles Infra -> baseline e 24 migrations BDSD -> permissoes Infra; psql ON_ERROR_STOP=1.",
+    "requisito": "CA-050/DR-BD-002",
+    "prioridade": "Alta"
+  },
+  {
+    "id": "BD-INT:apply-008_fornecimentos.sql",
+    "grupo": "Integracao SQL",
+    "teste": "Aplica BDSD/migrations/008_fornecimentos.sql",
+    "status": "PASSOU",
+    "detalhe": "Ordem roles Infra -> baseline e 24 migrations BDSD -> permissoes Infra; psql ON_ERROR_STOP=1.",
+    "requisito": "CA-050/DR-BD-002",
+    "prioridade": "Alta"
+  },
+  {
+    "id": "BD-INT:apply-009_pedido_temporario.sql",
+    "grupo": "Integracao SQL",
+    "teste": "Aplica BDSD/migrations/009_pedido_temporario.sql",
+    "status": "PASSOU",
+    "detalhe": "Ordem roles Infra -> baseline e 24 migrations BDSD -> permissoes Infra; psql ON_ERROR_STOP=1.",
+    "requisito": "CA-050/DR-BD-002",
+    "prioridade": "Alta"
+  },
+  {
+    "id": "BD-INT:apply-010_logistica_transportadoras.sql",
+    "grupo": "Integracao SQL",
+    "teste": "Aplica BDSD/migrations/010_logistica_transportadoras.sql",
+    "status": "PASSOU",
+    "detalhe": "Ordem roles Infra -> baseline e 24 migrations BDSD -> permissoes Infra; psql ON_ERROR_STOP=1.",
+    "requisito": "CA-050/DR-BD-002",
+    "prioridade": "Alta"
+  },
+  {
+    "id": "BD-INT:apply-011_mercado_provisorio.sql",
+    "grupo": "Integracao SQL",
+    "teste": "Aplica BDSD/migrations/011_mercado_provisorio.sql",
+    "status": "PASSOU",
+    "detalhe": "Ordem roles Infra -> baseline e 24 migrations BDSD -> permissoes Infra; psql ON_ERROR_STOP=1.",
+    "requisito": "CA-050/DR-BD-002",
+    "prioridade": "Alta"
+  },
+  {
+    "id": "BD-INT:apply-012_produto_detalhe.sql",
+    "grupo": "Integracao SQL",
+    "teste": "Aplica BDSD/migrations/012_produto_detalhe.sql",
+    "status": "PASSOU",
+    "detalhe": "Ordem roles Infra -> baseline e 24 migrations BDSD -> permissoes Infra; psql ON_ERROR_STOP=1.",
+    "requisito": "CA-050/DR-BD-002",
+    "prioridade": "Alta"
+  },
+  {
+    "id": "BD-INT:apply-013_leitura_ofertas_produtos.sql",
+    "grupo": "Integracao SQL",
+    "teste": "Aplica BDSD/migrations/013_leitura_ofertas_produtos.sql",
+    "status": "PASSOU",
+    "detalhe": "Ordem roles Infra -> baseline e 24 migrations BDSD -> permissoes Infra; psql ON_ERROR_STOP=1.",
+    "requisito": "CA-050/DR-BD-002",
+    "prioridade": "Alta"
+  },
+  {
+    "id": "BD-INT:apply-014_schema_negociacao.sql",
+    "grupo": "Integracao SQL",
+    "teste": "Aplica BDSD/migrations/014_schema_negociacao.sql",
+    "status": "PASSOU",
+    "detalhe": "Ordem roles Infra -> baseline e 24 migrations BDSD -> permissoes Infra; psql ON_ERROR_STOP=1.",
+    "requisito": "CA-050/DR-BD-002",
+    "prioridade": "Alta"
+  },
+  {
+    "id": "BD-INT:apply-015_identity_grava_empresa.sql",
+    "grupo": "Integracao SQL",
+    "teste": "Aplica BDSD/migrations/015_identity_grava_empresa.sql",
+    "status": "PASSOU",
+    "detalhe": "Ordem roles Infra -> baseline e 24 migrations BDSD -> permissoes Infra; psql ON_ERROR_STOP=1.",
+    "requisito": "CA-050/DR-BD-002",
+    "prioridade": "Alta"
+  },
+  {
+    "id": "BD-INT:apply-016_carga_empresas_identity.sql",
+    "grupo": "Integracao SQL",
+    "teste": "Aplica BDSD/migrations/016_carga_empresas_identity.sql",
+    "status": "PASSOU",
+    "detalhe": "Ordem roles Infra -> baseline e 24 migrations BDSD -> permissoes Infra; psql ON_ERROR_STOP=1.",
+    "requisito": "CA-050/DR-BD-002",
+    "prioridade": "Alta"
+  },
+  {
+    "id": "BD-INT:apply-017_restringir_escrita_service_account.sql",
+    "grupo": "Integracao SQL",
+    "teste": "Aplica BDSD/migrations/017_restringir_escrita_service_account.sql",
+    "status": "PASSOU",
+    "detalhe": "Ordem roles Infra -> baseline e 24 migrations BDSD -> permissoes Infra; psql ON_ERROR_STOP=1.",
+    "requisito": "CA-050/DR-BD-002",
+    "prioridade": "Alta"
+  },
+  {
+    "id": "BD-INT:apply-018_retirar_acesso_identity_ao_cadastro.sql",
+    "grupo": "Integracao SQL",
+    "teste": "Aplica BDSD/migrations/018_retirar_acesso_identity_ao_cadastro.sql",
+    "status": "PASSOU",
+    "detalhe": "Ordem roles Infra -> baseline e 24 migrations BDSD -> permissoes Infra; psql ON_ERROR_STOP=1.",
+    "requisito": "CA-050/DR-BD-002",
+    "prioridade": "Alta"
+  },
+  {
+    "id": "BD-INT:apply-019_permitir_vinculo_oferta_negociacao.sql",
+    "grupo": "Integracao SQL",
+    "teste": "Aplica BDSD/migrations/019_permitir_vinculo_oferta_negociacao.sql",
+    "status": "PASSOU",
+    "detalhe": "Ordem roles Infra -> baseline e 24 migrations BDSD -> permissoes Infra; psql ON_ERROR_STOP=1.",
+    "requisito": "CA-050/DR-BD-002",
+    "prioridade": "Alta"
+  },
+  {
+    "id": "BD-INT:apply-020_permitir_evento_empresa_na_outbox.sql",
+    "grupo": "Integracao SQL",
+    "teste": "Aplica BDSD/migrations/020_permitir_evento_empresa_na_outbox.sql",
+    "status": "PASSOU",
+    "detalhe": "Ordem roles Infra -> baseline e 24 migrations BDSD -> permissoes Infra; psql ON_ERROR_STOP=1.",
+    "requisito": "CA-050/DR-BD-002",
+    "prioridade": "Alta"
+  },
+  {
+    "id": "BD-INT:apply-021_rls_public_por_servico.sql",
+    "grupo": "Integracao SQL",
+    "teste": "Aplica BDSD/migrations/021_rls_public_por_servico.sql",
+    "status": "PASSOU",
+    "detalhe": "Ordem roles Infra -> baseline e 24 migrations BDSD -> permissoes Infra; psql ON_ERROR_STOP=1.",
+    "requisito": "CA-050/DR-BD-002",
+    "prioridade": "Alta"
+  },
+  {
+    "id": "BD-INT:apply-022_trilha_auditoria.sql",
+    "grupo": "Integracao SQL",
+    "teste": "Aplica BDSD/migrations/022_trilha_auditoria.sql",
+    "status": "PASSOU",
+    "detalhe": "Ordem roles Infra -> baseline e 24 migrations BDSD -> permissoes Infra; psql ON_ERROR_STOP=1.",
+    "requisito": "CA-050/DR-BD-002",
+    "prioridade": "Alta"
+  },
+  {
+    "id": "BD-INT:apply-023_proteger_gatilhos_auditoria.sql",
+    "grupo": "Integracao SQL",
+    "teste": "Aplica BDSD/migrations/023_proteger_gatilhos_auditoria.sql",
+    "status": "PASSOU",
+    "detalhe": "Ordem roles Infra -> baseline e 24 migrations BDSD -> permissoes Infra; psql ON_ERROR_STOP=1.",
+    "requisito": "CA-050/DR-BD-002",
+    "prioridade": "Alta"
+  },
+  {
+    "id": "BD-INT:apply-024_preservar_leitura_empresa.sql",
+    "grupo": "Integracao SQL",
+    "teste": "Aplica BDSD/migrations/024_preservar_leitura_empresa.sql",
+    "status": "PASSOU",
+    "detalhe": "Ordem roles Infra -> baseline e 24 migrations BDSD -> permissoes Infra; psql ON_ERROR_STOP=1.",
+    "requisito": "CA-050/DR-BD-002",
+    "prioridade": "Alta"
+  },
+  {
+    "id": "BD-INT:apply-01_roles_e_permissoes.sql",
+    "grupo": "Integracao SQL",
+    "teste": "Aplica portal-b2b-kit-infra/database/permissions/01_roles_e_permissoes.sql",
+    "status": "PASSOU",
+    "detalhe": "Ordem roles Infra -> baseline e 24 migrations BDSD -> permissoes Infra; psql ON_ERROR_STOP=1.",
+    "requisito": "CA-050/DR-BD-002",
+    "prioridade": "Alta"
+  },
+  {
+    "id": "BD-INT:03_dados_demonstracao.sql",
+    "grupo": "Integracao SQL",
+    "teste": "Valida BDSD/03_dados_demonstracao.sql",
+    "status": "PASSOU",
+    "detalhe": "Executado apos script real de permissoes da Infra.",
+    "requisito": "CA-050/DR-BD-002",
+    "prioridade": "Alta"
+  },
+  {
+    "id": "BD-INT:verificar_rls_public.sql",
+    "grupo": "Integracao SQL",
+    "teste": "Valida BDSD/ci/verificar_rls_public.sql",
+    "status": "PASSOU",
+    "detalhe": "Executado apos script real de permissoes da Infra.",
+    "requisito": "CA-050/DR-BD-002",
+    "prioridade": "Alta"
+  },
+  {
+    "id": "BD-INT:verificar_auditoria.sql",
+    "grupo": "Integracao SQL",
+    "teste": "Valida BDSD/ci/verificar_auditoria.sql",
+    "status": "PASSOU",
+    "detalhe": "Executado apos script real de permissoes da Infra.",
+    "requisito": "CA-050/DR-BD-002",
+    "prioridade": "Alta"
+  },
+  {
+    "id": "BD-INT:verificar_demanda.sql",
+    "grupo": "Integracao SQL",
+    "teste": "Valida BDSD/qa/verificar_demanda.sql",
+    "status": "PASSOU",
+    "detalhe": "Clone local portal_b2b_qa; guarda original de isolamento preservada.",
+    "requisito": "CA-050/DR-BD-002",
+    "prioridade": "Alta"
+  },
+  {
+    "id": "BD-INT:verificar_mercado.sql",
+    "grupo": "Integracao SQL",
+    "teste": "Valida BDSD/qa/verificar_mercado.sql",
+    "status": "PASSOU",
+    "detalhe": "Clone local portal_b2b_qa; guarda original de isolamento preservada.",
+    "requisito": "CA-050/DR-BD-002",
+    "prioridade": "Alta"
+  },
+  {
+    "id": "BD-INT:login-usuarios",
+    "grupo": "Integracao SQL",
+    "teste": "Login proprio svc_usuarios",
+    "status": "PASSOU",
+    "detalhe": "Conexao TCP autenticada por senha efemera SCRAM.",
+    "requisito": "CA-050/DR-BD-002",
+    "prioridade": "Alta"
+  },
+  {
+    "id": "BD-INT:bad-password-usuarios",
+    "grupo": "Integracao SQL",
+    "teste": "Senha incorreta recusada para svc_usuarios",
+    "status": "PASSOU",
+    "detalhe": "rc=2; exige erro de autenticacao, nao qualquer falha.",
+    "requisito": "CA-050/DR-BD-002",
+    "prioridade": "Alta"
+  },
+  {
+    "id": "BD-INT:login-produtos",
+    "grupo": "Integracao SQL",
+    "teste": "Login proprio svc_produtos",
+    "status": "PASSOU",
+    "detalhe": "Conexao TCP autenticada por senha efemera SCRAM.",
+    "requisito": "CA-050/DR-BD-002",
+    "prioridade": "Alta"
+  },
+  {
+    "id": "BD-INT:bad-password-produtos",
+    "grupo": "Integracao SQL",
+    "teste": "Senha incorreta recusada para svc_produtos",
+    "status": "PASSOU",
+    "detalhe": "rc=2; exige erro de autenticacao, nao qualquer falha.",
+    "requisito": "CA-050/DR-BD-002",
+    "prioridade": "Alta"
+  },
+  {
+    "id": "BD-INT:login-fornecimentos",
+    "grupo": "Integracao SQL",
+    "teste": "Login proprio svc_fornecimentos",
+    "status": "PASSOU",
+    "detalhe": "Conexao TCP autenticada por senha efemera SCRAM.",
+    "requisito": "CA-050/DR-BD-002",
+    "prioridade": "Alta"
+  },
+  {
+    "id": "BD-INT:bad-password-fornecimentos",
+    "grupo": "Integracao SQL",
+    "teste": "Senha incorreta recusada para svc_fornecimentos",
+    "status": "PASSOU",
+    "detalhe": "rc=2; exige erro de autenticacao, nao qualquer falha.",
+    "requisito": "CA-050/DR-BD-002",
+    "prioridade": "Alta"
+  },
+  {
+    "id": "BD-INT:login-demanda",
+    "grupo": "Integracao SQL",
+    "teste": "Login proprio svc_demanda",
+    "status": "PASSOU",
+    "detalhe": "Conexao TCP autenticada por senha efemera SCRAM.",
+    "requisito": "CA-050/DR-BD-002",
+    "prioridade": "Alta"
+  },
+  {
+    "id": "BD-INT:bad-password-demanda",
+    "grupo": "Integracao SQL",
+    "teste": "Senha incorreta recusada para svc_demanda",
+    "status": "PASSOU",
+    "detalhe": "rc=2; exige erro de autenticacao, nao qualquer falha.",
+    "requisito": "CA-050/DR-BD-002",
+    "prioridade": "Alta"
+  },
+  {
+    "id": "BD-INT:login-mercado",
+    "grupo": "Integracao SQL",
+    "teste": "Login proprio svc_mercado",
+    "status": "PASSOU",
+    "detalhe": "Conexao TCP autenticada por senha efemera SCRAM.",
+    "requisito": "CA-050/DR-BD-002",
+    "prioridade": "Alta"
+  },
+  {
+    "id": "BD-INT:bad-password-mercado",
+    "grupo": "Integracao SQL",
+    "teste": "Senha incorreta recusada para svc_mercado",
+    "status": "PASSOU",
+    "detalhe": "rc=2; exige erro de autenticacao, nao qualquer falha.",
+    "requisito": "CA-050/DR-BD-002",
+    "prioridade": "Alta"
+  },
+  {
+    "id": "BD-INT:login-negociacao",
+    "grupo": "Integracao SQL",
+    "teste": "Login proprio svc_negociacao",
+    "status": "PASSOU",
+    "detalhe": "Conexao TCP autenticada por senha efemera SCRAM.",
+    "requisito": "CA-050/DR-BD-002",
+    "prioridade": "Alta"
+  },
+  {
+    "id": "BD-INT:bad-password-negociacao",
+    "grupo": "Integracao SQL",
+    "teste": "Senha incorreta recusada para svc_negociacao",
+    "status": "PASSOU",
+    "detalhe": "rc=2; exige erro de autenticacao, nao qualquer falha.",
+    "requisito": "CA-050/DR-BD-002",
+    "prioridade": "Alta"
+  },
+  {
+    "id": "BD-INT:login-pedidos",
+    "grupo": "Integracao SQL",
+    "teste": "Login proprio svc_pedidos",
+    "status": "PASSOU",
+    "detalhe": "Conexao TCP autenticada por senha efemera SCRAM.",
+    "requisito": "CA-050/DR-BD-002",
+    "prioridade": "Alta"
+  },
+  {
+    "id": "BD-INT:bad-password-pedidos",
+    "grupo": "Integracao SQL",
+    "teste": "Senha incorreta recusada para svc_pedidos",
+    "status": "PASSOU",
+    "detalhe": "rc=2; exige erro de autenticacao, nao qualquer falha.",
+    "requisito": "CA-050/DR-BD-002",
+    "prioridade": "Alta"
+  },
+  {
+    "id": "BD-INT:login-logistica",
+    "grupo": "Integracao SQL",
+    "teste": "Login proprio svc_logistica",
+    "status": "PASSOU",
+    "detalhe": "Conexao TCP autenticada por senha efemera SCRAM.",
+    "requisito": "CA-050/DR-BD-002",
+    "prioridade": "Alta"
+  },
+  {
+    "id": "BD-INT:bad-password-logistica",
+    "grupo": "Integracao SQL",
+    "teste": "Senha incorreta recusada para svc_logistica",
+    "status": "PASSOU",
+    "detalhe": "rc=2; exige erro de autenticacao, nao qualquer falha.",
+    "requisito": "CA-050/DR-BD-002",
+    "prioridade": "Alta"
+  },
+  {
+    "id": "BD-INT:login-transportadoras",
+    "grupo": "Integracao SQL",
+    "teste": "Login proprio svc_transportadoras",
+    "status": "PASSOU",
+    "detalhe": "Conexao TCP autenticada por senha efemera SCRAM.",
+    "requisito": "CA-050/DR-BD-002",
+    "prioridade": "Alta"
+  },
+  {
+    "id": "BD-INT:bad-password-transportadoras",
+    "grupo": "Integracao SQL",
+    "teste": "Senha incorreta recusada para svc_transportadoras",
+    "status": "PASSOU",
+    "detalhe": "rc=2; exige erro de autenticacao, nao qualquer falha.",
+    "requisito": "CA-050/DR-BD-002",
+    "prioridade": "Alta"
+  },
+  {
+    "id": "BD-INT:operation-0",
+    "grupo": "Integracao SQL",
+    "teste": "svc_usuarios: SELECT count(*) FROM public.pedido",
+    "status": "PASSOU",
+    "detalhe": "esperado=bloqueado; rc=1; linhas/retorno=; SQLSTATE42501=True; ",
+    "requisito": "CA-050/DR-BD-002",
+    "prioridade": "Alta"
+  },
+  {
+    "id": "BD-INT:operation-1",
+    "grupo": "Integracao SQL",
+    "teste": "svc_logistica: SELECT count(*) FROM pedidos.pedido_temporario",
+    "status": "PASSOU",
+    "detalhe": "esperado=bloqueado; rc=1; linhas/retorno=; SQLSTATE42501=True; ",
+    "requisito": "CA-050/DR-BD-002",
+    "prioridade": "Alta"
+  },
+  {
+    "id": "BD-INT:operation-2",
+    "grupo": "Integracao SQL",
+    "teste": "svc_mercado: SELECT count(*) FROM usuarios.user_account",
+    "status": "PASSOU",
+    "detalhe": "esperado=bloqueado; rc=1; linhas/retorno=; SQLSTATE42501=True; ",
+    "requisito": "CA-050/DR-BD-002",
+    "prioridade": "Alta"
+  },
+  {
+    "id": "BD-INT:operation-3",
+    "grupo": "Integracao SQL",
+    "teste": "svc_demanda: SELECT count(*) FROM logistica.entrega",
+    "status": "PASSOU",
+    "detalhe": "esperado=bloqueado; rc=1; linhas/retorno=; SQLSTATE42501=True; ",
+    "requisito": "CA-050/DR-BD-002",
+    "prioridade": "Alta"
+  },
+  {
+    "id": "BD-INT:operation-4",
+    "grupo": "Integracao SQL",
+    "teste": "svc_produtos: SELECT count(*) FROM public.produto",
+    "status": "PASSOU",
+    "detalhe": "esperado=permitido; rc=0; linhas/retorno=1; SQLSTATE42501=False; ",
+    "requisito": "CA-050/DR-BD-002",
+    "prioridade": "Alta"
+  },
+  {
+    "id": "BD-INT:operation-5",
+    "grupo": "Integracao SQL",
+    "teste": "svc_demanda: SELECT count(*) FROM public.demanda",
+    "status": "PASSOU",
+    "detalhe": "esperado=permitido; rc=0; linhas/retorno=1; SQLSTATE42501=False; ",
+    "requisito": "CA-050/DR-BD-002",
+    "prioridade": "Alta"
+  },
+  {
+    "id": "BD-INT:operation-6",
+    "grupo": "Integracao SQL",
+    "teste": "svc_transportadoras: SELECT count(*) FROM public.pedido",
+    "status": "PASSOU",
+    "detalhe": "esperado=permitido; rc=0; linhas/retorno=1; SQLSTATE42501=False; ",
+    "requisito": "CA-050/DR-BD-002",
+    "prioridade": "Alta"
+  },
+  {
+    "id": "BD-INT:operation-7",
+    "grupo": "Integracao SQL",
+    "teste": "svc_usuarios: UPDATE public.pedido SET status=status RETURNING id",
+    "status": "PASSOU",
+    "detalhe": "esperado=bloqueado; rc=1; linhas/retorno=; SQLSTATE42501=True; ",
+    "requisito": "CA-050/DR-BD-002",
+    "prioridade": "Alta"
+  },
+  {
+    "id": "BD-INT:operation-8",
+    "grupo": "Integracao SQL",
+    "teste": "svc_logistica: DELETE FROM public.produto RETURNING id",
+    "status": "PASSOU",
+    "detalhe": "esperado=bloqueado; rc=1; linhas/retorno=; SQLSTATE42501=True; ",
+    "requisito": "CA-050/DR-BD-002",
+    "prioridade": "Alta"
+  },
+  {
+    "id": "BD-INT:operation-9",
+    "grupo": "Integracao SQL",
+    "teste": "svc_transportadoras: UPDATE public.empresa SET email=email RETURNING id",
+    "status": "PASSOU",
+    "detalhe": "esperado=bloqueado; rc=1; linhas/retorno=; SQLSTATE42501=True; ",
+    "requisito": "CA-050/DR-BD-002",
+    "prioridade": "Alta"
+  },
+  {
+    "id": "BD-INT:operation-10",
+    "grupo": "Integracao SQL",
+    "teste": "svc_demanda: DELETE FROM public.pedido RETURNING id",
+    "status": "PASSOU",
+    "detalhe": "esperado=bloqueado; rc=1; linhas/retorno=; SQLSTATE42501=True; ",
+    "requisito": "CA-050/DR-BD-002",
+    "prioridade": "Alta"
+  },
+  {
+    "id": "BD-INT:operation-11",
+    "grupo": "Integracao SQL",
+    "teste": "svc_mercado: UPDATE public.cotacao_frete SET valor_frete=valor_frete RETURNING id",
+    "status": "PASSOU",
+    "detalhe": "esperado=bloqueado; rc=1; linhas/retorno=; SQLSTATE42501=True; ",
+    "requisito": "CA-050/DR-BD-002",
+    "prioridade": "Alta"
+  },
+  {
+    "id": "BD-INT:operation-12",
+    "grupo": "Integracao SQL",
+    "teste": "svc_produtos: DELETE FROM public.empresa RETURNING id",
+    "status": "PASSOU",
+    "detalhe": "esperado=bloqueado; rc=1; linhas/retorno=; SQLSTATE42501=True; ",
+    "requisito": "CA-050/DR-BD-002",
+    "prioridade": "Alta"
+  },
+  {
+    "id": "BD-INT:operation-13",
+    "grupo": "Integracao SQL",
+    "teste": "svc_negociacao: UPDATE public.demanda SET status=status RETURNING id",
+    "status": "PASSOU",
+    "detalhe": "esperado=bloqueado; rc=1; linhas/retorno=; SQLSTATE42501=True; ",
+    "requisito": "CA-050/DR-BD-002",
+    "prioridade": "Alta"
+  },
+  {
+    "id": "BD-INT:operation-14",
+    "grupo": "Integracao SQL",
+    "teste": "svc_pedidos: UPDATE public.pedido SET status=status RETURNING id",
+    "status": "PASSOU",
+    "detalhe": "esperado=permitido; rc=0; linhas/retorno=80000000-0000-4000-8000-000000000001; SQLSTATE42501=False; ",
+    "requisito": "CA-050/DR-BD-002",
+    "prioridade": "Alta"
+  },
+  {
+    "id": "BD-INT:reapply",
+    "grupo": "Integracao SQL",
+    "teste": "Permissoes reaplicadas preservam RLS e dados",
+    "status": "PASSOU",
+    "detalhe": "pedidos antes=1, depois=1; suite RLS concluida.",
+    "requisito": "CA-050/DR-BD-002",
+    "prioridade": "Alta"
+  },
+  {
+    "id": "BD-INT:qa305-total",
+    "grupo": "Integracao SQL",
+    "teste": "Suite SQL independente produziu os 305 casos",
+    "status": "PASSOU",
+    "detalhe": "Fonte: docs/BDSD/testes-banco-de-dados.zip, scripts/sql/03_testes_adicionais.sql; executado sem edicao.",
+    "requisito": "CA-050/DR-BD-002",
+    "prioridade": "Alta"
+  },
+  {
+    "id": "BD-INT:qa305-T-001",
+    "grupo": "Integracao SQL",
+    "teste": "UPDATE public.cotacao_frete SET solicitacao_frete_id='ffffffff-ffff-4fff-8fff-ffffffffffff' WHERE ctid=(SELECT ctid FROM public.cotacao_frete LIMIT 1) /* fk_cotacao_solicitacao */",
+    "status": "PASSOU",
+    "detalhe": "esperado=23503; obtido=23503; insert or update on table \"cotacao_frete\" violates foreign key constraint \"fk_cotacao_solicitacao\"",
+    "requisito": "CA-050/DR-BD-002",
+    "prioridade": "Alta"
+  },
+  {
+    "id": "BD-INT:qa305-T-002",
+    "grupo": "Integracao SQL",
+    "teste": "UPDATE public.cotacao_frete SET transportadora_id='ffffffff-ffff-4fff-8fff-ffffffffffff' WHERE ctid=(SELECT ctid FROM public.cotacao_frete LIMIT 1) /* fk_cotacao_transportadora */",
+    "status": "PASSOU",
+    "detalhe": "esperado=23503; obtido=23503; insert or update on table \"cotacao_frete\" violates foreign key constraint \"fk_cotacao_transportadora\"",
+    "requisito": "CA-050/DR-BD-002",
+    "prioridade": "Alta"
+  },
+  {
+    "id": "BD-INT:qa305-T-003",
+    "grupo": "Integracao SQL",
+    "teste": "UPDATE public.demanda SET comprador_id='ffffffff-ffff-4fff-8fff-ffffffffffff' WHERE ctid=(SELECT ctid FROM public.demanda LIMIT 1) /* fk_demanda_comprador */",
+    "status": "PASSOU",
+    "detalhe": "esperado=23503; obtido=23503; insert or update on table \"demanda\" violates foreign key constraint \"fk_demanda_comprador\"",
+    "requisito": "CA-050/DR-BD-002",
+    "prioridade": "Alta"
+  },
+  {
+    "id": "BD-INT:qa305-T-004",
+    "grupo": "Integracao SQL",
+    "teste": "UPDATE public.demanda SET fornecedor_id='ffffffff-ffff-4fff-8fff-ffffffffffff' WHERE ctid=(SELECT ctid FROM public.demanda LIMIT 1) /* fk_demanda_fornecedor */",
+    "status": "PASSOU",
+    "detalhe": "esperado=23503; obtido=23503; insert or update on table \"demanda\" violates foreign key constraint \"fk_demanda_fornecedor\"",
+    "requisito": "CA-050/DR-BD-002",
+    "prioridade": "Alta"
+  },
+  {
+    "id": "BD-INT:qa305-T-005",
+    "grupo": "Integracao SQL",
+    "teste": "UPDATE public.demanda SET fornecimento_id='ffffffff-ffff-4fff-8fff-ffffffffffff' WHERE ctid=(SELECT ctid FROM public.demanda LIMIT 1) /* fk_demanda_fornecimento */",
+    "status": "PASSOU",
+    "detalhe": "esperado=23503; obtido=23503; insert or update on table \"demanda\" violates foreign key constraint \"fk_demanda_fornecimento\"",
+    "requisito": "CA-050/DR-BD-002",
+    "prioridade": "Alta"
+  },
+  {
+    "id": "BD-INT:qa305-T-006",
+    "grupo": "Integracao SQL",
+    "teste": "UPDATE public.demanda SET frete_selecionado_id='ffffffff-ffff-4fff-8fff-ffffffffffff' WHERE ctid=(SELECT ctid FROM public.demanda LIMIT 1) /* fk_demanda_frete_selecionado */",
+    "status": "PASSOU",
+    "detalhe": "esperado=23503; obtido=23503; insert or update on table \"demanda\" violates foreign key constraint \"fk_demanda_frete_selecionado\"",
+    "requisito": "CA-050/DR-BD-002",
+    "prioridade": "Alta"
+  },
+  {
+    "id": "BD-INT:qa305-T-007",
+    "grupo": "Integracao SQL",
+    "teste": "UPDATE public.demanda SET produto_id='ffffffff-ffff-4fff-8fff-ffffffffffff' WHERE ctid=(SELECT ctid FROM public.demanda LIMIT 1) /* fk_demanda_produto */",
+    "status": "PASSOU",
+    "detalhe": "esperado=23503; obtido=23503; insert or update on table \"demanda\" violates foreign key constraint \"fk_demanda_produto\"",
+    "requisito": "CA-050/DR-BD-002",
+    "prioridade": "Alta"
+  },
+  {
+    "id": "BD-INT:qa305-T-008",
+    "grupo": "Integracao SQL",
+    "teste": "UPDATE public.demanda SET solicitacao_frete_id='ffffffff-ffff-4fff-8fff-ffffffffffff' WHERE ctid=(SELECT ctid FROM public.demanda LIMIT 1) /* fk_demanda_solicitacao_frete */",
+    "status": "PASSOU",
+    "detalhe": "esperado=23503; obtido=23503; insert or update on table \"demanda\" violates foreign key constraint \"fk_demanda_solicitacao_frete\"",
+    "requisito": "CA-050/DR-BD-002",
+    "prioridade": "Alta"
+  },
+  {
+    "id": "BD-INT:qa305-T-009",
+    "grupo": "Integracao SQL",
+    "teste": "UPDATE public.empresa_perfil SET empresa_id='ffffffff-ffff-4fff-8fff-ffffffffffff' WHERE ctid=(SELECT ctid FROM public.empresa_perfil LIMIT 1) /* fk_empresa_perfil_empresa */",
+    "status": "PASSOU",
+    "detalhe": "esperado=23503; obtido=23503; insert or update on table \"empresa_perfil\" violates foreign key constraint \"fk_empresa_perfil_empresa\"",
+    "requisito": "CA-050/DR-BD-002",
+    "prioridade": "Alta"
+  },
+  {
+    "id": "BD-INT:qa305-T-010",
+    "grupo": "Integracao SQL",
+    "teste": "UPDATE public.empresa_perfil SET perfil_id='ffffffff-ffff-4fff-8fff-ffffffffffff' WHERE ctid=(SELECT ctid FROM public.empresa_perfil LIMIT 1) /* fk_empresa_perfil_perfil */",
+    "status": "PASSOU",
+    "detalhe": "esperado=23503; obtido=23503; insert or update on table \"empresa_perfil\" violates foreign key constraint \"fk_empresa_perfil_perfil\"",
+    "requisito": "CA-050/DR-BD-002",
+    "prioridade": "Alta"
+  },
+  {
+    "id": "BD-INT:qa305-T-011",
+    "grupo": "Integracao SQL",
+    "teste": "UPDATE public.endereco SET empresa_id='ffffffff-ffff-4fff-8fff-ffffffffffff' WHERE ctid=(SELECT ctid FROM public.endereco LIMIT 1) /* fk_endereco_empresa */",
+    "status": "PASSOU",
+    "detalhe": "esperado=23503; obtido=23503; insert or update on table \"endereco\" violates foreign key constraint \"fk_endereco_empresa\"",
+    "requisito": "CA-050/DR-BD-002",
+    "prioridade": "Alta"
+  },
+  {
+    "id": "BD-INT:qa305-T-012",
+    "grupo": "Integracao SQL",
+    "teste": "UPDATE public.fornecimento SET fornecedor_id='ffffffff-ffff-4fff-8fff-ffffffffffff' WHERE ctid=(SELECT ctid FROM public.fornecimento LIMIT 1) /* fk_fornecimento_fornecedor */",
+    "status": "PASSOU",
+    "detalhe": "esperado=23503; obtido=23503; insert or update on table \"fornecimento\" violates foreign key constraint \"fk_fornecimento_fornecedor\"",
+    "requisito": "CA-050/DR-BD-002",
+    "prioridade": "Alta"
+  },
+  {
+    "id": "BD-INT:qa305-T-013",
+    "grupo": "Integracao SQL",
+    "teste": "UPDATE public.fornecimento SET negociacao_id='ffffffff-ffff-4fff-8fff-ffffffffffff' WHERE ctid=(SELECT ctid FROM public.fornecimento LIMIT 1) /* fk_fornecimento_negociacao */",
+    "status": "PASSOU",
+    "detalhe": "esperado=23503; obtido=23503; insert or update on table \"fornecimento\" violates foreign key constraint \"fk_fornecimento_negociacao\"",
+    "requisito": "CA-050/DR-BD-002",
+    "prioridade": "Alta"
+  },
+  {
+    "id": "BD-INT:qa305-T-014",
+    "grupo": "Integracao SQL",
+    "teste": "UPDATE public.fornecimento SET produto_id='ffffffff-ffff-4fff-8fff-ffffffffffff' WHERE ctid=(SELECT ctid FROM public.fornecimento LIMIT 1) /* fk_fornecimento_produto */",
+    "status": "PASSOU",
+    "detalhe": "esperado=23503; obtido=23503; insert or update on table \"fornecimento\" violates foreign key constraint \"fk_fornecimento_produto\"",
+    "requisito": "CA-050/DR-BD-002",
+    "prioridade": "Alta"
+  },
+  {
+    "id": "BD-INT:qa305-T-015",
+    "grupo": "Integracao SQL",
+    "teste": "UPDATE public.processo_negociacao SET produto_id='ffffffff-ffff-4fff-8fff-ffffffffffff' WHERE ctid=(SELECT ctid FROM public.processo_negociacao LIMIT 1) /* fk_negociacao_produto */",
+    "status": "PASSOU",
+    "detalhe": "esperado=23503; obtido=23503; insert or update on table \"processo_negociacao\" violates foreign key constraint \"fk_negociacao_produto\"",
+    "requisito": "CA-050/DR-BD-002",
+    "prioridade": "Alta"
+  },
+  {
+    "id": "BD-INT:qa305-T-016",
+    "grupo": "Integracao SQL",
+    "teste": "UPDATE public.pedido SET comprador_id='ffffffff-ffff-4fff-8fff-ffffffffffff' WHERE ctid=(SELECT ctid FROM public.pedido LIMIT 1) /* fk_pedido_comprador */",
+    "status": "PASSOU",
+    "detalhe": "esperado=23503; obtido=23503; insert or update on table \"pedido\" violates foreign key constraint \"fk_pedido_comprador\"",
+    "requisito": "CA-050/DR-BD-002",
+    "prioridade": "Alta"
+  },
+  {
+    "id": "BD-INT:qa305-T-017",
+    "grupo": "Integracao SQL",
+    "teste": "UPDATE public.pedido SET endereco_destino_id='ffffffff-ffff-4fff-8fff-ffffffffffff' WHERE ctid=(SELECT ctid FROM public.pedido LIMIT 1) /* fk_pedido_endereco */",
+    "status": "PASSOU",
+    "detalhe": "esperado=23503; obtido=23503; insert or update on table \"pedido\" violates foreign key constraint \"fk_pedido_endereco\"",
+    "requisito": "CA-050/DR-BD-002",
+    "prioridade": "Alta"
+  },
+  {
+    "id": "BD-INT:qa305-T-018",
+    "grupo": "Integracao SQL",
+    "teste": "UPDATE public.pedido SET fornecedor_id='ffffffff-ffff-4fff-8fff-ffffffffffff' WHERE ctid=(SELECT ctid FROM public.pedido LIMIT 1) /* fk_pedido_fornecedor */",
+    "status": "PASSOU",
+    "detalhe": "esperado=23503; obtido=23503; insert or update on table \"pedido\" violates foreign key constraint \"fk_pedido_fornecedor\"",
+    "requisito": "CA-050/DR-BD-002",
+    "prioridade": "Alta"
+  },
+  {
+    "id": "BD-INT:qa305-T-019",
+    "grupo": "Integracao SQL",
+    "teste": "UPDATE public.pedido SET negociacao_id='ffffffff-ffff-4fff-8fff-ffffffffffff' WHERE ctid=(SELECT ctid FROM public.pedido LIMIT 1) /* fk_pedido_negociacao */",
+    "status": "PASSOU",
+    "detalhe": "esperado=23503; obtido=23503; insert or update on table \"pedido\" violates foreign key constraint \"fk_pedido_negociacao\"",
+    "requisito": "CA-050/DR-BD-002",
+    "prioridade": "Alta"
+  },
+  {
+    "id": "BD-INT:qa305-T-020",
+    "grupo": "Integracao SQL",
+    "teste": "UPDATE public.pedido SET produto_id='ffffffff-ffff-4fff-8fff-ffffffffffff' WHERE ctid=(SELECT ctid FROM public.pedido LIMIT 1) /* fk_pedido_produto */",
+    "status": "PASSOU",
+    "detalhe": "esperado=23503; obtido=23503; insert or update on table \"pedido\" violates foreign key constraint \"fk_pedido_produto\"",
+    "requisito": "CA-050/DR-BD-002",
+    "prioridade": "Alta"
+  },
+  {
+    "id": "BD-INT:qa305-T-021",
+    "grupo": "Integracao SQL",
+    "teste": "UPDATE public.produto SET categoria_id='ffffffff-ffff-4fff-8fff-ffffffffffff' WHERE ctid=(SELECT ctid FROM public.produto LIMIT 1) /* fk_produto_categoria */",
+    "status": "PASSOU",
+    "detalhe": "esperado=23503; obtido=23503; insert or update on table \"produto\" violates foreign key constraint \"fk_produto_categoria\"",
+    "requisito": "CA-050/DR-BD-002",
+    "prioridade": "Alta"
+  },
+  {
+    "id": "BD-INT:qa305-T-022",
+    "grupo": "Integracao SQL",
+    "teste": "UPDATE public.solicitacao_frete SET destino_id='ffffffff-ffff-4fff-8fff-ffffffffffff' WHERE ctid=(SELECT ctid FROM public.solicitacao_frete LIMIT 1) /* fk_solicitacao_destino */",
+    "status": "PASSOU",
+    "detalhe": "esperado=23503; obtido=23503; insert or update on table \"solicitacao_frete\" violates foreign key constraint \"fk_solicitacao_destino\"",
+    "requisito": "CA-050/DR-BD-002",
+    "prioridade": "Alta"
+  },
+  {
+    "id": "BD-INT:qa305-T-023",
+    "grupo": "Integracao SQL",
+    "teste": "UPDATE public.solicitacao_frete SET origem_id='ffffffff-ffff-4fff-8fff-ffffffffffff' WHERE ctid=(SELECT ctid FROM public.solicitacao_frete LIMIT 1) /* fk_solicitacao_origem */",
+    "status": "PASSOU",
+    "detalhe": "esperado=23503; obtido=23503; insert or update on table \"solicitacao_frete\" violates foreign key constraint \"fk_solicitacao_origem\"",
+    "requisito": "CA-050/DR-BD-002",
+    "prioridade": "Alta"
+  },
+  {
+    "id": "BD-INT:qa305-T-024",
+    "grupo": "Integracao SQL",
+    "teste": "UPDATE public.solicitacao_frete SET pedido_id='ffffffff-ffff-4fff-8fff-ffffffffffff' WHERE ctid=(SELECT ctid FROM public.solicitacao_frete LIMIT 1) /* fk_solicitacao_pedido */",
+    "status": "PASSOU",
+    "detalhe": "esperado=23503; obtido=23503; insert or update on table \"solicitacao_frete\" violates foreign key constraint \"fk_solicitacao_pedido\"",
+    "requisito": "CA-050/DR-BD-002",
+    "prioridade": "Alta"
+  },
+  {
+    "id": "BD-INT:qa305-T-025",
+    "grupo": "Integracao SQL",
+    "teste": "UPDATE public.transportadora SET empresa_id='ffffffff-ffff-4fff-8fff-ffffffffffff' WHERE ctid=(SELECT ctid FROM public.transportadora LIMIT 1) /* fk_transportadora_empresa */",
+    "status": "PASSOU",
+    "detalhe": "esperado=23503; obtido=23503; insert or update on table \"transportadora\" violates foreign key constraint \"fk_transportadora_empresa\"",
+    "requisito": "CA-050/DR-BD-002",
+    "prioridade": "Alta"
+  },
+  {
+    "id": "BD-INT:qa305-T-026",
+    "grupo": "Integracao SQL",
+    "teste": "DELETE FROM public.empresa WHERE id='10000000-0000-4000-8000-000000000001'",
+    "status": "PASSOU",
+    "detalhe": "esperado=23503; obtido=23503; update or delete on table \"empresa\" violates foreign key constraint \"fk_empresa_perfil_empresa\" on table \"empresa_perfil\"",
+    "requisito": "CA-050/DR-BD-002",
+    "prioridade": "Alta"
+  },
+  {
+    "id": "BD-INT:qa305-T-027",
+    "grupo": "Integracao SQL",
+    "teste": "UPDATE public.empresa SET id=gen_random_uuid() WHERE id='10000000-0000-4000-8000-000000000001'",
+    "status": "PASSOU",
+    "detalhe": "esperado=23503; obtido=23503; update or delete on table \"empresa\" violates foreign key constraint \"fk_empresa_perfil_empresa\" on table \"empresa_perfil\"",
+    "requisito": "CA-050/DR-BD-002",
+    "prioridade": "Alta"
+  },
+  {
+    "id": "BD-INT:qa305-T-028",
+    "grupo": "Integracao SQL",
+    "teste": "DELETE FROM public.perfil WHERE nome='COMPRADOR'",
+    "status": "PASSOU",
+    "detalhe": "esperado=23503; obtido=23503; update or delete on table \"perfil\" violates foreign key constraint \"fk_empresa_perfil_perfil\" on table \"empresa_perfil\"",
+    "requisito": "CA-050/DR-BD-002",
+    "prioridade": "Alta"
+  },
+  {
+    "id": "BD-INT:qa305-T-029",
+    "grupo": "Integracao SQL",
+    "teste": "UPDATE public.perfil SET id=gen_random_uuid() WHERE nome='COMPRADOR'",
+    "status": "PASSOU",
+    "detalhe": "esperado=23503; obtido=23503; update or delete on table \"perfil\" violates foreign key constraint \"fk_empresa_perfil_perfil\" on table \"empresa_perfil\"",
+    "requisito": "CA-050/DR-BD-002",
+    "prioridade": "Alta"
+  },
+  {
+    "id": "BD-INT:qa305-T-030",
+    "grupo": "Integracao SQL",
+    "teste": "DELETE FROM public.categoria_produto WHERE id='30000000-0000-4000-8000-000000000001'",
+    "status": "PASSOU",
+    "detalhe": "esperado=23503; obtido=23503; update or delete on table \"categoria_produto\" violates foreign key constraint \"fk_produto_categoria\" on table \"produto\"",
+    "requisito": "CA-050/DR-BD-002",
+    "prioridade": "Alta"
+  },
+  {
+    "id": "BD-INT:qa305-T-031",
+    "grupo": "Integracao SQL",
+    "teste": "UPDATE public.categoria_produto SET id=gen_random_uuid() WHERE id='30000000-0000-4000-8000-000000000001'",
+    "status": "PASSOU",
+    "detalhe": "esperado=23503; obtido=23503; update or delete on table \"categoria_produto\" violates foreign key constraint \"fk_produto_categoria\" on table \"produto\"",
+    "requisito": "CA-050/DR-BD-002",
+    "prioridade": "Alta"
+  },
+  {
+    "id": "BD-INT:qa305-T-032",
+    "grupo": "Integracao SQL",
+    "teste": "DELETE FROM public.produto WHERE id='40000000-0000-4000-8000-000000000001'",
+    "status": "PASSOU",
+    "detalhe": "esperado=23503; obtido=23503; update or delete on table \"produto\" violates foreign key constraint \"fk_negociacao_produto\" on table \"processo_negociacao\"",
+    "requisito": "CA-050/DR-BD-002",
+    "prioridade": "Alta"
+  },
+  {
+    "id": "BD-INT:qa305-T-033",
+    "grupo": "Integracao SQL",
+    "teste": "UPDATE public.produto SET id=gen_random_uuid() WHERE id='40000000-0000-4000-8000-000000000001'",
+    "status": "PASSOU",
+    "detalhe": "esperado=23503; obtido=23503; update or delete on table \"produto\" violates foreign key constraint \"fk_negociacao_produto\" on table \"processo_negociacao\"",
+    "requisito": "CA-050/DR-BD-002",
+    "prioridade": "Alta"
+  },
+  {
+    "id": "BD-INT:qa305-T-034",
+    "grupo": "Integracao SQL",
+    "teste": "DELETE FROM public.processo_negociacao WHERE id='50000000-0000-4000-8000-000000000001'",
+    "status": "PASSOU",
+    "detalhe": "esperado=23503; obtido=23503; update or delete on table \"processo_negociacao\" violates foreign key constraint \"fk_fornecimento_negociacao\" on table \"fornecimento\"",
+    "requisito": "CA-050/DR-BD-002",
+    "prioridade": "Alta"
+  },
+  {
+    "id": "BD-INT:qa305-T-035",
+    "grupo": "Integracao SQL",
+    "teste": "UPDATE public.processo_negociacao SET id=gen_random_uuid() WHERE id='50000000-0000-4000-8000-000000000001'",
+    "status": "PASSOU",
+    "detalhe": "esperado=23503; obtido=23503; update or delete on table \"processo_negociacao\" violates foreign key constraint \"fk_fornecimento_negociacao\" on table \"fornecimento\"",
+    "requisito": "CA-050/DR-BD-002",
+    "prioridade": "Alta"
+  },
+  {
+    "id": "BD-INT:qa305-T-036",
+    "grupo": "Integracao SQL",
+    "teste": "DELETE FROM public.fornecimento WHERE id='60000000-0000-4000-8000-000000000001'",
+    "status": "PASSOU",
+    "detalhe": "esperado=23503; obtido=23503; update or delete on table \"fornecimento\" violates foreign key constraint \"fk_demanda_fornecimento\" on table \"demanda\"",
+    "requisito": "CA-050/DR-BD-002",
+    "prioridade": "Alta"
+  },
+  {
+    "id": "BD-INT:qa305-T-037",
+    "grupo": "Integracao SQL",
+    "teste": "UPDATE public.fornecimento SET id=gen_random_uuid() WHERE id='60000000-0000-4000-8000-000000000001'",
+    "status": "PASSOU",
+    "detalhe": "esperado=23503; obtido=23503; update or delete on table \"fornecimento\" violates foreign key constraint \"fk_demanda_fornecimento\" on table \"demanda\"",
+    "requisito": "CA-050/DR-BD-002",
+    "prioridade": "Alta"
+  },
+  {
+    "id": "BD-INT:qa305-T-038",
+    "grupo": "Integracao SQL",
+    "teste": "DELETE FROM public.pedido WHERE id='80000000-0000-4000-8000-000000000001'",
+    "status": "PASSOU",
+    "detalhe": "esperado=23503; obtido=23503; update or delete on table \"pedido\" violates foreign key constraint \"fk_solicitacao_pedido\" on table \"solicitacao_frete\"",
+    "requisito": "CA-050/DR-BD-002",
+    "prioridade": "Alta"
+  },
+  {
+    "id": "BD-INT:qa305-T-039",
+    "grupo": "Integracao SQL",
+    "teste": "UPDATE public.pedido SET id=gen_random_uuid() WHERE id='80000000-0000-4000-8000-000000000001'",
+    "status": "PASSOU",
+    "detalhe": "esperado=23503; obtido=23503; update or delete on table \"pedido\" violates foreign key constraint \"fk_solicitacao_pedido\" on table \"solicitacao_frete\"",
+    "requisito": "CA-050/DR-BD-002",
+    "prioridade": "Alta"
+  },
+  {
+    "id": "BD-INT:qa305-T-040",
+    "grupo": "Integracao SQL",
+    "teste": "DELETE FROM public.endereco WHERE id='20000000-0000-4000-8000-000000000002'",
+    "status": "PASSOU",
+    "detalhe": "esperado=23503; obtido=23503; update or delete on table \"endereco\" violates foreign key constraint \"fk_pedido_endereco\" on table \"pedido\"",
+    "requisito": "CA-050/DR-BD-002",
+    "prioridade": "Alta"
+  },
+  {
+    "id": "BD-INT:qa305-T-041",
+    "grupo": "Integracao SQL",
+    "teste": "UPDATE public.endereco SET id=gen_random_uuid() WHERE id='20000000-0000-4000-8000-000000000002'",
+    "status": "PASSOU",
+    "detalhe": "esperado=23503; obtido=23503; update or delete on table \"endereco\" violates foreign key constraint \"fk_pedido_endereco\" on table \"pedido\"",
+    "requisito": "CA-050/DR-BD-002",
+    "prioridade": "Alta"
+  },
+  {
+    "id": "BD-INT:qa305-T-042",
+    "grupo": "Integracao SQL",
+    "teste": "DELETE FROM public.transportadora WHERE id='90000000-0000-4000-8000-000000000001'",
+    "status": "PASSOU",
+    "detalhe": "esperado=23503; obtido=23503; update or delete on table \"transportadora\" violates foreign key constraint \"fk_cotacao_transportadora\" on table \"cotacao_frete\"",
+    "requisito": "CA-050/DR-BD-002",
+    "prioridade": "Alta"
+  },
+  {
+    "id": "BD-INT:qa305-T-043",
+    "grupo": "Integracao SQL",
+    "teste": "UPDATE public.transportadora SET id=gen_random_uuid() WHERE id='90000000-0000-4000-8000-000000000001'",
+    "status": "PASSOU",
+    "detalhe": "esperado=23503; obtido=23503; update or delete on table \"transportadora\" violates foreign key constraint \"fk_cotacao_transportadora\" on table \"cotacao_frete\"",
+    "requisito": "CA-050/DR-BD-002",
+    "prioridade": "Alta"
+  },
+  {
+    "id": "BD-INT:qa305-T-044",
+    "grupo": "Integracao SQL",
+    "teste": "DELETE FROM public.solicitacao_frete WHERE id='a0000000-0000-4000-8000-000000000001'",
+    "status": "PASSOU",
+    "detalhe": "esperado=23503; obtido=23503; update or delete on table \"solicitacao_frete\" violates foreign key constraint \"fk_cotacao_solicitacao\" on table \"cotacao_frete\"",
+    "requisito": "CA-050/DR-BD-002",
+    "prioridade": "Alta"
+  },
+  {
+    "id": "BD-INT:qa305-T-045",
+    "grupo": "Integracao SQL",
+    "teste": "UPDATE public.solicitacao_frete SET id=gen_random_uuid() WHERE id='a0000000-0000-4000-8000-000000000001'",
+    "status": "PASSOU",
+    "detalhe": "esperado=23503; obtido=23503; update or delete on table \"solicitacao_frete\" violates foreign key constraint \"fk_cotacao_solicitacao\" on table \"cotacao_frete\"",
+    "requisito": "CA-050/DR-BD-002",
+    "prioridade": "Alta"
+  },
+  {
+    "id": "BD-INT:qa305-T-046",
+    "grupo": "Integracao SQL",
+    "teste": "DELETE FROM public.cotacao_frete WHERE id='b0000000-0000-4000-8000-000000000002'",
+    "status": "PASSOU",
+    "detalhe": "esperado=23503; obtido=23503; update or delete on table \"cotacao_frete\" violates foreign key constraint \"fk_demanda_frete_selecionado\" on table \"demanda\"",
+    "requisito": "CA-050/DR-BD-002",
+    "prioridade": "Alta"
+  },
+  {
+    "id": "BD-INT:qa305-T-047",
+    "grupo": "Integracao SQL",
+    "teste": "UPDATE public.cotacao_frete SET id=gen_random_uuid() WHERE id='b0000000-0000-4000-8000-000000000002'",
+    "status": "PASSOU",
+    "detalhe": "esperado=23503; obtido=23503; update or delete on table \"cotacao_frete\" violates foreign key constraint \"fk_demanda_frete_selecionado\" on table \"demanda\"",
+    "requisito": "CA-050/DR-BD-002",
+    "prioridade": "Alta"
+  },
+  {
+    "id": "BD-INT:qa305-T-048",
+    "grupo": "Integracao SQL",
+    "teste": "UPDATE public.categoria_produto SET id=NULL WHERE ctid=(SELECT ctid FROM public.categoria_produto LIMIT 1)",
+    "status": "PASSOU",
+    "detalhe": "esperado=23502; obtido=23502; null value in column \"id\" of relation \"categoria_produto\" violates not-null constraint",
+    "requisito": "CA-050/DR-BD-002",
+    "prioridade": "Alta"
+  },
+  {
+    "id": "BD-INT:qa305-T-049",
+    "grupo": "Integracao SQL",
+    "teste": "UPDATE public.categoria_produto SET nome=NULL WHERE ctid=(SELECT ctid FROM public.categoria_produto LIMIT 1)",
+    "status": "PASSOU",
+    "detalhe": "esperado=23502; obtido=23502; null value in column \"nome\" of relation \"categoria_produto\" violates not-null constraint",
+    "requisito": "CA-050/DR-BD-002",
+    "prioridade": "Alta"
+  },
+  {
+    "id": "BD-INT:qa305-T-050",
+    "grupo": "Integracao SQL",
+    "teste": "UPDATE public.categoria_produto SET ativa=NULL WHERE ctid=(SELECT ctid FROM public.categoria_produto LIMIT 1)",
+    "status": "PASSOU",
+    "detalhe": "esperado=23502; obtido=23502; null value in column \"ativa\" of relation \"categoria_produto\" violates not-null constraint",
+    "requisito": "CA-050/DR-BD-002",
+    "prioridade": "Alta"
+  },
+  {
+    "id": "BD-INT:qa305-T-051",
+    "grupo": "Integracao SQL",
+    "teste": "UPDATE public.cotacao_frete SET id=NULL WHERE ctid=(SELECT ctid FROM public.cotacao_frete LIMIT 1)",
+    "status": "PASSOU",
+    "detalhe": "esperado=23502; obtido=23502; null value in column \"id\" of relation \"cotacao_frete\" violates not-null constraint",
+    "requisito": "CA-050/DR-BD-002",
+    "prioridade": "Alta"
+  },
+  {
+    "id": "BD-INT:qa305-T-052",
+    "grupo": "Integracao SQL",
+    "teste": "UPDATE public.cotacao_frete SET solicitacao_frete_id=NULL WHERE ctid=(SELECT ctid FROM public.cotacao_frete LIMIT 1)",
+    "status": "PASSOU",
+    "detalhe": "esperado=23502; obtido=23502; null value in column \"solicitacao_frete_id\" of relation \"cotacao_frete\" violates not-null constraint",
+    "requisito": "CA-050/DR-BD-002",
+    "prioridade": "Alta"
+  },
+  {
+    "id": "BD-INT:qa305-T-053",
+    "grupo": "Integracao SQL",
+    "teste": "UPDATE public.cotacao_frete SET transportadora_id=NULL WHERE ctid=(SELECT ctid FROM public.cotacao_frete LIMIT 1)",
+    "status": "PASSOU",
+    "detalhe": "esperado=23502; obtido=23502; null value in column \"transportadora_id\" of relation \"cotacao_frete\" violates not-null constraint",
+    "requisito": "CA-050/DR-BD-002",
+    "prioridade": "Alta"
+  },
+  {
+    "id": "BD-INT:qa305-T-054",
+    "grupo": "Integracao SQL",
+    "teste": "UPDATE public.cotacao_frete SET valor_frete=NULL WHERE ctid=(SELECT ctid FROM public.cotacao_frete LIMIT 1)",
+    "status": "PASSOU",
+    "detalhe": "esperado=23502; obtido=23502; null value in column \"valor_frete\" of relation \"cotacao_frete\" violates not-null constraint",
+    "requisito": "CA-050/DR-BD-002",
+    "prioridade": "Alta"
+  },
+  {
+    "id": "BD-INT:qa305-T-055",
+    "grupo": "Integracao SQL",
+    "teste": "UPDATE public.cotacao_frete SET data_cotacao=NULL WHERE ctid=(SELECT ctid FROM public.cotacao_frete LIMIT 1)",
+    "status": "PASSOU",
+    "detalhe": "esperado=23502; obtido=23502; null value in column \"data_cotacao\" of relation \"cotacao_frete\" violates not-null constraint",
+    "requisito": "CA-050/DR-BD-002",
+    "prioridade": "Alta"
+  },
+  {
+    "id": "BD-INT:qa305-T-056",
+    "grupo": "Integracao SQL",
+    "teste": "UPDATE public.demanda SET id=NULL WHERE ctid=(SELECT ctid FROM public.demanda LIMIT 1)",
+    "status": "PASSOU",
+    "detalhe": "esperado=23502; obtido=23502; null value in column \"id\" of relation \"demanda\" violates not-null constraint",
+    "requisito": "CA-050/DR-BD-002",
+    "prioridade": "Alta"
+  },
+  {
+    "id": "BD-INT:qa305-T-057",
+    "grupo": "Integracao SQL",
+    "teste": "UPDATE public.demanda SET comprador_id=NULL WHERE ctid=(SELECT ctid FROM public.demanda LIMIT 1)",
+    "status": "PASSOU",
+    "detalhe": "esperado=23502; obtido=23502; null value in column \"comprador_id\" of relation \"demanda\" violates not-null constraint",
+    "requisito": "CA-050/DR-BD-002",
+    "prioridade": "Alta"
+  },
+  {
+    "id": "BD-INT:qa305-T-058",
+    "grupo": "Integracao SQL",
+    "teste": "UPDATE public.demanda SET produto_id=NULL WHERE ctid=(SELECT ctid FROM public.demanda LIMIT 1)",
+    "status": "PASSOU",
+    "detalhe": "esperado=23502; obtido=23502; null value in column \"produto_id\" of relation \"demanda\" violates not-null constraint",
+    "requisito": "CA-050/DR-BD-002",
+    "prioridade": "Alta"
+  },
+  {
+    "id": "BD-INT:qa305-T-059",
+    "grupo": "Integracao SQL",
+    "teste": "UPDATE public.demanda SET quantidade_desejada=NULL WHERE ctid=(SELECT ctid FROM public.demanda LIMIT 1)",
+    "status": "PASSOU",
+    "detalhe": "esperado=23502; obtido=23502; null value in column \"quantidade_desejada\" of relation \"demanda\" violates not-null constraint",
+    "requisito": "CA-050/DR-BD-002",
+    "prioridade": "Alta"
+  },
+  {
+    "id": "BD-INT:qa305-T-060",
+    "grupo": "Integracao SQL",
+    "teste": "UPDATE public.demanda SET data_criacao=NULL WHERE ctid=(SELECT ctid FROM public.demanda LIMIT 1)",
+    "status": "PASSOU",
+    "detalhe": "esperado=23502; obtido=23502; null value in column \"data_criacao\" of relation \"demanda\" violates not-null constraint",
+    "requisito": "CA-050/DR-BD-002",
+    "prioridade": "Alta"
+  },
+  {
+    "id": "BD-INT:qa305-T-061",
+    "grupo": "Integracao SQL",
+    "teste": "UPDATE public.empresa SET id=NULL WHERE ctid=(SELECT ctid FROM public.empresa LIMIT 1)",
+    "status": "PASSOU",
+    "detalhe": "esperado=23502; obtido=23502; null value in column \"id\" of relation \"empresa\" violates not-null constraint",
+    "requisito": "CA-050/DR-BD-002",
+    "prioridade": "Alta"
+  },
+  {
+    "id": "BD-INT:qa305-T-062",
+    "grupo": "Integracao SQL",
+    "teste": "UPDATE public.empresa SET razao_social=NULL WHERE ctid=(SELECT ctid FROM public.empresa LIMIT 1)",
+    "status": "PASSOU",
+    "detalhe": "esperado=23502; obtido=23502; null value in column \"razao_social\" of relation \"empresa\" violates not-null constraint",
+    "requisito": "CA-050/DR-BD-002",
+    "prioridade": "Alta"
+  },
+  {
+    "id": "BD-INT:qa305-T-063",
+    "grupo": "Integracao SQL",
+    "teste": "UPDATE public.empresa SET cnpj=NULL WHERE ctid=(SELECT ctid FROM public.empresa LIMIT 1)",
+    "status": "PASSOU",
+    "detalhe": "esperado=23502; obtido=23502; null value in column \"cnpj\" of relation \"empresa\" violates not-null constraint",
+    "requisito": "CA-050/DR-BD-002",
+    "prioridade": "Alta"
+  },
+  {
+    "id": "BD-INT:qa305-T-064",
+    "grupo": "Integracao SQL",
+    "teste": "UPDATE public.empresa SET email=NULL WHERE ctid=(SELECT ctid FROM public.empresa LIMIT 1)",
+    "status": "PASSOU",
+    "detalhe": "esperado=23502; obtido=23502; null value in column \"email\" of relation \"empresa\" violates not-null constraint",
+    "requisito": "CA-050/DR-BD-002",
+    "prioridade": "Alta"
+  },
+  {
+    "id": "BD-INT:qa305-T-065",
+    "grupo": "Integracao SQL",
+    "teste": "UPDATE public.empresa SET senha_hash=NULL WHERE ctid=(SELECT ctid FROM public.empresa LIMIT 1)",
+    "status": "PASSOU",
+    "detalhe": "esperado=23502; obtido=23502; null value in column \"senha_hash\" of relation \"empresa\" violates not-null constraint",
+    "requisito": "CA-050/DR-BD-002",
+    "prioridade": "Alta"
+  },
+  {
+    "id": "BD-INT:qa305-T-066",
+    "grupo": "Integracao SQL",
+    "teste": "UPDATE public.empresa SET status=NULL WHERE ctid=(SELECT ctid FROM public.empresa LIMIT 1)",
+    "status": "PASSOU",
+    "detalhe": "esperado=23502; obtido=23502; null value in column \"status\" of relation \"empresa\" violates not-null constraint",
+    "requisito": "CA-050/DR-BD-002",
+    "prioridade": "Alta"
+  },
+  {
+    "id": "BD-INT:qa305-T-067",
+    "grupo": "Integracao SQL",
+    "teste": "UPDATE public.empresa SET data_cadastro=NULL WHERE ctid=(SELECT ctid FROM public.empresa LIMIT 1)",
+    "status": "PASSOU",
+    "detalhe": "esperado=23502; obtido=23502; null value in column \"data_cadastro\" of relation \"empresa\" violates not-null constraint",
+    "requisito": "CA-050/DR-BD-002",
+    "prioridade": "Alta"
+  },
+  {
+    "id": "BD-INT:qa305-T-068",
+    "grupo": "Integracao SQL",
+    "teste": "UPDATE public.empresa_perfil SET id=NULL WHERE ctid=(SELECT ctid FROM public.empresa_perfil LIMIT 1)",
+    "status": "PASSOU",
+    "detalhe": "esperado=23502; obtido=23502; null value in column \"id\" of relation \"empresa_perfil\" violates not-null constraint",
+    "requisito": "CA-050/DR-BD-002",
+    "prioridade": "Alta"
+  },
+  {
+    "id": "BD-INT:qa305-T-069",
+    "grupo": "Integracao SQL",
+    "teste": "UPDATE public.empresa_perfil SET empresa_id=NULL WHERE ctid=(SELECT ctid FROM public.empresa_perfil LIMIT 1)",
+    "status": "PASSOU",
+    "detalhe": "esperado=23502; obtido=23502; null value in column \"empresa_id\" of relation \"empresa_perfil\" violates not-null constraint",
+    "requisito": "CA-050/DR-BD-002",
+    "prioridade": "Alta"
+  },
+  {
+    "id": "BD-INT:qa305-T-070",
+    "grupo": "Integracao SQL",
+    "teste": "UPDATE public.empresa_perfil SET perfil_id=NULL WHERE ctid=(SELECT ctid FROM public.empresa_perfil LIMIT 1)",
+    "status": "PASSOU",
+    "detalhe": "esperado=23502; obtido=23502; null value in column \"perfil_id\" of relation \"empresa_perfil\" violates not-null constraint",
+    "requisito": "CA-050/DR-BD-002",
+    "prioridade": "Alta"
+  },
+  {
+    "id": "BD-INT:qa305-T-071",
+    "grupo": "Integracao SQL",
+    "teste": "UPDATE public.empresa_perfil SET ativo=NULL WHERE ctid=(SELECT ctid FROM public.empresa_perfil LIMIT 1)",
+    "status": "PASSOU",
+    "detalhe": "esperado=23502; obtido=23502; null value in column \"ativo\" of relation \"empresa_perfil\" violates not-null constraint",
+    "requisito": "CA-050/DR-BD-002",
+    "prioridade": "Alta"
+  },
+  {
+    "id": "BD-INT:qa305-T-072",
+    "grupo": "Integracao SQL",
+    "teste": "UPDATE public.endereco SET id=NULL WHERE ctid=(SELECT ctid FROM public.endereco LIMIT 1)",
+    "status": "PASSOU",
+    "detalhe": "esperado=23502; obtido=23502; null value in column \"id\" of relation \"endereco\" violates not-null constraint",
+    "requisito": "CA-050/DR-BD-002",
+    "prioridade": "Alta"
+  },
+  {
+    "id": "BD-INT:qa305-T-073",
+    "grupo": "Integracao SQL",
+    "teste": "UPDATE public.endereco SET empresa_id=NULL WHERE ctid=(SELECT ctid FROM public.endereco LIMIT 1)",
+    "status": "PASSOU",
+    "detalhe": "esperado=23502; obtido=23502; null value in column \"empresa_id\" of relation \"endereco\" violates not-null constraint",
+    "requisito": "CA-050/DR-BD-002",
+    "prioridade": "Alta"
+  },
+  {
+    "id": "BD-INT:qa305-T-074",
+    "grupo": "Integracao SQL",
+    "teste": "UPDATE public.endereco SET principal=NULL WHERE ctid=(SELECT ctid FROM public.endereco LIMIT 1)",
+    "status": "PASSOU",
+    "detalhe": "esperado=23502; obtido=23502; null value in column \"principal\" of relation \"endereco\" violates not-null constraint",
+    "requisito": "CA-050/DR-BD-002",
+    "prioridade": "Alta"
+  },
+  {
+    "id": "BD-INT:qa305-T-075",
+    "grupo": "Integracao SQL",
+    "teste": "UPDATE public.fornecimento SET id=NULL WHERE ctid=(SELECT ctid FROM public.fornecimento LIMIT 1)",
+    "status": "PASSOU",
+    "detalhe": "esperado=23502; obtido=23502; null value in column \"id\" of relation \"fornecimento\" violates not-null constraint",
+    "requisito": "CA-050/DR-BD-002",
+    "prioridade": "Alta"
+  },
+  {
+    "id": "BD-INT:qa305-T-076",
+    "grupo": "Integracao SQL",
+    "teste": "UPDATE public.fornecimento SET negociacao_id=NULL WHERE ctid=(SELECT ctid FROM public.fornecimento LIMIT 1)",
+    "status": "PASSOU",
+    "detalhe": "esperado=23502; obtido=23502; null value in column \"negociacao_id\" of relation \"fornecimento\" violates not-null constraint",
+    "requisito": "CA-050/DR-BD-002",
+    "prioridade": "Alta"
+  },
+  {
+    "id": "BD-INT:qa305-T-077",
+    "grupo": "Integracao SQL",
+    "teste": "UPDATE public.fornecimento SET fornecedor_id=NULL WHERE ctid=(SELECT ctid FROM public.fornecimento LIMIT 1)",
+    "status": "PASSOU",
+    "detalhe": "esperado=23502; obtido=23502; null value in column \"fornecedor_id\" of relation \"fornecimento\" violates not-null constraint",
+    "requisito": "CA-050/DR-BD-002",
+    "prioridade": "Alta"
+  },
+  {
+    "id": "BD-INT:qa305-T-078",
+    "grupo": "Integracao SQL",
+    "teste": "UPDATE public.fornecimento SET produto_id=NULL WHERE ctid=(SELECT ctid FROM public.fornecimento LIMIT 1)",
+    "status": "PASSOU",
+    "detalhe": "esperado=23502; obtido=23502; null value in column \"produto_id\" of relation \"fornecimento\" violates not-null constraint",
+    "requisito": "CA-050/DR-BD-002",
+    "prioridade": "Alta"
+  },
+  {
+    "id": "BD-INT:qa305-T-079",
+    "grupo": "Integracao SQL",
+    "teste": "UPDATE public.fornecimento SET preco_unitario=NULL WHERE ctid=(SELECT ctid FROM public.fornecimento LIMIT 1)",
+    "status": "PASSOU",
+    "detalhe": "esperado=23502; obtido=23502; null value in column \"preco_unitario\" of relation \"fornecimento\" violates not-null constraint",
+    "requisito": "CA-050/DR-BD-002",
+    "prioridade": "Alta"
+  },
+  {
+    "id": "BD-INT:qa305-T-080",
+    "grupo": "Integracao SQL",
+    "teste": "UPDATE public.fornecimento SET quantidade_disponivel=NULL WHERE ctid=(SELECT ctid FROM public.fornecimento LIMIT 1)",
+    "status": "PASSOU",
+    "detalhe": "esperado=23502; obtido=23502; null value in column \"quantidade_disponivel\" of relation \"fornecimento\" violates not-null constraint",
+    "requisito": "CA-050/DR-BD-002",
+    "prioridade": "Alta"
+  },
+  {
+    "id": "BD-INT:qa305-T-081",
+    "grupo": "Integracao SQL",
+    "teste": "UPDATE public.fornecimento SET ativo=NULL WHERE ctid=(SELECT ctid FROM public.fornecimento LIMIT 1)",
+    "status": "PASSOU",
+    "detalhe": "esperado=23502; obtido=23502; null value in column \"ativo\" of relation \"fornecimento\" violates not-null constraint",
+    "requisito": "CA-050/DR-BD-002",
+    "prioridade": "Alta"
+  },
+  {
+    "id": "BD-INT:qa305-T-082",
+    "grupo": "Integracao SQL",
+    "teste": "UPDATE public.pedido SET id=NULL WHERE ctid=(SELECT ctid FROM public.pedido LIMIT 1)",
+    "status": "PASSOU",
+    "detalhe": "esperado=23502; obtido=23502; null value in column \"id\" of relation \"pedido\" violates not-null constraint",
+    "requisito": "CA-050/DR-BD-002",
+    "prioridade": "Alta"
+  },
+  {
+    "id": "BD-INT:qa305-T-083",
+    "grupo": "Integracao SQL",
+    "teste": "UPDATE public.pedido SET negociacao_id=NULL WHERE ctid=(SELECT ctid FROM public.pedido LIMIT 1)",
+    "status": "PASSOU",
+    "detalhe": "esperado=23502; obtido=23502; null value in column \"negociacao_id\" of relation \"pedido\" violates not-null constraint",
+    "requisito": "CA-050/DR-BD-002",
+    "prioridade": "Alta"
+  },
+  {
+    "id": "BD-INT:qa305-T-084",
+    "grupo": "Integracao SQL",
+    "teste": "UPDATE public.pedido SET comprador_id=NULL WHERE ctid=(SELECT ctid FROM public.pedido LIMIT 1)",
+    "status": "PASSOU",
+    "detalhe": "esperado=23502; obtido=23502; null value in column \"comprador_id\" of relation \"pedido\" violates not-null constraint",
+    "requisito": "CA-050/DR-BD-002",
+    "prioridade": "Alta"
+  },
+  {
+    "id": "BD-INT:qa305-T-085",
+    "grupo": "Integracao SQL",
+    "teste": "UPDATE public.pedido SET fornecedor_id=NULL WHERE ctid=(SELECT ctid FROM public.pedido LIMIT 1)",
+    "status": "PASSOU",
+    "detalhe": "esperado=23502; obtido=23502; null value in column \"fornecedor_id\" of relation \"pedido\" violates not-null constraint",
+    "requisito": "CA-050/DR-BD-002",
+    "prioridade": "Alta"
+  },
+  {
+    "id": "BD-INT:qa305-T-086",
+    "grupo": "Integracao SQL",
+    "teste": "UPDATE public.pedido SET produto_id=NULL WHERE ctid=(SELECT ctid FROM public.pedido LIMIT 1)",
+    "status": "PASSOU",
+    "detalhe": "esperado=23502; obtido=23502; null value in column \"produto_id\" of relation \"pedido\" violates not-null constraint",
+    "requisito": "CA-050/DR-BD-002",
+    "prioridade": "Alta"
+  },
+  {
+    "id": "BD-INT:qa305-T-087",
+    "grupo": "Integracao SQL",
+    "teste": "UPDATE public.pedido SET quantidade=NULL WHERE ctid=(SELECT ctid FROM public.pedido LIMIT 1)",
+    "status": "PASSOU",
+    "detalhe": "esperado=23502; obtido=23502; null value in column \"quantidade\" of relation \"pedido\" violates not-null constraint",
+    "requisito": "CA-050/DR-BD-002",
+    "prioridade": "Alta"
+  },
+  {
+    "id": "BD-INT:qa305-T-088",
+    "grupo": "Integracao SQL",
+    "teste": "UPDATE public.pedido SET valor_unitario=NULL WHERE ctid=(SELECT ctid FROM public.pedido LIMIT 1)",
+    "status": "PASSOU",
+    "detalhe": "esperado=23502; obtido=23502; null value in column \"valor_unitario\" of relation \"pedido\" violates not-null constraint",
+    "requisito": "CA-050/DR-BD-002",
+    "prioridade": "Alta"
+  },
+  {
+    "id": "BD-INT:qa305-T-089",
+    "grupo": "Integracao SQL",
+    "teste": "UPDATE public.pedido SET valor_total=NULL WHERE ctid=(SELECT ctid FROM public.pedido LIMIT 1)",
+    "status": "PASSOU",
+    "detalhe": "esperado=23502; obtido=23502; null value in column \"valor_total\" of relation \"pedido\" violates not-null constraint",
+    "requisito": "CA-050/DR-BD-002",
+    "prioridade": "Alta"
+  },
+  {
+    "id": "BD-INT:qa305-T-090",
+    "grupo": "Integracao SQL",
+    "teste": "UPDATE public.pedido SET data_criacao=NULL WHERE ctid=(SELECT ctid FROM public.pedido LIMIT 1)",
+    "status": "PASSOU",
+    "detalhe": "esperado=23502; obtido=23502; null value in column \"data_criacao\" of relation \"pedido\" violates not-null constraint",
+    "requisito": "CA-050/DR-BD-002",
+    "prioridade": "Alta"
+  },
+  {
+    "id": "BD-INT:qa305-T-091",
+    "grupo": "Integracao SQL",
+    "teste": "UPDATE public.perfil SET id=NULL WHERE ctid=(SELECT ctid FROM public.perfil LIMIT 1)",
+    "status": "PASSOU",
+    "detalhe": "esperado=23502; obtido=23502; null value in column \"id\" of relation \"perfil\" violates not-null constraint",
+    "requisito": "CA-050/DR-BD-002",
+    "prioridade": "Alta"
+  },
+  {
+    "id": "BD-INT:qa305-T-092",
+    "grupo": "Integracao SQL",
+    "teste": "UPDATE public.perfil SET nome=NULL WHERE ctid=(SELECT ctid FROM public.perfil LIMIT 1)",
+    "status": "PASSOU",
+    "detalhe": "esperado=23502; obtido=23502; null value in column \"nome\" of relation \"perfil\" violates not-null constraint",
+    "requisito": "CA-050/DR-BD-002",
+    "prioridade": "Alta"
+  },
+  {
+    "id": "BD-INT:qa305-T-093",
+    "grupo": "Integracao SQL",
+    "teste": "UPDATE public.perfil SET ativo=NULL WHERE ctid=(SELECT ctid FROM public.perfil LIMIT 1)",
+    "status": "PASSOU",
+    "detalhe": "esperado=23502; obtido=23502; null value in column \"ativo\" of relation \"perfil\" violates not-null constraint",
+    "requisito": "CA-050/DR-BD-002",
+    "prioridade": "Alta"
+  },
+  {
+    "id": "BD-INT:qa305-T-094",
+    "grupo": "Integracao SQL",
+    "teste": "UPDATE public.processo_negociacao SET id=NULL WHERE ctid=(SELECT ctid FROM public.processo_negociacao LIMIT 1)",
+    "status": "PASSOU",
+    "detalhe": "esperado=23502; obtido=23502; null value in column \"id\" of relation \"processo_negociacao\" violates not-null constraint",
+    "requisito": "CA-050/DR-BD-002",
+    "prioridade": "Alta"
+  },
+  {
+    "id": "BD-INT:qa305-T-095",
+    "grupo": "Integracao SQL",
+    "teste": "UPDATE public.processo_negociacao SET produto_id=NULL WHERE ctid=(SELECT ctid FROM public.processo_negociacao LIMIT 1)",
+    "status": "PASSOU",
+    "detalhe": "esperado=23502; obtido=23502; null value in column \"produto_id\" of relation \"processo_negociacao\" violates not-null constraint",
+    "requisito": "CA-050/DR-BD-002",
+    "prioridade": "Alta"
+  },
+  {
+    "id": "BD-INT:qa305-T-096",
+    "grupo": "Integracao SQL",
+    "teste": "UPDATE public.processo_negociacao SET status=NULL WHERE ctid=(SELECT ctid FROM public.processo_negociacao LIMIT 1)",
+    "status": "PASSOU",
+    "detalhe": "esperado=23502; obtido=23502; null value in column \"status\" of relation \"processo_negociacao\" violates not-null constraint",
+    "requisito": "CA-050/DR-BD-002",
+    "prioridade": "Alta"
+  },
+  {
+    "id": "BD-INT:qa305-T-097",
+    "grupo": "Integracao SQL",
+    "teste": "UPDATE public.processo_negociacao SET data_inicio=NULL WHERE ctid=(SELECT ctid FROM public.processo_negociacao LIMIT 1)",
+    "status": "PASSOU",
+    "detalhe": "esperado=23502; obtido=23502; null value in column \"data_inicio\" of relation \"processo_negociacao\" violates not-null constraint",
+    "requisito": "CA-050/DR-BD-002",
+    "prioridade": "Alta"
+  },
+  {
+    "id": "BD-INT:qa305-T-098",
+    "grupo": "Integracao SQL",
+    "teste": "UPDATE public.produto SET id=NULL WHERE ctid=(SELECT ctid FROM public.produto LIMIT 1)",
+    "status": "PASSOU",
+    "detalhe": "esperado=23502; obtido=23502; null value in column \"id\" of relation \"produto\" violates not-null constraint",
+    "requisito": "CA-050/DR-BD-002",
+    "prioridade": "Alta"
+  },
+  {
+    "id": "BD-INT:qa305-T-099",
+    "grupo": "Integracao SQL",
+    "teste": "UPDATE public.produto SET categoria_id=NULL WHERE ctid=(SELECT ctid FROM public.produto LIMIT 1)",
+    "status": "PASSOU",
+    "detalhe": "esperado=23502; obtido=23502; null value in column \"categoria_id\" of relation \"produto\" violates not-null constraint",
+    "requisito": "CA-050/DR-BD-002",
+    "prioridade": "Alta"
+  },
+  {
+    "id": "BD-INT:qa305-T-100",
+    "grupo": "Integracao SQL",
+    "teste": "UPDATE public.produto SET nome=NULL WHERE ctid=(SELECT ctid FROM public.produto LIMIT 1)",
+    "status": "PASSOU",
+    "detalhe": "esperado=23502; obtido=23502; null value in column \"nome\" of relation \"produto\" violates not-null constraint",
+    "requisito": "CA-050/DR-BD-002",
+    "prioridade": "Alta"
+  },
+  {
+    "id": "BD-INT:qa305-T-101",
+    "grupo": "Integracao SQL",
+    "teste": "UPDATE public.produto SET ativo=NULL WHERE ctid=(SELECT ctid FROM public.produto LIMIT 1)",
+    "status": "PASSOU",
+    "detalhe": "esperado=23502; obtido=23502; null value in column \"ativo\" of relation \"produto\" violates not-null constraint",
+    "requisito": "CA-050/DR-BD-002",
+    "prioridade": "Alta"
+  },
+  {
+    "id": "BD-INT:qa305-T-102",
+    "grupo": "Integracao SQL",
+    "teste": "UPDATE public.solicitacao_frete SET id=NULL WHERE ctid=(SELECT ctid FROM public.solicitacao_frete LIMIT 1)",
+    "status": "PASSOU",
+    "detalhe": "esperado=23502; obtido=23502; null value in column \"id\" of relation \"solicitacao_frete\" violates not-null constraint",
+    "requisito": "CA-050/DR-BD-002",
+    "prioridade": "Alta"
+  },
+  {
+    "id": "BD-INT:qa305-T-103",
+    "grupo": "Integracao SQL",
+    "teste": "UPDATE public.solicitacao_frete SET pedido_id=NULL WHERE ctid=(SELECT ctid FROM public.solicitacao_frete LIMIT 1)",
+    "status": "PASSOU",
+    "detalhe": "esperado=23502; obtido=23502; null value in column \"pedido_id\" of relation \"solicitacao_frete\" violates not-null constraint",
+    "requisito": "CA-050/DR-BD-002",
+    "prioridade": "Alta"
+  },
+  {
+    "id": "BD-INT:qa305-T-104",
+    "grupo": "Integracao SQL",
+    "teste": "UPDATE public.solicitacao_frete SET origem_id=NULL WHERE ctid=(SELECT ctid FROM public.solicitacao_frete LIMIT 1)",
+    "status": "PASSOU",
+    "detalhe": "esperado=23502; obtido=23502; null value in column \"origem_id\" of relation \"solicitacao_frete\" violates not-null constraint",
+    "requisito": "CA-050/DR-BD-002",
+    "prioridade": "Alta"
+  },
+  {
+    "id": "BD-INT:qa305-T-105",
+    "grupo": "Integracao SQL",
+    "teste": "UPDATE public.solicitacao_frete SET destino_id=NULL WHERE ctid=(SELECT ctid FROM public.solicitacao_frete LIMIT 1)",
+    "status": "PASSOU",
+    "detalhe": "esperado=23502; obtido=23502; null value in column \"destino_id\" of relation \"solicitacao_frete\" violates not-null constraint",
+    "requisito": "CA-050/DR-BD-002",
+    "prioridade": "Alta"
+  },
+  {
+    "id": "BD-INT:qa305-T-106",
+    "grupo": "Integracao SQL",
+    "teste": "UPDATE public.solicitacao_frete SET data_solicitacao=NULL WHERE ctid=(SELECT ctid FROM public.solicitacao_frete LIMIT 1)",
+    "status": "PASSOU",
+    "detalhe": "esperado=23502; obtido=23502; null value in column \"data_solicitacao\" of relation \"solicitacao_frete\" violates not-null constraint",
+    "requisito": "CA-050/DR-BD-002",
+    "prioridade": "Alta"
+  },
+  {
+    "id": "BD-INT:qa305-T-107",
+    "grupo": "Integracao SQL",
+    "teste": "UPDATE public.transportadora SET id=NULL WHERE ctid=(SELECT ctid FROM public.transportadora LIMIT 1)",
+    "status": "PASSOU",
+    "detalhe": "esperado=23502; obtido=23502; null value in column \"id\" of relation \"transportadora\" violates not-null constraint",
+    "requisito": "CA-050/DR-BD-002",
+    "prioridade": "Alta"
+  },
+  {
+    "id": "BD-INT:qa305-T-108",
+    "grupo": "Integracao SQL",
+    "teste": "UPDATE public.transportadora SET empresa_id=NULL WHERE ctid=(SELECT ctid FROM public.transportadora LIMIT 1)",
+    "status": "PASSOU",
+    "detalhe": "esperado=23502; obtido=23502; null value in column \"empresa_id\" of relation \"transportadora\" violates not-null constraint",
+    "requisito": "CA-050/DR-BD-002",
+    "prioridade": "Alta"
+  },
+  {
+    "id": "BD-INT:qa305-T-109",
+    "grupo": "Integracao SQL",
+    "teste": "UPDATE public.transportadora SET ativa=NULL WHERE ctid=(SELECT ctid FROM public.transportadora LIMIT 1)",
+    "status": "PASSOU",
+    "detalhe": "esperado=23502; obtido=23502; null value in column \"ativa\" of relation \"transportadora\" violates not-null constraint",
+    "requisito": "CA-050/DR-BD-002",
+    "prioridade": "Alta"
+  },
+  {
+    "id": "BD-INT:qa305-T-110",
+    "grupo": "Integracao SQL",
+    "teste": "UPDATE public.categoria_produto SET descricao=NULL WHERE ctid=(SELECT ctid FROM public.categoria_produto LIMIT 1)",
+    "status": "PASSOU",
+    "detalhe": "esperado=00000; obtido=00000; ",
+    "requisito": "CA-050/DR-BD-002",
+    "prioridade": "Alta"
+  },
+  {
+    "id": "BD-INT:qa305-T-111",
+    "grupo": "Integracao SQL",
+    "teste": "UPDATE public.cotacao_frete SET prazo_entrega_dias=NULL WHERE ctid=(SELECT ctid FROM public.cotacao_frete LIMIT 1)",
+    "status": "PASSOU",
+    "detalhe": "esperado=00000; obtido=00000; ",
+    "requisito": "CA-050/DR-BD-002",
+    "prioridade": "Alta"
+  },
+  {
+    "id": "BD-INT:qa305-T-112",
+    "grupo": "Integracao SQL",
+    "teste": "UPDATE public.cotacao_frete SET status=NULL WHERE ctid=(SELECT ctid FROM public.cotacao_frete LIMIT 1)",
+    "status": "PASSOU",
+    "detalhe": "esperado=00000; obtido=00000; ",
+    "requisito": "CA-050/DR-BD-002",
+    "prioridade": "Alta"
+  },
+  {
+    "id": "BD-INT:qa305-T-113",
+    "grupo": "Integracao SQL",
+    "teste": "UPDATE public.cotacao_frete SET observacoes=NULL WHERE ctid=(SELECT ctid FROM public.cotacao_frete LIMIT 1)",
+    "status": "PASSOU",
+    "detalhe": "esperado=00000; obtido=00000; ",
+    "requisito": "CA-050/DR-BD-002",
+    "prioridade": "Alta"
+  },
+  {
+    "id": "BD-INT:qa305-T-114",
+    "grupo": "Integracao SQL",
+    "teste": "UPDATE public.demanda SET tipo_demanda=NULL WHERE ctid=(SELECT ctid FROM public.demanda LIMIT 1)",
+    "status": "PASSOU",
+    "detalhe": "esperado=00000; obtido=00000; ",
+    "requisito": "CA-050/DR-BD-002",
+    "prioridade": "Alta"
+  },
+  {
+    "id": "BD-INT:qa305-T-115",
+    "grupo": "Integracao SQL",
+    "teste": "UPDATE public.demanda SET preco_maximo=NULL WHERE ctid=(SELECT ctid FROM public.demanda LIMIT 1)",
+    "status": "PASSOU",
+    "detalhe": "esperado=00000; obtido=00000; ",
+    "requisito": "CA-050/DR-BD-002",
+    "prioridade": "Alta"
+  },
+  {
+    "id": "BD-INT:qa305-T-116",
+    "grupo": "Integracao SQL",
+    "teste": "UPDATE public.demanda SET frequencia=NULL WHERE ctid=(SELECT ctid FROM public.demanda LIMIT 1)",
+    "status": "PASSOU",
+    "detalhe": "esperado=00000; obtido=00000; ",
+    "requisito": "CA-050/DR-BD-002",
+    "prioridade": "Alta"
+  },
+  {
+    "id": "BD-INT:qa305-T-117",
+    "grupo": "Integracao SQL",
+    "teste": "UPDATE public.demanda SET data_limite=NULL WHERE ctid=(SELECT ctid FROM public.demanda LIMIT 1)",
+    "status": "PASSOU",
+    "detalhe": "esperado=00000; obtido=00000; ",
+    "requisito": "CA-050/DR-BD-002",
+    "prioridade": "Alta"
+  },
+  {
+    "id": "BD-INT:qa305-T-118",
+    "grupo": "Integracao SQL",
+    "teste": "UPDATE public.demanda SET fornecedor_id=NULL WHERE ctid=(SELECT ctid FROM public.demanda LIMIT 1)",
+    "status": "PASSOU",
+    "detalhe": "esperado=00000; obtido=00000; ",
+    "requisito": "CA-050/DR-BD-002",
+    "prioridade": "Alta"
+  },
+  {
+    "id": "BD-INT:qa305-T-119",
+    "grupo": "Integracao SQL",
+    "teste": "UPDATE public.demanda SET preco_final=NULL WHERE ctid=(SELECT ctid FROM public.demanda LIMIT 1)",
+    "status": "PASSOU",
+    "detalhe": "esperado=00000; obtido=00000; ",
+    "requisito": "CA-050/DR-BD-002",
+    "prioridade": "Alta"
+  },
+  {
+    "id": "BD-INT:qa305-T-120",
+    "grupo": "Integracao SQL",
+    "teste": "UPDATE public.demanda SET valor_total=NULL WHERE ctid=(SELECT ctid FROM public.demanda LIMIT 1)",
+    "status": "PASSOU",
+    "detalhe": "esperado=00000; obtido=00000; ",
+    "requisito": "CA-050/DR-BD-002",
+    "prioridade": "Alta"
+  },
+  {
+    "id": "BD-INT:qa305-T-121",
+    "grupo": "Integracao SQL",
+    "teste": "UPDATE public.demanda SET frete_selecionado_id=NULL WHERE ctid=(SELECT ctid FROM public.demanda LIMIT 1)",
+    "status": "PASSOU",
+    "detalhe": "esperado=00000; obtido=00000; ",
+    "requisito": "CA-050/DR-BD-002",
+    "prioridade": "Alta"
+  },
+  {
+    "id": "BD-INT:qa305-T-122",
+    "grupo": "Integracao SQL",
+    "teste": "UPDATE public.demanda SET valor_frete=NULL WHERE ctid=(SELECT ctid FROM public.demanda LIMIT 1)",
+    "status": "PASSOU",
+    "detalhe": "esperado=00000; obtido=00000; ",
+    "requisito": "CA-050/DR-BD-002",
+    "prioridade": "Alta"
+  },
+  {
+    "id": "BD-INT:qa305-T-123",
+    "grupo": "Integracao SQL",
+    "teste": "UPDATE public.demanda SET status_frete=NULL WHERE ctid=(SELECT ctid FROM public.demanda LIMIT 1)",
+    "status": "PASSOU",
+    "detalhe": "esperado=00000; obtido=00000; ",
+    "requisito": "CA-050/DR-BD-002",
+    "prioridade": "Alta"
+  },
+  {
+    "id": "BD-INT:qa305-T-124",
+    "grupo": "Integracao SQL",
+    "teste": "UPDATE public.demanda SET solicitacao_frete_id=NULL WHERE ctid=(SELECT ctid FROM public.demanda LIMIT 1)",
+    "status": "PASSOU",
+    "detalhe": "esperado=00000; obtido=00000; ",
+    "requisito": "CA-050/DR-BD-002",
+    "prioridade": "Alta"
+  },
+  {
+    "id": "BD-INT:qa305-T-125",
+    "grupo": "Integracao SQL",
+    "teste": "UPDATE public.demanda SET fornecimento_id=NULL WHERE ctid=(SELECT ctid FROM public.demanda LIMIT 1)",
+    "status": "PASSOU",
+    "detalhe": "esperado=00000; obtido=00000; ",
+    "requisito": "CA-050/DR-BD-002",
+    "prioridade": "Alta"
+  },
+  {
+    "id": "BD-INT:qa305-T-126",
+    "grupo": "Integracao SQL",
+    "teste": "UPDATE public.demanda SET status=NULL WHERE ctid=(SELECT ctid FROM public.demanda LIMIT 1)",
+    "status": "PASSOU",
+    "detalhe": "esperado=00000; obtido=00000; ",
+    "requisito": "CA-050/DR-BD-002",
+    "prioridade": "Alta"
+  },
+  {
+    "id": "BD-INT:qa305-T-127",
+    "grupo": "Integracao SQL",
+    "teste": "UPDATE public.empresa SET nome_fantasia=NULL WHERE ctid=(SELECT ctid FROM public.empresa LIMIT 1)",
+    "status": "PASSOU",
+    "detalhe": "esperado=00000; obtido=00000; ",
+    "requisito": "CA-050/DR-BD-002",
+    "prioridade": "Alta"
+  },
+  {
+    "id": "BD-INT:qa305-T-128",
+    "grupo": "Integracao SQL",
+    "teste": "UPDATE public.empresa SET telefone=NULL WHERE ctid=(SELECT ctid FROM public.empresa LIMIT 1)",
+    "status": "PASSOU",
+    "detalhe": "esperado=00000; obtido=00000; ",
+    "requisito": "CA-050/DR-BD-002",
+    "prioridade": "Alta"
+  },
+  {
+    "id": "BD-INT:qa305-T-129",
+    "grupo": "Integracao SQL",
+    "teste": "UPDATE public.endereco SET tipo=NULL WHERE ctid=(SELECT ctid FROM public.endereco LIMIT 1)",
+    "status": "PASSOU",
+    "detalhe": "esperado=00000; obtido=00000; ",
+    "requisito": "CA-050/DR-BD-002",
+    "prioridade": "Alta"
+  },
+  {
+    "id": "BD-INT:qa305-T-130",
+    "grupo": "Integracao SQL",
+    "teste": "UPDATE public.endereco SET logradouro=NULL WHERE ctid=(SELECT ctid FROM public.endereco LIMIT 1)",
+    "status": "PASSOU",
+    "detalhe": "esperado=00000; obtido=00000; ",
+    "requisito": "CA-050/DR-BD-002",
+    "prioridade": "Alta"
+  },
+  {
+    "id": "BD-INT:qa305-T-131",
+    "grupo": "Integracao SQL",
+    "teste": "UPDATE public.endereco SET numero=NULL WHERE ctid=(SELECT ctid FROM public.endereco LIMIT 1)",
+    "status": "PASSOU",
+    "detalhe": "esperado=00000; obtido=00000; ",
+    "requisito": "CA-050/DR-BD-002",
+    "prioridade": "Alta"
+  },
+  {
+    "id": "BD-INT:qa305-T-132",
+    "grupo": "Integracao SQL",
+    "teste": "UPDATE public.endereco SET bairro=NULL WHERE ctid=(SELECT ctid FROM public.endereco LIMIT 1)",
+    "status": "PASSOU",
+    "detalhe": "esperado=00000; obtido=00000; ",
+    "requisito": "CA-050/DR-BD-002",
+    "prioridade": "Alta"
+  },
+  {
+    "id": "BD-INT:qa305-T-133",
+    "grupo": "Integracao SQL",
+    "teste": "UPDATE public.endereco SET cidade=NULL WHERE ctid=(SELECT ctid FROM public.endereco LIMIT 1)",
+    "status": "PASSOU",
+    "detalhe": "esperado=00000; obtido=00000; ",
+    "requisito": "CA-050/DR-BD-002",
+    "prioridade": "Alta"
+  },
+  {
+    "id": "BD-INT:qa305-T-134",
+    "grupo": "Integracao SQL",
+    "teste": "UPDATE public.endereco SET estado=NULL WHERE ctid=(SELECT ctid FROM public.endereco LIMIT 1)",
+    "status": "PASSOU",
+    "detalhe": "esperado=00000; obtido=00000; ",
+    "requisito": "CA-050/DR-BD-002",
+    "prioridade": "Alta"
+  },
+  {
+    "id": "BD-INT:qa305-T-135",
+    "grupo": "Integracao SQL",
+    "teste": "UPDATE public.endereco SET cep=NULL WHERE ctid=(SELECT ctid FROM public.endereco LIMIT 1)",
+    "status": "PASSOU",
+    "detalhe": "esperado=00000; obtido=00000; ",
+    "requisito": "CA-050/DR-BD-002",
+    "prioridade": "Alta"
+  },
+  {
+    "id": "BD-INT:qa305-T-136",
+    "grupo": "Integracao SQL",
+    "teste": "UPDATE public.endereco SET latitude=NULL WHERE ctid=(SELECT ctid FROM public.endereco LIMIT 1)",
+    "status": "PASSOU",
+    "detalhe": "esperado=00000; obtido=00000; ",
+    "requisito": "CA-050/DR-BD-002",
+    "prioridade": "Alta"
+  },
+  {
+    "id": "BD-INT:qa305-T-137",
+    "grupo": "Integracao SQL",
+    "teste": "UPDATE public.endereco SET longitude=NULL WHERE ctid=(SELECT ctid FROM public.endereco LIMIT 1)",
+    "status": "PASSOU",
+    "detalhe": "esperado=00000; obtido=00000; ",
+    "requisito": "CA-050/DR-BD-002",
+    "prioridade": "Alta"
+  },
+  {
+    "id": "BD-INT:qa305-T-138",
+    "grupo": "Integracao SQL",
+    "teste": "UPDATE public.pedido SET valor_comissao=NULL WHERE ctid=(SELECT ctid FROM public.pedido LIMIT 1)",
+    "status": "PASSOU",
+    "detalhe": "esperado=00000; obtido=00000; ",
+    "requisito": "CA-050/DR-BD-002",
+    "prioridade": "Alta"
+  },
+  {
+    "id": "BD-INT:qa305-T-139",
+    "grupo": "Integracao SQL",
+    "teste": "UPDATE public.pedido SET endereco_destino_id=NULL WHERE ctid=(SELECT ctid FROM public.pedido LIMIT 1)",
+    "status": "PASSOU",
+    "detalhe": "esperado=00000; obtido=00000; ",
+    "requisito": "CA-050/DR-BD-002",
+    "prioridade": "Alta"
+  },
+  {
+    "id": "BD-INT:qa305-T-140",
+    "grupo": "Integracao SQL",
+    "teste": "UPDATE public.pedido SET status=NULL WHERE ctid=(SELECT ctid FROM public.pedido LIMIT 1)",
+    "status": "PASSOU",
+    "detalhe": "esperado=00000; obtido=00000; ",
+    "requisito": "CA-050/DR-BD-002",
+    "prioridade": "Alta"
+  },
+  {
+    "id": "BD-INT:qa305-T-141",
+    "grupo": "Integracao SQL",
+    "teste": "UPDATE public.perfil SET descricao=NULL WHERE ctid=(SELECT ctid FROM public.perfil LIMIT 1)",
+    "status": "PASSOU",
+    "detalhe": "esperado=00000; obtido=00000; ",
+    "requisito": "CA-050/DR-BD-002",
+    "prioridade": "Alta"
+  },
+  {
+    "id": "BD-INT:qa305-T-142",
+    "grupo": "Integracao SQL",
+    "teste": "UPDATE public.processo_negociacao SET modo=NULL WHERE ctid=(SELECT ctid FROM public.processo_negociacao LIMIT 1)",
+    "status": "PASSOU",
+    "detalhe": "esperado=00000; obtido=00000; ",
+    "requisito": "CA-050/DR-BD-002",
+    "prioridade": "Alta"
+  },
+  {
+    "id": "BD-INT:qa305-T-143",
+    "grupo": "Integracao SQL",
+    "teste": "UPDATE public.processo_negociacao SET data_fim=NULL WHERE ctid=(SELECT ctid FROM public.processo_negociacao LIMIT 1)",
+    "status": "PASSOU",
+    "detalhe": "esperado=00000; obtido=00000; ",
+    "requisito": "CA-050/DR-BD-002",
+    "prioridade": "Alta"
+  },
+  {
+    "id": "BD-INT:qa305-T-144",
+    "grupo": "Integracao SQL",
+    "teste": "UPDATE public.processo_negociacao SET valor_reserva=NULL WHERE ctid=(SELECT ctid FROM public.processo_negociacao LIMIT 1)",
+    "status": "PASSOU",
+    "detalhe": "esperado=00000; obtido=00000; ",
+    "requisito": "CA-050/DR-BD-002",
+    "prioridade": "Alta"
+  },
+  {
+    "id": "BD-INT:qa305-T-145",
+    "grupo": "Integracao SQL",
+    "teste": "UPDATE public.produto SET descricao=NULL WHERE ctid=(SELECT ctid FROM public.produto LIMIT 1)",
+    "status": "PASSOU",
+    "detalhe": "esperado=00000; obtido=00000; ",
+    "requisito": "CA-050/DR-BD-002",
+    "prioridade": "Alta"
+  },
+  {
+    "id": "BD-INT:qa305-T-146",
+    "grupo": "Integracao SQL",
+    "teste": "UPDATE public.produto SET unidade_medida=NULL WHERE ctid=(SELECT ctid FROM public.produto LIMIT 1)",
+    "status": "PASSOU",
+    "detalhe": "esperado=00000; obtido=00000; ",
+    "requisito": "CA-050/DR-BD-002",
+    "prioridade": "Alta"
+  },
+  {
+    "id": "BD-INT:qa305-T-147",
+    "grupo": "Integracao SQL",
+    "teste": "UPDATE public.produto SET tipo_transporte_necessario=NULL WHERE ctid=(SELECT ctid FROM public.produto LIMIT 1)",
+    "status": "PASSOU",
+    "detalhe": "esperado=00000; obtido=00000; ",
+    "requisito": "CA-050/DR-BD-002",
+    "prioridade": "Alta"
+  },
+  {
+    "id": "BD-INT:qa305-T-148",
+    "grupo": "Integracao SQL",
+    "teste": "UPDATE public.solicitacao_frete SET status=NULL WHERE ctid=(SELECT ctid FROM public.solicitacao_frete LIMIT 1)",
+    "status": "PASSOU",
+    "detalhe": "esperado=00000; obtido=00000; ",
+    "requisito": "CA-050/DR-BD-002",
+    "prioridade": "Alta"
+  },
+  {
+    "id": "BD-INT:qa305-T-149",
+    "grupo": "Integracao SQL",
+    "teste": "UPDATE public.solicitacao_frete SET data_limite=NULL WHERE ctid=(SELECT ctid FROM public.solicitacao_frete LIMIT 1)",
+    "status": "PASSOU",
+    "detalhe": "esperado=00000; obtido=00000; ",
+    "requisito": "CA-050/DR-BD-002",
+    "prioridade": "Alta"
+  },
+  {
+    "id": "BD-INT:qa305-T-150",
+    "grupo": "Integracao SQL",
+    "teste": "UPDATE public.solicitacao_frete SET observacoes=NULL WHERE ctid=(SELECT ctid FROM public.solicitacao_frete LIMIT 1)",
+    "status": "PASSOU",
+    "detalhe": "esperado=00000; obtido=00000; ",
+    "requisito": "CA-050/DR-BD-002",
+    "prioridade": "Alta"
+  },
+  {
+    "id": "BD-INT:qa305-T-151",
+    "grupo": "Integracao SQL",
+    "teste": "UPDATE public.transportadora SET modal_transporte=NULL WHERE ctid=(SELECT ctid FROM public.transportadora LIMIT 1)",
+    "status": "PASSOU",
+    "detalhe": "esperado=00000; obtido=00000; ",
+    "requisito": "CA-050/DR-BD-002",
+    "prioridade": "Alta"
+  },
+  {
+    "id": "BD-INT:qa305-T-152",
+    "grupo": "Integracao SQL",
+    "teste": "UPDATE public.transportadora SET raio_atendimento=NULL WHERE ctid=(SELECT ctid FROM public.transportadora LIMIT 1)",
+    "status": "PASSOU",
+    "detalhe": "esperado=00000; obtido=00000; ",
+    "requisito": "CA-050/DR-BD-002",
+    "prioridade": "Alta"
+  },
+  {
+    "id": "BD-INT:qa305-T-153",
+    "grupo": "Integracao SQL",
+    "teste": "UPDATE public.transportadora SET cnh_antt=NULL WHERE ctid=(SELECT ctid FROM public.transportadora LIMIT 1)",
+    "status": "PASSOU",
+    "detalhe": "esperado=00000; obtido=00000; ",
+    "requisito": "CA-050/DR-BD-002",
+    "prioridade": "Alta"
+  },
+  {
+    "id": "BD-INT:qa305-T-154",
+    "grupo": "Integracao SQL",
+    "teste": "UPDATE public.transportadora SET avaliacao_media=NULL WHERE ctid=(SELECT ctid FROM public.transportadora LIMIT 1)",
+    "status": "PASSOU",
+    "detalhe": "esperado=00000; obtido=00000; ",
+    "requisito": "CA-050/DR-BD-002",
+    "prioridade": "Alta"
+  },
+  {
+    "id": "BD-INT:qa305-T-155",
+    "grupo": "Integracao SQL",
+    "teste": "UPDATE public.categoria_produto SET nome=repeat('x',101) WHERE ctid=(SELECT ctid FROM public.categoria_produto LIMIT 1)",
+    "status": "PASSOU",
+    "detalhe": "esperado=22001; obtido=22001; value too long for type character varying(100)",
+    "requisito": "CA-050/DR-BD-002",
+    "prioridade": "Alta"
+  },
+  {
+    "id": "BD-INT:qa305-T-156",
+    "grupo": "Integracao SQL",
+    "teste": "UPDATE public.categoria_produto SET nome=repeat('x',100) WHERE ctid=(SELECT ctid FROM public.categoria_produto LIMIT 1)",
+    "status": "PASSOU",
+    "detalhe": "esperado=00000; obtido=00000; ",
+    "requisito": "CA-050/DR-BD-002",
+    "prioridade": "Alta"
+  },
+  {
+    "id": "BD-INT:qa305-T-157",
+    "grupo": "Integracao SQL",
+    "teste": "UPDATE public.categoria_produto SET descricao=repeat('x',256) WHERE ctid=(SELECT ctid FROM public.categoria_produto LIMIT 1)",
+    "status": "PASSOU",
+    "detalhe": "esperado=22001; obtido=22001; value too long for type character varying(255)",
+    "requisito": "CA-050/DR-BD-002",
+    "prioridade": "Alta"
+  },
+  {
+    "id": "BD-INT:qa305-T-158",
+    "grupo": "Integracao SQL",
+    "teste": "UPDATE public.categoria_produto SET descricao=repeat('x',255) WHERE ctid=(SELECT ctid FROM public.categoria_produto LIMIT 1)",
+    "status": "PASSOU",
+    "detalhe": "esperado=00000; obtido=00000; ",
+    "requisito": "CA-050/DR-BD-002",
+    "prioridade": "Alta"
+  },
+  {
+    "id": "BD-INT:qa305-T-159",
+    "grupo": "Integracao SQL",
+    "teste": "UPDATE public.cotacao_frete SET valor_frete=power(10,14)::numeric WHERE ctid=(SELECT ctid FROM public.cotacao_frete LIMIT 1)",
+    "status": "PASSOU",
+    "detalhe": "esperado=22003; obtido=22003; numeric field overflow",
+    "requisito": "CA-050/DR-BD-002",
+    "prioridade": "Alta"
+  },
+  {
+    "id": "BD-INT:qa305-T-160",
+    "grupo": "Integracao SQL",
+    "teste": "UPDATE public.cotacao_frete SET valor_frete=(power(10::numeric,14::numeric)-power(10::numeric,-4::numeric)) WHERE ctid=(SELECT ctid FROM public.cotacao_frete LIMIT 1)",
+    "status": "PASSOU",
+    "detalhe": "esperado=00000; obtido=00000; ",
+    "requisito": "CA-050/DR-BD-002",
+    "prioridade": "Alta"
+  },
+  {
+    "id": "BD-INT:qa305-T-161",
+    "grupo": "Integracao SQL",
+    "teste": "UPDATE public.cotacao_frete SET prazo_entrega_dias=2147483648 WHERE ctid=(SELECT ctid FROM public.cotacao_frete LIMIT 1)",
+    "status": "PASSOU",
+    "detalhe": "esperado=22003; obtido=22003; integer out of range",
+    "requisito": "CA-050/DR-BD-002",
+    "prioridade": "Alta"
+  },
+  {
+    "id": "BD-INT:qa305-T-162",
+    "grupo": "Integracao SQL",
+    "teste": "UPDATE public.cotacao_frete SET prazo_entrega_dias='abc' WHERE ctid=(SELECT ctid FROM public.cotacao_frete LIMIT 1)",
+    "status": "PASSOU",
+    "detalhe": "esperado=22P02; obtido=22P02; invalid input syntax for type integer: \"abc\"",
+    "requisito": "CA-050/DR-BD-002",
+    "prioridade": "Alta"
+  },
+  {
+    "id": "BD-INT:qa305-T-163",
+    "grupo": "Integracao SQL",
+    "teste": "UPDATE public.cotacao_frete SET status=repeat('x',21) WHERE ctid=(SELECT ctid FROM public.cotacao_frete LIMIT 1)",
+    "status": "PASSOU",
+    "detalhe": "esperado=22001; obtido=22001; value too long for type character varying(20)",
+    "requisito": "CA-050/DR-BD-002",
+    "prioridade": "Alta"
+  },
+  {
+    "id": "BD-INT:qa305-T-164",
+    "grupo": "Integracao SQL",
+    "teste": "UPDATE public.cotacao_frete SET status=repeat('x',20) WHERE ctid=(SELECT ctid FROM public.cotacao_frete LIMIT 1)",
+    "status": "PASSOU",
+    "detalhe": "esperado=00000; obtido=00000; ",
+    "requisito": "CA-050/DR-BD-002",
+    "prioridade": "Alta"
+  },
+  {
+    "id": "BD-INT:qa305-T-165",
+    "grupo": "Integracao SQL",
+    "teste": "UPDATE public.cotacao_frete SET observacoes=repeat('x',256) WHERE ctid=(SELECT ctid FROM public.cotacao_frete LIMIT 1)",
+    "status": "PASSOU",
+    "detalhe": "esperado=22001; obtido=22001; value too long for type character varying(255)",
+    "requisito": "CA-050/DR-BD-002",
+    "prioridade": "Alta"
+  },
+  {
+    "id": "BD-INT:qa305-T-166",
+    "grupo": "Integracao SQL",
+    "teste": "UPDATE public.cotacao_frete SET observacoes=repeat('x',255) WHERE ctid=(SELECT ctid FROM public.cotacao_frete LIMIT 1)",
+    "status": "PASSOU",
+    "detalhe": "esperado=00000; obtido=00000; ",
+    "requisito": "CA-050/DR-BD-002",
+    "prioridade": "Alta"
+  },
+  {
+    "id": "BD-INT:qa305-T-167",
+    "grupo": "Integracao SQL",
+    "teste": "UPDATE public.demanda SET quantidade_desejada=2147483648 WHERE ctid=(SELECT ctid FROM public.demanda LIMIT 1)",
+    "status": "PASSOU",
+    "detalhe": "esperado=22003; obtido=22003; integer out of range",
+    "requisito": "CA-050/DR-BD-002",
+    "prioridade": "Alta"
+  },
+  {
+    "id": "BD-INT:qa305-T-168",
+    "grupo": "Integracao SQL",
+    "teste": "UPDATE public.demanda SET quantidade_desejada='abc' WHERE ctid=(SELECT ctid FROM public.demanda LIMIT 1)",
+    "status": "PASSOU",
+    "detalhe": "esperado=22P02; obtido=22P02; invalid input syntax for type integer: \"abc\"",
+    "requisito": "CA-050/DR-BD-002",
+    "prioridade": "Alta"
+  },
+  {
+    "id": "BD-INT:qa305-T-169",
+    "grupo": "Integracao SQL",
+    "teste": "UPDATE public.demanda SET tipo_demanda=repeat('x',21) WHERE ctid=(SELECT ctid FROM public.demanda LIMIT 1)",
+    "status": "PASSOU",
+    "detalhe": "esperado=22001; obtido=22001; value too long for type character varying(20)",
+    "requisito": "CA-050/DR-BD-002",
+    "prioridade": "Alta"
+  },
+  {
+    "id": "BD-INT:qa305-T-170",
+    "grupo": "Integracao SQL",
+    "teste": "UPDATE public.demanda SET tipo_demanda=repeat('x',20) WHERE ctid=(SELECT ctid FROM public.demanda LIMIT 1)",
+    "status": "PASSOU",
+    "detalhe": "esperado=00000; obtido=00000; ",
+    "requisito": "CA-050/DR-BD-002",
+    "prioridade": "Alta"
+  },
+  {
+    "id": "BD-INT:qa305-T-171",
+    "grupo": "Integracao SQL",
+    "teste": "UPDATE public.demanda SET preco_maximo=power(10,14)::numeric WHERE ctid=(SELECT ctid FROM public.demanda LIMIT 1)",
+    "status": "PASSOU",
+    "detalhe": "esperado=22003; obtido=22003; numeric field overflow",
+    "requisito": "CA-050/DR-BD-002",
+    "prioridade": "Alta"
+  },
+  {
+    "id": "BD-INT:qa305-T-172",
+    "grupo": "Integracao SQL",
+    "teste": "UPDATE public.demanda SET preco_maximo=(power(10::numeric,14::numeric)-power(10::numeric,-4::numeric)) WHERE ctid=(SELECT ctid FROM public.demanda LIMIT 1)",
+    "status": "PASSOU",
+    "detalhe": "esperado=00000; obtido=00000; ",
+    "requisito": "CA-050/DR-BD-002",
+    "prioridade": "Alta"
+  },
+  {
+    "id": "BD-INT:qa305-T-173",
+    "grupo": "Integracao SQL",
+    "teste": "UPDATE public.demanda SET frequencia=repeat('x',21) WHERE ctid=(SELECT ctid FROM public.demanda LIMIT 1)",
+    "status": "PASSOU",
+    "detalhe": "esperado=22001; obtido=22001; value too long for type character varying(20)",
+    "requisito": "CA-050/DR-BD-002",
+    "prioridade": "Alta"
+  },
+  {
+    "id": "BD-INT:qa305-T-174",
+    "grupo": "Integracao SQL",
+    "teste": "UPDATE public.demanda SET frequencia=repeat('x',20) WHERE ctid=(SELECT ctid FROM public.demanda LIMIT 1)",
+    "status": "PASSOU",
+    "detalhe": "esperado=00000; obtido=00000; ",
+    "requisito": "CA-050/DR-BD-002",
+    "prioridade": "Alta"
+  },
+  {
+    "id": "BD-INT:qa305-T-175",
+    "grupo": "Integracao SQL",
+    "teste": "UPDATE public.demanda SET preco_final=power(10,14)::numeric WHERE ctid=(SELECT ctid FROM public.demanda LIMIT 1)",
+    "status": "PASSOU",
+    "detalhe": "esperado=22003; obtido=22003; numeric field overflow",
+    "requisito": "CA-050/DR-BD-002",
+    "prioridade": "Alta"
+  },
+  {
+    "id": "BD-INT:qa305-T-176",
+    "grupo": "Integracao SQL",
+    "teste": "UPDATE public.demanda SET preco_final=(power(10::numeric,14::numeric)-power(10::numeric,-4::numeric)) WHERE ctid=(SELECT ctid FROM public.demanda LIMIT 1)",
+    "status": "PASSOU",
+    "detalhe": "esperado=00000; obtido=00000; ",
+    "requisito": "CA-050/DR-BD-002",
+    "prioridade": "Alta"
+  },
+  {
+    "id": "BD-INT:qa305-T-177",
+    "grupo": "Integracao SQL",
+    "teste": "UPDATE public.demanda SET valor_total=power(10,14)::numeric WHERE ctid=(SELECT ctid FROM public.demanda LIMIT 1)",
+    "status": "PASSOU",
+    "detalhe": "esperado=22003; obtido=22003; numeric field overflow",
+    "requisito": "CA-050/DR-BD-002",
+    "prioridade": "Alta"
+  },
+  {
+    "id": "BD-INT:qa305-T-178",
+    "grupo": "Integracao SQL",
+    "teste": "UPDATE public.demanda SET valor_total=(power(10::numeric,14::numeric)-power(10::numeric,-4::numeric)) WHERE ctid=(SELECT ctid FROM public.demanda LIMIT 1)",
+    "status": "PASSOU",
+    "detalhe": "esperado=00000; obtido=00000; ",
+    "requisito": "CA-050/DR-BD-002",
+    "prioridade": "Alta"
+  },
+  {
+    "id": "BD-INT:qa305-T-179",
+    "grupo": "Integracao SQL",
+    "teste": "UPDATE public.demanda SET valor_frete=power(10,14)::numeric WHERE ctid=(SELECT ctid FROM public.demanda LIMIT 1)",
+    "status": "PASSOU",
+    "detalhe": "esperado=22003; obtido=22003; numeric field overflow",
+    "requisito": "CA-050/DR-BD-002",
+    "prioridade": "Alta"
+  },
+  {
+    "id": "BD-INT:qa305-T-180",
+    "grupo": "Integracao SQL",
+    "teste": "UPDATE public.demanda SET valor_frete=(power(10::numeric,14::numeric)-power(10::numeric,-4::numeric)) WHERE ctid=(SELECT ctid FROM public.demanda LIMIT 1)",
+    "status": "PASSOU",
+    "detalhe": "esperado=00000; obtido=00000; ",
+    "requisito": "CA-050/DR-BD-002",
+    "prioridade": "Alta"
+  },
+  {
+    "id": "BD-INT:qa305-T-181",
+    "grupo": "Integracao SQL",
+    "teste": "UPDATE public.demanda SET status_frete=repeat('x',21) WHERE ctid=(SELECT ctid FROM public.demanda LIMIT 1)",
+    "status": "PASSOU",
+    "detalhe": "esperado=22001; obtido=22001; value too long for type character varying(20)",
+    "requisito": "CA-050/DR-BD-002",
+    "prioridade": "Alta"
+  },
+  {
+    "id": "BD-INT:qa305-T-182",
+    "grupo": "Integracao SQL",
+    "teste": "UPDATE public.demanda SET status_frete=repeat('x',20) WHERE ctid=(SELECT ctid FROM public.demanda LIMIT 1)",
+    "status": "PASSOU",
+    "detalhe": "esperado=00000; obtido=00000; ",
+    "requisito": "CA-050/DR-BD-002",
+    "prioridade": "Alta"
+  },
+  {
+    "id": "BD-INT:qa305-T-183",
+    "grupo": "Integracao SQL",
+    "teste": "UPDATE public.demanda SET status=repeat('x',21) WHERE ctid=(SELECT ctid FROM public.demanda LIMIT 1)",
+    "status": "PASSOU",
+    "detalhe": "esperado=22001; obtido=22001; value too long for type character varying(20)",
+    "requisito": "CA-050/DR-BD-002",
+    "prioridade": "Alta"
+  },
+  {
+    "id": "BD-INT:qa305-T-184",
+    "grupo": "Integracao SQL",
+    "teste": "UPDATE public.demanda SET status=repeat('x',20) WHERE ctid=(SELECT ctid FROM public.demanda LIMIT 1)",
+    "status": "PASSOU",
+    "detalhe": "esperado=00000; obtido=00000; ",
+    "requisito": "CA-050/DR-BD-002",
+    "prioridade": "Alta"
+  },
+  {
+    "id": "BD-INT:qa305-T-185",
+    "grupo": "Integracao SQL",
+    "teste": "UPDATE public.empresa SET razao_social=repeat('x',151) WHERE ctid=(SELECT ctid FROM public.empresa LIMIT 1)",
+    "status": "PASSOU",
+    "detalhe": "esperado=22001; obtido=22001; value too long for type character varying(150)",
+    "requisito": "CA-050/DR-BD-002",
+    "prioridade": "Alta"
+  },
+  {
+    "id": "BD-INT:qa305-T-186",
+    "grupo": "Integracao SQL",
+    "teste": "UPDATE public.empresa SET razao_social=repeat('x',150) WHERE ctid=(SELECT ctid FROM public.empresa LIMIT 1)",
+    "status": "PASSOU",
+    "detalhe": "esperado=00000; obtido=00000; ",
+    "requisito": "CA-050/DR-BD-002",
+    "prioridade": "Alta"
+  },
+  {
+    "id": "BD-INT:qa305-T-187",
+    "grupo": "Integracao SQL",
+    "teste": "UPDATE public.empresa SET nome_fantasia=repeat('x',151) WHERE ctid=(SELECT ctid FROM public.empresa LIMIT 1)",
+    "status": "PASSOU",
+    "detalhe": "esperado=22001; obtido=22001; value too long for type character varying(150)",
+    "requisito": "CA-050/DR-BD-002",
+    "prioridade": "Alta"
+  },
+  {
+    "id": "BD-INT:qa305-T-188",
+    "grupo": "Integracao SQL",
+    "teste": "UPDATE public.empresa SET nome_fantasia=repeat('x',150) WHERE ctid=(SELECT ctid FROM public.empresa LIMIT 1)",
+    "status": "PASSOU",
+    "detalhe": "esperado=00000; obtido=00000; ",
+    "requisito": "CA-050/DR-BD-002",
+    "prioridade": "Alta"
+  },
+  {
+    "id": "BD-INT:qa305-T-189",
+    "grupo": "Integracao SQL",
+    "teste": "UPDATE public.empresa SET cnpj=repeat('x',15) WHERE ctid=(SELECT ctid FROM public.empresa LIMIT 1)",
+    "status": "PASSOU",
+    "detalhe": "esperado=22001; obtido=22001; value too long for type character varying(14)",
+    "requisito": "CA-050/DR-BD-002",
+    "prioridade": "Alta"
+  },
+  {
+    "id": "BD-INT:qa305-T-190",
+    "grupo": "Integracao SQL",
+    "teste": "UPDATE public.empresa SET cnpj=repeat('x',14) WHERE ctid=(SELECT ctid FROM public.empresa LIMIT 1)",
+    "status": "PASSOU",
+    "detalhe": "esperado=00000; obtido=00000; ",
+    "requisito": "CA-050/DR-BD-002",
+    "prioridade": "Alta"
+  },
+  {
+    "id": "BD-INT:qa305-T-191",
+    "grupo": "Integracao SQL",
+    "teste": "UPDATE public.empresa SET email=repeat('x',151) WHERE ctid=(SELECT ctid FROM public.empresa LIMIT 1)",
+    "status": "PASSOU",
+    "detalhe": "esperado=22001; obtido=22001; value too long for type character varying(150)",
+    "requisito": "CA-050/DR-BD-002",
+    "prioridade": "Alta"
+  },
+  {
+    "id": "BD-INT:qa305-T-192",
+    "grupo": "Integracao SQL",
+    "teste": "UPDATE public.empresa SET email=repeat('x',150) WHERE ctid=(SELECT ctid FROM public.empresa LIMIT 1)",
+    "status": "PASSOU",
+    "detalhe": "esperado=00000; obtido=00000; ",
+    "requisito": "CA-050/DR-BD-002",
+    "prioridade": "Alta"
+  },
+  {
+    "id": "BD-INT:qa305-T-193",
+    "grupo": "Integracao SQL",
+    "teste": "UPDATE public.empresa SET telefone=repeat('x',21) WHERE ctid=(SELECT ctid FROM public.empresa LIMIT 1)",
+    "status": "PASSOU",
+    "detalhe": "esperado=22001; obtido=22001; value too long for type character varying(20)",
+    "requisito": "CA-050/DR-BD-002",
+    "prioridade": "Alta"
+  },
+  {
+    "id": "BD-INT:qa305-T-194",
+    "grupo": "Integracao SQL",
+    "teste": "UPDATE public.empresa SET telefone=repeat('x',20) WHERE ctid=(SELECT ctid FROM public.empresa LIMIT 1)",
+    "status": "PASSOU",
+    "detalhe": "esperado=00000; obtido=00000; ",
+    "requisito": "CA-050/DR-BD-002",
+    "prioridade": "Alta"
+  },
+  {
+    "id": "BD-INT:qa305-T-195",
+    "grupo": "Integracao SQL",
+    "teste": "UPDATE public.empresa SET senha_hash=repeat('x',256) WHERE ctid=(SELECT ctid FROM public.empresa LIMIT 1)",
+    "status": "PASSOU",
+    "detalhe": "esperado=22001; obtido=22001; value too long for type character varying(255)",
+    "requisito": "CA-050/DR-BD-002",
+    "prioridade": "Alta"
+  },
+  {
+    "id": "BD-INT:qa305-T-196",
+    "grupo": "Integracao SQL",
+    "teste": "UPDATE public.empresa SET senha_hash=repeat('x',255) WHERE ctid=(SELECT ctid FROM public.empresa LIMIT 1)",
+    "status": "PASSOU",
+    "detalhe": "esperado=00000; obtido=00000; ",
+    "requisito": "CA-050/DR-BD-002",
+    "prioridade": "Alta"
+  },
+  {
+    "id": "BD-INT:qa305-T-197",
+    "grupo": "Integracao SQL",
+    "teste": "UPDATE public.empresa SET status=repeat('x',21) WHERE ctid=(SELECT ctid FROM public.empresa LIMIT 1)",
+    "status": "PASSOU",
+    "detalhe": "esperado=22001; obtido=22001; value too long for type character varying(20)",
+    "requisito": "CA-050/DR-BD-002",
+    "prioridade": "Alta"
+  },
+  {
+    "id": "BD-INT:qa305-T-198",
+    "grupo": "Integracao SQL",
+    "teste": "UPDATE public.empresa SET status=repeat('x',20) WHERE ctid=(SELECT ctid FROM public.empresa LIMIT 1)",
+    "status": "PASSOU",
+    "detalhe": "esperado=00000; obtido=00000; ",
+    "requisito": "CA-050/DR-BD-002",
+    "prioridade": "Alta"
+  },
+  {
+    "id": "BD-INT:qa305-T-199",
+    "grupo": "Integracao SQL",
+    "teste": "UPDATE public.endereco SET tipo=repeat('x',31) WHERE ctid=(SELECT ctid FROM public.endereco LIMIT 1)",
+    "status": "PASSOU",
+    "detalhe": "esperado=22001; obtido=22001; value too long for type character varying(30)",
+    "requisito": "CA-050/DR-BD-002",
+    "prioridade": "Alta"
+  },
+  {
+    "id": "BD-INT:qa305-T-200",
+    "grupo": "Integracao SQL",
+    "teste": "UPDATE public.endereco SET tipo=repeat('x',30) WHERE ctid=(SELECT ctid FROM public.endereco LIMIT 1)",
+    "status": "PASSOU",
+    "detalhe": "esperado=00000; obtido=00000; ",
+    "requisito": "CA-050/DR-BD-002",
+    "prioridade": "Alta"
+  },
+  {
+    "id": "BD-INT:qa305-T-201",
+    "grupo": "Integracao SQL",
+    "teste": "UPDATE public.endereco SET logradouro=repeat('x',151) WHERE ctid=(SELECT ctid FROM public.endereco LIMIT 1)",
+    "status": "PASSOU",
+    "detalhe": "esperado=22001; obtido=22001; value too long for type character varying(150)",
+    "requisito": "CA-050/DR-BD-002",
+    "prioridade": "Alta"
+  },
+  {
+    "id": "BD-INT:qa305-T-202",
+    "grupo": "Integracao SQL",
+    "teste": "UPDATE public.endereco SET logradouro=repeat('x',150) WHERE ctid=(SELECT ctid FROM public.endereco LIMIT 1)",
+    "status": "PASSOU",
+    "detalhe": "esperado=00000; obtido=00000; ",
+    "requisito": "CA-050/DR-BD-002",
+    "prioridade": "Alta"
+  },
+  {
+    "id": "BD-INT:qa305-T-203",
+    "grupo": "Integracao SQL",
+    "teste": "UPDATE public.endereco SET numero=repeat('x',21) WHERE ctid=(SELECT ctid FROM public.endereco LIMIT 1)",
+    "status": "PASSOU",
+    "detalhe": "esperado=22001; obtido=22001; value too long for type character varying(20)",
+    "requisito": "CA-050/DR-BD-002",
+    "prioridade": "Alta"
+  },
+  {
+    "id": "BD-INT:qa305-T-204",
+    "grupo": "Integracao SQL",
+    "teste": "UPDATE public.endereco SET numero=repeat('x',20) WHERE ctid=(SELECT ctid FROM public.endereco LIMIT 1)",
+    "status": "PASSOU",
+    "detalhe": "esperado=00000; obtido=00000; ",
+    "requisito": "CA-050/DR-BD-002",
+    "prioridade": "Alta"
+  },
+  {
+    "id": "BD-INT:qa305-T-205",
+    "grupo": "Integracao SQL",
+    "teste": "UPDATE public.endereco SET bairro=repeat('x',101) WHERE ctid=(SELECT ctid FROM public.endereco LIMIT 1)",
+    "status": "PASSOU",
+    "detalhe": "esperado=22001; obtido=22001; value too long for type character varying(100)",
+    "requisito": "CA-050/DR-BD-002",
+    "prioridade": "Alta"
+  },
+  {
+    "id": "BD-INT:qa305-T-206",
+    "grupo": "Integracao SQL",
+    "teste": "UPDATE public.endereco SET bairro=repeat('x',100) WHERE ctid=(SELECT ctid FROM public.endereco LIMIT 1)",
+    "status": "PASSOU",
+    "detalhe": "esperado=00000; obtido=00000; ",
+    "requisito": "CA-050/DR-BD-002",
+    "prioridade": "Alta"
+  },
+  {
+    "id": "BD-INT:qa305-T-207",
+    "grupo": "Integracao SQL",
+    "teste": "UPDATE public.endereco SET cidade=repeat('x',101) WHERE ctid=(SELECT ctid FROM public.endereco LIMIT 1)",
+    "status": "PASSOU",
+    "detalhe": "esperado=22001; obtido=22001; value too long for type character varying(100)",
+    "requisito": "CA-050/DR-BD-002",
+    "prioridade": "Alta"
+  },
+  {
+    "id": "BD-INT:qa305-T-208",
+    "grupo": "Integracao SQL",
+    "teste": "UPDATE public.endereco SET cidade=repeat('x',100) WHERE ctid=(SELECT ctid FROM public.endereco LIMIT 1)",
+    "status": "PASSOU",
+    "detalhe": "esperado=00000; obtido=00000; ",
+    "requisito": "CA-050/DR-BD-002",
+    "prioridade": "Alta"
+  },
+  {
+    "id": "BD-INT:qa305-T-209",
+    "grupo": "Integracao SQL",
+    "teste": "UPDATE public.endereco SET estado=repeat('x',3) WHERE ctid=(SELECT ctid FROM public.endereco LIMIT 1)",
+    "status": "PASSOU",
+    "detalhe": "esperado=22001; obtido=22001; value too long for type character varying(2)",
+    "requisito": "CA-050/DR-BD-002",
+    "prioridade": "Alta"
+  },
+  {
+    "id": "BD-INT:qa305-T-210",
+    "grupo": "Integracao SQL",
+    "teste": "UPDATE public.endereco SET estado=repeat('x',2) WHERE ctid=(SELECT ctid FROM public.endereco LIMIT 1)",
+    "status": "PASSOU",
+    "detalhe": "esperado=00000; obtido=00000; ",
+    "requisito": "CA-050/DR-BD-002",
+    "prioridade": "Alta"
+  },
+  {
+    "id": "BD-INT:qa305-T-211",
+    "grupo": "Integracao SQL",
+    "teste": "UPDATE public.endereco SET cep=repeat('x',9) WHERE ctid=(SELECT ctid FROM public.endereco LIMIT 1)",
+    "status": "PASSOU",
+    "detalhe": "esperado=22001; obtido=22001; value too long for type character varying(8)",
+    "requisito": "CA-050/DR-BD-002",
+    "prioridade": "Alta"
+  },
+  {
+    "id": "BD-INT:qa305-T-212",
+    "grupo": "Integracao SQL",
+    "teste": "UPDATE public.endereco SET cep=repeat('x',8) WHERE ctid=(SELECT ctid FROM public.endereco LIMIT 1)",
+    "status": "PASSOU",
+    "detalhe": "esperado=00000; obtido=00000; ",
+    "requisito": "CA-050/DR-BD-002",
+    "prioridade": "Alta"
+  },
+  {
+    "id": "BD-INT:qa305-T-213",
+    "grupo": "Integracao SQL",
+    "teste": "UPDATE public.endereco SET latitude=power(10,2)::numeric WHERE ctid=(SELECT ctid FROM public.endereco LIMIT 1)",
+    "status": "PASSOU",
+    "detalhe": "esperado=22003; obtido=22003; numeric field overflow",
+    "requisito": "CA-050/DR-BD-002",
+    "prioridade": "Alta"
+  },
+  {
+    "id": "BD-INT:qa305-T-214",
+    "grupo": "Integracao SQL",
+    "teste": "UPDATE public.endereco SET latitude=(power(10::numeric,2::numeric)-power(10::numeric,-8::numeric)) WHERE ctid=(SELECT ctid FROM public.endereco LIMIT 1)",
+    "status": "PASSOU",
+    "detalhe": "esperado=00000; obtido=00000; ",
+    "requisito": "CA-050/DR-BD-002",
+    "prioridade": "Alta"
+  },
+  {
+    "id": "BD-INT:qa305-T-215",
+    "grupo": "Integracao SQL",
+    "teste": "UPDATE public.endereco SET longitude=power(10,3)::numeric WHERE ctid=(SELECT ctid FROM public.endereco LIMIT 1)",
+    "status": "PASSOU",
+    "detalhe": "esperado=22003; obtido=22003; numeric field overflow",
+    "requisito": "CA-050/DR-BD-002",
+    "prioridade": "Alta"
+  },
+  {
+    "id": "BD-INT:qa305-T-216",
+    "grupo": "Integracao SQL",
+    "teste": "UPDATE public.endereco SET longitude=(power(10::numeric,3::numeric)-power(10::numeric,-8::numeric)) WHERE ctid=(SELECT ctid FROM public.endereco LIMIT 1)",
+    "status": "PASSOU",
+    "detalhe": "esperado=00000; obtido=00000; ",
+    "requisito": "CA-050/DR-BD-002",
+    "prioridade": "Alta"
+  },
+  {
+    "id": "BD-INT:qa305-T-217",
+    "grupo": "Integracao SQL",
+    "teste": "UPDATE public.fornecimento SET preco_unitario=power(10,14)::numeric WHERE ctid=(SELECT ctid FROM public.fornecimento LIMIT 1)",
+    "status": "PASSOU",
+    "detalhe": "esperado=22003; obtido=22003; numeric field overflow",
+    "requisito": "CA-050/DR-BD-002",
+    "prioridade": "Alta"
+  },
+  {
+    "id": "BD-INT:qa305-T-218",
+    "grupo": "Integracao SQL",
+    "teste": "UPDATE public.fornecimento SET preco_unitario=(power(10::numeric,14::numeric)-power(10::numeric,-4::numeric)) WHERE ctid=(SELECT ctid FROM public.fornecimento LIMIT 1)",
+    "status": "PASSOU",
+    "detalhe": "esperado=00000; obtido=00000; ",
+    "requisito": "CA-050/DR-BD-002",
+    "prioridade": "Alta"
+  },
+  {
+    "id": "BD-INT:qa305-T-219",
+    "grupo": "Integracao SQL",
+    "teste": "UPDATE public.fornecimento SET quantidade_disponivel=2147483648 WHERE ctid=(SELECT ctid FROM public.fornecimento LIMIT 1)",
+    "status": "PASSOU",
+    "detalhe": "esperado=22003; obtido=22003; integer out of range",
+    "requisito": "CA-050/DR-BD-002",
+    "prioridade": "Alta"
+  },
+  {
+    "id": "BD-INT:qa305-T-220",
+    "grupo": "Integracao SQL",
+    "teste": "UPDATE public.fornecimento SET quantidade_disponivel='abc' WHERE ctid=(SELECT ctid FROM public.fornecimento LIMIT 1)",
+    "status": "PASSOU",
+    "detalhe": "esperado=22P02; obtido=22P02; invalid input syntax for type integer: \"abc\"",
+    "requisito": "CA-050/DR-BD-002",
+    "prioridade": "Alta"
+  },
+  {
+    "id": "BD-INT:qa305-T-221",
+    "grupo": "Integracao SQL",
+    "teste": "UPDATE public.pedido SET quantidade=2147483648 WHERE ctid=(SELECT ctid FROM public.pedido LIMIT 1)",
+    "status": "PASSOU",
+    "detalhe": "esperado=22003; obtido=22003; integer out of range",
+    "requisito": "CA-050/DR-BD-002",
+    "prioridade": "Alta"
+  },
+  {
+    "id": "BD-INT:qa305-T-222",
+    "grupo": "Integracao SQL",
+    "teste": "UPDATE public.pedido SET quantidade='abc' WHERE ctid=(SELECT ctid FROM public.pedido LIMIT 1)",
+    "status": "PASSOU",
+    "detalhe": "esperado=22P02; obtido=22P02; invalid input syntax for type integer: \"abc\"",
+    "requisito": "CA-050/DR-BD-002",
+    "prioridade": "Alta"
+  },
+  {
+    "id": "BD-INT:qa305-T-223",
+    "grupo": "Integracao SQL",
+    "teste": "UPDATE public.pedido SET valor_unitario=power(10,14)::numeric WHERE ctid=(SELECT ctid FROM public.pedido LIMIT 1)",
+    "status": "PASSOU",
+    "detalhe": "esperado=22003; obtido=22003; numeric field overflow",
+    "requisito": "CA-050/DR-BD-002",
+    "prioridade": "Alta"
+  },
+  {
+    "id": "BD-INT:qa305-T-224",
+    "grupo": "Integracao SQL",
+    "teste": "UPDATE public.pedido SET valor_unitario=(power(10::numeric,14::numeric)-power(10::numeric,-4::numeric)) WHERE ctid=(SELECT ctid FROM public.pedido LIMIT 1)",
+    "status": "PASSOU",
+    "detalhe": "esperado=00000; obtido=00000; ",
+    "requisito": "CA-050/DR-BD-002",
+    "prioridade": "Alta"
+  },
+  {
+    "id": "BD-INT:qa305-T-225",
+    "grupo": "Integracao SQL",
+    "teste": "UPDATE public.pedido SET valor_total=power(10,14)::numeric WHERE ctid=(SELECT ctid FROM public.pedido LIMIT 1)",
+    "status": "PASSOU",
+    "detalhe": "esperado=22003; obtido=22003; numeric field overflow",
+    "requisito": "CA-050/DR-BD-002",
+    "prioridade": "Alta"
+  },
+  {
+    "id": "BD-INT:qa305-T-226",
+    "grupo": "Integracao SQL",
+    "teste": "UPDATE public.pedido SET valor_total=(power(10::numeric,14::numeric)-power(10::numeric,-4::numeric)) WHERE ctid=(SELECT ctid FROM public.pedido LIMIT 1)",
+    "status": "PASSOU",
+    "detalhe": "esperado=00000; obtido=00000; ",
+    "requisito": "CA-050/DR-BD-002",
+    "prioridade": "Alta"
+  },
+  {
+    "id": "BD-INT:qa305-T-227",
+    "grupo": "Integracao SQL",
+    "teste": "UPDATE public.pedido SET valor_comissao=power(10,14)::numeric WHERE ctid=(SELECT ctid FROM public.pedido LIMIT 1)",
+    "status": "PASSOU",
+    "detalhe": "esperado=22003; obtido=22003; numeric field overflow",
+    "requisito": "CA-050/DR-BD-002",
+    "prioridade": "Alta"
+  },
+  {
+    "id": "BD-INT:qa305-T-228",
+    "grupo": "Integracao SQL",
+    "teste": "UPDATE public.pedido SET valor_comissao=(power(10::numeric,14::numeric)-power(10::numeric,-4::numeric)) WHERE ctid=(SELECT ctid FROM public.pedido LIMIT 1)",
+    "status": "PASSOU",
+    "detalhe": "esperado=00000; obtido=00000; ",
+    "requisito": "CA-050/DR-BD-002",
+    "prioridade": "Alta"
+  },
+  {
+    "id": "BD-INT:qa305-T-229",
+    "grupo": "Integracao SQL",
+    "teste": "UPDATE public.pedido SET status=repeat('x',21) WHERE ctid=(SELECT ctid FROM public.pedido LIMIT 1)",
+    "status": "PASSOU",
+    "detalhe": "esperado=22001; obtido=22001; value too long for type character varying(20)",
+    "requisito": "CA-050/DR-BD-002",
+    "prioridade": "Alta"
+  },
+  {
+    "id": "BD-INT:qa305-T-230",
+    "grupo": "Integracao SQL",
+    "teste": "UPDATE public.pedido SET status=repeat('x',20) WHERE ctid=(SELECT ctid FROM public.pedido LIMIT 1)",
+    "status": "PASSOU",
+    "detalhe": "esperado=00000; obtido=00000; ",
+    "requisito": "CA-050/DR-BD-002",
+    "prioridade": "Alta"
+  },
+  {
+    "id": "BD-INT:qa305-T-231",
+    "grupo": "Integracao SQL",
+    "teste": "UPDATE public.perfil SET nome=repeat('x',51) WHERE ctid=(SELECT ctid FROM public.perfil LIMIT 1)",
+    "status": "PASSOU",
+    "detalhe": "esperado=22001; obtido=22001; value too long for type character varying(50)",
+    "requisito": "CA-050/DR-BD-002",
+    "prioridade": "Alta"
+  },
+  {
+    "id": "BD-INT:qa305-T-232",
+    "grupo": "Integracao SQL",
+    "teste": "UPDATE public.perfil SET nome=repeat('x',50) WHERE ctid=(SELECT ctid FROM public.perfil LIMIT 1)",
+    "status": "PASSOU",
+    "detalhe": "esperado=00000; obtido=00000; ",
+    "requisito": "CA-050/DR-BD-002",
+    "prioridade": "Alta"
+  },
+  {
+    "id": "BD-INT:qa305-T-233",
+    "grupo": "Integracao SQL",
+    "teste": "UPDATE public.perfil SET descricao=repeat('x',256) WHERE ctid=(SELECT ctid FROM public.perfil LIMIT 1)",
+    "status": "PASSOU",
+    "detalhe": "esperado=22001; obtido=22001; value too long for type character varying(255)",
+    "requisito": "CA-050/DR-BD-002",
+    "prioridade": "Alta"
+  },
+  {
+    "id": "BD-INT:qa305-T-234",
+    "grupo": "Integracao SQL",
+    "teste": "UPDATE public.perfil SET descricao=repeat('x',255) WHERE ctid=(SELECT ctid FROM public.perfil LIMIT 1)",
+    "status": "PASSOU",
+    "detalhe": "esperado=00000; obtido=00000; ",
+    "requisito": "CA-050/DR-BD-002",
+    "prioridade": "Alta"
+  },
+  {
+    "id": "BD-INT:qa305-T-235",
+    "grupo": "Integracao SQL",
+    "teste": "UPDATE public.processo_negociacao SET modo=repeat('x',21) WHERE ctid=(SELECT ctid FROM public.processo_negociacao LIMIT 1)",
+    "status": "PASSOU",
+    "detalhe": "esperado=22001; obtido=22001; value too long for type character varying(20)",
+    "requisito": "CA-050/DR-BD-002",
+    "prioridade": "Alta"
+  },
+  {
+    "id": "BD-INT:qa305-T-236",
+    "grupo": "Integracao SQL",
+    "teste": "UPDATE public.processo_negociacao SET modo=repeat('x',20) WHERE ctid=(SELECT ctid FROM public.processo_negociacao LIMIT 1)",
+    "status": "PASSOU",
+    "detalhe": "esperado=00000; obtido=00000; ",
+    "requisito": "CA-050/DR-BD-002",
+    "prioridade": "Alta"
+  },
+  {
+    "id": "BD-INT:qa305-T-237",
+    "grupo": "Integracao SQL",
+    "teste": "UPDATE public.processo_negociacao SET status=repeat('x',21) WHERE ctid=(SELECT ctid FROM public.processo_negociacao LIMIT 1)",
+    "status": "PASSOU",
+    "detalhe": "esperado=22001; obtido=22001; value too long for type character varying(20)",
+    "requisito": "CA-050/DR-BD-002",
+    "prioridade": "Alta"
+  },
+  {
+    "id": "BD-INT:qa305-T-238",
+    "grupo": "Integracao SQL",
+    "teste": "UPDATE public.processo_negociacao SET status=repeat('x',20) WHERE ctid=(SELECT ctid FROM public.processo_negociacao LIMIT 1)",
+    "status": "PASSOU",
+    "detalhe": "esperado=00000; obtido=00000; ",
+    "requisito": "CA-050/DR-BD-002",
+    "prioridade": "Alta"
+  },
+  {
+    "id": "BD-INT:qa305-T-239",
+    "grupo": "Integracao SQL",
+    "teste": "UPDATE public.processo_negociacao SET valor_reserva=power(10,14)::numeric WHERE ctid=(SELECT ctid FROM public.processo_negociacao LIMIT 1)",
+    "status": "PASSOU",
+    "detalhe": "esperado=22003; obtido=22003; numeric field overflow",
+    "requisito": "CA-050/DR-BD-002",
+    "prioridade": "Alta"
+  },
+  {
+    "id": "BD-INT:qa305-T-240",
+    "grupo": "Integracao SQL",
+    "teste": "UPDATE public.processo_negociacao SET valor_reserva=(power(10::numeric,14::numeric)-power(10::numeric,-4::numeric)) WHERE ctid=(SELECT ctid FROM public.processo_negociacao LIMIT 1)",
+    "status": "PASSOU",
+    "detalhe": "esperado=00000; obtido=00000; ",
+    "requisito": "CA-050/DR-BD-002",
+    "prioridade": "Alta"
+  },
+  {
+    "id": "BD-INT:qa305-T-241",
+    "grupo": "Integracao SQL",
+    "teste": "UPDATE public.produto SET nome=repeat('x',151) WHERE ctid=(SELECT ctid FROM public.produto LIMIT 1)",
+    "status": "PASSOU",
+    "detalhe": "esperado=22001; obtido=22001; value too long for type character varying(150)",
+    "requisito": "CA-050/DR-BD-002",
+    "prioridade": "Alta"
+  },
+  {
+    "id": "BD-INT:qa305-T-242",
+    "grupo": "Integracao SQL",
+    "teste": "UPDATE public.produto SET nome=repeat('x',150) WHERE ctid=(SELECT ctid FROM public.produto LIMIT 1)",
+    "status": "PASSOU",
+    "detalhe": "esperado=00000; obtido=00000; ",
+    "requisito": "CA-050/DR-BD-002",
+    "prioridade": "Alta"
+  },
+  {
+    "id": "BD-INT:qa305-T-243",
+    "grupo": "Integracao SQL",
+    "teste": "UPDATE public.produto SET descricao=repeat('x',256) WHERE ctid=(SELECT ctid FROM public.produto LIMIT 1)",
+    "status": "PASSOU",
+    "detalhe": "esperado=22001; obtido=22001; value too long for type character varying(255)",
+    "requisito": "CA-050/DR-BD-002",
+    "prioridade": "Alta"
+  },
+  {
+    "id": "BD-INT:qa305-T-244",
+    "grupo": "Integracao SQL",
+    "teste": "UPDATE public.produto SET descricao=repeat('x',255) WHERE ctid=(SELECT ctid FROM public.produto LIMIT 1)",
+    "status": "PASSOU",
+    "detalhe": "esperado=00000; obtido=00000; ",
+    "requisito": "CA-050/DR-BD-002",
+    "prioridade": "Alta"
+  },
+  {
+    "id": "BD-INT:qa305-T-245",
+    "grupo": "Integracao SQL",
+    "teste": "UPDATE public.produto SET unidade_medida=repeat('x',31) WHERE ctid=(SELECT ctid FROM public.produto LIMIT 1)",
+    "status": "PASSOU",
+    "detalhe": "esperado=22001; obtido=22001; value too long for type character varying(30)",
+    "requisito": "CA-050/DR-BD-002",
+    "prioridade": "Alta"
+  },
+  {
+    "id": "BD-INT:qa305-T-246",
+    "grupo": "Integracao SQL",
+    "teste": "UPDATE public.produto SET unidade_medida=repeat('x',30) WHERE ctid=(SELECT ctid FROM public.produto LIMIT 1)",
+    "status": "PASSOU",
+    "detalhe": "esperado=00000; obtido=00000; ",
+    "requisito": "CA-050/DR-BD-002",
+    "prioridade": "Alta"
+  },
+  {
+    "id": "BD-INT:qa305-T-247",
+    "grupo": "Integracao SQL",
+    "teste": "UPDATE public.produto SET tipo_transporte_necessario=repeat('x',51) WHERE ctid=(SELECT ctid FROM public.produto LIMIT 1)",
+    "status": "PASSOU",
+    "detalhe": "esperado=22001; obtido=22001; value too long for type character varying(50)",
+    "requisito": "CA-050/DR-BD-002",
+    "prioridade": "Alta"
+  },
+  {
+    "id": "BD-INT:qa305-T-248",
+    "grupo": "Integracao SQL",
+    "teste": "UPDATE public.produto SET tipo_transporte_necessario=repeat('x',50) WHERE ctid=(SELECT ctid FROM public.produto LIMIT 1)",
+    "status": "PASSOU",
+    "detalhe": "esperado=00000; obtido=00000; ",
+    "requisito": "CA-050/DR-BD-002",
+    "prioridade": "Alta"
+  },
+  {
+    "id": "BD-INT:qa305-T-249",
+    "grupo": "Integracao SQL",
+    "teste": "UPDATE public.solicitacao_frete SET status=repeat('x',21) WHERE ctid=(SELECT ctid FROM public.solicitacao_frete LIMIT 1)",
+    "status": "PASSOU",
+    "detalhe": "esperado=22001; obtido=22001; value too long for type character varying(20)",
+    "requisito": "CA-050/DR-BD-002",
+    "prioridade": "Alta"
+  },
+  {
+    "id": "BD-INT:qa305-T-250",
+    "grupo": "Integracao SQL",
+    "teste": "UPDATE public.solicitacao_frete SET status=repeat('x',20) WHERE ctid=(SELECT ctid FROM public.solicitacao_frete LIMIT 1)",
+    "status": "PASSOU",
+    "detalhe": "esperado=00000; obtido=00000; ",
+    "requisito": "CA-050/DR-BD-002",
+    "prioridade": "Alta"
+  },
+  {
+    "id": "BD-INT:qa305-T-251",
+    "grupo": "Integracao SQL",
+    "teste": "UPDATE public.solicitacao_frete SET observacoes=repeat('x',256) WHERE ctid=(SELECT ctid FROM public.solicitacao_frete LIMIT 1)",
+    "status": "PASSOU",
+    "detalhe": "esperado=22001; obtido=22001; value too long for type character varying(255)",
+    "requisito": "CA-050/DR-BD-002",
+    "prioridade": "Alta"
+  },
+  {
+    "id": "BD-INT:qa305-T-252",
+    "grupo": "Integracao SQL",
+    "teste": "UPDATE public.solicitacao_frete SET observacoes=repeat('x',255) WHERE ctid=(SELECT ctid FROM public.solicitacao_frete LIMIT 1)",
+    "status": "PASSOU",
+    "detalhe": "esperado=00000; obtido=00000; ",
+    "requisito": "CA-050/DR-BD-002",
+    "prioridade": "Alta"
+  },
+  {
+    "id": "BD-INT:qa305-T-253",
+    "grupo": "Integracao SQL",
+    "teste": "UPDATE public.transportadora SET modal_transporte=repeat('x',31) WHERE ctid=(SELECT ctid FROM public.transportadora LIMIT 1)",
+    "status": "PASSOU",
+    "detalhe": "esperado=22001; obtido=22001; value too long for type character varying(30)",
+    "requisito": "CA-050/DR-BD-002",
+    "prioridade": "Alta"
+  },
+  {
+    "id": "BD-INT:qa305-T-254",
+    "grupo": "Integracao SQL",
+    "teste": "UPDATE public.transportadora SET modal_transporte=repeat('x',30) WHERE ctid=(SELECT ctid FROM public.transportadora LIMIT 1)",
+    "status": "PASSOU",
+    "detalhe": "esperado=00000; obtido=00000; ",
+    "requisito": "CA-050/DR-BD-002",
+    "prioridade": "Alta"
+  },
+  {
+    "id": "BD-INT:qa305-T-255",
+    "grupo": "Integracao SQL",
+    "teste": "UPDATE public.transportadora SET raio_atendimento=2147483648 WHERE ctid=(SELECT ctid FROM public.transportadora LIMIT 1)",
+    "status": "PASSOU",
+    "detalhe": "esperado=22003; obtido=22003; integer out of range",
+    "requisito": "CA-050/DR-BD-002",
+    "prioridade": "Alta"
+  },
+  {
+    "id": "BD-INT:qa305-T-256",
+    "grupo": "Integracao SQL",
+    "teste": "UPDATE public.transportadora SET raio_atendimento='abc' WHERE ctid=(SELECT ctid FROM public.transportadora LIMIT 1)",
+    "status": "PASSOU",
+    "detalhe": "esperado=22P02; obtido=22P02; invalid input syntax for type integer: \"abc\"",
+    "requisito": "CA-050/DR-BD-002",
+    "prioridade": "Alta"
+  },
+  {
+    "id": "BD-INT:qa305-T-257",
+    "grupo": "Integracao SQL",
+    "teste": "UPDATE public.transportadora SET cnh_antt=repeat('x',31) WHERE ctid=(SELECT ctid FROM public.transportadora LIMIT 1)",
+    "status": "PASSOU",
+    "detalhe": "esperado=22001; obtido=22001; value too long for type character varying(30)",
+    "requisito": "CA-050/DR-BD-002",
+    "prioridade": "Alta"
+  },
+  {
+    "id": "BD-INT:qa305-T-258",
+    "grupo": "Integracao SQL",
+    "teste": "UPDATE public.transportadora SET cnh_antt=repeat('x',30) WHERE ctid=(SELECT ctid FROM public.transportadora LIMIT 1)",
+    "status": "PASSOU",
+    "detalhe": "esperado=00000; obtido=00000; ",
+    "requisito": "CA-050/DR-BD-002",
+    "prioridade": "Alta"
+  },
+  {
+    "id": "BD-INT:qa305-T-259",
+    "grupo": "Integracao SQL",
+    "teste": "UPDATE public.transportadora SET avaliacao_media=power(10,1)::numeric WHERE ctid=(SELECT ctid FROM public.transportadora LIMIT 1)",
+    "status": "PASSOU",
+    "detalhe": "esperado=22003; obtido=22003; numeric field overflow",
+    "requisito": "CA-050/DR-BD-002",
+    "prioridade": "Alta"
+  },
+  {
+    "id": "BD-INT:qa305-T-260",
+    "grupo": "Integracao SQL",
+    "teste": "UPDATE public.transportadora SET avaliacao_media=(power(10::numeric,1::numeric)-power(10::numeric,-2::numeric)) WHERE ctid=(SELECT ctid FROM public.transportadora LIMIT 1)",
+    "status": "PASSOU",
+    "detalhe": "esperado=00000; obtido=00000; ",
+    "requisito": "CA-050/DR-BD-002",
+    "prioridade": "Alta"
+  },
+  {
+    "id": "BD-INT:qa305-T-261",
+    "grupo": "Integracao SQL",
+    "teste": "UPDATE public.demanda SET data_limite='2026-02-30' WHERE ctid=(SELECT ctid FROM public.demanda LIMIT 1)",
+    "status": "PASSOU",
+    "detalhe": "esperado=22008; obtido=22008; date/time field value out of range: \"2026-02-30\"",
+    "requisito": "CA-050/DR-BD-002",
+    "prioridade": "Alta"
+  },
+  {
+    "id": "BD-INT:qa305-T-262",
+    "grupo": "Integracao SQL",
+    "teste": "UPDATE public.empresa SET data_cadastro='nao-é-data' WHERE ctid=(SELECT ctid FROM public.empresa LIMIT 1)",
+    "status": "PASSOU",
+    "detalhe": "esperado=22007; obtido=22007; invalid input syntax for type timestamp with time zone: \"nao-é-data\"",
+    "requisito": "CA-050/DR-BD-002",
+    "prioridade": "Alta"
+  },
+  {
+    "id": "BD-INT:qa305-T-263",
+    "grupo": "Integracao SQL",
+    "teste": "UPDATE public.perfil SET ativo='talvez' WHERE ctid=(SELECT ctid FROM public.perfil LIMIT 1)",
+    "status": "PASSOU",
+    "detalhe": "esperado=22P02; obtido=22P02; invalid input syntax for type boolean: \"talvez\"",
+    "requisito": "CA-050/DR-BD-002",
+    "prioridade": "Alta"
+  },
+  {
+    "id": "BD-INT:qa305-T-264",
+    "grupo": "Integracao SQL",
+    "teste": "UPDATE public.empresa SET id='nao-uuid' WHERE ctid=(SELECT ctid FROM public.empresa LIMIT 1)",
+    "status": "PASSOU",
+    "detalhe": "esperado=22P02; obtido=22P02; invalid input syntax for type uuid: \"nao-uuid\"",
+    "requisito": "CA-050/DR-BD-002",
+    "prioridade": "Alta"
+  },
+  {
+    "id": "BD-INT:qa305-T-265",
+    "grupo": "Integracao SQL",
+    "teste": "INSERT INTO public.fornecimento(negociacao_id,fornecedor_id,produto_id,preco_unitario,quantidade_disponivel) VALUES('50000000-0000-4000-8000-000000000001','10000000-0000-4000-8000-000000000002','40000000-0000-4000-8000-000000000001',0,0)",
+    "status": "PASSOU",
+    "detalhe": "esperado=00000; obtido=00000; ",
+    "requisito": "CA-050/DR-BD-002",
+    "prioridade": "Alta"
+  },
+  {
+    "id": "BD-INT:qa305-T-266",
+    "grupo": "Integracao SQL",
+    "teste": "INSERT INTO public.fornecimento(negociacao_id,fornecedor_id,produto_id,preco_unitario,quantidade_disponivel) VALUES('50000000-0000-4000-8000-000000000001','10000000-0000-4000-8000-000000000002','40000000-0000-4000-8000-000000000001',0.0001,1)",
+    "status": "PASSOU",
+    "detalhe": "esperado=00000; obtido=00000; ",
+    "requisito": "CA-050/DR-BD-002",
+    "prioridade": "Alta"
+  },
+  {
+    "id": "BD-INT:qa305-T-267",
+    "grupo": "Integracao SQL",
+    "teste": "INSERT INTO public.fornecimento(negociacao_id,fornecedor_id,produto_id,preco_unitario,quantidade_disponivel) VALUES('50000000-0000-4000-8000-000000000001','10000000-0000-4000-8000-000000000002','40000000-0000-4000-8000-000000000001',-0.0001,1)",
+    "status": "PASSOU",
+    "detalhe": "esperado=23514; obtido=23514; new row for relation \"fornecimento\" violates check constraint \"ck_fornecimento_preco\"",
+    "requisito": "CA-050/DR-BD-002",
+    "prioridade": "Alta"
+  },
+  {
+    "id": "BD-INT:qa305-T-268",
+    "grupo": "Integracao SQL",
+    "teste": "INSERT INTO public.fornecimento(negociacao_id,fornecedor_id,produto_id,preco_unitario,quantidade_disponivel) VALUES('50000000-0000-4000-8000-000000000001','10000000-0000-4000-8000-000000000002','40000000-0000-4000-8000-000000000001',1,-1)",
+    "status": "PASSOU",
+    "detalhe": "esperado=23514; obtido=23514; new row for relation \"fornecimento\" violates check constraint \"ck_fornecimento_quantidade\"",
+    "requisito": "CA-050/DR-BD-002",
+    "prioridade": "Alta"
+  },
+  {
+    "id": "BD-INT:qa305-T-269",
+    "grupo": "Integracao SQL",
+    "teste": "INSERT INTO public.fornecimento(negociacao_id,fornecedor_id,produto_id,preco_unitario,quantidade_disponivel) VALUES('50000000-0000-4000-8000-000000000001','10000000-0000-4000-8000-000000000002','40000000-0000-4000-8000-000000000001',99999999999999.9999,2147483647)",
+    "status": "PASSOU",
+    "detalhe": "esperado=00000; obtido=00000; ",
+    "requisito": "CA-050/DR-BD-002",
+    "prioridade": "Alta"
+  },
+  {
+    "id": "BD-INT:qa305-T-270",
+    "grupo": "Integracao SQL",
+    "teste": "INSERT INTO public.demanda(comprador_id,produto_id,quantidade_desejada) VALUES('10000000-0000-4000-8000-000000000001','40000000-0000-4000-8000-000000000001',1)",
+    "status": "PASSOU",
+    "detalhe": "esperado=00000; obtido=00000; ",
+    "requisito": "CA-050/DR-BD-002",
+    "prioridade": "Alta"
+  },
+  {
+    "id": "BD-INT:qa305-T-271",
+    "grupo": "Integracao SQL",
+    "teste": "INSERT INTO public.demanda(comprador_id,produto_id,quantidade_desejada) VALUES('10000000-0000-4000-8000-000000000001','40000000-0000-4000-8000-000000000001',0)",
+    "status": "PASSOU",
+    "detalhe": "esperado=23514; obtido=23514; new row for relation \"demanda\" violates check constraint \"ck_demanda_quantidade\"",
+    "requisito": "CA-050/DR-BD-002",
+    "prioridade": "Alta"
+  },
+  {
+    "id": "BD-INT:qa305-T-272",
+    "grupo": "Integracao SQL",
+    "teste": "INSERT INTO public.demanda(comprador_id,produto_id,quantidade_desejada) VALUES('10000000-0000-4000-8000-000000000001','40000000-0000-4000-8000-000000000001',-1)",
+    "status": "PASSOU",
+    "detalhe": "esperado=23514; obtido=23514; new row for relation \"demanda\" violates check constraint \"ck_demanda_quantidade\"",
+    "requisito": "CA-050/DR-BD-002",
+    "prioridade": "Alta"
+  },
+  {
+    "id": "BD-INT:qa305-T-273",
+    "grupo": "Integracao SQL",
+    "teste": "INSERT INTO public.demanda(comprador_id,produto_id,quantidade_desejada) VALUES('10000000-0000-4000-8000-000000000001','40000000-0000-4000-8000-000000000001',2147483647)",
+    "status": "PASSOU",
+    "detalhe": "esperado=00000; obtido=00000; ",
+    "requisito": "CA-050/DR-BD-002",
+    "prioridade": "Alta"
+  },
+  {
+    "id": "BD-INT:qa305-T-274",
+    "grupo": "Integracao SQL",
+    "teste": "INSERT INTO public.pedido(negociacao_id,comprador_id,fornecedor_id,produto_id,quantidade,valor_unitario,valor_total) VALUES('50000000-0000-4000-8000-000000000001','10000000-0000-4000-8000-000000000001','10000000-0000-4000-8000-000000000002','40000000-0000-4000-8000-000000000001',1,1,1)",
+    "status": "PASSOU",
+    "detalhe": "esperado=00000; obtido=00000; ",
+    "requisito": "CA-050/DR-BD-002",
+    "prioridade": "Alta"
+  },
+  {
+    "id": "BD-INT:qa305-T-275",
+    "grupo": "Integracao SQL",
+    "teste": "INSERT INTO public.pedido(negociacao_id,comprador_id,fornecedor_id,produto_id,quantidade,valor_unitario,valor_total) VALUES('50000000-0000-4000-8000-000000000001','10000000-0000-4000-8000-000000000001','10000000-0000-4000-8000-000000000002','40000000-0000-4000-8000-000000000001',0,1,1)",
+    "status": "PASSOU",
+    "detalhe": "esperado=23514; obtido=23514; new row for relation \"pedido\" violates check constraint \"ck_pedido_quantidade\"",
+    "requisito": "CA-050/DR-BD-002",
+    "prioridade": "Alta"
+  },
+  {
+    "id": "BD-INT:qa305-T-276",
+    "grupo": "Integracao SQL",
+    "teste": "INSERT INTO public.pedido(negociacao_id,comprador_id,fornecedor_id,produto_id,quantidade,valor_unitario,valor_total) VALUES('50000000-0000-4000-8000-000000000001','10000000-0000-4000-8000-000000000001','10000000-0000-4000-8000-000000000002','40000000-0000-4000-8000-000000000001',-1,1,1)",
+    "status": "PASSOU",
+    "detalhe": "esperado=23514; obtido=23514; new row for relation \"pedido\" violates check constraint \"ck_pedido_quantidade\"",
+    "requisito": "CA-050/DR-BD-002",
+    "prioridade": "Alta"
+  },
+  {
+    "id": "BD-INT:qa305-T-277",
+    "grupo": "Integracao SQL",
+    "teste": "INSERT INTO public.empresa(cnpj,email,senha_hash) VALUES('00000000000099','x@b2b.test','h')",
+    "status": "PASSOU",
+    "detalhe": "esperado=23502; obtido=23502; null value in column \"razao_social\" of relation \"empresa\" violates not-null constraint",
+    "requisito": "CA-050/DR-BD-002",
+    "prioridade": "Alta"
+  },
+  {
+    "id": "BD-INT:qa305-T-278",
+    "grupo": "Integracao SQL",
+    "teste": "INSERT INTO public.pedido(negociacao_id,comprador_id,fornecedor_id,produto_id,quantidade,valor_unitario) SELECT negociacao_id,comprador_id,fornecedor_id,produto_id,1,1 FROM public.pedido",
+    "status": "PASSOU",
+    "detalhe": "esperado=23502; obtido=23502; null value in column \"valor_total\" of relation \"pedido\" violates not-null constraint",
+    "requisito": "CA-050/DR-BD-002",
+    "prioridade": "Alta"
+  },
+  {
+    "id": "BD-INT:qa305-T-279",
+    "grupo": "Integracao SQL",
+    "teste": "INSERT INTO public.empresa(razao_social,cnpj,email,senha_hash) VALUES('X','00000000000001','novo@b2b.test','FICTICIO_NAO_UTILIZAVEL_PARA_LOGIN')",
+    "status": "PASSOU",
+    "detalhe": "esperado=23505; obtido=23505; duplicate key value violates unique constraint \"empresa_cnpj_key\"",
+    "requisito": "CA-050/DR-BD-002",
+    "prioridade": "Alta"
+  },
+  {
+    "id": "BD-INT:qa305-T-280",
+    "grupo": "Integracao SQL",
+    "teste": "INSERT INTO public.empresa(razao_social,cnpj,email,senha_hash) VALUES('X','00000000000077','compradora@b2b.test','FICTICIO_NAO_UTILIZAVEL_PARA_LOGIN')",
+    "status": "PASSOU",
+    "detalhe": "esperado=23505; obtido=23505; duplicate key value violates unique constraint \"empresa_email_key\"",
+    "requisito": "CA-050/DR-BD-002",
+    "prioridade": "Alta"
+  },
+  {
+    "id": "BD-INT:qa305-T-281",
+    "grupo": "Integracao SQL",
+    "teste": "INSERT INTO public.empresa(razao_social,cnpj,email,senha_hash) VALUES('X','00000000000078','COMPRADORA@B2B.TEST','FICTICIO_NAO_UTILIZAVEL_PARA_LOGIN')",
+    "status": "PASSOU",
+    "detalhe": "esperado=00000; obtido=00000; ",
+    "requisito": "CA-050/DR-BD-002",
+    "prioridade": "Alta"
+  },
+  {
+    "id": "BD-INT:qa305-T-282",
+    "grupo": "Integracao SQL",
+    "teste": "INSERT INTO public.empresa(razao_social,cnpj,email,senha_hash) VALUES('X','00000000000001 ','esp@b2b.test','FICTICIO_NAO_UTILIZAVEL_PARA_LOGIN')",
+    "status": "PASSOU",
+    "detalhe": "esperado=23505; obtido=23505; duplicate key value violates unique constraint \"empresa_cnpj_key\"",
+    "requisito": "CA-050/DR-BD-002",
+    "prioridade": "Alta"
+  },
+  {
+    "id": "BD-INT:qa305-T-283",
+    "grupo": "Integracao SQL",
+    "teste": "INSERT INTO public.empresa(razao_social,cnpj,email,senha_hash) VALUES('X','000000000000011','esp2@b2b.test','FICTICIO_NAO_UTILIZAVEL_PARA_LOGIN')",
+    "status": "PASSOU",
+    "detalhe": "esperado=22001; obtido=22001; value too long for type character varying(14)",
+    "requisito": "CA-050/DR-BD-002",
+    "prioridade": "Alta"
+  },
+  {
+    "id": "BD-INT:qa305-T-284",
+    "grupo": "Integracao SQL",
+    "teste": "INSERT INTO public.perfil(nome) VALUES('comprador')",
+    "status": "PASSOU",
+    "detalhe": "esperado=00000; obtido=00000; ",
+    "requisito": "CA-050/DR-BD-002",
+    "prioridade": "Alta"
+  },
+  {
+    "id": "BD-INT:qa305-T-285",
+    "grupo": "Integracao SQL",
+    "teste": "UPDATE public.cotacao_frete SET valor_frete=-5 WHERE ctid=(SELECT ctid FROM public.cotacao_frete LIMIT 1)",
+    "status": "PASSOU",
+    "detalhe": "esperado=00000; obtido=00000; ",
+    "requisito": "CA-050/DR-BD-002",
+    "prioridade": "Alta"
+  },
+  {
+    "id": "BD-INT:qa305-T-286",
+    "grupo": "Integracao SQL",
+    "teste": "UPDATE public.transportadora SET avaliacao_media=9.99, raio_atendimento=-1 WHERE ctid=(SELECT ctid FROM public.transportadora LIMIT 1)",
+    "status": "PASSOU",
+    "detalhe": "esperado=00000; obtido=00000; ",
+    "requisito": "CA-050/DR-BD-002",
+    "prioridade": "Alta"
+  },
+  {
+    "id": "BD-INT:qa305-T-287",
+    "grupo": "Integracao SQL",
+    "teste": "UPDATE public.endereco SET latitude=99.12345678, longitude=999.12345678 WHERE ctid=(SELECT ctid FROM public.endereco LIMIT 1)",
+    "status": "PASSOU",
+    "detalhe": "esperado=00000; obtido=00000; ",
+    "requisito": "CA-050/DR-BD-002",
+    "prioridade": "Alta"
+  },
+  {
+    "id": "BD-INT:qa305-T-288",
+    "grupo": "Integracao SQL",
+    "teste": "UPDATE public.empresa SET status='QUALQUER' WHERE ctid=(SELECT ctid FROM public.empresa LIMIT 1)",
+    "status": "PASSOU",
+    "detalhe": "esperado=00000; obtido=00000; ",
+    "requisito": "CA-050/DR-BD-002",
+    "prioridade": "Alta"
+  },
+  {
+    "id": "BD-INT:qa305-T-289",
+    "grupo": "Integracao SQL",
+    "teste": "UPDATE public.endereco SET principal=TRUE",
+    "status": "PASSOU",
+    "detalhe": "esperado=00000; obtido=00000; ",
+    "requisito": "CA-050/DR-BD-002",
+    "prioridade": "Alta"
+  },
+  {
+    "id": "BD-INT:qa305-T-290",
+    "grupo": "Integracao SQL",
+    "teste": "INSERT INTO public.categoria_produto(nome) VALUES('Categoria de demonstração')",
+    "status": "PASSOU",
+    "detalhe": "esperado=00000; obtido=00000; ",
+    "requisito": "CA-050/DR-BD-002",
+    "prioridade": "Alta"
+  },
+  {
+    "id": "BD-INT:qa305-T-291",
+    "grupo": "Integracao SQL",
+    "teste": "INSERT INTO public.empresa_perfil(empresa_id,perfil_id) SELECT '10000000-0000-4000-8000-000000000003',id FROM public.perfil WHERE nome='COMPRADOR'",
+    "status": "PASSOU",
+    "detalhe": "esperado=00000; obtido=00000; ",
+    "requisito": "CA-050/DR-BD-002",
+    "prioridade": "Alta"
+  },
+  {
+    "id": "BD-INT:qa305-T-292",
+    "grupo": "Integracao SQL",
+    "teste": "UPDATE public.solicitacao_frete SET destino_id=origem_id WHERE ctid=(SELECT ctid FROM public.solicitacao_frete LIMIT 1)",
+    "status": "PASSOU",
+    "detalhe": "esperado=00000; obtido=00000; ",
+    "requisito": "CA-050/DR-BD-002",
+    "prioridade": "Alta"
+  },
+  {
+    "id": "BD-INT:qa305-T-293",
+    "grupo": "Integracao SQL",
+    "teste": "Inserir pedido não baixa saldo de fornecimento (sem automatismo)",
+    "status": "PASSOU",
+    "detalhe": "esperado=condição verdadeira; obtido=true; ",
+    "requisito": "CA-050/DR-BD-002",
+    "prioridade": "Alta"
+  },
+  {
+    "id": "BD-INT:qa305-T-294",
+    "grupo": "Integracao SQL",
+    "teste": "valor_total/valor_comissao não são recalculados",
+    "status": "PASSOU",
+    "detalhe": "esperado=condição verdadeira; obtido=true; ",
+    "requisito": "CA-050/DR-BD-002",
+    "prioridade": "Alta"
+  },
+  {
+    "id": "BD-INT:qa305-T-295",
+    "grupo": "Integracao SQL",
+    "teste": "Arredondamento a 4 casas: 10.12345 vira 10.1235 (comportamento nativo de numeric)",
+    "status": "PASSOU",
+    "detalhe": "esperado=condição verdadeira; obtido=true; ",
+    "requisito": "CA-050/DR-BD-002",
+    "prioridade": "Alta"
+  },
+  {
+    "id": "BD-INT:qa305-T-296",
+    "grupo": "Integracao SQL",
+    "teste": "CNPJ com zeros à esquerda preservado como texto",
+    "status": "PASSOU",
+    "detalhe": "esperado=condição verdadeira; obtido=true; ",
+    "requisito": "CA-050/DR-BD-002",
+    "prioridade": "Alta"
+  },
+  {
+    "id": "BD-INT:qa305-T-297",
+    "grupo": "Integracao SQL",
+    "teste": "CEP/telefone com zeros à esquerda preservados",
+    "status": "PASSOU",
+    "detalhe": "esperado=condição verdadeira; obtido=true; ",
+    "requisito": "CA-050/DR-BD-002",
+    "prioridade": "Alta"
+  },
+  {
+    "id": "BD-INT:qa305-T-298",
+    "grupo": "Integracao SQL",
+    "teste": "Sessão em UTC; instante -03 igual a UTC; data_cadastro padrão = now()",
+    "status": "PASSOU",
+    "detalhe": "esperado=condição verdadeira; obtido=true; ",
+    "requisito": "CA-050/DR-BD-002",
+    "prioridade": "Alta"
+  },
+  {
+    "id": "BD-INT:qa305-T-299",
+    "grupo": "Integracao SQL",
+    "teste": "UUIDs gerados são distintos e versão 4 (gen_random_uuid sem pgcrypto)",
+    "status": "PASSOU",
+    "detalhe": "esperado=condição verdadeira; obtido=true; ",
+    "requisito": "CA-050/DR-BD-002",
+    "prioridade": "Alta"
+  },
+  {
+    "id": "BD-INT:qa305-T-300",
+    "grupo": "Integracao SQL",
+    "teste": "Padrões booleanos: ativo/ativa = TRUE e endereco.principal = FALSE quando omitidos (massa 02/03 insere sem informá-los)",
+    "status": "PASSOU",
+    "detalhe": "esperado=condição verdadeira; obtido=true; ",
+    "requisito": "CA-050/DR-BD-002",
+    "prioridade": "Alta"
+  },
+  {
+    "id": "BD-INT:qa305-T-301",
+    "grupo": "Integracao SQL",
+    "teste": "Extensão pgcrypto não instalada e não necessária",
+    "status": "PASSOU",
+    "detalhe": "esperado=condição verdadeira; obtido=true; ",
+    "requisito": "CA-050/DR-BD-002",
+    "prioridade": "Alta"
+  },
+  {
+    "id": "BD-INT:qa305-T-302",
+    "grupo": "Integracao SQL",
+    "teste": "Q-001: associação inativa sai; empresa sem perfil não aparece; 2 perfis => 2 linhas",
+    "status": "PASSOU",
+    "detalhe": "esperado=condição verdadeira; obtido=true; ",
+    "requisito": "CA-050/DR-BD-002",
+    "prioridade": "Alta"
+  },
+  {
+    "id": "BD-INT:qa305-T-303",
+    "grupo": "Integracao SQL",
+    "teste": "Q-003: empate de valor desempata por cotacao_id e não mistura solicitações",
+    "status": "PASSOU",
+    "detalhe": "esperado=condição verdadeira; obtido=true; ",
+    "requisito": "CA-050/DR-BD-002",
+    "prioridade": "Alta"
+  },
+  {
+    "id": "BD-INT:qa305-T-304",
+    "grupo": "Integracao SQL",
+    "teste": "Q-002 não expõe senha_hash e distingue comprador/fornecedor invertendo papéis",
+    "status": "PASSOU",
+    "detalhe": "esperado=condição verdadeira; obtido=true; ",
+    "requisito": "CA-050/DR-BD-002",
+    "prioridade": "Alta"
+  },
+  {
+    "id": "BD-INT:qa305-T-RESIDUO",
+    "grupo": "Integracao SQL",
+    "teste": "Contagens de todas as tabelas inalteradas após os casos",
+    "status": "PASSOU",
+    "detalhe": "esperado=condição verdadeira; obtido=true; ",
+    "requisito": "CA-050/DR-BD-002",
+    "prioridade": "Alta"
+  },
+  {
+    "id": "BD-INT:concurrency-unique",
+    "grupo": "Integracao SQL",
+    "teste": "Duas conexoes concorrentes preservam unicidade",
+    "status": "PASSOU",
+    "detalhe": "Esperado um INSERT confirmado e um SQLSTATE 23505; duas sessoes psql independentes.",
+    "requisito": "CA-050/DR-BD-002",
+    "prioridade": "Alta"
+  },
+  {
+    "id": "BD-INT:backup-restore",
+    "grupo": "Integracao SQL",
+    "teste": "pg_dump/pg_restore preservam conteudo das 13 tabelas",
+    "status": "PASSOU",
+    "detalhe": "13 tabelas; comparados contagens e fingerprint MD5 do JSON ordenado de todas as linhas. Nao comprova RPO/RTO do RDS.",
+    "requisito": "CA-050/DR-BD-002",
+    "prioridade": "Alta"
+  },
+  {
+    "id": "BD-INT:stop",
+    "grupo": "Integracao SQL",
+    "teste": "Cluster isolado encerrado",
+    "status": "PASSOU",
+    "detalhe": "",
+    "requisito": "CA-050/DR-BD-002",
+    "prioridade": "Alta"
+  }
+]

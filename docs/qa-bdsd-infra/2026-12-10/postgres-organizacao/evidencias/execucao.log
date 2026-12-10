@@ -1,0 +1,1294 @@
+
+[2026-12-10T21:46:18.374949+00:00] Versão do executável nativo
+postgres (PostgreSQL) 17.6
+
+exit_code=0
+
+[2026-12-10T21:46:23.885169+00:00] Inicialização de cluster isolado
+The files belonging to this database system will be owned by user "antonio.calixto".
+This user must also own the server process.
+
+The database cluster will be initialized with locale "C".
+The default text search configuration will be set to "english".
+
+Data page checksums are disabled.
+
+creating directory C:/Users/antonio.calixo/Desktop/Repositorio/qa-validacao/resultados/rodada-02/postgres-organizacao/dados ... ok
+creating subdirectories ... ok
+selecting dynamic shared memory implementation ... windows
+selecting default "max_connections" ... 100
+selecting default "shared_buffers" ... 128MB
+selecting default time zone ... America/Sao_Paulo
+creating configuration files ... ok
+running bootstrap script ... ok
+performing post-bootstrap initialization ... ok
+syncing data to disk ... ok
+
+exit_code=0
+
+[2026-12-10T21:46:24.616666+00:00] Início do servidor isolado
+waiting for server to start.... done
+server started
+
+exit_code=0
+
+[2026-12-10T21:46:25.432967+00:00] Criação de portal_b2b_qa
+CREATE DATABASE
+
+exit_code=0
+
+[2026-12-10T21:46:25.772382+00:00] 01_estrutura.sql
+BEGIN
+SET
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+COMMIT
+
+exit_code=0
+
+[2026-12-10T21:46:25.904996+00:00] 02_carga_perfis.sql
+BEGIN
+INSERT 0 3
+COMMIT
+
+exit_code=0
+
+[2026-12-10T21:46:26.133117+00:00] ci/criar_papeis.sql
+CREATE ROLE
+CREATE ROLE
+CREATE ROLE
+CREATE ROLE
+CREATE ROLE
+CREATE ROLE
+CREATE ROLE
+CREATE ROLE
+CREATE ROLE
+CREATE ROLE
+
+exit_code=0
+
+[2026-12-10T21:46:26.452964+00:00] migrations/001_schema_usuarios.sql
+BEGIN
+CREATE SCHEMA
+SET
+CREATE TABLE
+DO
+DO
+DO
+DO
+DO
+DO
+DO
+DO
+DO
+DO
+DO
+DO
+DO
+DO
+DO
+DO
+DO
+DO
+DO
+DO
+DO
+DO
+DO
+DO
+DO
+DO
+DO
+DO
+DO
+DO
+DO
+DO
+DO
+DO
+DO
+DO
+DO
+DO
+DO
+DO
+DO
+DO
+DO
+DO
+DO
+DO
+COMMIT
+
+exit_code=0
+
+[2026-12-10T21:46:26.573703+00:00] migrations/002_add_user_provisioning.sql
+BEGIN
+SET
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+UPDATE 1
+INSERT 0 1
+COMMIT
+psql:C:/Users/antonio.calixo/Desktop/Repositorio/BDSD/migrations/002_add_user_provisioning.sql:18: NOTICE:  constraint "ck_user_account_temporary_password" of relation "user_account" does not exist, skipping
+
+exit_code=0
+
+[2026-12-10T21:46:26.684805+00:00] migrations/003_permissoes_usuarios.sql
+BEGIN
+GRANT
+REVOKE
+DO
+REVOKE
+DO
+DO
+COMMIT
+
+exit_code=0
+
+[2026-12-10T21:46:26.836749+00:00] migrations/004_permissao_leitura_historico_ef.sql
+BEGIN
+DO
+COMMIT
+
+exit_code=0
+
+[2026-12-10T21:46:27.017568+00:00] migrations/005_pedidos.sql
+DO
+
+exit_code=0
+
+[2026-12-10T21:46:27.272649+00:00] migrations/006_negociacao.sql
+BEGIN
+SET
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+DO
+COMMIT
+
+exit_code=0
+
+[2026-12-10T21:46:27.515460+00:00] migrations/007_demanda_schema.sql
+BEGIN
+DO
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE INDEX
+DO
+COMMIT
+
+exit_code=0
+
+[2026-12-10T21:46:27.730547+00:00] migrations/008_fornecimentos.sql
+BEGIN
+DO
+CREATE TABLE
+CREATE INDEX
+CREATE TABLE
+CREATE FUNCTION
+CREATE TRIGGER
+CREATE TABLE
+DO
+COMMIT
+
+exit_code=0
+
+[2026-12-10T21:46:27.887160+00:00] migrations/009_pedido_temporario.sql
+BEGIN
+DO
+CREATE TABLE
+DO
+COMMIT
+
+exit_code=0
+
+[2026-12-10T21:46:28.371420+00:00] migrations/010_logistica_transportadoras.sql
+BEGIN
+DO
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE INDEX
+CREATE INDEX
+CREATE TABLE
+CREATE INDEX
+CREATE TABLE
+CREATE TABLE
+CREATE INDEX
+CREATE TABLE
+CREATE TABLE
+CREATE INDEX
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE INDEX
+CREATE TABLE
+CREATE INDEX
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE INDEX
+CREATE TABLE
+CREATE TABLE
+DO
+COMMIT
+
+exit_code=0
+
+[2026-12-10T21:46:29.364449+00:00] migrations/011_mercado_provisorio.sql
+BEGIN
+DO
+CREATE TABLE
+CREATE TABLE
+CREATE INDEX
+CREATE TABLE
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE INDEX
+CREATE INDEX
+CREATE TABLE
+CREATE TABLE
+CREATE INDEX
+CREATE INDEX
+CREATE TABLE
+CREATE INDEX
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE INDEX
+CREATE TABLE
+INSERT 0 1
+DO
+RESET
+COMMIT
+
+exit_code=0
+
+[2026-12-10T21:46:29.792323+00:00] migrations/012_produto_detalhe.sql
+BEGIN
+DO
+CREATE TABLE
+DO
+RESET
+COMMIT
+
+exit_code=0
+
+[2026-12-10T21:46:30.121255+00:00] migrations/013_leitura_ofertas_produtos.sql
+BEGIN
+DO
+COMMIT
+
+exit_code=0
+
+[2026-12-10T21:46:30.528463+00:00] migrations/014_schema_negociacao.sql
+BEGIN
+DO
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE INDEX
+DO
+COMMIT
+
+exit_code=0
+
+[2026-12-10T21:46:30.847793+00:00] migrations/015_identity_grava_empresa.sql
+BEGIN
+DO
+COMMIT
+
+exit_code=0
+
+[2026-12-10T21:46:31.191940+00:00] migrations/016_carga_empresas_identity.sql
+BEGIN
+ set_config 
+------------
+ true
+(1 row)
+
+INSERT 0 0
+INSERT 0 0
+DO
+ set_config 
+------------
+ 
+(1 row)
+
+COMMIT
+psql:C:/Users/antonio.calixo/Desktop/Repositorio/BDSD/migrations/016_carga_empresas_identity.sql:60: NOTICE:  Carga de empresas: 0 tenant(s) no Identity, 0 em public.empresa.
+
+exit_code=0
+
+[2026-12-10T21:46:31.531971+00:00] migrations/017_restringir_escrita_service_account.sql
+BEGIN
+DO
+COMMIT
+
+exit_code=0
+
+[2026-12-10T21:46:31.887534+00:00] migrations/018_retirar_acesso_identity_ao_cadastro.sql
+BEGIN
+REVOKE
+REVOKE
+REVOKE
+COMMIT
+
+exit_code=0
+
+[2026-12-10T21:46:32.151722+00:00] migrations/019_permitir_vinculo_oferta_negociacao.sql
+BEGIN
+DO
+COMMIT
+
+exit_code=0
+
+[2026-12-10T21:46:32.428779+00:00] migrations/020_permitir_evento_empresa_na_outbox.sql
+BEGIN
+SET
+DO
+ALTER TABLE
+INSERT 0 1
+COMMIT
+
+exit_code=0
+
+[2026-12-10T21:46:32.771833+00:00] migrations/021_rls_public_por_servico.sql
+BEGIN
+SET
+SET
+DO
+CREATE FUNCTION
+REVOKE
+CREATE POLICY
+CREATE POLICY
+CREATE POLICY
+CREATE POLICY
+CREATE POLICY
+CREATE POLICY
+CREATE POLICY
+CREATE POLICY
+CREATE POLICY
+DO
+COMMIT
+
+exit_code=0
+
+[2026-12-10T21:46:33.252318+00:00] migrations/022_trilha_auditoria.sql
+BEGIN
+SET
+SET
+CREATE SCHEMA
+REVOKE
+CREATE TABLE
+COMMENT
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+CREATE TABLE
+INSERT 0 7
+CREATE TABLE
+CREATE FUNCTION
+CREATE FUNCTION
+REVOKE
+CREATE FUNCTION
+REVOKE
+CREATE TRIGGER
+CREATE TRIGGER
+CREATE FUNCTION
+REVOKE
+CREATE FUNCTION
+REVOKE
+CREATE FUNCTION
+REVOKE
+CREATE FUNCTION
+REVOKE
+CREATE VIEW
+DO
+DO
+GRANT
+GRANT
+COMMIT
+psql:C:/Users/antonio.calixo/Desktop/Repositorio/BDSD/migrations/022_trilha_auditoria.sql:368: NOTICE:  trigger "zz_auditoria" for relation "demanda.detalhe" does not exist, skipping
+psql:C:/Users/antonio.calixo/Desktop/Repositorio/BDSD/migrations/022_trilha_auditoria.sql:368: NOTICE:  trigger "zz_auditoria_truncate" for relation "demanda.detalhe" does not exist, skipping
+psql:C:/Users/antonio.calixo/Desktop/Repositorio/BDSD/migrations/022_trilha_auditoria.sql:368: NOTICE:  trigger "zz_auditoria" for relation "demanda.ocorrencia" does not exist, skipping
+psql:C:/Users/antonio.calixo/Desktop/Repositorio/BDSD/migrations/022_trilha_auditoria.sql:368: NOTICE:  trigger "zz_auditoria_truncate" for relation "demanda.ocorrencia" does not exist, skipping
+psql:C:/Users/antonio.calixo/Desktop/Repositorio/BDSD/migrations/022_trilha_auditoria.sql:368: NOTICE:  trigger "zz_auditoria" for relation "fornecimentos.fornecimento_oferta" does not exist, skipping
+psql:C:/Users/antonio.calixo/Desktop/Repositorio/BDSD/migrations/022_trilha_auditoria.sql:368: NOTICE:  trigger "zz_auditoria_truncate" for relation "fornecimentos.fornecimento_oferta" does not exist, skipping
+psql:C:/Users/antonio.calixo/Desktop/Repositorio/BDSD/migrations/022_trilha_auditoria.sql:368: NOTICE:  trigger "zz_auditoria" for relation "fornecimentos.oferta" does not exist, skipping
+psql:C:/Users/antonio.calixo/Desktop/Repositorio/BDSD/migrations/022_trilha_auditoria.sql:368: NOTICE:  trigger "zz_auditoria_truncate" for relation "fornecimentos.oferta" does not exist, skipping
+psql:C:/Users/antonio.calixo/Desktop/Repositorio/BDSD/migrations/022_trilha_auditoria.sql:368: NOTICE:  trigger "zz_auditoria" for relation "logistica.entrega" does not exist, skipping
+psql:C:/Users/antonio.calixo/Desktop/Repositorio/BDSD/migrations/022_trilha_auditoria.sql:368: NOTICE:  trigger "zz_auditoria_truncate" for relation "logistica.entrega" does not exist, skipping
+psql:C:/Users/antonio.calixo/Desktop/Repositorio/BDSD/migrations/022_trilha_auditoria.sql:368: NOTICE:  trigger "zz_auditoria" for relation "logistica.evento_rastreio" does not exist, skipping
+psql:C:/Users/antonio.calixo/Desktop/Repositorio/BDSD/migrations/022_trilha_auditoria.sql:368: NOTICE:  trigger "zz_auditoria_truncate" for relation "logistica.evento_rastreio" does not exist, skipping
+psql:C:/Users/antonio.calixo/Desktop/Repositorio/BDSD/migrations/022_trilha_auditoria.sql:368: NOTICE:  trigger "zz_auditoria" for relation "logistica.notificacao" does not exist, skipping
+psql:C:/Users/antonio.calixo/Desktop/Repositorio/BDSD/migrations/022_trilha_auditoria.sql:368: NOTICE:  trigger "zz_auditoria_truncate" for relation "logistica.notificacao" does not exist, skipping
+psql:C:/Users/antonio.calixo/Desktop/Repositorio/BDSD/migrations/022_trilha_auditoria.sql:368: NOTICE:  trigger "zz_auditoria" for relation "logistica.ocorrencia" does not exist, skipping
+psql:C:/Users/antonio.calixo/Desktop/Repositorio/BDSD/migrations/022_trilha_auditoria.sql:368: NOTICE:  trigger "zz_auditoria_truncate" for relation "logistica.ocorrencia" does not exist, skipping
+psql:C:/Users/antonio.calixo/Desktop/Repositorio/BDSD/migrations/022_trilha_auditoria.sql:368: NOTICE:  trigger "zz_auditoria" for relation "logistica.pedido_aguardando" does not exist, skipping
+psql:C:/Users/antonio.calixo/Desktop/Repositorio/BDSD/migrations/022_trilha_auditoria.sql:368: NOTICE:  trigger "zz_auditoria_truncate" for relation "logistica.pedido_aguardando" does not exist, skipping
+psql:C:/Users/antonio.calixo/Desktop/Repositorio/BDSD/migrations/022_trilha_auditoria.sql:368: NOTICE:  trigger "zz_auditoria" for relation "logistica.pedido_cancelado" does not exist, skipping
+psql:C:/Users/antonio.calixo/Desktop/Repositorio/BDSD/migrations/022_trilha_auditoria.sql:368: NOTICE:  trigger "zz_auditoria_truncate" for relation "logistica.pedido_cancelado" does not exist, skipping
+psql:C:/Users/antonio.calixo/Desktop/Repositorio/BDSD/migrations/022_trilha_auditoria.sql:368: NOTICE:  trigger "zz_auditoria" for relation "logistica.solicitacao_frete_detalhe" does not exist, skipping
+psql:C:/Users/antonio.calixo/Desktop/Repositorio/BDSD/migrations/022_trilha_auditoria.sql:368: NOTICE:  trigger "zz_auditoria_truncate" for relation "logistica.solicitacao_frete_detalhe" does not exist, skipping
+psql:C:/Users/antonio.calixo/Desktop/Repositorio/BDSD/migrations/022_trilha_auditoria.sql:368: NOTICE:  trigger "zz_auditoria" for relation "mercado.aceite_leilao" does not exist, skipping
+psql:C:/Users/antonio.calixo/Desktop/Repositorio/BDSD/migrations/022_trilha_auditoria.sql:368: NOTICE:  trigger "zz_auditoria_truncate" for relation "mercado.aceite_leilao" does not exist, skipping
+psql:C:/Users/antonio.calixo/Desktop/Repositorio/BDSD/migrations/022_trilha_auditoria.sql:368: NOTICE:  trigger "zz_auditoria" for relation "mercado.cancelamento_antecipado" does not exist, skipping
+psql:C:/Users/antonio.calixo/Desktop/Repositorio/BDSD/migrations/022_trilha_auditoria.sql:368: NOTICE:  trigger "zz_auditoria_truncate" for relation "mercado.cancelamento_antecipado" does not exist, skipping
+psql:C:/Users/antonio.calixo/Desktop/Repositorio/BDSD/migrations/022_trilha_auditoria.sql:368: NOTICE:  trigger "zz_auditoria" for relation "mercado.demanda" does not exist, skipping
+psql:C:/Users/antonio.calixo/Desktop/Repositorio/BDSD/migrations/022_trilha_auditoria.sql:368: NOTICE:  trigger "zz_auditoria_truncate" for relation "mercado.demanda" does not exist, skipping
+psql:C:/Users/antonio.calixo/Desktop/Repositorio/BDSD/migrations/022_trilha_auditoria.sql:368: NOTICE:  trigger "zz_auditoria" for relation "mercado.demanda_modelo" does not exist, skipping
+psql:C:/Users/antonio.calixo/Desktop/Repositorio/BDSD/migrations/022_trilha_auditoria.sql:368: NOTICE:  trigger "zz_auditoria_truncate" for relation "mercado.demanda_modelo" does not exist, skipping
+psql:C:/Users/antonio.calixo/Desktop/Repositorio/BDSD/migrations/022_trilha_auditoria.sql:368: NOTICE:  trigger "zz_auditoria" for relation "mercado.negociacao" does not exist, skipping
+psql:C:/Users/antonio.calixo/Desktop/Repositorio/BDSD/migrations/022_trilha_auditoria.sql:368: NOTICE:  trigger "zz_auditoria_truncate" for relation "mercado.negociacao" does not exist, skipping
+psql:C:/Users/antonio.calixo/Desktop/Repositorio/BDSD/migrations/022_trilha_auditoria.sql:368: NOTICE:  trigger "zz_auditoria" for relation "mercado.negociacao_item" does not exist, skipping
+psql:C:/Users/antonio.calixo/Desktop/Repositorio/BDSD/migrations/022_trilha_auditoria.sql:368: NOTICE:  trigger "zz_auditoria_truncate" for relation "mercado.negociacao_item" does not exist, skipping
+psql:C:/Users/antonio.calixo/Desktop/Repositorio/BDSD/migrations/022_trilha_auditoria.sql:368: NOTICE:  trigger "zz_auditoria" for relation "mercado.oferta" does not exist, skipping
+psql:C:/Users/antonio.calixo/Desktop/Repositorio/BDSD/migrations/022_trilha_auditoria.sql:368: NOTICE:  trigger "zz_auditoria_truncate" for relation "mercado.oferta" does not exist, skipping
+psql:C:/Users/antonio.calixo/Desktop/Repositorio/BDSD/migrations/022_trilha_auditoria.sql:368: NOTICE:  trigger "zz_auditoria" for relation "mercado.produto" does not exist, skipping
+psql:C:/Users/antonio.calixo/Desktop/Repositorio/BDSD/migrations/022_trilha_auditoria.sql:368: NOTICE:  trigger "zz_auditoria_truncate" for relation "mercado.produto" does not exist, skipping
+psql:C:/Users/antonio.calixo/Desktop/Repositorio/BDSD/migrations/022_trilha_auditoria.sql:368: NOTICE:  trigger "zz_auditoria" for relation "mercado.produto_lock" does not exist, skipping
+psql:C:/Users/antonio.calixo/Desktop/Repositorio/BDSD/migrations/022_trilha_auditoria.sql:368: NOTICE:  trigger "zz_auditoria_truncate" for relation "mercado.produto_lock" does not exist, skipping
+psql:C:/Users/antonio.calixo/Desktop/Repositorio/BDSD/migrations/022_trilha_auditoria.sql:368: NOTICE:  trigger "zz_auditoria" for relation "mercado.sugestao_leilao" does not exist, skipping
+psql:C:/Users/antonio.calixo/Desktop/Repositorio/BDSD/migrations/022_trilha_auditoria.sql:368: NOTICE:  trigger "zz_auditoria_truncate" for relation "mercado.sugestao_leilao" does not exist, skipping
+psql:C:/Users/antonio.calixo/Desktop/Repositorio/BDSD/migrations/022_trilha_auditoria.sql:368: NOTICE:  trigger "zz_auditoria" for relation "negociacao.negociacao" does not exist, skipping
+psql:C:/Users/antonio.calixo/Desktop/Repositorio/BDSD/migrations/022_trilha_auditoria.sql:368: NOTICE:  trigger "zz_auditoria_truncate" for relation "negociacao.negociacao" does not exist, skipping
+psql:C:/Users/antonio.calixo/Desktop/Repositorio/BDSD/migrations/022_trilha_auditoria.sql:368: NOTICE:  trigger "zz_auditoria" for relation "negociacao.oferta_leilao" does not exist, skipping
+psql:C:/Users/antonio.calixo/Desktop/Repositorio/BDSD/migrations/022_trilha_auditoria.sql:368: NOTICE:  trigger "zz_auditoria_truncate" for relation "negociacao.oferta_leilao" does not exist, skipping
+psql:C:/Users/antonio.calixo/Desktop/Repositorio/BDSD/migrations/022_trilha_auditoria.sql:368: NOTICE:  trigger "zz_auditoria" for relation "pedidos.audit_log" does not exist, skipping
+psql:C:/Users/antonio.calixo/Desktop/Repositorio/BDSD/migrations/022_trilha_auditoria.sql:368: NOTICE:  trigger "zz_auditoria_truncate" for relation "pedidos.audit_log" does not exist, skipping
+psql:C:/Users/antonio.calixo/Desktop/Repositorio/BDSD/migrations/022_trilha_auditoria.sql:368: NOTICE:  trigger "zz_auditoria" for relation "pedidos.pedido_historico" does not exist, skipping
+psql:C:/Users/antonio.calixo/Desktop/Repositorio/BDSD/migrations/022_trilha_auditoria.sql:368: NOTICE:  trigger "zz_auditoria_truncate" for relation "pedidos.pedido_historico" does not exist, skipping
+psql:C:/Users/antonio.calixo/Desktop/Repositorio/BDSD/migrations/022_trilha_auditoria.sql:368: NOTICE:  trigger "zz_auditoria" for relation "pedidos.pedido_temporario" does not exist, skipping
+psql:C:/Users/antonio.calixo/Desktop/Repositorio/BDSD/migrations/022_trilha_auditoria.sql:368: NOTICE:  trigger "zz_auditoria_truncate" for relation "pedidos.pedido_temporario" does not exist, skipping
+psql:C:/Users/antonio.calixo/Desktop/Repositorio/BDSD/migrations/022_trilha_auditoria.sql:368: NOTICE:  trigger "zz_auditoria" for relation "produtos.produto_detalhe" does not exist, skipping
+psql:C:/Users/antonio.calixo/Desktop/Repositorio/BDSD/migrations/022_trilha_auditoria.sql:368: NOTICE:  trigger "zz_auditoria_truncate" for relation "produtos.produto_detalhe" does not exist, skipping
+psql:C:/Users/antonio.calixo/Desktop/Repositorio/BDSD/migrations/022_trilha_auditoria.sql:368: NOTICE:  trigger "zz_auditoria" for relation "public.negociacao_detalhe" does not exist, skipping
+psql:C:/Users/antonio.calixo/Desktop/Repositorio/BDSD/migrations/022_trilha_auditoria.sql:368: NOTICE:  trigger "zz_auditoria_truncate" for relation "public.negociacao_detalhe" does not exist, skipping
+psql:C:/Users/antonio.calixo/Desktop/Repositorio/BDSD/migrations/022_trilha_auditoria.sql:368: NOTICE:  trigger "zz_auditoria" for relation "public.negociacao_lance" does not exist, skipping
+psql:C:/Users/antonio.calixo/Desktop/Repositorio/BDSD/migrations/022_trilha_auditoria.sql:368: NOTICE:  trigger "zz_auditoria_truncate" for relation "public.negociacao_lance" does not exist, skipping
+psql:C:/Users/antonio.calixo/Desktop/Repositorio/BDSD/migrations/022_trilha_auditoria.sql:368: NOTICE:  trigger "zz_auditoria" for relation "public.negociacao_proposta" does not exist, skipping
+psql:C:/Users/antonio.calixo/Desktop/Repositorio/BDSD/migrations/022_trilha_auditoria.sql:368: NOTICE:  trigger "zz_auditoria_truncate" for relation "public.negociacao_proposta" does not exist, skipping
+psql:C:/Users/antonio.calixo/Desktop/Repositorio/BDSD/migrations/022_trilha_auditoria.sql:368: NOTICE:  trigger "zz_auditoria" for relation "transportadoras.cotacao_frete_detalhe" does not exist, skipping
+psql:C:/Users/antonio.calixo/Desktop/Repositorio/BDSD/migrations/022_trilha_auditoria.sql:368: NOTICE:  trigger "zz_auditoria_truncate" for relation "transportadoras.cotacao_frete_detalhe" does not exist, skipping
+psql:C:/Users/antonio.calixo/Desktop/Repositorio/BDSD/migrations/022_trilha_auditoria.sql:368: NOTICE:  trigger "zz_auditoria" for relation "transportadoras.motorista" does not exist, skipping
+psql:C:/Users/antonio.calixo/Desktop/Repositorio/BDSD/migrations/022_trilha_auditoria.sql:368: NOTICE:  trigger "zz_auditoria_truncate" for relation "transportadoras.motorista" does not exist, skipping
+psql:C:/Users/antonio.calixo/Desktop/Repositorio/BDSD/migrations/022_trilha_auditoria.sql:368: NOTICE:  trigger "zz_auditoria" for relation "transportadoras.regra_cotacao" does not exist, skipping
+psql:C:/Users/antonio.calixo/Desktop/Repositorio/BDSD/migrations/022_trilha_auditoria.sql:368: NOTICE:  trigger "zz_auditoria_truncate" for relation "transportadoras.regra_cotacao" does not exist, skipping
+psql:C:/Users/antonio.calixo/Desktop/Repositorio/BDSD/migrations/022_trilha_auditoria.sql:368: NOTICE:  trigger "zz_auditoria" for relation "transportadoras.transportadora_detalhe" does not exist, skipping
+psql:C:/Users/antonio.calixo/Desktop/Repositorio/BDSD/migrations/022_trilha_auditoria.sql:368: NOTICE:  trigger "zz_auditoria_truncate" for relation "transportadoras.transportadora_detalhe" does not exist, skipping
+psql:C:/Users/antonio.calixo/Desktop/Repositorio/BDSD/migrations/022_trilha_auditoria.sql:368: NOTICE:  trigger "zz_auditoria" for relation "transportadoras.veiculo" does not exist, skipping
+psql:C:/Users/antonio.calixo/Desktop/Repositorio/BDSD/migrations/022_trilha_auditoria.sql:368: NOTICE:  trigger "zz_auditoria_truncate" for relation "transportadoras.veiculo" does not exist, skipping
+psql:C:/Users/antonio.calixo/Desktop/Repositorio/BDSD/migrations/022_trilha_auditoria.sql:368: NOTICE:  trigger "zz_auditoria" for relation "transportadoras.viagem" does not exist, skipping
+psql:C:/Users/antonio.calixo/Desktop/Repositorio/BDSD/migrations/022_trilha_auditoria.sql:368: NOTICE:  trigger "zz_auditoria_truncate" for relation "transportadoras.viagem" does not exist, skipping
+psql:C:/Users/antonio.calixo/Desktop/Repositorio/BDSD/migrations/022_trilha_auditoria.sql:368: NOTICE:  trigger "zz_auditoria" for relation "usuarios.auth_audit_log" does not exist, skipping
+psql:C:/Users/antonio.calixo/Desktop/Repositorio/BDSD/migrations/022_trilha_auditoria.sql:368: NOTICE:  trigger "zz_auditoria_truncate" for relation "usuarios.auth_audit_log" does not exist, skipping
+psql:C:/Users/antonio.calixo/Desktop/Repositorio/BDSD/migrations/022_trilha_auditoria.sql:368: NOTICE:  trigger "zz_auditoria" for relation "usuarios.economic_group" does not exist, skipping
+psql:C:/Users/antonio.calixo/Desktop/Repositorio/BDSD/migrations/022_trilha_auditoria.sql:368: NOTICE:  trigger "zz_auditoria_truncate" for relation "usuarios.economic_group" does not exist, skipping
+psql:C:/Users/antonio.calixo/Desktop/Repositorio/BDSD/migrations/022_trilha_auditoria.sql:368: NOTICE:  trigger "zz_auditoria" for relation "usuarios.member_role" does not exist, skipping
+psql:C:/Users/antonio.calixo/Desktop/Repositorio/BDSD/migrations/022_trilha_auditoria.sql:368: NOTICE:  trigger "zz_auditoria_truncate" for relation "usuarios.member_role" does not exist, skipping
+psql:C:/Users/antonio.calixo/Desktop/Repositorio/BDSD/migrations/022_trilha_auditoria.sql:368: NOTICE:  trigger "zz_auditoria" for relation "usuarios.refresh_token" does not exist, skipping
+psql:C:/Users/antonio.calixo/Desktop/Repositorio/BDSD/migrations/022_trilha_auditoria.sql:368: NOTICE:  trigger "zz_auditoria_truncate" for relation "usuarios.refresh_token" does not exist, skipping
+psql:C:/Users/antonio.calixo/Desktop/Repositorio/BDSD/migrations/022_trilha_auditoria.sql:368: NOTICE:  trigger "zz_auditoria" for relation "usuarios.role" does not exist, skipping
+psql:C:/Users/antonio.calixo/Desktop/Repositorio/BDSD/migrations/022_trilha_auditoria.sql:368: NOTICE:  trigger "zz_auditoria_truncate" for relation "usuarios.role" does not exist, skipping
+psql:C:/Users/antonio.calixo/Desktop/Repositorio/BDSD/migrations/022_trilha_auditoria.sql:368: NOTICE:  trigger "zz_auditoria" for relation "usuarios.service_account" does not exist, skipping
+psql:C:/Users/antonio.calixo/Desktop/Repositorio/BDSD/migrations/022_trilha_auditoria.sql:368: NOTICE:  trigger "zz_auditoria_truncate" for relation "usuarios.service_account" does not exist, skipping
+psql:C:/Users/antonio.calixo/Desktop/Repositorio/BDSD/migrations/022_trilha_auditoria.sql:368: NOTICE:  trigger "zz_auditoria" for relation "usuarios.tenant" does not exist, skipping
+psql:C:/Users/antonio.calixo/Desktop/Repositorio/BDSD/migrations/022_trilha_auditoria.sql:368: NOTICE:  trigger "zz_auditoria_truncate" for relation "usuarios.tenant" does not exist, skipping
+psql:C:/Users/antonio.calixo/Desktop/Repositorio/BDSD/migrations/022_trilha_auditoria.sql:368: NOTICE:  trigger "zz_auditoria" for relation "usuarios.tenant_member" does not exist, skipping
+psql:C:/Users/antonio.calixo/Desktop/Repositorio/BDSD/migrations/022_trilha_auditoria.sql:368: NOTICE:  trigger "zz_auditoria_truncate" for relation "usuarios.tenant_member" does not exist, skipping
+psql:C:/Users/antonio.calixo/Desktop/Repositorio/BDSD/migrations/022_trilha_auditoria.sql:368: NOTICE:  trigger "zz_auditoria" for relation "usuarios.tenant_scope" does not exist, skipping
+psql:C:/Users/antonio.calixo/Desktop/Repositorio/BDSD/migrations/022_trilha_auditoria.sql:368: NOTICE:  trigger "zz_auditoria_truncate" for relation "usuarios.tenant_scope" does not exist, skipping
+psql:C:/Users/antonio.calixo/Desktop/Repositorio/BDSD/migrations/022_trilha_auditoria.sql:368: NOTICE:  trigger "zz_auditoria" for relation "usuarios.user_account" does not exist, skipping
+psql:C:/Users/antonio.calixo/Desktop/Repositorio/BDSD/migrations/022_trilha_auditoria.sql:368: NOTICE:  trigger "zz_auditoria_truncate" for relation "usuarios.user_account" does not exist, skipping
+
+exit_code=0
+
+[2026-12-10T21:46:33.702349+00:00] migrations/023_proteger_gatilhos_auditoria.sql
+BEGIN
+SET
+SET
+CREATE FUNCTION
+REVOKE
+ALTER TABLE
+CREATE FUNCTION
+CREATE FUNCTION
+ count 
+-------
+    46
+(1 row)
+
+ALTER TABLE
+CREATE FUNCTION
+REVOKE
+CREATE EVENT TRIGGER
+ALTER EVENT TRIGGER
+COMMIT
+
+exit_code=0
+
+[2026-12-10T21:46:34.142051+00:00] migrations/024_preservar_leitura_empresa.sql
+BEGIN
+SET
+SET
+CREATE FUNCTION
+REVOKE
+ restringir_leitura_empresa 
+----------------------------
+ 
+(1 row)
+
+CREATE FUNCTION
+REVOKE
+CREATE EVENT TRIGGER
+ALTER EVENT TRIGGER
+COMMIT
+
+exit_code=0
+
+[2026-12-10T21:46:34.437105+00:00] ci/verificar_permissoes.sql
+BEGIN
+DO
+ROLLBACK
+
+exit_code=0
+
+[2026-12-10T21:46:34.835691+00:00] 03_dados_demonstracao.sql
+BEGIN
+SET
+INSERT 0 3
+INSERT 0 4
+INSERT 0 2
+INSERT 0 1
+INSERT 0 1
+INSERT 0 1
+INSERT 0 1
+INSERT 0 1
+INSERT 0 1
+INSERT 0 1
+INSERT 0 1
+INSERT 0 2
+UPDATE 1
+COMMIT
+
+exit_code=0
+
+[2026-12-10T21:46:35.142548+00:00] ci/verificar_fluxo_sql.sql
+BEGIN
+SET
+DO
+SET
+INSERT 0 6
+DO
+RESET
+SET
+INSERT 0 1
+SET
+INSERT 0 1
+SET
+INSERT 0 1
+ROLLBACK
+
+exit_code=0
+
+[2026-12-10T21:46:35.564795+00:00] ci/verificar_rls_public.sql
+BEGIN
+CREATE FUNCTION
+CREATE FUNCTION
+SAVEPOINT
+ verificar_rls_public 
+----------------------
+ 
+(1 row)
+
+ROLLBACK
+RLS do public validada com as permissões das migrations.
+GRANT
+ verificar_rls_public 
+----------------------
+ 
+(1 row)
+
+ROLLBACK
+RLS do public validada após as concessões amplas da Infra.
+
+exit_code=0
+
+[2026-12-10T21:53:25.949354+00:00] Aceitação SQL da instalação integrada
+SET
+     banco     |  usuario  | sessao |                                 versao                                  | fuso 
+---------------+-----------+--------+-------------------------------------------------------------------------+------
+ portal_b2b_qa | b2b_teste |  23216 | PostgreSQL 17.6 on x86_64-windows, compiled by msvc-19.44.35213, 64-bit | UTC
+(1 row)
+
+CREATE TABLE
+CREATE FUNCTION
+CREATE FUNCTION
+CREATE FUNCTION
+CREATE TABLE
+INSERT 0 107
+CREATE TABLE
+INSERT 0 25
+CREATE TABLE
+INSERT 0 19
+CREATE TABLE
+INSERT 0 5
+CREATE TABLE
+INSERT 0 4
+CREATE VIEW
+CREATE VIEW
+CREATE VIEW
+CREATE FUNCTION
+ b2b_assert 
+------------
+ 
+(1 row)
+
+ b2b_assert 
+------------
+ 
+(1 row)
+
+ b2b_assert 
+------------
+ 
+(1 row)
+
+ b2b_assert 
+------------
+ 
+(1 row)
+
+ b2b_assert 
+------------
+ 
+(1 row)
+
+ b2b_assert 
+------------
+ 
+(1 row)
+
+ b2b_assert 
+------------
+ 
+(1 row)
+
+ b2b_assert 
+------------
+ 
+(1 row)
+
+ b2b_assert 
+------------
+ 
+(1 row)
+
+ b2b_assert 
+------------
+ 
+(1 row)
+
+ b2b_assert 
+------------
+ 
+(1 row)
+
+ b2b_assert 
+------------
+ 
+(1 row)
+
+ b2b_assert 
+------------
+ 
+(1 row)
+
+CREATE VIEW
+ b2b_assert_true 
+-----------------
+ 
+(1 row)
+
+ b2b_assert_true 
+-----------------
+ 
+(1 row)
+
+CREATE TABLE
+BEGIN
+DO
+       tabela        |                  id                  
+---------------------+--------------------------------------
+ categoria_produto   | 1105f92a-e99c-44a4-bb29-ffb3ae64ba8d
+ cotacao_frete       | cf1c1daa-918e-4a6a-b269-7d1a9041a87e
+ demanda             | 4e674034-c646-4aea-b749-774b28f5bcc3
+ empresa             | c08839ae-a8e2-46af-90b4-5c8275fe83b7
+ empresa_perfil      | dda995ca-06d4-4a8c-a437-46be70be3145
+ endereco            | 8496c207-5b3c-4db9-986d-7d71aa73fd69
+ fornecimento        | 80d50267-de36-4990-af55-2c5950f4514c
+ pedido              | 83ebc39c-ca10-43d5-b7f4-3871e4058fd2
+ perfil              | d1ec7051-eb1c-4eb8-87a3-3895f101c00d
+ processo_negociacao | 407c6121-f39a-4c09-8fdf-86de30774137
+ produto             | afa6c39a-816a-4209-8ba3-3724dceca664
+ solicitacao_frete   | ad8439a3-0292-4014-88a9-5c0c8843abd6
+ transportadora      | 61168b1c-7797-4b13-9627-959c9b786f68
+(13 rows)
+
+ROLLBACK
+ b2b_assert 
+------------
+ 
+(1 row)
+
+ b2b_assert 
+------------
+ 
+(1 row)
+
+ b2b_assert 
+------------
+ 
+(1 row)
+
+ b2b_assert 
+------------
+ 
+(1 row)
+
+ b2b_assert 
+------------
+ 
+(1 row)
+
+ b2b_assert 
+------------
+ 
+(1 row)
+
+ b2b_assert 
+------------
+ 
+(1 row)
+
+ b2b_assert 
+------------
+ 
+(1 row)
+
+ b2b_assert 
+------------
+ 
+(1 row)
+
+ b2b_assert 
+------------
+ 
+(1 row)
+
+ b2b_assert 
+------------
+ 
+(1 row)
+
+ b2b_assert 
+------------
+ 
+(1 row)
+
+ b2b_assert 
+------------
+ 
+(1 row)
+
+ b2b_assert 
+------------
+ 
+(1 row)
+
+ b2b_assert 
+------------
+ 
+(1 row)
+
+ b2b_assert 
+------------
+ 
+(1 row)
+
+ b2b_assert 
+------------
+ 
+(1 row)
+
+ b2b_assert 
+------------
+ 
+(1 row)
+
+ b2b_assert 
+------------
+ 
+(1 row)
+
+ b2b_assert 
+------------
+ 
+(1 row)
+
+ b2b_assert 
+------------
+ 
+(1 row)
+
+ b2b_assert 
+------------
+ 
+(1 row)
+
+BEGIN
+UPDATE 1
+ b2b_assert_true 
+-----------------
+ 
+(1 row)
+
+ROLLBACK
+ b2b_assert 
+------------
+ 
+(1 row)
+
+ b2b_assert 
+------------
+ 
+(1 row)
+
+BEGIN
+UPDATE 1
+ b2b_assert_true 
+-----------------
+ 
+(1 row)
+
+ROLLBACK
+ b2b_assert 
+------------
+ 
+(1 row)
+
+BEGIN
+UPDATE 1
+ b2b_assert_true 
+-----------------
+ 
+(1 row)
+
+ROLLBACK
+ b2b_assert 
+------------
+ 
+(1 row)
+
+BEGIN
+INSERT 0 1
+ b2b_assert_true 
+-----------------
+ 
+(1 row)
+
+ROLLBACK
+ b2b_assert 
+------------
+ 
+(1 row)
+
+ b2b_assert 
+------------
+ 
+(1 row)
+
+BEGIN
+INSERT 0 1
+COMMIT
+ b2b_assert 
+------------
+ 
+(1 row)
+
+SELECT 1
+BEGIN
+UPDATE 1
+UPDATE 1
+ b2b_assert_true 
+-----------------
+ 
+(1 row)
+
+ROLLBACK
+ b2b_assert 
+------------
+ 
+(1 row)
+
+BEGIN
+UPDATE 1
+SAVEPOINT
+ROLLBACK
+ b2b_assert_true 
+-----------------
+ 
+(1 row)
+
+INSERT 0 1
+COMMIT
+ b2b_assert 
+------------
+ 
+(1 row)
+
+CREATE VIEW
+ b2b_assert 
+------------
+ 
+(1 row)
+
+CREATE VIEW
+ b2b_assert 
+------------
+ 
+(1 row)
+
+CREATE TABLE
+INSERT 0 2
+ b2b_assert 
+------------
+ 
+(1 row)
+
+BEGIN
+UPDATE 1
+ b2b_assert_true 
+-----------------
+ 
+(1 row)
+
+ROLLBACK
+ criterio | atendido |                                   esperado                                    |                                    observado                                     
+----------+----------+-------------------------------------------------------------------------------+----------------------------------------------------------------------------------
+ CA-001   | t        | Contrato completo de perfil                                                   | Colunas, tipos, nulos, padrões, PK, UNIQUE, FKs, CHECKs e índices conferem
+ CA-002   | t        | Contrato completo de empresa                                                  | Colunas, tipos, nulos, padrões, PK, UNIQUE, FKs, CHECKs e índices conferem
+ CA-003   | t        | Contrato completo de empresa_perfil                                           | Colunas, tipos, nulos, padrões, PK, UNIQUE, FKs, CHECKs e índices conferem
+ CA-004   | t        | Contrato completo de endereco                                                 | Colunas, tipos, nulos, padrões, PK, UNIQUE, FKs, CHECKs e índices conferem
+ CA-005   | t        | Contrato completo de categoria_produto                                        | Colunas, tipos, nulos, padrões, PK, UNIQUE, FKs, CHECKs e índices conferem
+ CA-006   | t        | Contrato completo de produto                                                  | Colunas, tipos, nulos, padrões, PK, UNIQUE, FKs, CHECKs e índices conferem
+ CA-007   | t        | Contrato completo de processo_negociacao                                      | Colunas, tipos, nulos, padrões, PK, UNIQUE, FKs, CHECKs e índices conferem
+ CA-008   | t        | Contrato completo de fornecimento                                             | Colunas, tipos, nulos, padrões, PK, UNIQUE, FKs, CHECKs e índices conferem
+ CA-009   | t        | Contrato completo de demanda                                                  | Colunas, tipos, nulos, padrões, PK, UNIQUE, FKs, CHECKs e índices conferem
+ CA-010   | t        | Contrato completo de pedido                                                   | Colunas, tipos, nulos, padrões, PK, UNIQUE, FKs, CHECKs e índices conferem
+ CA-011   | t        | Contrato completo de transportadora                                           | Colunas, tipos, nulos, padrões, PK, UNIQUE, FKs, CHECKs e índices conferem
+ CA-012   | t        | Contrato completo de solicitacao_frete                                        | Colunas, tipos, nulos, padrões, PK, UNIQUE, FKs, CHECKs e índices conferem
+ CA-013   | t        | Contrato completo de cotacao_frete                                            | Colunas, tipos, nulos, padrões, PK, UNIQUE, FKs, CHECKs e índices conferem
+ CA-014   | t        | 13 inclusões válidas com UUID automático e campos opcionais nulos             | Incluído e consultado um registro em cada tabela; transação de sondagem desfeita
+ CA-015   | t        | Rejeitar com SQLSTATE 23505                                                   | SQLSTATE=23505; constraint=perfil_nome_key
+ CA-016   | t        | Rejeitar com SQLSTATE 23505                                                   | SQLSTATE=23505; constraint=empresa_email_key
+ CA-017   | t        | Rejeitar com SQLSTATE 23505                                                   | SQLSTATE=23505; constraint=empresa_cnpj_key
+ CA-018   | t        | Rejeitar com SQLSTATE 23505                                                   | SQLSTATE=23505; constraint=uq_empresa_perfil
+ CA-019   | t        | Rejeitar com SQLSTATE 23505                                                   | SQLSTATE=23505; constraint=transportadora_empresa_id_key
+ CA-020   | t        | Rejeitar com SQLSTATE 23503                                                   | SQLSTATE=23503; constraint=fk_empresa_perfil_perfil
+ CA-021   | t        | Rejeitar com SQLSTATE 23503                                                   | SQLSTATE=23503; constraint=fk_demanda_comprador
+ CA-022   | t        | Rejeitar com SQLSTATE 23503                                                   | SQLSTATE=23503; constraint=fk_produto_categoria
+ CA-023   | t        | Rejeitar com SQLSTATE 23503                                                   | SQLSTATE=23503; constraint=fk_fornecimento_produto
+ CA-024   | t        | Rejeitar com SQLSTATE 23503                                                   | SQLSTATE=23503; constraint=fk_pedido_comprador
+ CA-025   | t        | Rejeitar com SQLSTATE 23503                                                   | SQLSTATE=23503; constraint=fk_solicitacao_pedido
+ CA-026   | t        | Rejeitar com SQLSTATE 23503                                                   | SQLSTATE=23503; constraint=fk_cotacao_transportadora
+ CA-027   | t        | Rejeitar com SQLSTATE 23503                                                   | SQLSTATE=23503; constraint=fk_demanda_frete_selecionado
+ CA-028   | t        | Rejeitar com SQLSTATE 23503                                                   | SQLSTATE=23503; constraint=fk_empresa_perfil_empresa
+ CA-029   | t        | Rejeitar com SQLSTATE 23502                                                   | SQLSTATE=23502; constraint=
+ CA-030   | t        | Rejeitar com SQLSTATE 23502                                                   | SQLSTATE=23502; constraint=
+ CA-031   | t        | Preço e saldo zero aceitos                                                    | UPDATE válido e SELECT retornou 0 e 0 antes de ROLLBACK
+ CA-032   | t        | Rejeitar com SQLSTATE 23514                                                   | SQLSTATE=23514; constraint=ck_fornecimento_preco
+ CA-033   | t        | Rejeitar com SQLSTATE 23514                                                   | SQLSTATE=23514; constraint=ck_fornecimento_quantidade
+ CA-034   | t        | Rejeitar com SQLSTATE 23514                                                   | SQLSTATE=23514; constraint=ck_demanda_quantidade
+ CA-035   | t        | Rejeitar com SQLSTATE 23514                                                   | SQLSTATE=23514; constraint=ck_demanda_quantidade
+ CA-036   | t        | Rejeitar com SQLSTATE 23514                                                   | SQLSTATE=23514; constraint=ck_pedido_quantidade
+ CA-037   | t        | Preço decimal 10.1234 com escala 4                                            | 10.1234
+ CA-038   | t        | Preservar 12.3456 e 7.8901 sem recálculo                                      | Valores exatos conferidos na linha; cenário desfeito
+ CA-039   | t        | 18:00 -03 = 21:00 UTC                                                         | Instante inserido e consultado; equivalência confirmada em UTC
+ CA-040   | t        | ATIVA e NOW() com campos opcionais NULL                                       | INSERT sem status/data seguido de SELECT na mesma transação
+ CA-041   | t        | TRUE em ativo/ativa; FALSE em endereco.principal                              | Todos os booleanos conferidos nos registros novos da sondagem CA-014
+ CA-042   | t        | Inclusão válida persiste após COMMIT                                          | Registros encontrados após COMMIT: 1
+ CA-043   | t        | Telefone e saldo voltam aos valores anteriores                                | telefone=62900000001; saldo=100
+ CA-044   | t        | 23505, ROLLBACK TO SAVEPOINT, correção e COMMIT; preservar alteração anterior | SQLSTATE=23505; telefone e perfil corrigido consultados após COMMIT
+ CA-046   | t        | Compradora com 2 perfis ativos                                                | Resultado da consulta Q-001 comparado aos dados conhecidos
+ CA-047   | t        | Pedido com comprador, fornecedor, produto e valores corretos                  | Resultado da consulta Q-002 comparado aos dados conhecidos
+ CA-048   | t        | Mesma solicitação com 8.0000 antes de 9.0000                                  | Resultado da consulta Q-003 comparado aos dados conhecidos
+(47 rows)
+
+COPY 47
+ b2b_assert_true 
+-----------------
+ 
+(1 row)
+
+psql:C:/Users/antonio.calixo/Desktop/Repositorio/BDSD/05_testes_aceitacao.sql:510: ERROR:  duplicate key value violates unique constraint "perfil_nome_key"
+DETAIL:  Key (nome)=(COMPRADOR) already exists.
+
+exit_code=0
+
+[2026-12-10T21:53:26.513788+00:00] Auditoria e integridade dos gatilhos
+BEGIN
+SET
+DO
+Trilha de auditoria validada: registro por serviço, mascaramento, modo histórico, bloqueio, privilégios e cobertura.
+DO
+SET
+CREATE TABLE
+GRANT
+RESET
+                     ativar                      
+-------------------------------------------------
+ transportadoras.ci_integridade_trilha: COMPLETO
+(1 row)
+
+SET
+ALTER TABLE
+DO
+RESET
+SET
+INSERT 0 1
+UPDATE 1
+RESET
+DO
+                      ativar                       
+---------------------------------------------------
+ transportadoras.ci_integridade_trilha: ALTERACOES
+(1 row)
+
+ desativar 
+-----------
+ 
+(1 row)
+
+DROP TABLE
+Proteção DDL validada com o dono da tabela e o login de serviço.
+ROLLBACK
+psql:C:/Users/antonio.calixo/Desktop/Repositorio/BDSD/ci/verificar_auditoria.sql:156: NOTICE:  trigger "zz_auditoria" for relation "demanda.ci_tabela_nova" does not exist, skipping
+psql:C:/Users/antonio.calixo/Desktop/Repositorio/BDSD/ci/verificar_auditoria.sql:156: NOTICE:  trigger "zz_auditoria_truncate" for relation "demanda.ci_tabela_nova" does not exist, skipping
+psql:C:/Users/antonio.calixo/Desktop/Repositorio/BDSD/ci/verificar_auditoria.sql:173: NOTICE:  trigger "zz_auditoria" for relation "transportadoras.ci_integridade_trilha" does not exist, skipping
+psql:C:/Users/antonio.calixo/Desktop/Repositorio/BDSD/ci/verificar_auditoria.sql:173: NOTICE:  trigger "zz_auditoria_truncate" for relation "transportadoras.ci_integridade_trilha" does not exist, skipping
+
+exit_code=0
+
+[2026-12-10T21:53:26.903801+00:00] verificar_mercado.sql
+DO
+BEGIN
+UPDATE 1
+INSERT 0 1
+INSERT 0 1
+SET
+INSERT 0 1
+INSERT 0 1
+DO
+                                                resultado                                                
+---------------------------------------------------------------------------------------------------------
+ Mercado: cadastro central e dados do evento preservados. Os IDs de oferta e fornecimento são distintos.
+(1 row)
+
+ROLLBACK
+
+exit_code=0
+
+[2026-12-10T21:53:27.466095+00:00] verificar_demanda.sql
+DO
+BEGIN
+DO
+CREATE SCHEMA
+REVOKE
+CREATE TABLE
+REVOKE
+CREATE FUNCTION
+REVOKE
+GRANT
+GRANT
+GRANT
+GRANT
+ALTER TABLE
+ALTER TABLE
+DROP POLICY
+CREATE POLICY
+DROP POLICY
+DROP POLICY
+DROP POLICY
+DROP POLICY
+CREATE POLICY
+CREATE POLICY
+CREATE POLICY
+CREATE POLICY
+COMMIT
+BEGIN
+GRANT
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+DROP POLICY
+CREATE POLICY
+DROP POLICY
+CREATE POLICY
+GRANT
+GRANT
+COMMIT
+BEGIN
+DO
+GRANT
+GRANT
+GRANT ROLE
+GRANT
+GRANT
+CREATE VIEW
+REVOKE
+GRANT
+COMMIT
+BEGIN
+DO
+DO
+GRANT
+GRANT
+DO
+ALTER ROLE
+DO
+GRANT ROLE
+DO
+INSERT 0 1
+INSERT 0 1
+INSERT 0 1
+INSERT 0 2
+COMMIT
+SET
+BEGIN
+SET
+DO
+COMMIT
+DO
+BEGIN
+SET
+DO
+COMMIT
+RESET
+BEGIN
+GRANT
+GRANT ROLE
+SET
+SET
+DO
+Comprador A gravou e consultou seus dados. As três escritas em demanda alheia foram recusadas.
+RESET
+SAVEPOINT
+SET
+DO
+ROLLBACK
+Comprador B leu apenas suas linhas na mesma conexão. O detalhe de A ficou protegido.
+DO
+ROLLBACK
+Login do serviço sem comprador voltou a enxergar zero linhas nas três tabelas.
+psql:C:/Users/antonio.calixo/Desktop/Repositorio/BDSD/seguranca_lab/01_rls_demanda.sql:75: NOTICE:  policy "demanda_exigir_comprador_no_pool" for relation "public.demanda" does not exist, skipping
+psql:C:/Users/antonio.calixo/Desktop/Repositorio/BDSD/seguranca_lab/01_rls_demanda.sql:81: NOTICE:  policy "demanda_comprador_select" for relation "public.demanda" does not exist, skipping
+psql:C:/Users/antonio.calixo/Desktop/Repositorio/BDSD/seguranca_lab/01_rls_demanda.sql:82: NOTICE:  policy "demanda_comprador_insert" for relation "public.demanda" does not exist, skipping
+psql:C:/Users/antonio.calixo/Desktop/Repositorio/BDSD/seguranca_lab/01_rls_demanda.sql:83: NOTICE:  policy "demanda_comprador_update" for relation "public.demanda" does not exist, skipping
+psql:C:/Users/antonio.calixo/Desktop/Repositorio/BDSD/seguranca_lab/01_rls_demanda.sql:84: NOTICE:  policy "demanda_comprador_delete" for relation "public.demanda" does not exist, skipping
+psql:C:/Users/antonio.calixo/Desktop/Repositorio/BDSD/seguranca_lab/11_rls_detalhe_ocorrencia.sql:11: NOTICE:  policy "detalhe_do_comprador" for relation "demanda.detalhe" does not exist, skipping
+psql:C:/Users/antonio.calixo/Desktop/Repositorio/BDSD/seguranca_lab/11_rls_detalhe_ocorrencia.sql:19: NOTICE:  policy "ocorrencia_do_comprador" for relation "demanda.ocorrencia" does not exist, skipping
+
+exit_code=0
+
+[2026-12-10T21:53:29.204547+00:00] Encerramento final do servidor isolado
+waiting for server to shut down..... done
+server stopped
+
+exit_code=0

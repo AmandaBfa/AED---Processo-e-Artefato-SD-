@@ -1,0 +1,25 @@
+2026-12-10 18:46:11.506 -03 [19920] LOG:  starting PostgreSQL 17.6 on x86_64-windows, compiled by msvc-19.44.35213, 64-bit
+2026-12-10 18:46:11.509 -03 [19920] LOG:  listening on IPv4 address "127.0.0.1", port 49900
+2026-12-10 18:46:11.722 -03 [15120] LOG:  database system was shut down at 2026-12-10 18:46:09 -03
+2026-12-10 18:46:11.793 -03 [19920] LOG:  database system is ready to accept connections
+2026-12-10 18:46:14.831 -03 [27420] ERROR:  duplicate key value violates unique constraint "perfil_nome_key"
+2026-12-10 18:46:14.831 -03 [27420] DETAIL:  Key (nome)=(COMPRADOR) already exists.
+2026-12-10 18:46:14.831 -03 [27420] STATEMENT:  INSERT INTO public.perfil(nome) VALUES('COMPRADOR');
+2026-12-10 18:46:15.323 -03 [19920] LOG:  received fast shutdown request
+2026-12-10 18:46:15.326 -03 [19920] LOG:  aborting any active transactions
+2026-12-10 18:46:15.342 -03 [19920] LOG:  background worker "logical replication launcher" (PID 3832) exited with exit code 1
+2026-12-10 18:46:15.344 -03 [21516] LOG:  shutting down
+2026-12-10 18:46:15.346 -03 [21516] LOG:  checkpoint starting: shutdown immediate
+2026-12-10 18:46:15.856 -03 [21516] LOG:  checkpoint complete: wrote 1093 buffers (6.7%); 0 WAL file(s) added, 0 removed, 0 recycled; write=0.153 s, sync=0.344 s, total=0.512 s; sync files=354, longest=0.005 s, average=0.001 s; distance=5114 kB, estimate=5114 kB; lsn=0/1A70C98, redo lsn=0/1A70C98
+2026-12-10 18:46:15.902 -03 [19920] LOG:  database system is shut down
+2026-12-10 18:46:16.576 -03 [8360] LOG:  starting PostgreSQL 17.6 on x86_64-windows, compiled by msvc-19.44.35213, 64-bit
+2026-12-10 18:46:16.583 -03 [8360] LOG:  listening on IPv4 address "127.0.0.1", port 49900
+2026-12-10 18:46:16.851 -03 [20716] LOG:  database system was shut down at 2026-12-10 18:46:15 -03
+2026-12-10 18:46:16.928 -03 [8360] LOG:  database system is ready to accept connections
+2026-12-10 18:46:17.893 -03 [8360] LOG:  received fast shutdown request
+2026-12-10 18:46:17.897 -03 [8360] LOG:  aborting any active transactions
+2026-12-10 18:46:17.911 -03 [8360] LOG:  background worker "logical replication launcher" (PID 15236) exited with exit code 1
+2026-12-10 18:46:17.912 -03 [13636] LOG:  shutting down
+2026-12-10 18:46:17.915 -03 [13636] LOG:  checkpoint starting: shutdown immediate
+2026-12-10 18:46:17.940 -03 [13636] LOG:  checkpoint complete: wrote 3 buffers (0.0%); 0 WAL file(s) added, 0 removed, 0 recycled; write=0.005 s, sync=0.004 s, total=0.028 s; sync files=2, longest=0.002 s, average=0.002 s; distance=0 kB, estimate=0 kB; lsn=0/1A70D10, redo lsn=0/1A70D10
+2026-12-10 18:46:17.964 -03 [8360] LOG:  database system is shut down

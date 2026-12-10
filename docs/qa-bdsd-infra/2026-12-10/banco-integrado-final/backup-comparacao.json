@@ -1,0 +1,32 @@
+{
+  "antes": {
+    "categoria_produto": "1:7452984324a61549edbf6b2e9886b8ec",
+    "cotacao_frete": "2:eac5303b8b3ab303446f29907fe80c85",
+    "demanda": "1:c58d06f90fb4d264979b948d038f9dd0",
+    "empresa": "3:1434a08019ff0f6b07245162c96001c6",
+    "empresa_perfil": "4:9bb094dd84b3b6d8d70975c6888c1bc5",
+    "endereco": "2:7856840e63eae44026719be7c115a9f8",
+    "fornecimento": "1:8cb1b99a3685282b5702f947ca12ba34",
+    "pedido": "1:0f2db726fb5a3099a4784ea8e24f99eb",
+    "perfil": "3:f7688ef50ab2fe2527db56a235d4b781",
+    "processo_negociacao": "1:3d2f3e9353f791a1b7e263308b29a62d",
+    "produto": "1:1300f23c2cf24e2719e7b2b7525ca1c3",
+    "solicitacao_frete": "1:48a45422ccda6a51efb2d83752ea4d67",
+    "transportadora": "1:2a19ebb84fa1ed84764578c2c74043d1"
+  },
+  "restaurado": {
+    "categoria_produto": "1:7452984324a61549edbf6b2e9886b8ec",
+    "cotacao_frete": "2:eac5303b8b3ab303446f29907fe80c85",
+    "demanda": "1:c58d06f90fb4d264979b948d038f9dd0",
+    "empresa": "3:1434a08019ff0f6b07245162c96001c6",
+    "empresa_perfil": "4:9bb094dd84b3b6d8d70975c6888c1bc5",
+    "endereco": "2:7856840e63eae44026719be7c115a9f8",
+    "fornecimento": "1:8cb1b99a3685282b5702f947ca12ba34",
+    "pedido": "1:0f2db726fb5a3099a4784ea8e24f99eb",
+    "perfil": "3:f7688ef50ab2fe2527db56a235d4b781",
+    "processo_negociacao": "1:3d2f3e9353f791a1b7e263308b29a62d",
+    "produto": "1:1300f23c2cf24e2719e7b2b7525ca1c3",
+    "solicitacao_frete": "1:48a45422ccda6a51efb2d83752ea4d67",
+    "transportadora": "1:2a19ebb84fa1ed84764578c2c74043d1"
+  }
+}

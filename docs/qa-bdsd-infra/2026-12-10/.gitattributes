@@ -1,0 +1,6 @@
+# Preserve os bytes das evidencias e os hashes de proveniencia em qualquer SO.
+*.html -text
+*.json -text
+*.csv -text
+*.log -text
+*.sql -text

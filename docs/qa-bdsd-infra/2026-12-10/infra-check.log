@@ -1,0 +1,24 @@
+========================================================================
+  VERIFICAÇÃO AUTOMATIZADA — JURISDIÇÃO DA INFRAESTRUTURA
+========================================================================
+
+==> 1. Validação Estática (Terraform, Compose, Imagens, Segredos)
+  [SKIP] terraform não instalado nesta máquina
+  [PASS] RNF-28: Nenhuma imagem com tag ':latest' nos Compose
+  [PASS] SW-02: docker-compose.yml válido
+  [PASS] SW-02: docker-compose.aws.yml válido
+  [PASS] RFI-14 / CA-07: Nenhuma credencial literal ou chave privada detectada nos arquivos versionados
+  [INFO] gitleaks não instalado localmente (execução obrigatória ativa no CI em .github/workflows/deploy-infra.yml)
+  [PASS] RNF-25: Rotação automática RDS declarada com intervalo <= 90 dias nos 3 ambientes (integracao, hml, prod)
+  [PASS] RFI-13.1 / RNF-21: PgAdmin pré-configurado e Kafka UI com login obrigatório
+  [PASS] CT-E09: scripts/init_topics.sh declara integralmente os 30 tópicos de eventos (incluindo empresa_atualizada compactado) + 9 DLTs (39 tópicos)
+  [PASS] RNF-14: docker-compose.app3.yml integra app3 no Gateway e no health-aggregator
+  [PASS] RFI-05: gateway/nginx.aws.conf redireciona todos os 7 subcaminhos de front-end (301 com barra final)
+
+==> 2. Validação Dinâmica (executada automaticamente se o Gateway local estiver no ar)
+  [INFO] Stack local não está em execução; apenas verificações estáticas foram rodadas.
+         Suba com './scripts/deploy.sh' e rode 'make infra-check' para validar a stack ao vivo.
+
+========================================================================
+  RESUMO: PASS=9 | FAIL=0
+========================================================================

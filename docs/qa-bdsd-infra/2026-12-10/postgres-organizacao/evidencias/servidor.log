@@ -1,0 +1,92 @@
+2026-12-10 18:46:24.362 -03 [20680] LOG:  starting PostgreSQL 17.6 on x86_64-windows, compiled by msvc-19.44.35213, 64-bit
+2026-12-10 18:46:24.365 -03 [20680] LOG:  listening on IPv4 address "127.0.0.1", port 59163
+2026-12-10 18:46:24.496 -03 [20852] LOG:  database system was shut down at 2026-12-10 18:46:23 -03
+2026-12-10 18:46:24.582 -03 [20680] LOG:  database system is ready to accept connections
+2026-12-10 18:53:25.864 -03 [23216] ERROR:  duplicate key value violates unique constraint "perfil_nome_key"
+2026-12-10 18:53:25.864 -03 [23216] DETAIL:  Key (nome)=(COMPRADOR) already exists.
+2026-12-10 18:53:25.864 -03 [23216] STATEMENT:  INSERT INTO public.perfil(nome) VALUES('COMPRADOR');
+2026-12-10 18:53:26.430 -03 [8436] LOG:  BDSD_AUDITORIA_DDL_RECUSADO login=portal_ddl papel=none comando=ALTER TABLE tabela=transportadoras.ci_integridade_trilha
+2026-12-10 18:53:26.430 -03 [8436] CONTEXT:  PL/pgSQL function auditoria.proteger_gatilhos() line 14 at RAISE
+	SQL statement "ALTER TABLE transportadoras.ci_integridade_trilha DISABLE TRIGGER USER"
+	PL/pgSQL function inline_code_block line 4 at SQL statement
+2026-12-10 18:53:26.430 -03 [8436] STATEMENT:  DO $dono$
+	BEGIN
+	    BEGIN
+	        ALTER TABLE transportadoras.ci_integridade_trilha DISABLE TRIGGER USER;
+	        RAISE EXCEPTION 'A proteção deveria ter recusado desligar a auditoria.';
+	    EXCEPTION WHEN insufficient_privilege THEN
+	        IF SQLERRM NOT LIKE 'DDL recusado:%ci_integridade_trilha%' THEN RAISE; END IF;
+	    END;
+	    BEGIN
+	        DROP TRIGGER zz_auditoria ON transportadoras.ci_integridade_trilha;
+	        RAISE EXCEPTION 'A proteção deveria ter preservado o gatilho de linha.';
+	    EXCEPTION WHEN insufficient_privilege THEN
+	        IF SQLERRM NOT LIKE 'DDL recusado:%ci_integridade_trilha%' THEN RAISE; END IF;
+	    END;
+	    BEGIN
+	        DROP TRIGGER zz_auditoria_truncate ON transportadoras.ci_integridade_trilha;
+	        RAISE EXCEPTION 'A proteção deveria ter preservado o gatilho de TRUNCATE.';
+	    EXCEPTION WHEN insufficient_privilege THEN
+	        IF SQLERRM NOT LIKE 'DDL recusado:%ci_integridade_trilha%' THEN RAISE; END IF;
+	    END;
+	END
+	$dono$;
+2026-12-10 18:53:26.435 -03 [8436] LOG:  BDSD_AUDITORIA_DDL_RECUSADO login=portal_ddl papel=none comando=DROP TRIGGER tabela=transportadoras.ci_integridade_trilha
+2026-12-10 18:53:26.435 -03 [8436] CONTEXT:  PL/pgSQL function auditoria.proteger_gatilhos() line 14 at RAISE
+	SQL statement "DROP TRIGGER zz_auditoria ON transportadoras.ci_integridade_trilha"
+	PL/pgSQL function inline_code_block line 10 at SQL statement
+2026-12-10 18:53:26.435 -03 [8436] STATEMENT:  DO $dono$
+	BEGIN
+	    BEGIN
+	        ALTER TABLE transportadoras.ci_integridade_trilha DISABLE TRIGGER USER;
+	        RAISE EXCEPTION 'A proteção deveria ter recusado desligar a auditoria.';
+	    EXCEPTION WHEN insufficient_privilege THEN
+	        IF SQLERRM NOT LIKE 'DDL recusado:%ci_integridade_trilha%' THEN RAISE; END IF;
+	    END;
+	    BEGIN
+	        DROP TRIGGER zz_auditoria ON transportadoras.ci_integridade_trilha;
+	        RAISE EXCEPTION 'A proteção deveria ter preservado o gatilho de linha.';
+	    EXCEPTION WHEN insufficient_privilege THEN
+	        IF SQLERRM NOT LIKE 'DDL recusado:%ci_integridade_trilha%' THEN RAISE; END IF;
+	    END;
+	    BEGIN
+	        DROP TRIGGER zz_auditoria_truncate ON transportadoras.ci_integridade_trilha;
+	        RAISE EXCEPTION 'A proteção deveria ter preservado o gatilho de TRUNCATE.';
+	    EXCEPTION WHEN insufficient_privilege THEN
+	        IF SQLERRM NOT LIKE 'DDL recusado:%ci_integridade_trilha%' THEN RAISE; END IF;
+	    END;
+	END
+	$dono$;
+2026-12-10 18:53:26.438 -03 [8436] LOG:  BDSD_AUDITORIA_DDL_RECUSADO login=portal_ddl papel=none comando=DROP TRIGGER tabela=transportadoras.ci_integridade_trilha
+2026-12-10 18:53:26.438 -03 [8436] CONTEXT:  PL/pgSQL function auditoria.proteger_gatilhos() line 14 at RAISE
+	SQL statement "DROP TRIGGER zz_auditoria_truncate ON transportadoras.ci_integridade_trilha"
+	PL/pgSQL function inline_code_block line 16 at SQL statement
+2026-12-10 18:53:26.438 -03 [8436] STATEMENT:  DO $dono$
+	BEGIN
+	    BEGIN
+	        ALTER TABLE transportadoras.ci_integridade_trilha DISABLE TRIGGER USER;
+	        RAISE EXCEPTION 'A proteção deveria ter recusado desligar a auditoria.';
+	    EXCEPTION WHEN insufficient_privilege THEN
+	        IF SQLERRM NOT LIKE 'DDL recusado:%ci_integridade_trilha%' THEN RAISE; END IF;
+	    END;
+	    BEGIN
+	        DROP TRIGGER zz_auditoria ON transportadoras.ci_integridade_trilha;
+	        RAISE EXCEPTION 'A proteção deveria ter preservado o gatilho de linha.';
+	    EXCEPTION WHEN insufficient_privilege THEN
+	        IF SQLERRM NOT LIKE 'DDL recusado:%ci_integridade_trilha%' THEN RAISE; END IF;
+	    END;
+	    BEGIN
+	        DROP TRIGGER zz_auditoria_truncate ON transportadoras.ci_integridade_trilha;
+	        RAISE EXCEPTION 'A proteção deveria ter preservado o gatilho de TRUNCATE.';
+	    EXCEPTION WHEN insufficient_privilege THEN
+	        IF SQLERRM NOT LIKE 'DDL recusado:%ci_integridade_trilha%' THEN RAISE; END IF;
+	    END;
+	END
+	$dono$;
+2026-12-10 18:53:27.567 -03 [20680] LOG:  received fast shutdown request
+2026-12-10 18:53:27.570 -03 [20680] LOG:  aborting any active transactions
+2026-12-10 18:53:27.592 -03 [20680] LOG:  background worker "logical replication launcher" (PID 13920) exited with exit code 1
+2026-12-10 18:53:27.612 -03 [27932] LOG:  shutting down
+2026-12-10 18:53:27.620 -03 [27932] LOG:  checkpoint starting: shutdown immediate
+2026-12-10 18:53:29.079 -03 [27932] LOG:  checkpoint complete: wrote 1383 buffers (8.4%); 0 WAL file(s) added, 0 removed, 0 recycled; write=0.451 s, sync=0.968 s, total=1.467 s; sync files=679, longest=0.007 s, average=0.002 s; distance=7534 kB, estimate=7534 kB; lsn=0/1CCDC58, redo lsn=0/1CCDC58
+2026-12-10 18:53:29.143 -03 [20680] LOG:  database system is shut down

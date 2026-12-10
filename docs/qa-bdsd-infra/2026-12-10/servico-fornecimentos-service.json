@@ -1,0 +1,119 @@
+[
+  {
+    "id": "fornecimentos-service:/health",
+    "grupo": "Boilerplates locais",
+    "teste": "fornecimentos-service: GET /health",
+    "status": "PASSOU",
+    "detalhe": "HTTP 200",
+    "requisito": "",
+    "prioridade": "Media"
+  },
+  {
+    "id": "fornecimentos-service:/health/live",
+    "grupo": "Boilerplates locais",
+    "teste": "fornecimentos-service: GET /health/live",
+    "status": "PASSOU",
+    "detalhe": "HTTP 200",
+    "requisito": "",
+    "prioridade": "Media"
+  },
+  {
+    "id": "fornecimentos-service:/docs",
+    "grupo": "Boilerplates locais",
+    "teste": "fornecimentos-service: GET /docs",
+    "status": "PASSOU",
+    "detalhe": "HTTP 200",
+    "requisito": "",
+    "prioridade": "Media"
+  },
+  {
+    "id": "fornecimentos-service:/openapi.json",
+    "grupo": "Boilerplates locais",
+    "teste": "fornecimentos-service: GET /openapi.json",
+    "status": "PASSOU",
+    "detalhe": "HTTP 200",
+    "requisito": "",
+    "prioridade": "Media"
+  },
+  {
+    "id": "fornecimentos-service:/version",
+    "grupo": "Boilerplates locais",
+    "teste": "fornecimentos-service: GET /version",
+    "status": "PASSOU",
+    "detalhe": "HTTP 200",
+    "requisito": "",
+    "prioridade": "Media"
+  },
+  {
+    "id": "fornecimentos-service:readiness-True",
+    "grupo": "Boilerplates locais",
+    "teste": "fornecimentos-service: Readiness com TCP simulado True",
+    "status": "PASSOU",
+    "detalhe": "HTTP 200; dependencias simuladas",
+    "requisito": "RNF-05",
+    "prioridade": "Media"
+  },
+  {
+    "id": "fornecimentos-service:readiness-False",
+    "grupo": "Boilerplates locais",
+    "teste": "fornecimentos-service: Readiness com TCP simulado False",
+    "status": "PASSOU",
+    "detalhe": "HTTP 503; dependencias simuladas",
+    "requisito": "RNF-05",
+    "prioridade": "Media"
+  },
+  {
+    "id": "fornecimentos-service:correlation",
+    "grupo": "Boilerplates locais",
+    "teste": "fornecimentos-service: Propaga correlation ID e nome do servico",
+    "status": "PASSOU",
+    "detalhe": "",
+    "requisito": "RF-15",
+    "prioridade": "Media"
+  },
+  {
+    "id": "fornecimentos-service:metrics",
+    "grupo": "Boilerplates locais",
+    "teste": "fornecimentos-service: Metricas com contador real e histograma",
+    "status": "PASSOU",
+    "detalhe": "",
+    "requisito": "RNF-31",
+    "prioridade": "Media"
+  },
+  {
+    "id": "fornecimentos-service:auth",
+    "grupo": "Boilerplates locais",
+    "teste": "fornecimentos-service: Rota de negocio recusa requisicao sem token",
+    "status": "FALHOU",
+    "detalhe": "GET /api/v1/fornecimentos sem Authorization -> 200. Avalia somente boilerplate do kit, nao API oficial implantada.",
+    "requisito": "CT-A02",
+    "prioridade": "Media"
+  },
+  {
+    "id": "fornecimentos-service:404-problem",
+    "grupo": "Boilerplates locais",
+    "teste": "fornecimentos-service: 404 usa application/problem+json",
+    "status": "FALHOU",
+    "detalhe": "HTTP 404; Content-Type=application/json",
+    "requisito": "CT-A03",
+    "prioridade": "Media"
+  },
+  {
+    "id": "fornecimentos-service:422",
+    "grupo": "Boilerplates locais",
+    "teste": "fornecimentos-service: Payload vazio rejeitado",
+    "status": "PASSOU",
+    "detalhe": "POST /api/v1/fornecimentos -> 422",
+    "requisito": "",
+    "prioridade": "Media"
+  },
+  {
+    "id": "fornecimentos-service:422-problem",
+    "grupo": "Boilerplates locais",
+    "teste": "fornecimentos-service: 422 usa application/problem+json",
+    "status": "FALHOU",
+    "detalhe": "Content-Type=application/json",
+    "requisito": "CT-A03",
+    "prioridade": "Media"
+  }
+]

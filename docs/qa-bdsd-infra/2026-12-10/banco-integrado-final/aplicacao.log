@@ -1,0 +1,3019 @@
+
+initdb novo
+The files belonging to this database system will be owned by user "antonio.calixto".
+This user must also own the server process.
+
+The database cluster will be initialized with locale "C".
+The default text search configuration will be set to "english".
+
+Data page checksums are disabled.
+
+creating directory C:/Users/antonio.calixo/Desktop/Repositorio/qa-validacao/resultados/rodada-02/banco-integrado-final/dados ... ok
+creating subdirectories ... ok
+selecting dynamic shared memory implementation ... windows
+selecting default "max_connections" ... 100
+selecting default "shared_buffers" ... 128MB
+selecting default time zone ... America/Sao_Paulo
+creating configuration files ... ok
+running bootstrap script ... ok
+performing post-bootstrap initialization ... ok
+syncing data to disk ... ok
+
+rc=0
+
+start local
+waiting for server to start.... done
+server started
+
+rc=0
+
+SQL como portal_admin
+
+rc=0
+
+SQL como portal_admin
+
+rc=0
+
+SQL como portal_admin
+
+rc=0
+
+exigir senha SCRAM local
+server signaled
+
+rc=0
+
+portal-b2b-kit-infra/database/permissions/00_criar_roles.sql
+CREATE ROLE
+CREATE ROLE
+CREATE ROLE
+CREATE ROLE
+CREATE ROLE
+CREATE ROLE
+CREATE ROLE
+CREATE ROLE
+CREATE ROLE
+CREATE ROLE
+
+rc=0
+
+BDSD/01_estrutura.sql
+BEGIN
+SET
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+COMMIT
+
+rc=0
+
+BDSD/02_carga_perfis.sql
+BEGIN
+INSERT 0 3
+COMMIT
+
+rc=0
+
+BDSD/migrations/001_schema_usuarios.sql
+BEGIN
+CREATE SCHEMA
+SET
+CREATE TABLE
+DO
+DO
+DO
+DO
+DO
+DO
+DO
+DO
+DO
+DO
+DO
+DO
+DO
+DO
+DO
+DO
+DO
+DO
+DO
+DO
+DO
+DO
+DO
+DO
+DO
+DO
+DO
+DO
+DO
+DO
+DO
+DO
+DO
+DO
+DO
+DO
+DO
+DO
+DO
+DO
+DO
+DO
+DO
+DO
+DO
+DO
+COMMIT
+
+rc=0
+
+BDSD/migrations/002_add_user_provisioning.sql
+BEGIN
+SET
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+UPDATE 1
+INSERT 0 1
+COMMIT
+psql:C:/Users/antonio.calixo/Desktop/Repositorio/BDSD/migrations/002_add_user_provisioning.sql:18: NOTICE:  00000: constraint "ck_user_account_temporary_password" of relation "user_account" does not exist, skipping
+LOCATION:  ATExecDropConstraint, tablecmds.c:12657
+
+rc=0
+
+BDSD/migrations/003_permissoes_usuarios.sql
+BEGIN
+GRANT
+REVOKE
+DO
+REVOKE
+DO
+DO
+COMMIT
+
+rc=0
+
+BDSD/migrations/004_permissao_leitura_historico_ef.sql
+BEGIN
+DO
+COMMIT
+
+rc=0
+
+BDSD/migrations/005_pedidos.sql
+DO
+
+rc=0
+
+BDSD/migrations/006_negociacao.sql
+BEGIN
+SET
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+DO
+COMMIT
+
+rc=0
+
+BDSD/migrations/007_demanda_schema.sql
+BEGIN
+DO
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE INDEX
+DO
+COMMIT
+
+rc=0
+
+BDSD/migrations/008_fornecimentos.sql
+BEGIN
+DO
+CREATE TABLE
+CREATE INDEX
+CREATE TABLE
+CREATE FUNCTION
+CREATE TRIGGER
+CREATE TABLE
+DO
+COMMIT
+
+rc=0
+
+BDSD/migrations/009_pedido_temporario.sql
+BEGIN
+DO
+CREATE TABLE
+DO
+COMMIT
+
+rc=0
+
+BDSD/migrations/010_logistica_transportadoras.sql
+BEGIN
+DO
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE INDEX
+CREATE INDEX
+CREATE TABLE
+CREATE INDEX
+CREATE TABLE
+CREATE TABLE
+CREATE INDEX
+CREATE TABLE
+CREATE TABLE
+CREATE INDEX
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE INDEX
+CREATE TABLE
+CREATE INDEX
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE INDEX
+CREATE TABLE
+CREATE TABLE
+DO
+COMMIT
+
+rc=0
+
+BDSD/migrations/011_mercado_provisorio.sql
+BEGIN
+DO
+CREATE TABLE
+CREATE TABLE
+CREATE INDEX
+CREATE TABLE
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE INDEX
+CREATE INDEX
+CREATE TABLE
+CREATE TABLE
+CREATE INDEX
+CREATE INDEX
+CREATE TABLE
+CREATE INDEX
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE INDEX
+CREATE TABLE
+INSERT 0 1
+DO
+RESET
+COMMIT
+
+rc=0
+
+BDSD/migrations/012_produto_detalhe.sql
+BEGIN
+DO
+CREATE TABLE
+DO
+RESET
+COMMIT
+
+rc=0
+
+BDSD/migrations/013_leitura_ofertas_produtos.sql
+BEGIN
+DO
+COMMIT
+
+rc=0
+
+BDSD/migrations/014_schema_negociacao.sql
+BEGIN
+DO
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE INDEX
+DO
+COMMIT
+
+rc=0
+
+BDSD/migrations/015_identity_grava_empresa.sql
+BEGIN
+DO
+COMMIT
+
+rc=0
+
+BDSD/migrations/016_carga_empresas_identity.sql
+BEGIN
+ set_config 
+------------
+ true
+(1 row)
+
+INSERT 0 0
+INSERT 0 0
+DO
+ set_config 
+------------
+ 
+(1 row)
+
+COMMIT
+psql:C:/Users/antonio.calixo/Desktop/Repositorio/BDSD/migrations/016_carga_empresas_identity.sql:60: NOTICE:  00000: Carga de empresas: 0 tenant(s) no Identity, 0 em public.empresa.
+LOCATION:  exec_stmt_raise, pl_exec.c:3925
+
+rc=0
+
+BDSD/migrations/017_restringir_escrita_service_account.sql
+BEGIN
+DO
+COMMIT
+
+rc=0
+
+BDSD/migrations/018_retirar_acesso_identity_ao_cadastro.sql
+BEGIN
+REVOKE
+REVOKE
+REVOKE
+COMMIT
+
+rc=0
+
+BDSD/migrations/019_permitir_vinculo_oferta_negociacao.sql
+BEGIN
+DO
+COMMIT
+
+rc=0
+
+BDSD/migrations/020_permitir_evento_empresa_na_outbox.sql
+BEGIN
+SET
+DO
+ALTER TABLE
+INSERT 0 1
+COMMIT
+
+rc=0
+
+BDSD/migrations/021_rls_public_por_servico.sql
+BEGIN
+SET
+SET
+DO
+CREATE FUNCTION
+REVOKE
+CREATE POLICY
+CREATE POLICY
+CREATE POLICY
+CREATE POLICY
+CREATE POLICY
+CREATE POLICY
+CREATE POLICY
+CREATE POLICY
+CREATE POLICY
+DO
+COMMIT
+
+rc=0
+
+BDSD/migrations/022_trilha_auditoria.sql
+BEGIN
+SET
+SET
+CREATE SCHEMA
+REVOKE
+CREATE TABLE
+COMMENT
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+CREATE TABLE
+INSERT 0 7
+CREATE TABLE
+CREATE FUNCTION
+CREATE FUNCTION
+REVOKE
+CREATE FUNCTION
+REVOKE
+CREATE TRIGGER
+CREATE TRIGGER
+CREATE FUNCTION
+REVOKE
+CREATE FUNCTION
+REVOKE
+CREATE FUNCTION
+REVOKE
+CREATE FUNCTION
+REVOKE
+CREATE VIEW
+DO
+DO
+GRANT
+GRANT
+COMMIT
+psql:C:/Users/antonio.calixo/Desktop/Repositorio/BDSD/migrations/022_trilha_auditoria.sql:368: NOTICE:  00000: trigger "zz_auditoria" for relation "demanda.detalhe" does not exist, skipping
+LOCATION:  does_not_exist_skipping, dropcmds.c:523
+psql:C:/Users/antonio.calixo/Desktop/Repositorio/BDSD/migrations/022_trilha_auditoria.sql:368: NOTICE:  00000: trigger "zz_auditoria_truncate" for relation "demanda.detalhe" does not exist, skipping
+LOCATION:  does_not_exist_skipping, dropcmds.c:523
+psql:C:/Users/antonio.calixo/Desktop/Repositorio/BDSD/migrations/022_trilha_auditoria.sql:368: NOTICE:  00000: trigger "zz_auditoria" for relation "demanda.ocorrencia" does not exist, skipping
+LOCATION:  does_not_exist_skipping, dropcmds.c:523
+psql:C:/Users/antonio.calixo/Desktop/Repositorio/BDSD/migrations/022_trilha_auditoria.sql:368: NOTICE:  00000: trigger "zz_auditoria_truncate" for relation "demanda.ocorrencia" does not exist, skipping
+LOCATION:  does_not_exist_skipping, dropcmds.c:523
+psql:C:/Users/antonio.calixo/Desktop/Repositorio/BDSD/migrations/022_trilha_auditoria.sql:368: NOTICE:  00000: trigger "zz_auditoria" for relation "fornecimentos.fornecimento_oferta" does not exist, skipping
+LOCATION:  does_not_exist_skipping, dropcmds.c:523
+psql:C:/Users/antonio.calixo/Desktop/Repositorio/BDSD/migrations/022_trilha_auditoria.sql:368: NOTICE:  00000: trigger "zz_auditoria_truncate" for relation "fornecimentos.fornecimento_oferta" does not exist, skipping
+LOCATION:  does_not_exist_skipping, dropcmds.c:523
+psql:C:/Users/antonio.calixo/Desktop/Repositorio/BDSD/migrations/022_trilha_auditoria.sql:368: NOTICE:  00000: trigger "zz_auditoria" for relation "fornecimentos.oferta" does not exist, skipping
+LOCATION:  does_not_exist_skipping, dropcmds.c:523
+psql:C:/Users/antonio.calixo/Desktop/Repositorio/BDSD/migrations/022_trilha_auditoria.sql:368: NOTICE:  00000: trigger "zz_auditoria_truncate" for relation "fornecimentos.oferta" does not exist, skipping
+LOCATION:  does_not_exist_skipping, dropcmds.c:523
+psql:C:/Users/antonio.calixo/Desktop/Repositorio/BDSD/migrations/022_trilha_auditoria.sql:368: NOTICE:  00000: trigger "zz_auditoria" for relation "logistica.entrega" does not exist, skipping
+LOCATION:  does_not_exist_skipping, dropcmds.c:523
+psql:C:/Users/antonio.calixo/Desktop/Repositorio/BDSD/migrations/022_trilha_auditoria.sql:368: NOTICE:  00000: trigger "zz_auditoria_truncate" for relation "logistica.entrega" does not exist, skipping
+LOCATION:  does_not_exist_skipping, dropcmds.c:523
+psql:C:/Users/antonio.calixo/Desktop/Repositorio/BDSD/migrations/022_trilha_auditoria.sql:368: NOTICE:  00000: trigger "zz_auditoria" for relation "logistica.evento_rastreio" does not exist, skipping
+LOCATION:  does_not_exist_skipping, dropcmds.c:523
+psql:C:/Users/antonio.calixo/Desktop/Repositorio/BDSD/migrations/022_trilha_auditoria.sql:368: NOTICE:  00000: trigger "zz_auditoria_truncate" for relation "logistica.evento_rastreio" does not exist, skipping
+LOCATION:  does_not_exist_skipping, dropcmds.c:523
+psql:C:/Users/antonio.calixo/Desktop/Repositorio/BDSD/migrations/022_trilha_auditoria.sql:368: NOTICE:  00000: trigger "zz_auditoria" for relation "logistica.notificacao" does not exist, skipping
+LOCATION:  does_not_exist_skipping, dropcmds.c:523
+psql:C:/Users/antonio.calixo/Desktop/Repositorio/BDSD/migrations/022_trilha_auditoria.sql:368: NOTICE:  00000: trigger "zz_auditoria_truncate" for relation "logistica.notificacao" does not exist, skipping
+LOCATION:  does_not_exist_skipping, dropcmds.c:523
+psql:C:/Users/antonio.calixo/Desktop/Repositorio/BDSD/migrations/022_trilha_auditoria.sql:368: NOTICE:  00000: trigger "zz_auditoria" for relation "logistica.ocorrencia" does not exist, skipping
+LOCATION:  does_not_exist_skipping, dropcmds.c:523
+psql:C:/Users/antonio.calixo/Desktop/Repositorio/BDSD/migrations/022_trilha_auditoria.sql:368: NOTICE:  00000: trigger "zz_auditoria_truncate" for relation "logistica.ocorrencia" does not exist, skipping
+LOCATION:  does_not_exist_skipping, dropcmds.c:523
+psql:C:/Users/antonio.calixo/Desktop/Repositorio/BDSD/migrations/022_trilha_auditoria.sql:368: NOTICE:  00000: trigger "zz_auditoria" for relation "logistica.pedido_aguardando" does not exist, skipping
+LOCATION:  does_not_exist_skipping, dropcmds.c:523
+psql:C:/Users/antonio.calixo/Desktop/Repositorio/BDSD/migrations/022_trilha_auditoria.sql:368: NOTICE:  00000: trigger "zz_auditoria_truncate" for relation "logistica.pedido_aguardando" does not exist, skipping
+LOCATION:  does_not_exist_skipping, dropcmds.c:523
+psql:C:/Users/antonio.calixo/Desktop/Repositorio/BDSD/migrations/022_trilha_auditoria.sql:368: NOTICE:  00000: trigger "zz_auditoria" for relation "logistica.pedido_cancelado" does not exist, skipping
+LOCATION:  does_not_exist_skipping, dropcmds.c:523
+psql:C:/Users/antonio.calixo/Desktop/Repositorio/BDSD/migrations/022_trilha_auditoria.sql:368: NOTICE:  00000: trigger "zz_auditoria_truncate" for relation "logistica.pedido_cancelado" does not exist, skipping
+LOCATION:  does_not_exist_skipping, dropcmds.c:523
+psql:C:/Users/antonio.calixo/Desktop/Repositorio/BDSD/migrations/022_trilha_auditoria.sql:368: NOTICE:  00000: trigger "zz_auditoria" for relation "logistica.solicitacao_frete_detalhe" does not exist, skipping
+LOCATION:  does_not_exist_skipping, dropcmds.c:523
+psql:C:/Users/antonio.calixo/Desktop/Repositorio/BDSD/migrations/022_trilha_auditoria.sql:368: NOTICE:  00000: trigger "zz_auditoria_truncate" for relation "logistica.solicitacao_frete_detalhe" does not exist, skipping
+LOCATION:  does_not_exist_skipping, dropcmds.c:523
+psql:C:/Users/antonio.calixo/Desktop/Repositorio/BDSD/migrations/022_trilha_auditoria.sql:368: NOTICE:  00000: trigger "zz_auditoria" for relation "mercado.aceite_leilao" does not exist, skipping
+LOCATION:  does_not_exist_skipping, dropcmds.c:523
+psql:C:/Users/antonio.calixo/Desktop/Repositorio/BDSD/migrations/022_trilha_auditoria.sql:368: NOTICE:  00000: trigger "zz_auditoria_truncate" for relation "mercado.aceite_leilao" does not exist, skipping
+LOCATION:  does_not_exist_skipping, dropcmds.c:523
+psql:C:/Users/antonio.calixo/Desktop/Repositorio/BDSD/migrations/022_trilha_auditoria.sql:368: NOTICE:  00000: trigger "zz_auditoria" for relation "mercado.cancelamento_antecipado" does not exist, skipping
+LOCATION:  does_not_exist_skipping, dropcmds.c:523
+psql:C:/Users/antonio.calixo/Desktop/Repositorio/BDSD/migrations/022_trilha_auditoria.sql:368: NOTICE:  00000: trigger "zz_auditoria_truncate" for relation "mercado.cancelamento_antecipado" does not exist, skipping
+LOCATION:  does_not_exist_skipping, dropcmds.c:523
+psql:C:/Users/antonio.calixo/Desktop/Repositorio/BDSD/migrations/022_trilha_auditoria.sql:368: NOTICE:  00000: trigger "zz_auditoria" for relation "mercado.demanda" does not exist, skipping
+LOCATION:  does_not_exist_skipping, dropcmds.c:523
+psql:C:/Users/antonio.calixo/Desktop/Repositorio/BDSD/migrations/022_trilha_auditoria.sql:368: NOTICE:  00000: trigger "zz_auditoria_truncate" for relation "mercado.demanda" does not exist, skipping
+LOCATION:  does_not_exist_skipping, dropcmds.c:523
+psql:C:/Users/antonio.calixo/Desktop/Repositorio/BDSD/migrations/022_trilha_auditoria.sql:368: NOTICE:  00000: trigger "zz_auditoria" for relation "mercado.demanda_modelo" does not exist, skipping
+LOCATION:  does_not_exist_skipping, dropcmds.c:523
+psql:C:/Users/antonio.calixo/Desktop/Repositorio/BDSD/migrations/022_trilha_auditoria.sql:368: NOTICE:  00000: trigger "zz_auditoria_truncate" for relation "mercado.demanda_modelo" does not exist, skipping
+LOCATION:  does_not_exist_skipping, dropcmds.c:523
+psql:C:/Users/antonio.calixo/Desktop/Repositorio/BDSD/migrations/022_trilha_auditoria.sql:368: NOTICE:  00000: trigger "zz_auditoria" for relation "mercado.negociacao" does not exist, skipping
+LOCATION:  does_not_exist_skipping, dropcmds.c:523
+psql:C:/Users/antonio.calixo/Desktop/Repositorio/BDSD/migrations/022_trilha_auditoria.sql:368: NOTICE:  00000: trigger "zz_auditoria_truncate" for relation "mercado.negociacao" does not exist, skipping
+LOCATION:  does_not_exist_skipping, dropcmds.c:523
+psql:C:/Users/antonio.calixo/Desktop/Repositorio/BDSD/migrations/022_trilha_auditoria.sql:368: NOTICE:  00000: trigger "zz_auditoria" for relation "mercado.negociacao_item" does not exist, skipping
+LOCATION:  does_not_exist_skipping, dropcmds.c:523
+psql:C:/Users/antonio.calixo/Desktop/Repositorio/BDSD/migrations/022_trilha_auditoria.sql:368: NOTICE:  00000: trigger "zz_auditoria_truncate" for relation "mercado.negociacao_item" does not exist, skipping
+LOCATION:  does_not_exist_skipping, dropcmds.c:523
+psql:C:/Users/antonio.calixo/Desktop/Repositorio/BDSD/migrations/022_trilha_auditoria.sql:368: NOTICE:  00000: trigger "zz_auditoria" for relation "mercado.oferta" does not exist, skipping
+LOCATION:  does_not_exist_skipping, dropcmds.c:523
+psql:C:/Users/antonio.calixo/Desktop/Repositorio/BDSD/migrations/022_trilha_auditoria.sql:368: NOTICE:  00000: trigger "zz_auditoria_truncate" for relation "mercado.oferta" does not exist, skipping
+LOCATION:  does_not_exist_skipping, dropcmds.c:523
+psql:C:/Users/antonio.calixo/Desktop/Repositorio/BDSD/migrations/022_trilha_auditoria.sql:368: NOTICE:  00000: trigger "zz_auditoria" for relation "mercado.produto" does not exist, skipping
+LOCATION:  does_not_exist_skipping, dropcmds.c:523
+psql:C:/Users/antonio.calixo/Desktop/Repositorio/BDSD/migrations/022_trilha_auditoria.sql:368: NOTICE:  00000: trigger "zz_auditoria_truncate" for relation "mercado.produto" does not exist, skipping
+LOCATION:  does_not_exist_skipping, dropcmds.c:523
+psql:C:/Users/antonio.calixo/Desktop/Repositorio/BDSD/migrations/022_trilha_auditoria.sql:368: NOTICE:  00000: trigger "zz_auditoria" for relation "mercado.produto_lock" does not exist, skipping
+LOCATION:  does_not_exist_skipping, dropcmds.c:523
+psql:C:/Users/antonio.calixo/Desktop/Repositorio/BDSD/migrations/022_trilha_auditoria.sql:368: NOTICE:  00000: trigger "zz_auditoria_truncate" for relation "mercado.produto_lock" does not exist, skipping
+LOCATION:  does_not_exist_skipping, dropcmds.c:523
+psql:C:/Users/antonio.calixo/Desktop/Repositorio/BDSD/migrations/022_trilha_auditoria.sql:368: NOTICE:  00000: trigger "zz_auditoria" for relation "mercado.sugestao_leilao" does not exist, skipping
+LOCATION:  does_not_exist_skipping, dropcmds.c:523
+psql:C:/Users/antonio.calixo/Desktop/Repositorio/BDSD/migrations/022_trilha_auditoria.sql:368: NOTICE:  00000: trigger "zz_auditoria_truncate" for relation "mercado.sugestao_leilao" does not exist, skipping
+LOCATION:  does_not_exist_skipping, dropcmds.c:523
+psql:C:/Users/antonio.calixo/Desktop/Repositorio/BDSD/migrations/022_trilha_auditoria.sql:368: NOTICE:  00000: trigger "zz_auditoria" for relation "negociacao.negociacao" does not exist, skipping
+LOCATION:  does_not_exist_skipping, dropcmds.c:523
+psql:C:/Users/antonio.calixo/Desktop/Repositorio/BDSD/migrations/022_trilha_auditoria.sql:368: NOTICE:  00000: trigger "zz_auditoria_truncate" for relation "negociacao.negociacao" does not exist, skipping
+LOCATION:  does_not_exist_skipping, dropcmds.c:523
+psql:C:/Users/antonio.calixo/Desktop/Repositorio/BDSD/migrations/022_trilha_auditoria.sql:368: NOTICE:  00000: trigger "zz_auditoria" for relation "negociacao.oferta_leilao" does not exist, skipping
+LOCATION:  does_not_exist_skipping, dropcmds.c:523
+psql:C:/Users/antonio.calixo/Desktop/Repositorio/BDSD/migrations/022_trilha_auditoria.sql:368: NOTICE:  00000: trigger "zz_auditoria_truncate" for relation "negociacao.oferta_leilao" does not exist, skipping
+LOCATION:  does_not_exist_skipping, dropcmds.c:523
+psql:C:/Users/antonio.calixo/Desktop/Repositorio/BDSD/migrations/022_trilha_auditoria.sql:368: NOTICE:  00000: trigger "zz_auditoria" for relation "pedidos.audit_log" does not exist, skipping
+LOCATION:  does_not_exist_skipping, dropcmds.c:523
+psql:C:/Users/antonio.calixo/Desktop/Repositorio/BDSD/migrations/022_trilha_auditoria.sql:368: NOTICE:  00000: trigger "zz_auditoria_truncate" for relation "pedidos.audit_log" does not exist, skipping
+LOCATION:  does_not_exist_skipping, dropcmds.c:523
+psql:C:/Users/antonio.calixo/Desktop/Repositorio/BDSD/migrations/022_trilha_auditoria.sql:368: NOTICE:  00000: trigger "zz_auditoria" for relation "pedidos.pedido_historico" does not exist, skipping
+LOCATION:  does_not_exist_skipping, dropcmds.c:523
+psql:C:/Users/antonio.calixo/Desktop/Repositorio/BDSD/migrations/022_trilha_auditoria.sql:368: NOTICE:  00000: trigger "zz_auditoria_truncate" for relation "pedidos.pedido_historico" does not exist, skipping
+LOCATION:  does_not_exist_skipping, dropcmds.c:523
+psql:C:/Users/antonio.calixo/Desktop/Repositorio/BDSD/migrations/022_trilha_auditoria.sql:368: NOTICE:  00000: trigger "zz_auditoria" for relation "pedidos.pedido_temporario" does not exist, skipping
+LOCATION:  does_not_exist_skipping, dropcmds.c:523
+psql:C:/Users/antonio.calixo/Desktop/Repositorio/BDSD/migrations/022_trilha_auditoria.sql:368: NOTICE:  00000: trigger "zz_auditoria_truncate" for relation "pedidos.pedido_temporario" does not exist, skipping
+LOCATION:  does_not_exist_skipping, dropcmds.c:523
+psql:C:/Users/antonio.calixo/Desktop/Repositorio/BDSD/migrations/022_trilha_auditoria.sql:368: NOTICE:  00000: trigger "zz_auditoria" for relation "produtos.produto_detalhe" does not exist, skipping
+LOCATION:  does_not_exist_skipping, dropcmds.c:523
+psql:C:/Users/antonio.calixo/Desktop/Repositorio/BDSD/migrations/022_trilha_auditoria.sql:368: NOTICE:  00000: trigger "zz_auditoria_truncate" for relation "produtos.produto_detalhe" does not exist, skipping
+LOCATION:  does_not_exist_skipping, dropcmds.c:523
+psql:C:/Users/antonio.calixo/Desktop/Repositorio/BDSD/migrations/022_trilha_auditoria.sql:368: NOTICE:  00000: trigger "zz_auditoria" for relation "public.negociacao_detalhe" does not exist, skipping
+LOCATION:  does_not_exist_skipping, dropcmds.c:523
+psql:C:/Users/antonio.calixo/Desktop/Repositorio/BDSD/migrations/022_trilha_auditoria.sql:368: NOTICE:  00000: trigger "zz_auditoria_truncate" for relation "public.negociacao_detalhe" does not exist, skipping
+LOCATION:  does_not_exist_skipping, dropcmds.c:523
+psql:C:/Users/antonio.calixo/Desktop/Repositorio/BDSD/migrations/022_trilha_auditoria.sql:368: NOTICE:  00000: trigger "zz_auditoria" for relation "public.negociacao_lance" does not exist, skipping
+LOCATION:  does_not_exist_skipping, dropcmds.c:523
+psql:C:/Users/antonio.calixo/Desktop/Repositorio/BDSD/migrations/022_trilha_auditoria.sql:368: NOTICE:  00000: trigger "zz_auditoria_truncate" for relation "public.negociacao_lance" does not exist, skipping
+LOCATION:  does_not_exist_skipping, dropcmds.c:523
+psql:C:/Users/antonio.calixo/Desktop/Repositorio/BDSD/migrations/022_trilha_auditoria.sql:368: NOTICE:  00000: trigger "zz_auditoria" for relation "public.negociacao_proposta" does not exist, skipping
+LOCATION:  does_not_exist_skipping, dropcmds.c:523
+psql:C:/Users/antonio.calixo/Desktop/Repositorio/BDSD/migrations/022_trilha_auditoria.sql:368: NOTICE:  00000: trigger "zz_auditoria_truncate" for relation "public.negociacao_proposta" does not exist, skipping
+LOCATION:  does_not_exist_skipping, dropcmds.c:523
+psql:C:/Users/antonio.calixo/Desktop/Repositorio/BDSD/migrations/022_trilha_auditoria.sql:368: NOTICE:  00000: trigger "zz_auditoria" for relation "transportadoras.cotacao_frete_detalhe" does not exist, skipping
+LOCATION:  does_not_exist_skipping, dropcmds.c:523
+psql:C:/Users/antonio.calixo/Desktop/Repositorio/BDSD/migrations/022_trilha_auditoria.sql:368: NOTICE:  00000: trigger "zz_auditoria_truncate" for relation "transportadoras.cotacao_frete_detalhe" does not exist, skipping
+LOCATION:  does_not_exist_skipping, dropcmds.c:523
+psql:C:/Users/antonio.calixo/Desktop/Repositorio/BDSD/migrations/022_trilha_auditoria.sql:368: NOTICE:  00000: trigger "zz_auditoria" for relation "transportadoras.motorista" does not exist, skipping
+LOCATION:  does_not_exist_skipping, dropcmds.c:523
+psql:C:/Users/antonio.calixo/Desktop/Repositorio/BDSD/migrations/022_trilha_auditoria.sql:368: NOTICE:  00000: trigger "zz_auditoria_truncate" for relation "transportadoras.motorista" does not exist, skipping
+LOCATION:  does_not_exist_skipping, dropcmds.c:523
+psql:C:/Users/antonio.calixo/Desktop/Repositorio/BDSD/migrations/022_trilha_auditoria.sql:368: NOTICE:  00000: trigger "zz_auditoria" for relation "transportadoras.regra_cotacao" does not exist, skipping
+LOCATION:  does_not_exist_skipping, dropcmds.c:523
+psql:C:/Users/antonio.calixo/Desktop/Repositorio/BDSD/migrations/022_trilha_auditoria.sql:368: NOTICE:  00000: trigger "zz_auditoria_truncate" for relation "transportadoras.regra_cotacao" does not exist, skipping
+LOCATION:  does_not_exist_skipping, dropcmds.c:523
+psql:C:/Users/antonio.calixo/Desktop/Repositorio/BDSD/migrations/022_trilha_auditoria.sql:368: NOTICE:  00000: trigger "zz_auditoria" for relation "transportadoras.transportadora_detalhe" does not exist, skipping
+LOCATION:  does_not_exist_skipping, dropcmds.c:523
+psql:C:/Users/antonio.calixo/Desktop/Repositorio/BDSD/migrations/022_trilha_auditoria.sql:368: NOTICE:  00000: trigger "zz_auditoria_truncate" for relation "transportadoras.transportadora_detalhe" does not exist, skipping
+LOCATION:  does_not_exist_skipping, dropcmds.c:523
+psql:C:/Users/antonio.calixo/Desktop/Repositorio/BDSD/migrations/022_trilha_auditoria.sql:368: NOTICE:  00000: trigger "zz_auditoria" for relation "transportadoras.veiculo" does not exist, skipping
+LOCATION:  does_not_exist_skipping, dropcmds.c:523
+psql:C:/Users/antonio.calixo/Desktop/Repositorio/BDSD/migrations/022_trilha_auditoria.sql:368: NOTICE:  00000: trigger "zz_auditoria_truncate" for relation "transportadoras.veiculo" does not exist, skipping
+LOCATION:  does_not_exist_skipping, dropcmds.c:523
+psql:C:/Users/antonio.calixo/Desktop/Repositorio/BDSD/migrations/022_trilha_auditoria.sql:368: NOTICE:  00000: trigger "zz_auditoria" for relation "transportadoras.viagem" does not exist, skipping
+LOCATION:  does_not_exist_skipping, dropcmds.c:523
+psql:C:/Users/antonio.calixo/Desktop/Repositorio/BDSD/migrations/022_trilha_auditoria.sql:368: NOTICE:  00000: trigger "zz_auditoria_truncate" for relation "transportadoras.viagem" does not exist, skipping
+LOCATION:  does_not_exist_skipping, dropcmds.c:523
+psql:C:/Users/antonio.calixo/Desktop/Repositorio/BDSD/migrations/022_trilha_auditoria.sql:368: NOTICE:  00000: trigger "zz_auditoria" for relation "usuarios.auth_audit_log" does not exist, skipping
+LOCATION:  does_not_exist_skipping, dropcmds.c:523
+psql:C:/Users/antonio.calixo/Desktop/Repositorio/BDSD/migrations/022_trilha_auditoria.sql:368: NOTICE:  00000: trigger "zz_auditoria_truncate" for relation "usuarios.auth_audit_log" does not exist, skipping
+LOCATION:  does_not_exist_skipping, dropcmds.c:523
+psql:C:/Users/antonio.calixo/Desktop/Repositorio/BDSD/migrations/022_trilha_auditoria.sql:368: NOTICE:  00000: trigger "zz_auditoria" for relation "usuarios.economic_group" does not exist, skipping
+LOCATION:  does_not_exist_skipping, dropcmds.c:523
+psql:C:/Users/antonio.calixo/Desktop/Repositorio/BDSD/migrations/022_trilha_auditoria.sql:368: NOTICE:  00000: trigger "zz_auditoria_truncate" for relation "usuarios.economic_group" does not exist, skipping
+LOCATION:  does_not_exist_skipping, dropcmds.c:523
+psql:C:/Users/antonio.calixo/Desktop/Repositorio/BDSD/migrations/022_trilha_auditoria.sql:368: NOTICE:  00000: trigger "zz_auditoria" for relation "usuarios.member_role" does not exist, skipping
+LOCATION:  does_not_exist_skipping, dropcmds.c:523
+psql:C:/Users/antonio.calixo/Desktop/Repositorio/BDSD/migrations/022_trilha_auditoria.sql:368: NOTICE:  00000: trigger "zz_auditoria_truncate" for relation "usuarios.member_role" does not exist, skipping
+LOCATION:  does_not_exist_skipping, dropcmds.c:523
+psql:C:/Users/antonio.calixo/Desktop/Repositorio/BDSD/migrations/022_trilha_auditoria.sql:368: NOTICE:  00000: trigger "zz_auditoria" for relation "usuarios.refresh_token" does not exist, skipping
+LOCATION:  does_not_exist_skipping, dropcmds.c:523
+psql:C:/Users/antonio.calixo/Desktop/Repositorio/BDSD/migrations/022_trilha_auditoria.sql:368: NOTICE:  00000: trigger "zz_auditoria_truncate" for relation "usuarios.refresh_token" does not exist, skipping
+LOCATION:  does_not_exist_skipping, dropcmds.c:523
+psql:C:/Users/antonio.calixo/Desktop/Repositorio/BDSD/migrations/022_trilha_auditoria.sql:368: NOTICE:  00000: trigger "zz_auditoria" for relation "usuarios.role" does not exist, skipping
+LOCATION:  does_not_exist_skipping, dropcmds.c:523
+psql:C:/Users/antonio.calixo/Desktop/Repositorio/BDSD/migrations/022_trilha_auditoria.sql:368: NOTICE:  00000: trigger "zz_auditoria_truncate" for relation "usuarios.role" does not exist, skipping
+LOCATION:  does_not_exist_skipping, dropcmds.c:523
+psql:C:/Users/antonio.calixo/Desktop/Repositorio/BDSD/migrations/022_trilha_auditoria.sql:368: NOTICE:  00000: trigger "zz_auditoria" for relation "usuarios.service_account" does not exist, skipping
+LOCATION:  does_not_exist_skipping, dropcmds.c:523
+psql:C:/Users/antonio.calixo/Desktop/Repositorio/BDSD/migrations/022_trilha_auditoria.sql:368: NOTICE:  00000: trigger "zz_auditoria_truncate" for relation "usuarios.service_account" does not exist, skipping
+LOCATION:  does_not_exist_skipping, dropcmds.c:523
+psql:C:/Users/antonio.calixo/Desktop/Repositorio/BDSD/migrations/022_trilha_auditoria.sql:368: NOTICE:  00000: trigger "zz_auditoria" for relation "usuarios.tenant" does not exist, skipping
+LOCATION:  does_not_exist_skipping, dropcmds.c:523
+psql:C:/Users/antonio.calixo/Desktop/Repositorio/BDSD/migrations/022_trilha_auditoria.sql:368: NOTICE:  00000: trigger "zz_auditoria_truncate" for relation "usuarios.tenant" does not exist, skipping
+LOCATION:  does_not_exist_skipping, dropcmds.c:523
+psql:C:/Users/antonio.calixo/Desktop/Repositorio/BDSD/migrations/022_trilha_auditoria.sql:368: NOTICE:  00000: trigger "zz_auditoria" for relation "usuarios.tenant_member" does not exist, skipping
+LOCATION:  does_not_exist_skipping, dropcmds.c:523
+psql:C:/Users/antonio.calixo/Desktop/Repositorio/BDSD/migrations/022_trilha_auditoria.sql:368: NOTICE:  00000: trigger "zz_auditoria_truncate" for relation "usuarios.tenant_member" does not exist, skipping
+LOCATION:  does_not_exist_skipping, dropcmds.c:523
+psql:C:/Users/antonio.calixo/Desktop/Repositorio/BDSD/migrations/022_trilha_auditoria.sql:368: NOTICE:  00000: trigger "zz_auditoria" for relation "usuarios.tenant_scope" does not exist, skipping
+LOCATION:  does_not_exist_skipping, dropcmds.c:523
+psql:C:/Users/antonio.calixo/Desktop/Repositorio/BDSD/migrations/022_trilha_auditoria.sql:368: NOTICE:  00000: trigger "zz_auditoria_truncate" for relation "usuarios.tenant_scope" does not exist, skipping
+LOCATION:  does_not_exist_skipping, dropcmds.c:523
+psql:C:/Users/antonio.calixo/Desktop/Repositorio/BDSD/migrations/022_trilha_auditoria.sql:368: NOTICE:  00000: trigger "zz_auditoria" for relation "usuarios.user_account" does not exist, skipping
+LOCATION:  does_not_exist_skipping, dropcmds.c:523
+psql:C:/Users/antonio.calixo/Desktop/Repositorio/BDSD/migrations/022_trilha_auditoria.sql:368: NOTICE:  00000: trigger "zz_auditoria_truncate" for relation "usuarios.user_account" does not exist, skipping
+LOCATION:  does_not_exist_skipping, dropcmds.c:523
+
+rc=0
+
+BDSD/migrations/023_proteger_gatilhos_auditoria.sql
+BEGIN
+SET
+SET
+CREATE FUNCTION
+REVOKE
+ALTER TABLE
+CREATE FUNCTION
+CREATE FUNCTION
+ count 
+-------
+    46
+(1 row)
+
+ALTER TABLE
+CREATE FUNCTION
+REVOKE
+CREATE EVENT TRIGGER
+ALTER EVENT TRIGGER
+COMMIT
+
+rc=0
+
+BDSD/migrations/024_preservar_leitura_empresa.sql
+BEGIN
+SET
+SET
+CREATE FUNCTION
+REVOKE
+ restringir_leitura_empresa 
+----------------------------
+ 
+(1 row)
+
+CREATE FUNCTION
+REVOKE
+CREATE EVENT TRIGGER
+ALTER EVENT TRIGGER
+COMMIT
+
+rc=0
+
+portal-b2b-kit-infra/database/permissions/01_roles_e_permissoes.sql
+BEGIN
+GRANT
+GRANT
+DO
+GRANT
+ALTER DEFAULT PRIVILEGES
+ALTER DEFAULT PRIVILEGES
+COMMIT
+
+rc=0
+
+BDSD/03_dados_demonstracao.sql
+BEGIN
+SET
+INSERT 0 3
+INSERT 0 4
+INSERT 0 2
+INSERT 0 1
+INSERT 0 1
+INSERT 0 1
+INSERT 0 1
+INSERT 0 1
+INSERT 0 1
+INSERT 0 1
+INSERT 0 1
+INSERT 0 2
+UPDATE 1
+COMMIT
+
+rc=0
+
+BDSD/ci/verificar_rls_public.sql
+BEGIN
+CREATE FUNCTION
+CREATE FUNCTION
+SAVEPOINT
+ verificar_rls_public 
+----------------------
+ 
+(1 row)
+
+ROLLBACK
+RLS do public validada com as permissões das migrations.
+GRANT
+ verificar_rls_public 
+----------------------
+ 
+(1 row)
+
+ROLLBACK
+RLS do public validada após as concessões amplas da Infra.
+
+rc=0
+
+BDSD/ci/verificar_auditoria.sql
+BEGIN
+SET
+DO
+Trilha de auditoria validada: registro por serviço, mascaramento, modo histórico, bloqueio, privilégios e cobertura.
+DO
+SET
+CREATE TABLE
+GRANT
+RESET
+                     ativar                      
+-------------------------------------------------
+ transportadoras.ci_integridade_trilha: COMPLETO
+(1 row)
+
+SET
+ALTER TABLE
+DO
+RESET
+SET
+INSERT 0 1
+UPDATE 1
+RESET
+DO
+                      ativar                       
+---------------------------------------------------
+ transportadoras.ci_integridade_trilha: ALTERACOES
+(1 row)
+
+ desativar 
+-----------
+ 
+(1 row)
+
+DROP TABLE
+Proteção DDL validada com o dono da tabela e o login de serviço.
+ROLLBACK
+psql:C:/Users/antonio.calixo/Desktop/Repositorio/BDSD/ci/verificar_auditoria.sql:156: NOTICE:  00000: trigger "zz_auditoria" for relation "demanda.ci_tabela_nova" does not exist, skipping
+LOCATION:  does_not_exist_skipping, dropcmds.c:523
+psql:C:/Users/antonio.calixo/Desktop/Repositorio/BDSD/ci/verificar_auditoria.sql:156: NOTICE:  00000: trigger "zz_auditoria_truncate" for relation "demanda.ci_tabela_nova" does not exist, skipping
+LOCATION:  does_not_exist_skipping, dropcmds.c:523
+psql:C:/Users/antonio.calixo/Desktop/Repositorio/BDSD/ci/verificar_auditoria.sql:173: NOTICE:  00000: trigger "zz_auditoria" for relation "transportadoras.ci_integridade_trilha" does not exist, skipping
+LOCATION:  does_not_exist_skipping, dropcmds.c:523
+psql:C:/Users/antonio.calixo/Desktop/Repositorio/BDSD/ci/verificar_auditoria.sql:173: NOTICE:  00000: trigger "zz_auditoria_truncate" for relation "transportadoras.ci_integridade_trilha" does not exist, skipping
+LOCATION:  does_not_exist_skipping, dropcmds.c:523
+
+rc=0
+
+SQL como portal_admin
+
+rc=0
+
+BDSD/qa/verificar_demanda.sql
+DO
+BEGIN
+DO
+CREATE SCHEMA
+REVOKE
+CREATE TABLE
+REVOKE
+CREATE FUNCTION
+REVOKE
+GRANT
+GRANT
+GRANT
+GRANT
+ALTER TABLE
+ALTER TABLE
+DROP POLICY
+CREATE POLICY
+DROP POLICY
+DROP POLICY
+DROP POLICY
+DROP POLICY
+CREATE POLICY
+CREATE POLICY
+CREATE POLICY
+CREATE POLICY
+COMMIT
+BEGIN
+GRANT
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+DROP POLICY
+CREATE POLICY
+DROP POLICY
+CREATE POLICY
+GRANT
+GRANT
+COMMIT
+BEGIN
+DO
+GRANT
+GRANT
+GRANT ROLE
+GRANT
+GRANT
+CREATE VIEW
+REVOKE
+GRANT
+COMMIT
+BEGIN
+DO
+DO
+GRANT
+GRANT
+DO
+ALTER ROLE
+DO
+GRANT ROLE
+DO
+INSERT 0 1
+INSERT 0 1
+INSERT 0 1
+INSERT 0 2
+COMMIT
+SET
+BEGIN
+SET
+DO
+COMMIT
+DO
+BEGIN
+SET
+DO
+COMMIT
+RESET
+BEGIN
+GRANT
+GRANT ROLE
+SET
+SET
+DO
+Comprador A gravou e consultou seus dados. As três escritas em demanda alheia foram recusadas.
+RESET
+SAVEPOINT
+SET
+DO
+ROLLBACK
+Comprador B leu apenas suas linhas na mesma conexão. O detalhe de A ficou protegido.
+DO
+ROLLBACK
+Login do serviço sem comprador voltou a enxergar zero linhas nas três tabelas.
+psql:C:/Users/antonio.calixo/Desktop/Repositorio/BDSD/seguranca_lab/01_rls_demanda.sql:75: NOTICE:  00000: policy "demanda_exigir_comprador_no_pool" for relation "public.demanda" does not exist, skipping
+LOCATION:  does_not_exist_skipping, dropcmds.c:523
+psql:C:/Users/antonio.calixo/Desktop/Repositorio/BDSD/seguranca_lab/01_rls_demanda.sql:81: NOTICE:  00000: policy "demanda_comprador_select" for relation "public.demanda" does not exist, skipping
+LOCATION:  does_not_exist_skipping, dropcmds.c:523
+psql:C:/Users/antonio.calixo/Desktop/Repositorio/BDSD/seguranca_lab/01_rls_demanda.sql:82: NOTICE:  00000: policy "demanda_comprador_insert" for relation "public.demanda" does not exist, skipping
+LOCATION:  does_not_exist_skipping, dropcmds.c:523
+psql:C:/Users/antonio.calixo/Desktop/Repositorio/BDSD/seguranca_lab/01_rls_demanda.sql:83: NOTICE:  00000: policy "demanda_comprador_update" for relation "public.demanda" does not exist, skipping
+LOCATION:  does_not_exist_skipping, dropcmds.c:523
+psql:C:/Users/antonio.calixo/Desktop/Repositorio/BDSD/seguranca_lab/01_rls_demanda.sql:84: NOTICE:  00000: policy "demanda_comprador_delete" for relation "public.demanda" does not exist, skipping
+LOCATION:  does_not_exist_skipping, dropcmds.c:523
+psql:C:/Users/antonio.calixo/Desktop/Repositorio/BDSD/seguranca_lab/11_rls_detalhe_ocorrencia.sql:11: NOTICE:  00000: policy "detalhe_do_comprador" for relation "demanda.detalhe" does not exist, skipping
+LOCATION:  does_not_exist_skipping, dropcmds.c:523
+psql:C:/Users/antonio.calixo/Desktop/Repositorio/BDSD/seguranca_lab/11_rls_detalhe_ocorrencia.sql:19: NOTICE:  00000: policy "ocorrencia_do_comprador" for relation "demanda.ocorrencia" does not exist, skipping
+LOCATION:  does_not_exist_skipping, dropcmds.c:523
+
+rc=0
+
+BDSD/qa/verificar_mercado.sql
+DO
+BEGIN
+UPDATE 1
+INSERT 0 1
+INSERT 0 1
+SET
+INSERT 0 1
+INSERT 0 1
+DO
+                                                resultado                                                
+---------------------------------------------------------------------------------------------------------
+ Mercado: cadastro central e dados do evento preservados. Os IDs de oferta e fornecimento são distintos.
+(1 row)
+
+ROLLBACK
+
+rc=0
+
+SQL como svc_usuarios
+svc_usuarios
+
+rc=0
+
+Senha incorreta svc_usuarios
+psql: error: connection to server at "127.0.0.1", port 63612 failed: FATAL:  password authentication failed for user "svc_usuarios"
+
+rc=2
+
+SQL como svc_produtos
+svc_produtos
+
+rc=0
+
+Senha incorreta svc_produtos
+psql: error: connection to server at "127.0.0.1", port 63612 failed: FATAL:  password authentication failed for user "svc_produtos"
+
+rc=2
+
+SQL como svc_fornecimentos
+svc_fornecimentos
+
+rc=0
+
+Senha incorreta svc_fornecimentos
+psql: error: connection to server at "127.0.0.1", port 63612 failed: FATAL:  password authentication failed for user "svc_fornecimentos"
+
+rc=2
+
+SQL como svc_demanda
+svc_demanda
+
+rc=0
+
+Senha incorreta svc_demanda
+psql: error: connection to server at "127.0.0.1", port 63612 failed: FATAL:  password authentication failed for user "svc_demanda"
+
+rc=2
+
+SQL como svc_mercado
+svc_mercado
+
+rc=0
+
+Senha incorreta svc_mercado
+psql: error: connection to server at "127.0.0.1", port 63612 failed: FATAL:  password authentication failed for user "svc_mercado"
+
+rc=2
+
+SQL como svc_negociacao
+svc_negociacao
+
+rc=0
+
+Senha incorreta svc_negociacao
+psql: error: connection to server at "127.0.0.1", port 63612 failed: FATAL:  password authentication failed for user "svc_negociacao"
+
+rc=2
+
+SQL como svc_pedidos
+svc_pedidos
+
+rc=0
+
+Senha incorreta svc_pedidos
+psql: error: connection to server at "127.0.0.1", port 63612 failed: FATAL:  password authentication failed for user "svc_pedidos"
+
+rc=2
+
+SQL como svc_logistica
+svc_logistica
+
+rc=0
+
+Senha incorreta svc_logistica
+psql: error: connection to server at "127.0.0.1", port 63612 failed: FATAL:  password authentication failed for user "svc_logistica"
+
+rc=2
+
+SQL como svc_transportadoras
+svc_transportadoras
+
+rc=0
+
+Senha incorreta svc_transportadoras
+psql: error: connection to server at "127.0.0.1", port 63612 failed: FATAL:  password authentication failed for user "svc_transportadoras"
+
+rc=2
+
+SQL como svc_usuarios
+ERROR:  42501: permission denied for table pedido
+LOCATION:  aclcheck_error, aclchk.c:2845
+
+rc=1
+
+SQL como svc_logistica
+ERROR:  42501: permission denied for schema pedidos
+LINE 1: BEGIN; SELECT count(*) FROM pedidos.pedido_temporario; ROLLB...
+                                    ^
+LOCATION:  aclcheck_error, aclchk.c:2845
+
+rc=1
+
+SQL como svc_mercado
+ERROR:  42501: permission denied for schema usuarios
+LINE 1: BEGIN; SELECT count(*) FROM usuarios.user_account; ROLLBACK;
+                                    ^
+LOCATION:  aclcheck_error, aclchk.c:2845
+
+rc=1
+
+SQL como svc_demanda
+ERROR:  42501: permission denied for schema logistica
+LINE 1: BEGIN; SELECT count(*) FROM logistica.entrega; ROLLBACK;
+                                    ^
+LOCATION:  aclcheck_error, aclchk.c:2845
+
+rc=1
+
+SQL como svc_produtos
+1
+
+rc=0
+
+SQL como svc_demanda
+1
+
+rc=0
+
+SQL como svc_transportadoras
+1
+
+rc=0
+
+SQL como svc_usuarios
+ERROR:  42501: permission denied for table pedido
+LOCATION:  aclcheck_error, aclchk.c:2845
+
+rc=1
+
+SQL como svc_logistica
+ERROR:  42501: permission denied for table produto
+LOCATION:  aclcheck_error, aclchk.c:2845
+
+rc=1
+
+SQL como svc_transportadoras
+ERROR:  42501: permission denied for table empresa
+LOCATION:  aclcheck_error, aclchk.c:2845
+
+rc=1
+
+SQL como svc_demanda
+ERROR:  42501: permission denied for table pedido
+LOCATION:  aclcheck_error, aclchk.c:2845
+
+rc=1
+
+SQL como svc_mercado
+ERROR:  42501: permission denied for table cotacao_frete
+LOCATION:  aclcheck_error, aclchk.c:2845
+
+rc=1
+
+SQL como svc_produtos
+ERROR:  42501: permission denied for table empresa
+LOCATION:  aclcheck_error, aclchk.c:2845
+
+rc=1
+
+SQL como svc_negociacao
+ERROR:  42501: permission denied for table demanda
+LOCATION:  aclcheck_error, aclchk.c:2845
+
+rc=1
+
+SQL como svc_pedidos
+80000000-0000-4000-8000-000000000001
+
+rc=0
+
+SQL como portal_admin
+1
+
+rc=0
+
+Reaplica permissoes Infra
+BEGIN
+GRANT
+GRANT
+DO
+GRANT
+ALTER DEFAULT PRIVILEGES
+ALTER DEFAULT PRIVILEGES
+COMMIT
+
+rc=0
+
+RLS apos reaplicacao Infra
+BEGIN
+CREATE FUNCTION
+CREATE FUNCTION
+SAVEPOINT
+ verificar_rls_public 
+----------------------
+ 
+(1 row)
+
+ROLLBACK
+RLS do public validada com as permissões das migrations.
+GRANT
+ verificar_rls_public 
+----------------------
+ 
+(1 row)
+
+ROLLBACK
+RLS do public validada após as concessões amplas da Infra.
+
+rc=0
+
+SQL como portal_admin
+1
+
+rc=0
+
+SQL como portal_admin
+
+rc=0
+
+Base independente: 01_estrutura.sql
+BEGIN
+SET
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+COMMIT
+
+rc=0
+
+Base independente: 02_carga_perfis.sql
+BEGIN
+INSERT 0 3
+COMMIT
+
+rc=0
+
+Base independente: 03_dados_demonstracao.sql
+BEGIN
+SET
+INSERT 0 3
+INSERT 0 4
+INSERT 0 2
+INSERT 0 1
+INSERT 0 1
+INSERT 0 1
+INSERT 0 1
+INSERT 0 1
+INSERT 0 1
+INSERT 0 1
+INSERT 0 1
+INSERT 0 2
+UPDATE 1
+COMMIT
+
+rc=0
+
+305 casos independentes originais QA
+SET
+CREATE TABLE
+SELECT 13
+CREATE FUNCTION
+CREATE FUNCTION
+ esp 
+-----
+ 
+(1 row)
+
+ esp 
+-----
+ 
+(1 row)
+
+ esp 
+-----
+ 
+(1 row)
+
+ esp 
+-----
+ 
+(1 row)
+
+ esp 
+-----
+ 
+(1 row)
+
+ esp 
+-----
+ 
+(1 row)
+
+ esp 
+-----
+ 
+(1 row)
+
+ esp 
+-----
+ 
+(1 row)
+
+ esp 
+-----
+ 
+(1 row)
+
+ esp 
+-----
+ 
+(1 row)
+
+ esp 
+-----
+ 
+(1 row)
+
+ esp 
+-----
+ 
+(1 row)
+
+ esp 
+-----
+ 
+(1 row)
+
+ esp 
+-----
+ 
+(1 row)
+
+ esp 
+-----
+ 
+(1 row)
+
+ esp 
+-----
+ 
+(1 row)
+
+ esp 
+-----
+ 
+(1 row)
+
+ esp 
+-----
+ 
+(1 row)
+
+ esp 
+-----
+ 
+(1 row)
+
+ esp 
+-----
+ 
+(1 row)
+
+ esp 
+-----
+ 
+(1 row)
+
+ esp 
+-----
+ 
+(1 row)
+
+ esp 
+-----
+ 
+(1 row)
+
+ esp 
+-----
+ 
+(1 row)
+
+ esp 
+-----
+ 
+(1 row)
+
+ esp 
+-----
+ 
+(1 row)
+
+ esp 
+-----
+ 
+(1 row)
+
+ esp 
+-----
+ 
+(1 row)
+
+ esp 
+-----
+ 
+(1 row)
+
+ esp 
+-----
+ 
+(1 row)
+
+ esp 
+-----
+ 
+(1 row)
+
+ esp 
+-----
+ 
+(1 row)
+
+ esp 
+-----
+ 
+(1 row)
+
+ esp 
+-----
+ 
+(1 row)
+
+ esp 
+-----
+ 
+(1 row)
+
+ esp 
+-----
+ 
+(1 row)
+
+ esp 
+-----
+ 
+(1 row)
+
+ esp 
+-----
+ 
+(1 row)
+
+ esp 
+-----
+ 
+(1 row)
+
+ esp 
+-----
+ 
+(1 row)
+
+ esp 
+-----
+ 
+(1 row)
+
+ esp 
+-----
+ 
+(1 row)
+
+ esp 
+-----
+ 
+(1 row)
+
+ esp 
+-----
+ 
+(1 row)
+
+ esp 
+-----
+ 
+(1 row)
+
+ esp 
+-----
+ 
+(1 row)
+
+ esp 
+-----
+ 
+(1 row)
+
+ esp 
+-----
+ 
+(1 row)
+
+ esp 
+-----
+ 
+(1 row)
+
+ esp 
+-----
+ 
+(1 row)
+
+ esp 
+-----
+ 
+(1 row)
+
+ esp 
+-----
+ 
+(1 row)
+
+ esp 
+-----
+ 
+(1 row)
+
+ esp 
+-----
+ 
+(1 row)
+
+ esp 
+-----
+ 
+(1 row)
+
+ esp 
+-----
+ 
+(1 row)
+
+ esp 
+-----
+ 
+(1 row)
+
+ esp 
+-----
+ 
+(1 row)
+
+ esp 
+-----
+ 
+(1 row)
+
+ esp 
+-----
+ 
+(1 row)
+
+ esp 
+-----
+ 
+(1 row)
+
+ esp 
+-----
+ 
+(1 row)
+
+ esp 
+-----
+ 
+(1 row)
+
+ esp 
+-----
+ 
+(1 row)
+
+ esp 
+-----
+ 
+(1 row)
+
+ esp 
+-----
+ 
+(1 row)
+
+ esp 
+-----
+ 
+(1 row)
+
+ esp 
+-----
+ 
+(1 row)
+
+ esp 
+-----
+ 
+(1 row)
+
+ esp 
+-----
+ 
+(1 row)
+
+ esp 
+-----
+ 
+(1 row)
+
+ esp 
+-----
+ 
+(1 row)
+
+ esp 
+-----
+ 
+(1 row)
+
+ esp 
+-----
+ 
+(1 row)
+
+ esp 
+-----
+ 
+(1 row)
+
+ esp 
+-----
+ 
+(1 row)
+
+ esp 
+-----
+ 
+(1 row)
+
+ esp 
+-----
+ 
+(1 row)
+
+ esp 
+-----
+ 
+(1 row)
+
+ esp 
+-----
+ 
+(1 row)
+
+ esp 
+-----
+ 
+(1 row)
+
+ esp 
+-----
+ 
+(1 row)
+
+ esp 
+-----
+ 
+(1 row)
+
+ esp 
+-----
+ 
+(1 row)
+
+ esp 
+-----
+ 
+(1 row)
+
+ esp 
+-----
+ 
+(1 row)
+
+ esp 
+-----
+ 
+(1 row)
+
+ esp 
+-----
+ 
+(1 row)
+
+ esp 
+-----
+ 
+(1 row)
+
+ esp 
+-----
+ 
+(1 row)
+
+ esp 
+-----
+ 
+(1 row)
+
+ esp 
+-----
+ 
+(1 row)
+
+ esp 
+-----
+ 
+(1 row)
+
+ esp 
+-----
+ 
+(1 row)
+
+ esp 
+-----
+ 
+(1 row)
+
+ esp 
+-----
+ 
+(1 row)
+
+ esp 
+-----
+ 
+(1 row)
+
+ esp 
+-----
+ 
+(1 row)
+
+ esp 
+-----
+ 
+(1 row)
+
+ esp 
+-----
+ 
+(1 row)
+
+ esp 
+-----
+ 
+(1 row)
+
+ esp 
+-----
+ 
+(1 row)
+
+ esp 
+-----
+ 
+(1 row)
+
+ esp 
+-----
+ 
+(1 row)
+
+ esp 
+-----
+ 
+(1 row)
+
+ esp 
+-----
+ 
+(1 row)
+
+ esp 
+-----
+ 
+(1 row)
+
+ esp 
+-----
+ 
+(1 row)
+
+ esp 
+-----
+ 
+(1 row)
+
+ esp 
+-----
+ 
+(1 row)
+
+ esp 
+-----
+ 
+(1 row)
+
+ esp 
+-----
+ 
+(1 row)
+
+ esp 
+-----
+ 
+(1 row)
+
+ esp 
+-----
+ 
+(1 row)
+
+ esp 
+-----
+ 
+(1 row)
+
+ esp 
+-----
+ 
+(1 row)
+
+ esp 
+-----
+ 
+(1 row)
+
+ esp 
+-----
+ 
+(1 row)
+
+ esp 
+-----
+ 
+(1 row)
+
+ esp 
+-----
+ 
+(1 row)
+
+ esp 
+-----
+ 
+(1 row)
+
+ esp 
+-----
+ 
+(1 row)
+
+ esp 
+-----
+ 
+(1 row)
+
+ esp 
+-----
+ 
+(1 row)
+
+ esp 
+-----
+ 
+(1 row)
+
+ esp 
+-----
+ 
+(1 row)
+
+ esp 
+-----
+ 
+(1 row)
+
+ esp 
+-----
+ 
+(1 row)
+
+ esp 
+-----
+ 
+(1 row)
+
+ esp 
+-----
+ 
+(1 row)
+
+ esp 
+-----
+ 
+(1 row)
+
+ esp 
+-----
+ 
+(1 row)
+
+ esp 
+-----
+ 
+(1 row)
+
+ esp 
+-----
+ 
+(1 row)
+
+ esp 
+-----
+ 
+(1 row)
+
+ esp 
+-----
+ 
+(1 row)
+
+ esp 
+-----
+ 
+(1 row)
+
+ esp 
+-----
+ 
+(1 row)
+
+ esp 
+-----
+ 
+(1 row)
+
+ esp 
+-----
+ 
+(1 row)
+
+ esp 
+-----
+ 
+(1 row)
+
+ esp 
+-----
+ 
+(1 row)
+
+ esp 
+-----
+ 
+(1 row)
+
+ esp 
+-----
+ 
+(1 row)
+
+ esp 
+-----
+ 
+(1 row)
+
+ esp 
+-----
+ 
+(1 row)
+
+ esp 
+-----
+ 
+(1 row)
+
+ esp 
+-----
+ 
+(1 row)
+
+ esp 
+-----
+ 
+(1 row)
+
+ esp 
+-----
+ 
+(1 row)
+
+ esp 
+-----
+ 
+(1 row)
+
+ esp 
+-----
+ 
+(1 row)
+
+ esp 
+-----
+ 
+(1 row)
+
+ esp 
+-----
+ 
+(1 row)
+
+ esp 
+-----
+ 
+(1 row)
+
+ esp 
+-----
+ 
+(1 row)
+
+ esp 
+-----
+ 
+(1 row)
+
+ esp 
+-----
+ 
+(1 row)
+
+ esp 
+-----
+ 
+(1 row)
+
+ esp 
+-----
+ 
+(1 row)
+
+ esp 
+-----
+ 
+(1 row)
+
+ esp 
+-----
+ 
+(1 row)
+
+ esp 
+-----
+ 
+(1 row)
+
+ esp 
+-----
+ 
+(1 row)
+
+ esp 
+-----
+ 
+(1 row)
+
+ esp 
+-----
+ 
+(1 row)
+
+ esp 
+-----
+ 
+(1 row)
+
+ esp 
+-----
+ 
+(1 row)
+
+ esp 
+-----
+ 
+(1 row)
+
+ esp 
+-----
+ 
+(1 row)
+
+ esp 
+-----
+ 
+(1 row)
+
+ esp 
+-----
+ 
+(1 row)
+
+ esp 
+-----
+ 
+(1 row)
+
+ esp 
+-----
+ 
+(1 row)
+
+ esp 
+-----
+ 
+(1 row)
+
+ esp 
+-----
+ 
+(1 row)
+
+ esp 
+-----
+ 
+(1 row)
+
+ esp 
+-----
+ 
+(1 row)
+
+ esp 
+-----
+ 
+(1 row)
+
+ esp 
+-----
+ 
+(1 row)
+
+ esp 
+-----
+ 
+(1 row)
+
+ esp 
+-----
+ 
+(1 row)
+
+ esp 
+-----
+ 
+(1 row)
+
+ esp 
+-----
+ 
+(1 row)
+
+ esp 
+-----
+ 
+(1 row)
+
+ esp 
+-----
+ 
+(1 row)
+
+ esp 
+-----
+ 
+(1 row)
+
+ esp 
+-----
+ 
+(1 row)
+
+ esp 
+-----
+ 
+(1 row)
+
+ esp 
+-----
+ 
+(1 row)
+
+ esp 
+-----
+ 
+(1 row)
+
+ esp 
+-----
+ 
+(1 row)
+
+ esp 
+-----
+ 
+(1 row)
+
+ esp 
+-----
+ 
+(1 row)
+
+ esp 
+-----
+ 
+(1 row)
+
+ esp 
+-----
+ 
+(1 row)
+
+ esp 
+-----
+ 
+(1 row)
+
+ esp 
+-----
+ 
+(1 row)
+
+ esp 
+-----
+ 
+(1 row)
+
+ esp 
+-----
+ 
+(1 row)
+
+ esp 
+-----
+ 
+(1 row)
+
+ esp 
+-----
+ 
+(1 row)
+
+ esp 
+-----
+ 
+(1 row)
+
+ esp 
+-----
+ 
+(1 row)
+
+ esp 
+-----
+ 
+(1 row)
+
+ esp 
+-----
+ 
+(1 row)
+
+ esp 
+-----
+ 
+(1 row)
+
+ esp 
+-----
+ 
+(1 row)
+
+ esp 
+-----
+ 
+(1 row)
+
+ esp 
+-----
+ 
+(1 row)
+
+ esp 
+-----
+ 
+(1 row)
+
+ esp 
+-----
+ 
+(1 row)
+
+ esp 
+-----
+ 
+(1 row)
+
+ esp 
+-----
+ 
+(1 row)
+
+ esp 
+-----
+ 
+(1 row)
+
+ esp 
+-----
+ 
+(1 row)
+
+ esp 
+-----
+ 
+(1 row)
+
+ esp 
+-----
+ 
+(1 row)
+
+ esp 
+-----
+ 
+(1 row)
+
+ esp 
+-----
+ 
+(1 row)
+
+ esp 
+-----
+ 
+(1 row)
+
+ esp 
+-----
+ 
+(1 row)
+
+ esp 
+-----
+ 
+(1 row)
+
+ esp 
+-----
+ 
+(1 row)
+
+ esp 
+-----
+ 
+(1 row)
+
+ esp 
+-----
+ 
+(1 row)
+
+ esp 
+-----
+ 
+(1 row)
+
+ esp 
+-----
+ 
+(1 row)
+
+ esp 
+-----
+ 
+(1 row)
+
+ esp 
+-----
+ 
+(1 row)
+
+ esp 
+-----
+ 
+(1 row)
+
+ esp 
+-----
+ 
+(1 row)
+
+ esp 
+-----
+ 
+(1 row)
+
+ esp 
+-----
+ 
+(1 row)
+
+ esp 
+-----
+ 
+(1 row)
+
+ esp 
+-----
+ 
+(1 row)
+
+ esp 
+-----
+ 
+(1 row)
+
+ esp 
+-----
+ 
+(1 row)
+
+ esp 
+-----
+ 
+(1 row)
+
+ esp 
+-----
+ 
+(1 row)
+
+ esp 
+-----
+ 
+(1 row)
+
+ esp 
+-----
+ 
+(1 row)
+
+ esp 
+-----
+ 
+(1 row)
+
+ esp 
+-----
+ 
+(1 row)
+
+ esp 
+-----
+ 
+(1 row)
+
+ esp 
+-----
+ 
+(1 row)
+
+ esp 
+-----
+ 
+(1 row)
+
+ esp 
+-----
+ 
+(1 row)
+
+ esp 
+-----
+ 
+(1 row)
+
+ esp 
+-----
+ 
+(1 row)
+
+ esp 
+-----
+ 
+(1 row)
+
+ esp 
+-----
+ 
+(1 row)
+
+ esp 
+-----
+ 
+(1 row)
+
+ esp 
+-----
+ 
+(1 row)
+
+ esp 
+-----
+ 
+(1 row)
+
+ esp 
+-----
+ 
+(1 row)
+
+ esp 
+-----
+ 
+(1 row)
+
+ esp 
+-----
+ 
+(1 row)
+
+ esp 
+-----
+ 
+(1 row)
+
+ esp 
+-----
+ 
+(1 row)
+
+ esp 
+-----
+ 
+(1 row)
+
+ esp 
+-----
+ 
+(1 row)
+
+ esp 
+-----
+ 
+(1 row)
+
+ esp 
+-----
+ 
+(1 row)
+
+ esp 
+-----
+ 
+(1 row)
+
+ esp 
+-----
+ 
+(1 row)
+
+ esp 
+-----
+ 
+(1 row)
+
+ esp 
+-----
+ 
+(1 row)
+
+ esp 
+-----
+ 
+(1 row)
+
+ esp 
+-----
+ 
+(1 row)
+
+ esp 
+-----
+ 
+(1 row)
+
+ esp 
+-----
+ 
+(1 row)
+
+ esp 
+-----
+ 
+(1 row)
+
+ esp 
+-----
+ 
+(1 row)
+
+ esp 
+-----
+ 
+(1 row)
+
+ esp 
+-----
+ 
+(1 row)
+
+ esp 
+-----
+ 
+(1 row)
+
+ esp 
+-----
+ 
+(1 row)
+
+ esp 
+-----
+ 
+(1 row)
+
+ esp 
+-----
+ 
+(1 row)
+
+ esp 
+-----
+ 
+(1 row)
+
+ esp 
+-----
+ 
+(1 row)
+
+ esp 
+-----
+ 
+(1 row)
+
+ esp 
+-----
+ 
+(1 row)
+
+ esp 
+-----
+ 
+(1 row)
+
+ esp 
+-----
+ 
+(1 row)
+
+ esp 
+-----
+ 
+(1 row)
+
+ esp 
+-----
+ 
+(1 row)
+
+ esp 
+-----
+ 
+(1 row)
+
+ esp 
+-----
+ 
+(1 row)
+
+ esp 
+-----
+ 
+(1 row)
+
+ esp 
+-----
+ 
+(1 row)
+
+ chk 
+-----
+ 
+(1 row)
+
+ chk 
+-----
+ 
+(1 row)
+
+ chk 
+-----
+ 
+(1 row)
+
+ chk 
+-----
+ 
+(1 row)
+
+ chk 
+-----
+ 
+(1 row)
+
+ chk 
+-----
+ 
+(1 row)
+
+ chk 
+-----
+ 
+(1 row)
+
+ chk 
+-----
+ 
+(1 row)
+
+ chk 
+-----
+ 
+(1 row)
+
+ chk 
+-----
+ 
+(1 row)
+
+ chk 
+-----
+ 
+(1 row)
+
+ chk 
+-----
+ 
+(1 row)
+
+ chk 
+-----
+ 
+(1 row)
+
+COPY 305
+ total | aprovados | reprovados 
+-------+-----------+------------
+   305 |       305 |          0
+(1 row)
+
+ id | req | esperado | obtido | detalhe | descricao 
+----+-----+----------+--------+---------+-----------
+(0 rows)
+
+
+rc=0
+
+SQL como portal_admin
+33665508-ae50-4b33-ac3d-909f669225d2
+
+rc=0
+
+SQL como portal_admin
+ERROR:  23505: duplicate key value violates unique constraint "perfil_nome_key"
+DETAIL:  Key (nome)=(QA_CONCORRENCIA_UNICO) already exists.
+SCHEMA NAME:  public
+TABLE NAME:  perfil
+CONSTRAINT NAME:  perfil_nome_key
+LOCATION:  _bt_check_unique, nbtinsert.c:673
+
+rc=1
+
+SQL como portal_admin
+
+rc=0
+
+SQL como portal_admin
+categoria_produto
+cotacao_frete
+demanda
+empresa
+empresa_perfil
+endereco
+fornecimento
+pedido
+perfil
+processo_negociacao
+produto
+solicitacao_frete
+transportadora
+
+rc=0
+
+SQL como portal_admin
+1:7452984324a61549edbf6b2e9886b8ec
+
+rc=0
+
+SQL como portal_admin
+2:eac5303b8b3ab303446f29907fe80c85
+
+rc=0
+
+SQL como portal_admin
+1:c58d06f90fb4d264979b948d038f9dd0
+
+rc=0
+
+SQL como portal_admin
+3:1434a08019ff0f6b07245162c96001c6
+
+rc=0
+
+SQL como portal_admin
+4:9bb094dd84b3b6d8d70975c6888c1bc5
+
+rc=0
+
+SQL como portal_admin
+2:7856840e63eae44026719be7c115a9f8
+
+rc=0
+
+SQL como portal_admin
+1:8cb1b99a3685282b5702f947ca12ba34
+
+rc=0
+
+SQL como portal_admin
+1:0f2db726fb5a3099a4784ea8e24f99eb
+
+rc=0
+
+SQL como portal_admin
+3:f7688ef50ab2fe2527db56a235d4b781
+
+rc=0
+
+SQL como portal_admin
+1:3d2f3e9353f791a1b7e263308b29a62d
+
+rc=0
+
+SQL como portal_admin
+1:1300f23c2cf24e2719e7b2b7525ca1c3
+
+rc=0
+
+SQL como portal_admin
+1:48a45422ccda6a51efb2d83752ea4d67
+
+rc=0
+
+SQL como portal_admin
+1:2a19ebb84fa1ed84764578c2c74043d1
+
+rc=0
+
+Backup logico real
+
+rc=0
+
+SQL como portal_admin
+
+rc=0
+
+Restaura em banco novo
+
+rc=0
+
+SQL como portal_admin
+1:7452984324a61549edbf6b2e9886b8ec
+
+rc=0
+
+SQL como portal_admin
+2:eac5303b8b3ab303446f29907fe80c85
+
+rc=0
+
+SQL como portal_admin
+1:c58d06f90fb4d264979b948d038f9dd0
+
+rc=0
+
+SQL como portal_admin
+3:1434a08019ff0f6b07245162c96001c6
+
+rc=0
+
+SQL como portal_admin
+4:9bb094dd84b3b6d8d70975c6888c1bc5
+
+rc=0
+
+SQL como portal_admin
+2:7856840e63eae44026719be7c115a9f8
+
+rc=0
+
+SQL como portal_admin
+1:8cb1b99a3685282b5702f947ca12ba34
+
+rc=0
+
+SQL como portal_admin
+1:0f2db726fb5a3099a4784ea8e24f99eb
+
+rc=0
+
+SQL como portal_admin
+3:f7688ef50ab2fe2527db56a235d4b781
+
+rc=0
+
+SQL como portal_admin
+1:3d2f3e9353f791a1b7e263308b29a62d
+
+rc=0
+
+SQL como portal_admin
+1:1300f23c2cf24e2719e7b2b7525ca1c3
+
+rc=0
+
+SQL como portal_admin
+1:48a45422ccda6a51efb2d83752ea4d67
+
+rc=0
+
+SQL como portal_admin
+1:2a19ebb84fa1ed84764578c2c74043d1
+
+rc=0
+
+stop cluster QA
+waiting for server to shut down..... done
+server stopped
+
+rc=0

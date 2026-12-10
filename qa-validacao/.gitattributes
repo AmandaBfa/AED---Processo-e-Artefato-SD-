@@ -1,0 +1,4 @@
+# Preserve os bytes usados nos hashes do pacote de execucao.
+*.py -text
+*.ps1 -text
+*.txt -text

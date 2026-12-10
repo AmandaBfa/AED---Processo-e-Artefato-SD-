@@ -1,0 +1,1 @@
+{"timestamp": "2026-12-10T21:45:45.975649+00:00", "level": "WARNING", "service": "telemetry", "correlationId": "none", "message": "OpenTelemetry nao inicializado (No module named 'pkg_resources'). Prosseguindo apenas com metricas Prometheus.", "logger": "telemetry"}

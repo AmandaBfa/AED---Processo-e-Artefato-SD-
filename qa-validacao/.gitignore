@@ -1,0 +1,7 @@
+.venv/
+ferramentas/
+*.log
+resultados/
+*.env
+.env*
+env.qa

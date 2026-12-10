@@ -1,0 +1,48 @@
+criterio,atendido,esperado,observado
+CA-001,t,Contrato completo de perfil,"Colunas, tipos, nulos, padrões, PK, UNIQUE, FKs, CHECKs e índices conferem"
+CA-002,t,Contrato completo de empresa,"Colunas, tipos, nulos, padrões, PK, UNIQUE, FKs, CHECKs e índices conferem"
+CA-003,t,Contrato completo de empresa_perfil,"Colunas, tipos, nulos, padrões, PK, UNIQUE, FKs, CHECKs e índices conferem"
+CA-004,t,Contrato completo de endereco,"Colunas, tipos, nulos, padrões, PK, UNIQUE, FKs, CHECKs e índices conferem"
+CA-005,t,Contrato completo de categoria_produto,"Colunas, tipos, nulos, padrões, PK, UNIQUE, FKs, CHECKs e índices conferem"
+CA-006,t,Contrato completo de produto,"Colunas, tipos, nulos, padrões, PK, UNIQUE, FKs, CHECKs e índices conferem"
+CA-007,t,Contrato completo de processo_negociacao,"Colunas, tipos, nulos, padrões, PK, UNIQUE, FKs, CHECKs e índices conferem"
+CA-008,t,Contrato completo de fornecimento,"Colunas, tipos, nulos, padrões, PK, UNIQUE, FKs, CHECKs e índices conferem"
+CA-009,t,Contrato completo de demanda,"Colunas, tipos, nulos, padrões, PK, UNIQUE, FKs, CHECKs e índices conferem"
+CA-010,t,Contrato completo de pedido,"Colunas, tipos, nulos, padrões, PK, UNIQUE, FKs, CHECKs e índices conferem"
+CA-011,t,Contrato completo de transportadora,"Colunas, tipos, nulos, padrões, PK, UNIQUE, FKs, CHECKs e índices conferem"
+CA-012,t,Contrato completo de solicitacao_frete,"Colunas, tipos, nulos, padrões, PK, UNIQUE, FKs, CHECKs e índices conferem"
+CA-013,t,Contrato completo de cotacao_frete,"Colunas, tipos, nulos, padrões, PK, UNIQUE, FKs, CHECKs e índices conferem"
+CA-014,t,13 inclusões válidas com UUID automático e campos opcionais nulos,Incluído e consultado um registro em cada tabela; transação de sondagem desfeita
+CA-015,t,Rejeitar com SQLSTATE 23505,SQLSTATE=23505; constraint=perfil_nome_key
+CA-016,t,Rejeitar com SQLSTATE 23505,SQLSTATE=23505; constraint=empresa_email_key
+CA-017,t,Rejeitar com SQLSTATE 23505,SQLSTATE=23505; constraint=empresa_cnpj_key
+CA-018,t,Rejeitar com SQLSTATE 23505,SQLSTATE=23505; constraint=uq_empresa_perfil
+CA-019,t,Rejeitar com SQLSTATE 23505,SQLSTATE=23505; constraint=transportadora_empresa_id_key
+CA-020,t,Rejeitar com SQLSTATE 23503,SQLSTATE=23503; constraint=fk_empresa_perfil_perfil
+CA-021,t,Rejeitar com SQLSTATE 23503,SQLSTATE=23503; constraint=fk_demanda_comprador
+CA-022,t,Rejeitar com SQLSTATE 23503,SQLSTATE=23503; constraint=fk_produto_categoria
+CA-023,t,Rejeitar com SQLSTATE 23503,SQLSTATE=23503; constraint=fk_fornecimento_produto
+CA-024,t,Rejeitar com SQLSTATE 23503,SQLSTATE=23503; constraint=fk_pedido_comprador
+CA-025,t,Rejeitar com SQLSTATE 23503,SQLSTATE=23503; constraint=fk_solicitacao_pedido
+CA-026,t,Rejeitar com SQLSTATE 23503,SQLSTATE=23503; constraint=fk_cotacao_transportadora
+CA-027,t,Rejeitar com SQLSTATE 23503,SQLSTATE=23503; constraint=fk_demanda_frete_selecionado
+CA-028,t,Rejeitar com SQLSTATE 23503,SQLSTATE=23503; constraint=fk_empresa_perfil_empresa
+CA-029,t,Rejeitar com SQLSTATE 23502,SQLSTATE=23502; constraint=
+CA-030,t,Rejeitar com SQLSTATE 23502,SQLSTATE=23502; constraint=
+CA-031,t,Preço e saldo zero aceitos,UPDATE válido e SELECT retornou 0 e 0 antes de ROLLBACK
+CA-032,t,Rejeitar com SQLSTATE 23514,SQLSTATE=23514; constraint=ck_fornecimento_preco
+CA-033,t,Rejeitar com SQLSTATE 23514,SQLSTATE=23514; constraint=ck_fornecimento_quantidade
+CA-034,t,Rejeitar com SQLSTATE 23514,SQLSTATE=23514; constraint=ck_demanda_quantidade
+CA-035,t,Rejeitar com SQLSTATE 23514,SQLSTATE=23514; constraint=ck_demanda_quantidade
+CA-036,t,Rejeitar com SQLSTATE 23514,SQLSTATE=23514; constraint=ck_pedido_quantidade
+CA-037,t,Preço decimal 10.1234 com escala 4,10.1234
+CA-038,t,Preservar 12.3456 e 7.8901 sem recálculo,Valores exatos conferidos na linha; cenário desfeito
+CA-039,t,18:00 -03 = 21:00 UTC,Instante inserido e consultado; equivalência confirmada em UTC
+CA-040,t,ATIVA e NOW() com campos opcionais NULL,INSERT sem status/data seguido de SELECT na mesma transação
+CA-041,t,TRUE em ativo/ativa; FALSE em endereco.principal,Todos os booleanos conferidos nos registros novos da sondagem CA-014
+CA-042,t,Inclusão válida persiste após COMMIT,Registros encontrados após COMMIT: 1
+CA-043,t,Telefone e saldo voltam aos valores anteriores,telefone=62900000001; saldo=100
+CA-044,t,"23505, ROLLBACK TO SAVEPOINT, correção e COMMIT; preservar alteração anterior",SQLSTATE=23505; telefone e perfil corrigido consultados após COMMIT
+CA-046,t,Compradora com 2 perfis ativos,Resultado da consulta Q-001 comparado aos dados conhecidos
+CA-047,t,"Pedido com comprador, fornecedor, produto e valores corretos",Resultado da consulta Q-002 comparado aos dados conhecidos
+CA-048,t,Mesma solicitação com 8.0000 antes de 9.0000,Resultado da consulta Q-003 comparado aos dados conhecidos

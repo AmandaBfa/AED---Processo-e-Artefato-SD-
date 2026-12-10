@@ -1,0 +1,49 @@
+{
+  "instante_utc": "2026-12-10T21:46:17.831309+00:00",
+  "versao_executavel": "postgres (PostgreSQL) 17.6",
+  "versao_servidor": "17.6",
+  "banco": "portal_b2b",
+  "usuario": "b2b_teste",
+  "cluster_novo": "C:\\Users\\antonio.calixo\\Desktop\\Repositorio\\qa-validacao\\resultados\\rodada-02\\postgres-base\\dados",
+  "porta_local": 49900,
+  "estado_antes": {
+    "banco": "portal_b2b",
+    "usuario": "b2b_teste",
+    "perfil_commit": "f1a03a44-8718-485b-b30a-5e0230327e4c",
+    "perfil_savepoint": "394903f3-df0f-4d26-8738-5ae406b43bdb",
+    "telefone": "62911110044",
+    "saldo": 100,
+    "pedidos": 1,
+    "total_pedido": "50.6170"
+  },
+  "estado_depois": {
+    "banco": "portal_b2b",
+    "usuario": "b2b_teste",
+    "perfil_commit": "f1a03a44-8718-485b-b30a-5e0230327e4c",
+    "perfil_savepoint": "394903f3-df0f-4d26-8738-5ae406b43bdb",
+    "telefone": "62911110044",
+    "saldo": 100,
+    "pedidos": 1,
+    "total_pedido": "50.6170"
+  },
+  "sessao_antes": "21956|2026-12-10 21:46:11.518083+00",
+  "sessao_depois": "23384|2026-12-10 21:46:16.594206+00",
+  "atendidos": 49,
+  "total": 50,
+  "conformidade_percentual": 98.0,
+  "ca050": "não atendido",
+  "adaptacao_namespace_uid": false,
+  "hashes_arquivos_executados": {
+    "00_criar_banco.sql": "b543246f88c2be6eea63f50976775c8f70768c0e0d5c2e8720d36b5244d8c8ea",
+    "01_estrutura.sql": "ae0746cfdb818c3173b0a2b66318d20914d9f5d758b3ea54ee64ceb6ca1a15d4",
+    "02_carga_perfis.sql": "5a337e1d591bf34dabd34c5b484eaaf84d4eeffba6dbe104eda558e061c07e9e",
+    "03_dados_demonstracao.sql": "3d69c9aa54f14860e7206196d2d296abf9b81835b4e8a0138732bbfa1c25c023",
+    "04_consultas_validacao.sql": "ffa1bfe0675c6433f01bf7375f6e6208cc31b0276a70037eb426920e2f55371a",
+    "05_testes_aceitacao.sql": "04228ff880e612da3cf55216bd2e14d8723ed6a5b634a7dfe5073522f68e6b97",
+    "06_executar_testes.py": "9294c0aa7ad3ac1f3b1bdf86b77d5c84ac99eccefe308f2000a96a7a013da2ef",
+    "Requisitos_Originais.md": "eb7eea4e5a096f7dd00df7de91fbe8fba411b4260d0e40f93b2aac9fe44edcc6",
+    "RESULTADO_VALIDACAO.md": "6cae065f1260d582abba3a772dff8ae0e8f6f123132dc3f53ccf54006a27fa74",
+    "REVISAO_REQUISITOS.md": "11cee1b4c5b9ce0ad0f56909c7de6f812d94359a0f60ed5618156dc473611dcd"
+  },
+  "limite_prova": "Persistência após encerramento normal; não comprova pane, backup ou restauração."
+}

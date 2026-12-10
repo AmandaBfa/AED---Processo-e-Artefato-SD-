@@ -1,0 +1,34 @@
+{
+  "nota": "Relatorio e evidencias finais copiados sem alterar bytes. Scripts adaptados apenas para resolver os checkouts e a fonte de testes a partir do repositorio QA. Clusters, dumps, binarios, ambiente virtual e env.qa nao incluidos.",
+  "scripts": {
+    "executar_qa.py": {
+      "sha256_executado": "9125dc4f64b2a76952d2e6fdd420b0720b2d3e83fe498298b0b29d082a1643a1",
+      "sha256_pacote": "797ac1e8ab54802290bae9602fd34c2a6b19d11d4d048ad543608e8e4959833b"
+    },
+    "executar-qa.ps1": {
+      "sha256_executado": "902e58bdfd06124937749a17e378549d4845137b1f39490bc4eaa9b7f21c4736",
+      "sha256_pacote": "902e58bdfd06124937749a17e378549d4845137b1f39490bc4eaa9b7f21c4736"
+    },
+    "testar_banco_integrado.py": {
+      "sha256_executado": "84bd088e47c31fa8e8fbeac17a130edfa91f99876ec8a8ab4daf8178b87459c6",
+      "sha256_pacote": "d13993556e847de3cc559a53069f7c4318cac24d63feb9f94d70bdec8cdddb28"
+    },
+    "preparar_postgres.py": {
+      "sha256_executado": "34807315e1f5ca17cdcd420820940108bfb267b04cbd50ea7fd9a000dce3375f",
+      "sha256_pacote": "34807315e1f5ca17cdcd420820940108bfb267b04cbd50ea7fd9a000dce3375f"
+    },
+    "consolidar_resultados.py": {
+      "sha256_executado": "a1228a308d253de1287f1f004e09ad0f46a91d6bc6d2f0c1ac948aa49f431365",
+      "sha256_pacote": "a1228a308d253de1287f1f004e09ad0f46a91d6bc6d2f0c1ac948aa49f431365"
+    },
+    "dependencias-resolvidas.txt": {
+      "sha256_executado": "e3d2076a5a5c88c712d3e56950a9f1d73fbaff02c37e8cb26de6914de4f47785",
+      "sha256_pacote": "e3d2076a5a5c88c712d3e56950a9f1d73fbaff02c37e8cb26de6914de4f47785"
+    },
+    ".gitignore": {
+      "sha256_executado": "368e497e68ef45e5f825792aa1938eca37b1c1fb83e605d422b0beb74dcfa57f",
+      "sha256_pacote": "368e497e68ef45e5f825792aa1938eca37b1c1fb83e605d422b0beb74dcfa57f"
+    }
+  },
+  "resultado_sha256": "0ea3764dd7a2f8bb79340e67792b9a5371c25d4dd5aaa0703f96dcec947f70cc"
+}
