@@ -1,0 +1,132 @@
+[
+ {
+  "hora": "2026-12-10T18:12:25-03:00",
+  "titulo": "Demonstração QA · Portal B2B na AWS · 10/12/2026 18:12",
+  "texto": "Esquerda: portal. Direita: cada requisição real ao back-end, com status e tempo. Roteiro executado pelo Claude (agente de IA)."
+ },
+ {
+  "hora": "2026-12-10T18:12:32-03:00",
+  "titulo": "INFRAESTRUTURA · prova 1: saúde do ambiente",
+  "texto": "GET /health/ready?full=true → 200. Serviços UP: 9; banco: UP; Redpanda: 3/3 brokers."
+ },
+ {
+  "hora": "2026-12-10T18:12:38-03:00",
+  "titulo": "INFRAESTRUTURA · prova 2: gateway protege as APIs",
+  "texto": "GET /api/v1/pedidos sem login → 401. Esperado 401: o gateway não deixa passar sem token."
+ },
+ {
+  "hora": "2026-12-10T18:12:42-03:00",
+  "titulo": "AUTENTICAÇÃO · prova 1: login pela tela do portal",
+  "texto": "Conta de teste do comprador. A chamada do portal aparece no painel."
+ },
+ {
+  "hora": "2026-12-10T18:12:52-03:00",
+  "titulo": "AUTENTICAÇÃO · resultado",
+  "texto": "Login real pelo Identity-Service: o portal entrou na empresa com o perfil Comprador."
+ },
+ {
+  "hora": "2026-12-10T18:12:59-03:00",
+  "titulo": "AUTENTICAÇÃO · prova 2: token e troca de contexto",
+  "texto": "POST /auth/login + /auth/switch-context (escopo BUYER) e GET /auth/me → 200. O token identifica empresa e perfil."
+ },
+ {
+  "hora": "2026-12-10T18:13:04-03:00",
+  "titulo": "PRODUTOS · prova 1: catálogo",
+  "texto": "GET /api/v1/produtos → 200: 10 produtos vindos do banco."
+ },
+ {
+  "hora": "2026-12-10T18:13:08-03:00",
+  "titulo": "PRODUTOS · prova 2: detalhe de um produto",
+  "texto": "GET /api/v1/produtos/{id} → 200: 'Arroz branco'."
+ },
+ {
+  "hora": "2026-12-10T18:13:14-03:00",
+  "titulo": "FORNECIMENTOS · prova 1: ofertas do fornecedor",
+  "texto": "GET /api/v1/fornecimentos (vendedor) → 200: 6 fornecimentos."
+ },
+ {
+  "hora": "2026-12-10T18:13:19-03:00",
+  "titulo": "FORNECIMENTOS · prova 2: ligação com Produtos",
+  "texto": "5 de 5 fornecimentos conferidos: GET /api/v1/produtos/{produto_id} → 200 no serviço de Produtos."
+ },
+ {
+  "hora": "2026-12-10T18:13:24-03:00",
+  "titulo": "COMPRA E DEMANDA · prova 1: criar demanda (escrita real)",
+  "texto": "POST /api/v1/demandas → 201. Demanda 6f618f81… criada: 12 CX para Goiânia/GO."
+ },
+ {
+  "hora": "2026-12-10T18:13:30-03:00",
+  "titulo": "COMPRA E DEMANDA · prova 2: ficou gravada no banco",
+  "texto": "Novo login (outro token) e GET /api/v1/demandas/{id} → 200: voltou com status ATIVA. Está gravada, não só em memória."
+ },
+ {
+  "hora": "2026-12-10T18:13:35-03:00",
+  "titulo": "MERCADO · prova 1: negociações publicadas",
+  "texto": "GET /api/v1/mercado/negociacoes → 200: 5 negociações."
+ },
+ {
+  "hora": "2026-12-10T18:13:40-03:00",
+  "titulo": "NEGOCIAÇÃO · prova 1: mesmas negociações no outro serviço",
+  "texto": "GET /api/v1/negociacoes → 200: 5. 5 de 5 IDs do Mercado existem também na Negociação."
+ },
+ {
+  "hora": "2026-12-10T18:13:44-03:00",
+  "titulo": "NEGOCIAÇÃO · prova 2: detalhe",
+  "texto": "GET /api/v1/negociacoes/{id} → 200: modo LEILAO_DIRETO, status ABERTO."
+ },
+ {
+  "hora": "2026-12-10T18:13:49-03:00",
+  "titulo": "MERCADO · prova 2: ligação com Produtos",
+  "texto": "5 de 5 negociações conferidas apontam para produto existente no serviço de Produtos."
+ },
+ {
+  "hora": "2026-12-10T18:13:54-03:00",
+  "titulo": "PEDIDOS · prova 1: a tela de pedidos do portal chama a API",
+  "texto": "Abrindo /pedidos no portal. Veja no painel a chamada feita pelo próprio navegador."
+ },
+ {
+  "hora": "2026-12-10T18:14:03-03:00",
+  "titulo": "PEDIDOS · resultado da API",
+  "texto": "GET /api/v1/pedidos → 200: 3 pedidos do comprador."
+ },
+ {
+  "hora": "2026-12-10T18:14:08-03:00",
+  "titulo": "PEDIDOS · prova 2: pedido nasce de negociação + fornecimento",
+  "texto": "3 de 3 pedidos apontam para negociação existente; 3 de 3 para fornecimento existente."
+ },
+ {
+  "hora": "2026-12-10T18:14:13-03:00",
+  "titulo": "LOGÍSTICA · prova 1: solicitações de frete",
+  "texto": "GET /api/v1/logistica/solicitacoes → 200: 1 solicitações."
+ },
+ {
+  "hora": "2026-12-10T18:14:18-03:00",
+  "titulo": "LOGÍSTICA · prova 2: frete criado a partir de um pedido (evento Pedidos → Logística)",
+  "texto": "A solicitação aponta para o pedido 0ae0a84f…; GET /api/v1/pedidos/{id} → 200."
+ },
+ {
+  "hora": "2026-12-10T18:14:24-03:00",
+  "titulo": "TRANSPORTADORAS · prova 1: cadastro de transportadoras",
+  "texto": "GET /api/v1/transportadoras (transportador) → 200: 1 ativa(s)."
+ },
+ {
+  "hora": "2026-12-10T18:14:28-03:00",
+  "titulo": "TRANSPORTADORAS · prova 2: entrega usa a transportadora (Logística ↔ Transportadoras)",
+  "texto": "1 de 1 entregas da Logística apontam para uma transportadora deste serviço."
+ },
+ {
+  "hora": "2026-12-10T18:14:34-03:00",
+  "titulo": "PERMISSÕES · perfil errado é barrado",
+  "texto": "Transportador pedindo /api/v1/pedidos → 403. Esperado 403: cada perfil só vê o que pode."
+ },
+ {
+  "hora": "2026-12-10T18:14:39-03:00",
+  "titulo": "LIMPEZA · demanda de teste cancelada",
+  "texto": "DELETE /api/v1/demandas/{id} → 204. Criação e cancelamento ficam no log com data e hora."
+ },
+ {
+  "hora": "2026-12-10T18:14:44-03:00",
+  "titulo": "Fim da demonstração",
+  "texto": "Limite: o banco e o Redpanda ficam em rede privada da AWS; a comunicação foi provada pelas APIs (IDs que ligam um serviço ao outro)."
+ }
+]
