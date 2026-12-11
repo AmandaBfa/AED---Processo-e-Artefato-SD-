@@ -53,6 +53,11 @@ Nenhuma falha automática neste dia.
 ## 7. Evidências
 <div class='grade'><figure><img src='evidencias/inicio-desktop.png'><figcaption>inicio-desktop</figcaption></figure><figure><img src='evidencias/inicio-celular.png'><figcaption>inicio-celular</figcaption></figure><figure><img src='evidencias/login-administrador-contexto.png'><figcaption>login-administrador-contexto</figcaption></figure><figure><img src='evidencias/login-administrador.png'><figcaption>login-administrador</figcaption></figure><figure><img src='evidencias/login-vendedor.png'><figcaption>login-vendedor</figcaption></figure><figure><img src='evidencias/login-transportador.png'><figcaption>login-transportador</figcaption></figure></div>
 
+## Vídeos de evidência
+
+- [demo-video/demo-portal-b2b-frontend-backend-elevenlabs.mp4](evidencias/demo-video/demo-portal-b2b-frontend-backend-elevenlabs.mp4) (ver [LEIA-ME](evidencias/demo-video/LEIA-ME.md))
+- [video-cadastro-fornecimento-vendedor.mp4](evidencias/video-cadastro-fornecimento-vendedor.mp4)
+
 ## 8. Dados criados pelo QA no ambiente
 | Hora | Ação | Recurso | Id | Perfil | Rota | Observação |
 |---|---|---|---|---|---|---|

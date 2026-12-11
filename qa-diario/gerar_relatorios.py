@@ -287,6 +287,20 @@ def grade(telas, prefixo):
     return f"<div class='grade'>{itens}</div>"
 
 
+def videos_extra(pasta, prefixo):
+    """Vídeos salvos à mão em evidencias/ (ex.: demonstração gravada pelo Claude). Sobrevivem à regeração."""
+    ev = pasta / "evidencias"
+    vids = sorted(ev.rglob("*.mp4")) if ev.exists() else []
+    if not vids:
+        return []
+    md = ["## Vídeos de evidência", ""]
+    for v in vids:
+        rel = v.relative_to(ev).as_posix()
+        leia = v.parent / "LEIA-ME.md"
+        md.append(f"- [{rel}]({prefixo}{rel})" + (f" (ver [LEIA-ME]({prefixo}{leia.relative_to(ev).as_posix()}))" if leia.exists() and leia.parent != ev else ""))
+    return md + [""]
+
+
 def rel_grupo(g, vs, cm, mud, dia, telas, pasta):
     st = status_grupo(vs)
     c = Counter(x["status"] for x in vs)
@@ -332,6 +346,7 @@ def rel_grupo(g, vs, cm, mud, dia, telas, pasta):
         for t in telas:
             pass
         md += [grade(telas, "../evidencias/"), ""]
+    md += videos_extra(pasta, "../evidencias/")
     md += ["## Como ler este relatório",
            "- **Passou:** o sistema respondeu como esperado. Um 403 (acesso negado) conta como passou quando o perfil não deveria ter acesso.",
            "- **Falhou:** o sistema respondeu errado (por exemplo, erro 500 ou rota inexistente).",
@@ -463,6 +478,7 @@ def rel_professor(dia, por_grupo, commits, mud, logs, aws, telas):
         for t in telas:
             pass
         md += [grade(telas, "evidencias/"), ""]
+    md += videos_extra(SAIDA_RAIZ / str(dia), "evidencias/")
     md += ["## 8. Dados criados pelo QA no ambiente", bloco_log(logs), "",
            "## 9. Metodologia e limitações",
            "- A rodada da AWS roda às 23:00, porque o ambiente é desligado às 00:00. Os relatórios do dia são gerados às 00:01.",
