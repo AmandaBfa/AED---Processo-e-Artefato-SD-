@@ -1,5 +1,5 @@
 # Relatório diário de QA — Logística/Transporte
-<p class='meta'>Dia: 10/12/2026 (quinta-feira) · Gerado em: 2026-12-10 21:18 · Repositório: ArrozbR/portal-b2b-logistica-transporte<br>Responsáveis no QA: Lavínia Maria Moreira Silva, Nicole Gomes C Yssob</p>
+<p class='meta'>Dia: 10/12/2026 (quinta-feira) · Gerado em: 2026-12-10 23:05 · Repositório: ArrozbR/portal-b2b-logistica-transporte<br>Responsáveis no QA: Lavínia Maria Moreira Silva, Nicole Gomes C Yssob</p>
 
 ## Resumo
 **Situação:** <span class='st-v'>APROVADO</span>
@@ -23,8 +23,8 @@ Nenhuma mudança de resultado em relação ao dia anterior.
 ## Todas as verificações
 | Resultado | Verificação | Detalhe |
 |---|---|---|
-| Passou | `transportadoras-service` responde à verificação de saúde | transportadoras-service:8109 HTTP 200 |
 | Passou | `logistica-service` responde à verificação de saúde | logistica-service:8108 HTTP 200 |
+| Passou | `transportadoras-service` responde à verificação de saúde | transportadoras-service:8109 HTTP 200 |
 | Passou | `/api/v1/transportadoras` sem login responde 401 | Respondeu 401. |
 | Passou | `/api/v1/logistica/entregas` sem login responde 401 | Respondeu 401. |
 | Passou | `/api/v1/logistica/solicitacoes` sem login responde 401 | Respondeu 401. |

@@ -1,5 +1,5 @@
 {
-  "coletado_em": "2026-12-10T21:17:50-03:00",
+  "coletado_em": "2026-12-10T23:05:15-03:00",
   "dia": "2026-12-10",
   "grupos": {
     "autenticacao": {
@@ -449,6 +449,22 @@
       "commits": [
         {
           "autor": "Eduardo Souza",
+          "data": "2026-12-11T00:51:53Z",
+          "mensagem": "Usuários podem visualisar apenas as abas que são dadas acesso",
+          "merge": false,
+          "sha": "628c1f9",
+          "hora": "21:51"
+        },
+        {
+          "autor": "Eduardo Souza",
+          "data": "2026-12-11T00:40:24Z",
+          "mensagem": "fix - finaliza integração de Pedidos com a API real (issue #24)",
+          "merge": false,
+          "sha": "17d72d7",
+          "hora": "21:40"
+        },
+        {
+          "autor": "Eduardo Souza",
           "data": "2026-12-11T00:07:07Z",
           "mensagem": "Merge branch 'main' of https://github.com/HugoParzival007/portal-b2b-UI-UX",
           "merge": true,
@@ -674,8 +690,8 @@
       ],
       "erro": null,
       "ultimo": {
-        "data": "2026-12-11T00:07:07Z",
-        "sha": "0779d4c"
+        "data": "2026-12-11T00:51:53Z",
+        "sha": "628c1f9"
       }
     },
     "banco-de-dados": {

@@ -1,10 +1,10 @@
 # Relatório diário de QA — Infraestrutura
-<p class='meta'>Dia: 10/12/2026 (quinta-feira) · Gerado em: 2026-12-10 21:18 · Repositório: Printf-PedroCardoso/portal-b2b-kit-infra<br>Responsáveis no QA: Amanda Barbosa Ferreira Agapito, Antônio Calixto da Silva, Matheus Silva Pains</p>
+<p class='meta'>Dia: 10/12/2026 (quinta-feira) · Gerado em: 2026-12-10 23:05 · Repositório: Printf-PedroCardoso/portal-b2b-kit-infra<br>Responsáveis no QA: Amanda Barbosa Ferreira Agapito, Antônio Calixto da Silva, Matheus Silva Pains</p>
 
 ## Resumo
 **Situação:** <span class='st-a'>ATENÇÃO</span>
 
-Foram feitas **13 verificações** automáticas no ambiente da AWS de integração: 11 passaram, 0 falharam, 2 com atenção, 0 inconclusivas e 0 ainda sem teste automático.
+Foram feitas **5 verificações** automáticas no ambiente da AWS de integração: 3 passaram, 0 falharam, 1 com atenção, 1 inconclusivas e 0 ainda sem teste automático.
 
 ## O que mudou no código hoje
 | Hora | Commit | Autor | Mensagem |
@@ -23,37 +23,22 @@ Foram feitas **13 verificações** automáticas no ambiente da AWS de integraç�
 ## Mudanças em relação ao dia anterior
 | Verificação | Antes | Agora |
 |---|---|---|
+| `/.well-known/jwks.json` está publicado | Passou | Inconclusivo |
 | Gateway envia cabeçalhos básicos de segurança HTTP | Atenção | Passou |
-| Acesso por HTTP é redirecionado para HTTPS | novo | Passou |
-| Todos os componentes no ar (9 serviços, banco e Redpanda) | novo | Passou |
-| Redpanda com todos os brokers alcançáveis | novo | Passou |
-| Verificação de saúde responde em menos de 2 s | novo | Passou |
-| Load balancer distribui entre mais de uma instância | novo | Passou |
-| Rota inexistente da API responde 404/401, nunca 5xx | novo | Passou |
-| HTTPS com cabeçalho Strict-Transport-Security | novo | Passou |
-| Certificado HTTPS válido (confiado pelo navegador) | novo | Atenção |
 
 ## Todas as verificações
 | Resultado | Verificação | Detalhe |
 |---|---|---|
 | Passou | Redpanda (Kafka) com brokers suficientes | 3 de 3 brokers no ar (mínimo 2) |
-| Passou | Verificação geral de prontidão (`/health/ready`) | status READY, nó 1805 ms |
+| Passou | Verificação geral de prontidão (`/health/ready`) | status READY, nó 1190 ms |
 | Atenção | Certificado HTTPS válido | O certificado não é reconhecido pelo navegador (autoassinado). Quem acessa vê o aviso de conexão não segura. |
-| Passou | `/.well-known/jwks.json` está publicado | Respondeu 200. |
+| Inconclusivo | `/.well-known/jwks.json` está publicado | Respondeu None. |
 | Passou | Gateway envia cabeçalhos básicos de segurança HTTP | Cabeçalhos presentes. |
-| Passou | Acesso por HTTP é redirecionado para HTTPS | HTTP 301 → https://portal-b2b-integracao-alb-846612406.us-east-2.elb.amazonaws.com:443/ |
-| Passou | Todos os componentes no ar (9 serviços, banco e Redpanda) | serviços fora: nenhum; banco: UP; Redpanda: 3/3 |
-| Passou | Redpanda com todos os brokers alcançáveis | 3/3 (mínimo 2) |
-| Passou | Verificação de saúde responde em menos de 2 s | 851 ms (interno: 132.99 ms) |
-| Passou | Load balancer distribui entre mais de uma instância | instâncias vistas em 8 chamadas: ['app1', 'app2'] |
-| Passou | Rota inexistente da API responde 404/401, nunca 5xx | HTTP 404 |
-| Passou | HTTPS com cabeçalho Strict-Transport-Security | max-age=31536000; includeSubDomains |
-| Atenção | Certificado HTTPS válido (confiado pelo navegador) | [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: Hostname mismatch, certificate is not valid for 'portal-b2b-integracao-alb-846612406.us-ea |
 
 ## Pontos de atenção
 
 - **Certificado HTTPS válido:** O certificado não é reconhecido pelo navegador (autoassinado). Quem acessa vê o aviso de conexão não segura.
-- **Certificado HTTPS válido (confiado pelo navegador):** [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: Hostname mismatch, certificate is not valid for 'portal-b2b-integracao-alb-846612406.us-ea
+- **`/.well-known/jwks.json` está publicado:** Respondeu None.
 
 ## Vídeos de evidência
 
