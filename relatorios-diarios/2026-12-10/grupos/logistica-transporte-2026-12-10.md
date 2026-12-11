@@ -1,5 +1,5 @@
 # Relatório diário de QA — Logística/Transporte
-<p class='meta'>Dia: 10/12/2026 (quinta-feira) · Gerado em: 2026-12-10 20:00 · Repositório: ArrozbR/portal-b2b-logistica-transporte<br>Responsáveis no QA: Lavínia Maria Moreira Silva, Nicole Gomes C Yssob</p>
+<p class='meta'>Dia: 10/12/2026 (quinta-feira) · Gerado em: 2026-12-10 21:17 · Repositório: ArrozbR/portal-b2b-logistica-transporte<br>Responsáveis no QA: Lavínia Maria Moreira Silva, Nicole Gomes C Yssob</p>
 
 ## Resumo
 **Situação:** <span class='st-v'>APROVADO</span>
@@ -23,8 +23,8 @@ Nenhuma mudança de resultado em relação ao dia anterior.
 ## Todas as verificações
 | Resultado | Verificação | Detalhe |
 |---|---|---|
-| Passou | `logistica-service` responde à verificação de saúde | logistica-service:8108 HTTP 200 |
 | Passou | `transportadoras-service` responde à verificação de saúde | transportadoras-service:8109 HTTP 200 |
+| Passou | `logistica-service` responde à verificação de saúde | logistica-service:8108 HTTP 200 |
 | Passou | `/api/v1/transportadoras` sem login responde 401 | Respondeu 401. |
 | Passou | `/api/v1/logistica/entregas` sem login responde 401 | Respondeu 401. |
 | Passou | `/api/v1/logistica/solicitacoes` sem login responde 401 | Respondeu 401. |
@@ -32,16 +32,16 @@ Nenhuma mudança de resultado em relação ao dia anterior.
 | Passou | `GET /api/v1/logistica/entregas` como **administrador** (Matriz B2B Integracao / BUYER) | Respondeu 200, 0 registro(s). |
 | Passou | `GET /api/v1/logistica/solicitacoes` como **administrador** (Matriz B2B Integracao / BUYER) | Respondeu 200, 0 registro(s). |
 | Passou | `GET /api/v1/transportadoras` como **administrador** (Matriz B2B Integracao / SUPPLIER) | Respondeu 200, 1 registro(s). |
-| Passou | `GET /api/v1/logistica/entregas` como **administrador** (Matriz B2B Integracao / SUPPLIER) | Respondeu 200, 0 registro(s). |
+| Passou | `GET /api/v1/logistica/entregas` como **administrador** (Matriz B2B Integracao / SUPPLIER) | Respondeu 200, 1 registro(s). |
 | Passou | `GET /api/v1/logistica/solicitacoes` como **administrador** (Matriz B2B Integracao / SUPPLIER) | Respondeu 200, 1 registro(s). |
 | Passou | `GET /api/v1/transportadoras` como **administrador** (Matriz B2B Integracao / TENANT_ADMIN) | Acesso negado a esse perfil (403): O escopo TENANT_ADMIN administra a empresa e não usa o módulo de logística. Troque o contexto para BUYER, SUPPLIER ou CARRIER. |
 | Passou | `GET /api/v1/logistica/entregas` como **administrador** (Matriz B2B Integracao / TENANT_ADMIN) | Acesso negado a esse perfil (403): O escopo TENANT_ADMIN administra a empresa e não usa o módulo de logística. Troque o contexto para BUYER, SUPPLIER ou CARRIER. |
 | Passou | `GET /api/v1/logistica/solicitacoes` como **administrador** (Matriz B2B Integracao / TENANT_ADMIN) | Acesso negado a esse perfil (403): O escopo TENANT_ADMIN administra a empresa e não usa o módulo de logística. Troque o contexto para BUYER, SUPPLIER ou CARRIER. |
 | Passou | `GET /api/v1/transportadoras` como **vendedor** (Matriz B2B Integracao / SUPPLIER) | Respondeu 200, 1 registro(s). |
-| Passou | `GET /api/v1/logistica/entregas` como **vendedor** (Matriz B2B Integracao / SUPPLIER) | Respondeu 200, 0 registro(s). |
+| Passou | `GET /api/v1/logistica/entregas` como **vendedor** (Matriz B2B Integracao / SUPPLIER) | Respondeu 200, 1 registro(s). |
 | Passou | `GET /api/v1/logistica/solicitacoes` como **vendedor** (Matriz B2B Integracao / SUPPLIER) | Respondeu 200, 1 registro(s). |
 | Passou | `GET /api/v1/transportadoras` como **comprador** (Filial B2B Integracao / BUYER) | Respondeu 200, 1 registro(s). |
-| Passou | `GET /api/v1/logistica/entregas` como **comprador** (Filial B2B Integracao / BUYER) | Respondeu 200, 0 registro(s). |
+| Passou | `GET /api/v1/logistica/entregas` como **comprador** (Filial B2B Integracao / BUYER) | Respondeu 200, 1 registro(s). |
 | Passou | `GET /api/v1/logistica/solicitacoes` como **comprador** (Filial B2B Integracao / BUYER) | Respondeu 200, 1 registro(s). |
 | Passou | `GET /api/v1/transportadoras` como **comprador** (Matriz B2B Integracao / BUYER) | Respondeu 200, 1 registro(s). |
 | Passou | `GET /api/v1/logistica/entregas` como **comprador** (Matriz B2B Integracao / BUYER) | Respondeu 200, 0 registro(s). |

@@ -1,5 +1,5 @@
 {
-  "coletado_em": "2026-12-10T17:29:46-03:00",
+  "coletado_em": "2026-12-10T21:17:50-03:00",
   "dia": "2026-12-10",
   "grupos": {
     "autenticacao": {
@@ -224,6 +224,14 @@
       "repo": "davicalvarenga/Sistema-MicServ-SD",
       "commits": [
         {
+          "autor": "Rafael",
+          "data": "2026-12-10T21:59:45Z",
+          "mensagem": "Adiciona script de validacao E2E na AWS e atualiza situacao nos READMEs",
+          "merge": false,
+          "sha": "f11dc5d",
+          "hora": "18:59"
+        },
+        {
           "autor": "Rafael Miranda",
           "data": "2026-12-10T19:40:19Z",
           "mensagem": "Produtos consulta a movimentação pela função da migration 021 (#73)",
@@ -250,8 +258,8 @@
       ],
       "erro": null,
       "ultimo": {
-        "data": "2026-12-10T19:40:19Z",
-        "sha": "99a25ef"
+        "data": "2026-12-10T21:59:45Z",
+        "sha": "f11dc5d"
       }
     },
     "mercado-negociacao-pedidos": {
@@ -440,6 +448,62 @@
       "repo": "HugoParzival007/portal-b2b-UI-UX",
       "commits": [
         {
+          "autor": "Eduardo Souza",
+          "data": "2026-12-11T00:07:07Z",
+          "mensagem": "Merge branch 'main' of https://github.com/HugoParzival007/portal-b2b-UI-UX",
+          "merge": true,
+          "sha": "0779d4c",
+          "hora": "21:07"
+        },
+        {
+          "autor": "Eduardo Souza",
+          "data": "2026-12-11T00:06:29Z",
+          "mensagem": "Adicionado botão de troca de escopo e funcionalidades",
+          "merge": false,
+          "sha": "4652fa7",
+          "hora": "21:06"
+        },
+        {
+          "autor": "Eduardo Souza",
+          "data": "2026-12-10T23:08:47Z",
+          "mensagem": "Update page title in index.html",
+          "merge": false,
+          "sha": "4816845",
+          "hora": "20:08"
+        },
+        {
+          "autor": "Eduardo Souza",
+          "data": "2026-12-10T23:01:56Z",
+          "mensagem": "feat - integradas telas de Demandas e Dashboard à API real (issue #31)",
+          "merge": false,
+          "sha": "89ee896",
+          "hora": "20:01"
+        },
+        {
+          "autor": "Eduardo Souza",
+          "data": "2026-12-10T22:19:47Z",
+          "mensagem": "fix - aponta Identity padrão para a AWS em auth-proxy.mjs (issue #27/#29)",
+          "merge": false,
+          "sha": "abe07ab",
+          "hora": "19:19"
+        },
+        {
+          "autor": "Eduardo Souza",
+          "data": "2026-12-10T22:02:11Z",
+          "mensagem": "feat(projeto-final): integra APIs de Produtos e Fornecimentos e ajusta validações (issue #30)",
+          "merge": false,
+          "sha": "86477f0",
+          "hora": "19:02"
+        },
+        {
+          "autor": "Eduardo Souza",
+          "data": "2026-12-10T20:34:34Z",
+          "mensagem": "feat(ui): remove seletor de perfil e controles do demo",
+          "merge": false,
+          "sha": "48000cd",
+          "hora": "17:34"
+        },
+        {
           "autor": "HugoParzival007",
           "data": "2026-12-10T18:58:38Z",
           "mensagem": "Merge pull request #29 from HugoParzival007/transportadoras-base-url",
@@ -610,13 +674,37 @@
       ],
       "erro": null,
       "ultimo": {
-        "data": "2026-12-10T18:58:38Z",
-        "sha": "080ffc7"
+        "data": "2026-12-11T00:07:07Z",
+        "sha": "0779d4c"
       }
     },
     "banco-de-dados": {
       "repo": "zzMaverick/BDSD",
       "commits": [
+        {
+          "autor": "joaopedrolima",
+          "data": "2026-12-10T22:34:52Z",
+          "mensagem": "fix(ci): espera 23503 na violação de FK em PostgreSQL 17",
+          "merge": false,
+          "sha": "23bbfac",
+          "hora": "19:34"
+        },
+        {
+          "autor": "João Pedro",
+          "data": "2026-12-10T22:27:12Z",
+          "mensagem": "Merge pull request #39 from Lulro/fun-acessar-sistema",
+          "merge": true,
+          "sha": "09d00fc",
+          "hora": "19:27"
+        },
+        {
+          "autor": "Lulro",
+          "data": "2026-12-10T19:13:30Z",
+          "mensagem": "feat(usuarios): catálogo de funções de acesso por tipo de usuário (025)",
+          "merge": false,
+          "sha": "5124cb2",
+          "hora": "16:13"
+        },
         {
           "autor": "Rafael Miranda",
           "data": "2026-12-10T18:22:48Z",
@@ -708,13 +796,21 @@
       ],
       "erro": null,
       "ultimo": {
-        "data": "2026-12-10T18:22:48Z",
-        "sha": "8648809"
+        "data": "2026-12-10T22:34:52Z",
+        "sha": "23bbfac"
       }
     },
     "infraestrutura": {
       "repo": "Printf-PedroCardoso/portal-b2b-kit-infra",
       "commits": [
+        {
+          "autor": "Pedro Cardoso",
+          "data": "2026-12-10T21:54:33Z",
+          "mensagem": "fix(gateway): adicionar cabecalho HSTS em HTTPS e fallback 404 para rotas inexistentes sob /api/v1/",
+          "merge": false,
+          "sha": "ece3132",
+          "hora": "18:54"
+        },
         {
           "autor": "Pedro Cardoso",
           "data": "2026-12-10T19:09:26Z",
@@ -790,8 +886,8 @@
       ],
       "erro": null,
       "ultimo": {
-        "data": "2026-12-10T19:09:26Z",
-        "sha": "61d2afa"
+        "data": "2026-12-10T21:54:33Z",
+        "sha": "ece3132"
       }
     }
   }

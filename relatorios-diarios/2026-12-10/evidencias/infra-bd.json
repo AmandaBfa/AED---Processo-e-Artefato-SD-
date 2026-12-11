@@ -1,5 +1,5 @@
 {
- "gerado_em": "2026-12-10T17:29:46-03:00",
+ "gerado_em": "2026-12-10T21:17:49-03:00",
  "verificacoes": [
   {
    "id": "infrabd:http-para-https",
@@ -30,7 +30,7 @@
    "grupo": "infraestrutura",
    "titulo": "Verificação de saúde responde em menos de 2 s",
    "status": "passou",
-   "detalhe": "1044 ms (interno: 119.3 ms)",
+   "detalhe": "851 ms (interno: 132.99 ms)",
    "como_reproduzir": ""
   },
   {
@@ -45,16 +45,16 @@
    "id": "infrabd:rota-inexistente",
    "grupo": "infraestrutura",
    "titulo": "Rota inexistente da API responde 404/401, nunca 5xx",
-   "status": "aviso",
-   "detalhe": "HTTP 302",
+   "status": "passou",
+   "detalhe": "HTTP 404",
    "como_reproduzir": "curl -k https://portal-b2b-integracao-alb-846612406.us-east-2.elb.amazonaws.com/api/v1/rota-inexistente-qa"
   },
   {
    "id": "infrabd:hsts",
    "grupo": "infraestrutura",
    "titulo": "HTTPS com cabeçalho Strict-Transport-Security",
-   "status": "aviso",
-   "detalhe": "ausente",
+   "status": "passou",
+   "detalhe": "max-age=31536000; includeSubDomains",
    "como_reproduzir": ""
   },
   {

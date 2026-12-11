@@ -2,19 +2,19 @@
 <p class='meta'>PUC Goiás · Ciência da Computação · Sistemas Distribuídos · Professor: André Luiz Barreto Esperidião<br>Grupo de QA: Amanda Barbosa Ferreira Agapito, Matheus Silva Pains, Antônio Calixto da Silva, Gabriel Jonas Lucio, Igor Nascimento Balduíno, Igor Santos Chediack Pimenta Bueno, Kayky Momoli, Lavínia Maria Moreira Silva, Nicole Gomes C Yssob</p>
 
 ## 1. Resumo
-Em 10/12/2026 (quinta-feira), a rodada automatizada do QA (scripts criados e executados pelo Claude, agente de IA) testou o ambiente de integração da AWS e o banco recriado do zero. Os 8 grupos fizeram **89 commits** na branch principal. 9 de 9 microsserviços responderam à verificação de saúde. Das **166 verificações**, 156 passaram, 0 falharam, 9 pedem atenção e 1 ficaram inconclusivas ou sem teste automático.
+Em 10/12/2026 (quinta-feira), a rodada automatizada do QA (scripts criados e executados pelo Claude, agente de IA) testou o ambiente de integração da AWS e o banco recriado do zero. Os 8 grupos fizeram **101 commits** na branch principal. 9 de 9 microsserviços responderam à verificação de saúde. Das **166 verificações**, 158 passaram, 0 falharam, 6 pedem atenção e 2 ficaram inconclusivas ou sem teste automático.
 
 ## 2. Situação por grupo
 | Grupo | Situação | Commits | Passou | Falhou |
 |---|---|---|---|---|
 | Autenticação | <span class='st-a'>ATENÇÃO</span> | 26 | 32 | 0 |
-| Fornecimento e Produtos | <span class='st-v'>APROVADO</span> | 3 | 19 | 0 |
+| Fornecimento e Produtos | <span class='st-v'>APROVADO</span> | 4 | 19 | 0 |
 | Mercado, Negociação e Pedidos | <span class='st-v'>APROVADO</span> | 8 | 27 | 0 |
 | Compra e Demanda | <span class='st-v'>APROVADO</span> | 4 | 10 | 0 |
 | Logística/Transporte | <span class='st-v'>APROVADO</span> | 7 | 26 | 0 |
-| UX/UI | <span class='st-a'>ATENÇÃO</span> | 21 | 8 | 0 |
-| Banco de Dados | <span class='st-v'>APROVADO</span> | 11 | 25 | 0 |
-| Infraestrutura | <span class='st-a'>ATENÇÃO</span> | 9 | 9 | 0 |
+| UX/UI | <span class='st-a'>ATENÇÃO</span> | 28 | 8 | 0 |
+| Banco de Dados | <span class='st-v'>APROVADO</span> | 14 | 25 | 0 |
+| Infraestrutura | <span class='st-a'>ATENÇÃO</span> | 10 | 11 | 0 |
 
 **Critério:** RECUSADO quando há ao menos uma falha; ATENÇÃO quando há ponto de atenção ou teste inconclusivo; APROVADO quando tudo passou.
 
@@ -27,8 +27,8 @@ Em 10/12/2026 (quinta-feira), a rodada automatizada do QA (scripts criados e exe
 | Login com as contas de teste | 4 de 4 |
 | Troca de empresa e perfil | 7 de 7 |
 | Gravar dados de negócio (criar demanda) | Passou |
-| Login pelo portal web | 4 de 4 contas |
-| Portal web mostra dados das APIs | Em parte: A faixa ainda diz que os dados são fictícios, mas Produtos e Fornecimentos, Pedidos, Fretes já vêm das APIs; Mercado, Demanda, Negociações ainda não. |
+| Login pelo portal web | 3 de 4 contas |
+| Portal web mostra dados das APIs | Em parte: A faixa ainda diz que os dados são fictícios, mas Produtos e Fornecimentos, Pedidos, Fretes, Demanda já vêm das APIs; Mercado, Negociações ainda não. |
 
 ## 4. Principais falhas encontradas
 Nenhuma falha automática neste dia.
@@ -42,16 +42,16 @@ Nenhuma falha automática neste dia.
 | Grupo | Commits | Último commit |
 |---|---|---|
 | Autenticação | 26 | 26f2fe5 |
-| Fornecimento e Produtos | 3 | 99a25ef |
+| Fornecimento e Produtos | 4 | f11dc5d |
 | Mercado, Negociação e Pedidos | 8 | d006b70 |
 | Compra e Demanda | 4 | fda6141 |
 | Logística/Transporte | 7 | 1bcbf7d |
-| UX/UI | 21 | 080ffc7 |
-| Banco de Dados | 11 | 8648809 |
-| Infraestrutura | 9 | 61d2afa |
+| UX/UI | 28 | 0779d4c |
+| Banco de Dados | 14 | 23bbfac |
+| Infraestrutura | 10 | ece3132 |
 
 ## 7. Evidências
-<div class='grade'><figure><img src='evidencias/inicio-desktop.png'><figcaption>inicio-desktop</figcaption></figure><figure><img src='evidencias/inicio-celular.png'><figcaption>inicio-celular</figcaption></figure><figure><img src='evidencias/login-administrador-contexto.png'><figcaption>login-administrador-contexto</figcaption></figure><figure><img src='evidencias/login-administrador.png'><figcaption>login-administrador</figcaption></figure><figure><img src='evidencias/login-vendedor.png'><figcaption>login-vendedor</figcaption></figure><figure><img src='evidencias/login-comprador-contexto.png'><figcaption>login-comprador-contexto</figcaption></figure><figure><img src='evidencias/login-comprador.png'><figcaption>login-comprador</figcaption></figure><figure><img src='evidencias/login-transportador.png'><figcaption>login-transportador</figcaption></figure></div>
+<div class='grade'><figure><img src='evidencias/inicio-desktop.png'><figcaption>inicio-desktop</figcaption></figure><figure><img src='evidencias/inicio-celular.png'><figcaption>inicio-celular</figcaption></figure><figure><img src='evidencias/login-administrador-contexto.png'><figcaption>login-administrador-contexto</figcaption></figure><figure><img src='evidencias/login-administrador.png'><figcaption>login-administrador</figcaption></figure><figure><img src='evidencias/login-vendedor.png'><figcaption>login-vendedor</figcaption></figure><figure><img src='evidencias/login-transportador.png'><figcaption>login-transportador</figcaption></figure></div>
 
 ## 8. Dados criados pelo QA no ambiente
 | Hora | Ação | Recurso | Id | Perfil | Rota | Observação |
@@ -87,6 +87,12 @@ Nenhuma falha automática neste dia.
 | 18:49:52 | cancelado |  | 43e3f730-56b2-42cd-a20f-05b8a7ce831d |  |  |  |
 | 19:24:53 | criado |  | 751d5a88-380c-44d0-85da-d79b4c3c44b7 |  |  |  |
 | 19:28:12 | cancelado |  | 751d5a88-380c-44d0-85da-d79b4c3c44b7 |  |  |  |
+| 20:03:46 | criado |  | d19fc80e-10c0-467b-a342-17e90cb48ba6 |  |  |  |
+| 20:07:21 | cancelado |  | d19fc80e-10c0-467b-a342-17e90cb48ba6 |  |  |  |
+| 20:10:38 | criado |  | e08a0fcf-ffb4-44ed-870c-74c28a093187 |  |  |  |
+| 20:13:53 | cancelado |  | e08a0fcf-ffb4-44ed-870c-74c28a093187 |  |  |  |
+| 21:16:25 | CRIADO | demanda | 78b0b6b2-9ded-4c9d-aa64-249ca061e8fb | comprador | POST /api/v1/demandas |  |
+| 21:16:25 | CANCELADO | demanda | 78b0b6b2-9ded-4c9d-aa64-249ca061e8fb | comprador | DELETE /api/v1/demandas/78b0b6b2-9ded-4c9d-aa64-249ca061e8fb | O serviço não apaga: muda o status para CANCELADA. |
 
 ## 9. Metodologia e limitações
 - A rodada da AWS roda às 23:00, porque o ambiente é desligado às 00:00. Os relatórios do dia são gerados às 00:01.

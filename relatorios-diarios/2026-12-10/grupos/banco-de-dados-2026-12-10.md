@@ -1,5 +1,5 @@
 # Relatório diário de QA — Banco de Dados
-<p class='meta'>Dia: 10/12/2026 (quinta-feira) · Gerado em: 2026-12-10 20:00 · Repositório: zzMaverick/BDSD<br>Responsáveis no QA: Amanda Barbosa Ferreira Agapito, Antônio Calixto da Silva, Matheus Silva Pains</p>
+<p class='meta'>Dia: 10/12/2026 (quinta-feira) · Gerado em: 2026-12-10 21:17 · Repositório: zzMaverick/BDSD<br>Responsáveis no QA: Amanda Barbosa Ferreira Agapito, Antônio Calixto da Silva, Matheus Silva Pains</p>
 
 ## Resumo
 **Situação:** <span class='st-v'>APROVADO</span>
@@ -20,6 +20,9 @@ Foram feitas **26 verificações** automáticas no ambiente da AWS de integraç�
 | 15:14 | `2b64d50` | Rafael Miranda | Merge pull request #37 from zzMaverick/codex/35-integridade-auditoria |
 | 15:21 | `c840c21` | Rael | Preserva a leitura de empresa por coluna após os GRANTs da integração |
 | 15:22 | `8648809` | Rafael Miranda | Merge pull request #38 from zzMaverick/codex/34-permissoes-empresa |
+| 16:13 | `5124cb2` | Lulro | feat(usuarios): catálogo de funções de acesso por tipo de usuário (025) |
+| 19:27 | `09d00fc` | João Pedro | Merge pull request #39 from Lulro/fun-acessar-sistema |
+| 19:34 | `23bbfac` | joaopedrolima | fix(ci): espera 23503 na violação de FK em PostgreSQL 17 |
 
 ## Mudanças em relação ao dia anterior
 | Verificação | Antes | Agora |
