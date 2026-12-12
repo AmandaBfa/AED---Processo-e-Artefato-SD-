@@ -1,0 +1,54 @@
+{
+  "quando": "2026-12-11T23:01:33-03:00",
+  "dia": "2026-12-11",
+  "verificacoes": [
+    {
+      "id": "seg:login-sqli",
+      "grupo": "autenticacao",
+      "titulo": "Login recusa payloads de SQL Injection sem erro 500",
+      "status": "falhou",
+      "detalhe": "Respostas inesperadas: \"' OR '1'='1\" -> 403, \"admin'--\" -> 403, 'a\" OR \"\"=\"a' -> 403",
+      "como_reproduzir": "POST /api/v1/auth/login com email \"' OR '1'='1\" e \"admin'--\""
+    },
+    {
+      "id": "seg:login-json-invalido",
+      "grupo": "autenticacao",
+      "titulo": "Login recusa JSON malformado com 400/422 (sem erro 500)",
+      "status": "falhou",
+      "detalhe": "Respondeu 403.",
+      "como_reproduzir": "POST /api/v1/auth/login com corpo '{json-quebrado'"
+    },
+    {
+      "id": "seg:token-invalido",
+      "grupo": "autenticacao",
+      "titulo": "API recusa token malformado e JWT com alg:none (401)",
+      "status": "falhou",
+      "detalhe": "Respostas inesperadas: malformado -> 403, alg:none -> 403",
+      "como_reproduzir": "GET /api/v1/auth/me com Bearer inválido e JWT alg:none"
+    },
+    {
+      "id": "seg:rate-limit-login",
+      "grupo": "autenticacao",
+      "titulo": "Proteção contra tentativas repetidas de login (rate limit)",
+      "status": "aviso",
+      "detalhe": "6 tentativas seguidas sem 429 (respostas: [403, 403, 403, 403, 403, 403]); conferir política de rate limit.",
+      "como_reproduzir": "6x POST /api/v1/auth/login seguidos com e-mail fictício"
+    },
+    {
+      "id": "seg:enumeracao-usuario",
+      "grupo": "autenticacao",
+      "titulo": "Login não revela se o e-mail existe (resposta genérica)",
+      "status": "aviso",
+      "detalhe": "Inexistente: 403 (None) | Existente com senha errada: 403 (None)",
+      "como_reproduzir": "Comparar POST /api/v1/auth/login com e-mail inexistente vs e-mail válido e senha errada"
+    },
+    {
+      "id": "seg:headers-seguranca",
+      "grupo": "infraestrutura",
+      "titulo": "Gateway envia cabeçalhos básicos de segurança HTTP",
+      "status": "aviso",
+      "detalhe": "Ausentes em /health/ready: x-content-type-options, x-frame-options",
+      "como_reproduzir": "curl -skI https://portal-b2b-integracao-alb-846612406.us-east-2.elb.amazonaws.com/health/ready"
+    }
+  ]
+}

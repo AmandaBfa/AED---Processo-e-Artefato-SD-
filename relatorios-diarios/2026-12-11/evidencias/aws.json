@@ -1,0 +1,342 @@
+{
+  "inicio": "2026-12-11T23:00:06-03:00",
+  "base": "https://portal-b2b-integracao-alb-846612406.us-east-2.elb.amazonaws.com",
+  "dia": "2026-12-11",
+  "personas_configuradas": [
+    "administrador",
+    "vendedor",
+    "comprador",
+    "transportador"
+  ],
+  "saude": {
+    "geral": {
+      "status": 403,
+      "ms": 803,
+      "corpo": {
+        "tipo": "objeto",
+        "chaves": [
+          "error",
+          "message"
+        ],
+        "message": "Use o dominio oficial",
+        "error": "Forbidden"
+      }
+    }
+  },
+  "sem_login": [
+    {
+      "grupo": "Autenticação",
+      "servico": "usuarios-service",
+      "rota": "/api/v1/auth/me",
+      "esperado": 401,
+      "status": 403,
+      "ms": 185,
+      "corpo": {
+        "tipo": "objeto",
+        "chaves": [
+          "error",
+          "message"
+        ],
+        "message": "Use o dominio oficial",
+        "error": "Forbidden"
+      }
+    },
+    {
+      "grupo": "Fornecimento e Produtos",
+      "servico": "produtos-service",
+      "rota": "/api/v1/produtos",
+      "esperado": 401,
+      "status": 403,
+      "ms": 180,
+      "corpo": {
+        "tipo": "objeto",
+        "chaves": [
+          "error",
+          "message"
+        ],
+        "message": "Use o dominio oficial",
+        "error": "Forbidden"
+      }
+    },
+    {
+      "grupo": "Fornecimento e Produtos",
+      "servico": "fornecimentos-service",
+      "rota": "/api/v1/fornecimentos",
+      "esperado": 401,
+      "status": 403,
+      "ms": 196,
+      "corpo": {
+        "tipo": "objeto",
+        "chaves": [
+          "error",
+          "message"
+        ],
+        "message": "Use o dominio oficial",
+        "error": "Forbidden"
+      }
+    },
+    {
+      "grupo": "Compra e Demanda",
+      "servico": "demanda-service",
+      "rota": "/api/v1/demandas",
+      "esperado": 401,
+      "status": 403,
+      "ms": 255,
+      "corpo": {
+        "tipo": "objeto",
+        "chaves": [
+          "error",
+          "message"
+        ],
+        "message": "Use o dominio oficial",
+        "error": "Forbidden"
+      }
+    },
+    {
+      "grupo": "Mercado, Negociação e Pedidos",
+      "servico": "mercado-service",
+      "rota": "/api/v1/mercado/negociacoes",
+      "esperado": 401,
+      "status": 403,
+      "ms": 188,
+      "corpo": {
+        "tipo": "objeto",
+        "chaves": [
+          "error",
+          "message"
+        ],
+        "message": "Use o dominio oficial",
+        "error": "Forbidden"
+      }
+    },
+    {
+      "grupo": "Mercado, Negociação e Pedidos",
+      "servico": "negociacao-service",
+      "rota": "/api/v1/negociacoes",
+      "esperado": 401,
+      "status": 403,
+      "ms": 238,
+      "corpo": {
+        "tipo": "objeto",
+        "chaves": [
+          "error",
+          "message"
+        ],
+        "message": "Use o dominio oficial",
+        "error": "Forbidden"
+      }
+    },
+    {
+      "grupo": "Mercado, Negociação e Pedidos",
+      "servico": "pedidos-service",
+      "rota": "/api/v1/pedidos",
+      "esperado": 401,
+      "status": 403,
+      "ms": 199,
+      "corpo": {
+        "tipo": "objeto",
+        "chaves": [
+          "error",
+          "message"
+        ],
+        "message": "Use o dominio oficial",
+        "error": "Forbidden"
+      }
+    },
+    {
+      "grupo": "Logística/Transporte",
+      "servico": "transportadoras-service",
+      "rota": "/api/v1/transportadoras",
+      "esperado": 401,
+      "status": 403,
+      "ms": 190,
+      "corpo": {
+        "tipo": "objeto",
+        "chaves": [
+          "error",
+          "message"
+        ],
+        "message": "Use o dominio oficial",
+        "error": "Forbidden"
+      }
+    },
+    {
+      "grupo": "Logística/Transporte",
+      "servico": "logistica-service",
+      "rota": "/api/v1/logistica/entregas",
+      "esperado": 401,
+      "status": 403,
+      "ms": 197,
+      "corpo": {
+        "tipo": "objeto",
+        "chaves": [
+          "error",
+          "message"
+        ],
+        "message": "Use o dominio oficial",
+        "error": "Forbidden"
+      }
+    },
+    {
+      "grupo": "Logística/Transporte",
+      "servico": "logistica-service",
+      "rota": "/api/v1/logistica/solicitacoes",
+      "esperado": 401,
+      "status": 403,
+      "ms": 175,
+      "corpo": {
+        "tipo": "objeto",
+        "chaves": [
+          "error",
+          "message"
+        ],
+        "message": "Use o dominio oficial",
+        "error": "Forbidden"
+      }
+    },
+    {
+      "grupo": "Infraestrutura",
+      "servico": "gateway",
+      "rota": "/.well-known/jwks.json",
+      "esperado": 200,
+      "status": 403,
+      "ms": 175,
+      "corpo": {
+        "tipo": "objeto",
+        "chaves": [
+          "error",
+          "message"
+        ],
+        "message": "Use o dominio oficial",
+        "error": "Forbidden"
+      }
+    }
+  ],
+  "certificado_valido": false,
+  "certificado_erro": "[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: Hostname mismatch, certificate is not valid for 'portal-b2b-integracao-alb-846612406.us-east-2.elb.amazonaws.com'. (_ssl.c:1129)",
+  "personas": [
+    {
+      "perfil": "administrador",
+      "login": {
+        "status": 403,
+        "ms": 701,
+        "corpo": {
+          "tipo": "objeto",
+          "chaves": [
+            "error",
+            "message"
+          ],
+          "message": "Use o dominio oficial",
+          "error": "Forbidden"
+        }
+      },
+      "contextos": [],
+      "rotas": []
+    },
+    {
+      "perfil": "vendedor",
+      "login": {
+        "status": 403,
+        "ms": 1617,
+        "corpo": {
+          "tipo": "objeto",
+          "chaves": [
+            "error",
+            "message"
+          ],
+          "message": "Use o dominio oficial",
+          "error": "Forbidden"
+        }
+      },
+      "contextos": [],
+      "rotas": []
+    },
+    {
+      "perfil": "comprador",
+      "login": {
+        "status": 403,
+        "ms": 277,
+        "corpo": {
+          "tipo": "objeto",
+          "chaves": [
+            "error",
+            "message"
+          ],
+          "message": "Use o dominio oficial",
+          "error": "Forbidden"
+        }
+      },
+      "contextos": [],
+      "rotas": []
+    },
+    {
+      "perfil": "transportador",
+      "login": {
+        "status": 403,
+        "ms": 174,
+        "corpo": {
+          "tipo": "objeto",
+          "chaves": [
+            "error",
+            "message"
+          ],
+          "message": "Use o dominio oficial",
+          "error": "Forbidden"
+        }
+      },
+      "contextos": [],
+      "rotas": []
+    }
+  ],
+  "telas": [
+    {
+      "tela": "inicio-desktop",
+      "arquivo": "inicio-desktop.png",
+      "titulo": "",
+      "erros_console": [
+        "Failed to load resource: the server responded with a status of 403 ()",
+        "Failed to load resource: the server responded with a status of 403 ()"
+      ]
+    },
+    {
+      "tela": "inicio-celular",
+      "arquivo": "inicio-celular.png",
+      "titulo": "",
+      "erros_console": [
+        "Failed to load resource: the server responded with a status of 403 ()",
+        "Failed to load resource: the server responded with a status of 403 ()"
+      ]
+    },
+    {
+      "tela": "login-administrador",
+      "perfil": "administrador",
+      "erro": "Page.fill: Timeout 8000ms exceeded.\nCall log:\n  - waiting for locator(\"input[type=email], input[name=email], #email\")\n"
+    },
+    {
+      "tela": "login-vendedor",
+      "perfil": "vendedor",
+      "erro": "Page.fill: Timeout 8000ms exceeded.\nCall log:\n  - waiting for locator(\"input[type=email], input[name=email], #email\")\n"
+    },
+    {
+      "tela": "login-comprador",
+      "perfil": "comprador",
+      "erro": "Page.fill: Timeout 8000ms exceeded.\nCall log:\n  - waiting for locator(\"input[type=email], input[name=email], #email\")\n"
+    },
+    {
+      "tela": "login-transportador",
+      "perfil": "transportador",
+      "erro": "Page.fill: Timeout 8000ms exceeded.\nCall log:\n  - waiting for locator(\"input[type=email], input[name=email], #email\")\n"
+    }
+  ],
+  "telas_api": [
+    {
+      "perfil": "vendedor",
+      "erro": "Page.fill: Timeout 8000ms exceeded.\nCall log:\n  - waiting for locator(\"input[type=email], input[name=email], #email\")\n"
+    },
+    {
+      "perfil": "comprador",
+      "erro": "Page.fill: Timeout 8000ms exceeded.\nCall log:\n  - waiting for locator(\"input[type=email], input[name=email], #email\")\n"
+    }
+  ],
+  "fim": "2026-12-11T23:01:28-03:00"
+}

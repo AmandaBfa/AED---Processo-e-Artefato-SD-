@@ -1,0 +1,112 @@
+{
+  "coletado_em": "2026-12-11T23:01:45-03:00",
+  "dia": "2026-12-11",
+  "grupos": {
+    "autenticacao": {
+      "repo": "Matheus-Allvz/Identity-Service",
+      "commits": [],
+      "erro": null,
+      "ultimo": {
+        "data": "2026-12-10T15:34:15Z",
+        "sha": "26f2fe5"
+      }
+    },
+    "fornecimento-produtos": {
+      "repo": "davicalvarenga/Sistema-MicServ-SD",
+      "commits": [],
+      "erro": null,
+      "ultimo": {
+        "data": "2026-12-10T21:59:45Z",
+        "sha": "f11dc5d"
+      }
+    },
+    "mercado-negociacao-pedidos": {
+      "repo": "brunnoalexcson/portal-b2b-mercado-negociacao-pedidos",
+      "commits": [],
+      "erro": null,
+      "ultimo": {
+        "data": "2026-12-10T20:05:12Z",
+        "sha": "d006b70"
+      }
+    },
+    "compra-demanda": {
+      "repo": "LuccaStuart/portal-b2b-compra-demanda",
+      "commits": [],
+      "erro": null,
+      "ultimo": {
+        "data": "2026-12-10T14:28:29Z",
+        "sha": "fda6141"
+      }
+    },
+    "logistica-transporte": {
+      "repo": "ArrozbR/portal-b2b-logistica-transporte",
+      "commits": [],
+      "erro": null,
+      "ultimo": {
+        "data": "2026-12-10T20:14:40Z",
+        "sha": "1bcbf7d"
+      }
+    },
+    "ux-ui": {
+      "repo": "HugoParzival007/portal-b2b-UI-UX",
+      "commits": [
+        {
+          "autor": "HugoParzival007",
+          "data": "2026-12-11T12:09:00Z",
+          "mensagem": "Merge pull request #34 from HugoParzival007/pedidos-coluna-produto",
+          "merge": true,
+          "sha": "706a32f",
+          "hora": "09:09"
+        },
+        {
+          "autor": "HugoParzival007",
+          "data": "2026-12-11T12:08:17Z",
+          "mensagem": "feat(projeto-final): coluna Produto na lista de Pedidos (issue #24)",
+          "merge": false,
+          "sha": "e15df79",
+          "hora": "09:08"
+        },
+        {
+          "autor": "Eduardo Souza",
+          "data": "2026-12-11T03:06:03Z",
+          "mensagem": "Adicionado integração da API de mercado e negociaçõesCorrigido problemas de autenticação",
+          "merge": false,
+          "sha": "0caf4f5",
+          "hora": "00:06"
+        }
+      ],
+      "erro": null,
+      "ultimo": {
+        "data": "2026-12-11T12:09:00Z",
+        "sha": "706a32f"
+      }
+    },
+    "banco-de-dados": {
+      "repo": "zzMaverick/BDSD",
+      "commits": [],
+      "erro": null,
+      "ultimo": {
+        "data": "2026-12-10T22:34:52Z",
+        "sha": "23bbfac"
+      }
+    },
+    "infraestrutura": {
+      "repo": "Printf-PedroCardoso/portal-b2b-kit-infra",
+      "commits": [
+        {
+          "autor": "Pedro Cardoso",
+          "data": "2026-12-11T03:00:47Z",
+          "mensagem": "fix(infra): corrigir IMDSv2 hop limit (ADOT/X-Ray), filtro CW Agent, HEALTH_STRICT_MODE, SGs/logs KMS, CI e atualizar toda a documentacao",
+          "merge": false,
+          "sha": "f0e866e",
+          "hora": "00:00"
+        }
+      ],
+      "erro": null,
+      "ultimo": {
+        "data": "2026-12-11T03:00:47Z",
+        "sha": "f0e866e"
+      }
+    }
+  }
+}

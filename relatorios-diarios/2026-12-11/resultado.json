@@ -1,0 +1,568 @@
+{
+  "dia": "2026-12-11",
+  "gerado_em": "2026-12-11T23:01:56-03:00",
+  "status": {
+    "autenticacao": "vermelho",
+    "fornecimento-produtos": "vermelho",
+    "mercado-negociacao-pedidos": "vermelho",
+    "compra-demanda": "vermelho",
+    "logistica-transporte": "vermelho",
+    "ux-ui": "amarelo",
+    "banco-de-dados": "amarelo",
+    "infraestrutura": "vermelho"
+  },
+  "verificacoes": [
+    {
+      "id": "aws",
+      "grupo": "autenticacao",
+      "titulo": "Ambiente da AWS no ar",
+      "status": "inconclusivo",
+      "detalhe": "A AWS não respondeu na hora do teste (pode estar desligada).",
+      "como_reproduzir": ""
+    },
+    {
+      "id": "aws",
+      "grupo": "fornecimento-produtos",
+      "titulo": "Ambiente da AWS no ar",
+      "status": "inconclusivo",
+      "detalhe": "A AWS não respondeu na hora do teste (pode estar desligada).",
+      "como_reproduzir": ""
+    },
+    {
+      "id": "aws",
+      "grupo": "mercado-negociacao-pedidos",
+      "titulo": "Ambiente da AWS no ar",
+      "status": "inconclusivo",
+      "detalhe": "A AWS não respondeu na hora do teste (pode estar desligada).",
+      "como_reproduzir": ""
+    },
+    {
+      "id": "aws",
+      "grupo": "compra-demanda",
+      "titulo": "Ambiente da AWS no ar",
+      "status": "inconclusivo",
+      "detalhe": "A AWS não respondeu na hora do teste (pode estar desligada).",
+      "como_reproduzir": ""
+    },
+    {
+      "id": "aws",
+      "grupo": "logistica-transporte",
+      "titulo": "Ambiente da AWS no ar",
+      "status": "inconclusivo",
+      "detalhe": "A AWS não respondeu na hora do teste (pode estar desligada).",
+      "como_reproduzir": ""
+    },
+    {
+      "id": "aws",
+      "grupo": "ux-ui",
+      "titulo": "Ambiente da AWS no ar",
+      "status": "inconclusivo",
+      "detalhe": "A AWS não respondeu na hora do teste (pode estar desligada).",
+      "como_reproduzir": ""
+    },
+    {
+      "id": "aws",
+      "grupo": "banco-de-dados",
+      "titulo": "Ambiente da AWS no ar",
+      "status": "inconclusivo",
+      "detalhe": "A AWS não respondeu na hora do teste (pode estar desligada).",
+      "como_reproduzir": ""
+    },
+    {
+      "id": "aws",
+      "grupo": "infraestrutura",
+      "titulo": "Ambiente da AWS no ar",
+      "status": "inconclusivo",
+      "detalhe": "A AWS não respondeu na hora do teste (pode estar desligada).",
+      "como_reproduzir": ""
+    },
+    {
+      "id": "certificado",
+      "grupo": "infraestrutura",
+      "titulo": "Certificado HTTPS válido",
+      "status": "aviso",
+      "detalhe": "O certificado não é reconhecido pelo navegador (autoassinado). Quem acessa vê o aviso de conexão não segura.",
+      "como_reproduzir": "Abrir https://portal-b2b-integracao-alb-846612406.us-east-2.elb.amazonaws.com no navegador"
+    },
+    {
+      "id": "semlogin:/api/v1/auth/me",
+      "grupo": "autenticacao",
+      "titulo": "`/api/v1/auth/me` sem login responde 401",
+      "status": "falhou",
+      "detalhe": "Respondeu 403.",
+      "como_reproduzir": "GET https://portal-b2b-integracao-alb-846612406.us-east-2.elb.amazonaws.com/api/v1/auth/me sem token"
+    },
+    {
+      "id": "semlogin:/api/v1/produtos",
+      "grupo": "fornecimento-produtos",
+      "titulo": "`/api/v1/produtos` sem login responde 401",
+      "status": "falhou",
+      "detalhe": "Respondeu 403.",
+      "como_reproduzir": "GET https://portal-b2b-integracao-alb-846612406.us-east-2.elb.amazonaws.com/api/v1/produtos sem token"
+    },
+    {
+      "id": "semlogin:/api/v1/fornecimentos",
+      "grupo": "fornecimento-produtos",
+      "titulo": "`/api/v1/fornecimentos` sem login responde 401",
+      "status": "falhou",
+      "detalhe": "Respondeu 403.",
+      "como_reproduzir": "GET https://portal-b2b-integracao-alb-846612406.us-east-2.elb.amazonaws.com/api/v1/fornecimentos sem token"
+    },
+    {
+      "id": "semlogin:/api/v1/demandas",
+      "grupo": "compra-demanda",
+      "titulo": "`/api/v1/demandas` sem login responde 401",
+      "status": "falhou",
+      "detalhe": "Respondeu 403.",
+      "como_reproduzir": "GET https://portal-b2b-integracao-alb-846612406.us-east-2.elb.amazonaws.com/api/v1/demandas sem token"
+    },
+    {
+      "id": "semlogin:/api/v1/mercado/negociacoes",
+      "grupo": "mercado-negociacao-pedidos",
+      "titulo": "`/api/v1/mercado/negociacoes` sem login responde 401",
+      "status": "falhou",
+      "detalhe": "Respondeu 403.",
+      "como_reproduzir": "GET https://portal-b2b-integracao-alb-846612406.us-east-2.elb.amazonaws.com/api/v1/mercado/negociacoes sem token"
+    },
+    {
+      "id": "semlogin:/api/v1/negociacoes",
+      "grupo": "mercado-negociacao-pedidos",
+      "titulo": "`/api/v1/negociacoes` sem login responde 401",
+      "status": "falhou",
+      "detalhe": "Respondeu 403.",
+      "como_reproduzir": "GET https://portal-b2b-integracao-alb-846612406.us-east-2.elb.amazonaws.com/api/v1/negociacoes sem token"
+    },
+    {
+      "id": "semlogin:/api/v1/pedidos",
+      "grupo": "mercado-negociacao-pedidos",
+      "titulo": "`/api/v1/pedidos` sem login responde 401",
+      "status": "falhou",
+      "detalhe": "Respondeu 403.",
+      "como_reproduzir": "GET https://portal-b2b-integracao-alb-846612406.us-east-2.elb.amazonaws.com/api/v1/pedidos sem token"
+    },
+    {
+      "id": "semlogin:/api/v1/transportadoras",
+      "grupo": "logistica-transporte",
+      "titulo": "`/api/v1/transportadoras` sem login responde 401",
+      "status": "falhou",
+      "detalhe": "Respondeu 403.",
+      "como_reproduzir": "GET https://portal-b2b-integracao-alb-846612406.us-east-2.elb.amazonaws.com/api/v1/transportadoras sem token"
+    },
+    {
+      "id": "semlogin:/api/v1/logistica/entregas",
+      "grupo": "logistica-transporte",
+      "titulo": "`/api/v1/logistica/entregas` sem login responde 401",
+      "status": "falhou",
+      "detalhe": "Respondeu 403.",
+      "como_reproduzir": "GET https://portal-b2b-integracao-alb-846612406.us-east-2.elb.amazonaws.com/api/v1/logistica/entregas sem token"
+    },
+    {
+      "id": "semlogin:/api/v1/logistica/solicitacoes",
+      "grupo": "logistica-transporte",
+      "titulo": "`/api/v1/logistica/solicitacoes` sem login responde 401",
+      "status": "falhou",
+      "detalhe": "Respondeu 403.",
+      "como_reproduzir": "GET https://portal-b2b-integracao-alb-846612406.us-east-2.elb.amazonaws.com/api/v1/logistica/solicitacoes sem token"
+    },
+    {
+      "id": "semlogin:/.well-known/jwks.json",
+      "grupo": "infraestrutura",
+      "titulo": "`/.well-known/jwks.json` está publicado",
+      "status": "falhou",
+      "detalhe": "Respondeu 403.",
+      "como_reproduzir": "GET https://portal-b2b-integracao-alb-846612406.us-east-2.elb.amazonaws.com/.well-known/jwks.json sem token"
+    },
+    {
+      "id": "login:administrador",
+      "grupo": "autenticacao",
+      "titulo": "Login da conta **administrador**",
+      "status": "falhou",
+      "detalhe": "Respondeu 403.",
+      "como_reproduzir": "POST /api/v1/auth/login"
+    },
+    {
+      "id": "login:vendedor",
+      "grupo": "autenticacao",
+      "titulo": "Login da conta **vendedor**",
+      "status": "falhou",
+      "detalhe": "Respondeu 403.",
+      "como_reproduzir": "POST /api/v1/auth/login"
+    },
+    {
+      "id": "login:comprador",
+      "grupo": "autenticacao",
+      "titulo": "Login da conta **comprador**",
+      "status": "falhou",
+      "detalhe": "Respondeu 403.",
+      "como_reproduzir": "POST /api/v1/auth/login"
+    },
+    {
+      "id": "login:transportador",
+      "grupo": "autenticacao",
+      "titulo": "Login da conta **transportador**",
+      "status": "falhou",
+      "detalhe": "Respondeu 403.",
+      "como_reproduzir": "POST /api/v1/auth/login"
+    },
+    {
+      "id": "telas:inicio",
+      "grupo": "ux-ui",
+      "titulo": "Tela de entrada abre no computador e no celular",
+      "status": "passou",
+      "detalhe": "2 de 2 telas capturadas. Título: .",
+      "como_reproduzir": ""
+    },
+    {
+      "id": "portal:login:administrador",
+      "grupo": "ux-ui",
+      "titulo": "Conta **administrador** entra no portal pela tela de login",
+      "status": "inconclusivo",
+      "detalhe": "Page.fill: Timeout 8000ms exceeded.\nCall log:\n  - waiting for locator(\"input[type=email], input[name=email], #email\")\n",
+      "como_reproduzir": "Abrir https://portal-b2b-integracao-alb-846612406.us-east-2.elb.amazonaws.com, entrar com a conta administrador"
+    },
+    {
+      "id": "portal:login:vendedor",
+      "grupo": "ux-ui",
+      "titulo": "Conta **vendedor** entra no portal pela tela de login",
+      "status": "inconclusivo",
+      "detalhe": "Page.fill: Timeout 8000ms exceeded.\nCall log:\n  - waiting for locator(\"input[type=email], input[name=email], #email\")\n",
+      "como_reproduzir": "Abrir https://portal-b2b-integracao-alb-846612406.us-east-2.elb.amazonaws.com, entrar com a conta vendedor"
+    },
+    {
+      "id": "portal:login:comprador",
+      "grupo": "ux-ui",
+      "titulo": "Conta **comprador** entra no portal pela tela de login",
+      "status": "inconclusivo",
+      "detalhe": "Page.fill: Timeout 8000ms exceeded.\nCall log:\n  - waiting for locator(\"input[type=email], input[name=email], #email\")\n",
+      "como_reproduzir": "Abrir https://portal-b2b-integracao-alb-846612406.us-east-2.elb.amazonaws.com, entrar com a conta comprador"
+    },
+    {
+      "id": "portal:login:transportador",
+      "grupo": "ux-ui",
+      "titulo": "Conta **transportador** entra no portal pela tela de login",
+      "status": "inconclusivo",
+      "detalhe": "Page.fill: Timeout 8000ms exceeded.\nCall log:\n  - waiting for locator(\"input[type=email], input[name=email], #email\")\n",
+      "como_reproduzir": "Abrir https://portal-b2b-integracao-alb-846612406.us-east-2.elb.amazonaws.com, entrar com a conta transportador"
+    },
+    {
+      "id": "escrita:demanda",
+      "grupo": "compra-demanda",
+      "titulo": "Comprador consegue criar uma demanda",
+      "status": "nao_testado",
+      "detalhe": "",
+      "como_reproduzir": ""
+    },
+    {
+      "id": "bdsd:aceitacao",
+      "grupo": "banco-de-dados",
+      "titulo": "Scripts de aceitação do BDSD em banco descartável",
+      "status": "nao_testado",
+      "detalhe": "Ainda não automatizado na rodada diária; validação manual da dupla.",
+      "como_reproduzir": ""
+    },
+    {
+      "id": "seg:login-sqli",
+      "grupo": "autenticacao",
+      "titulo": "Login recusa payloads de SQL Injection sem erro 500",
+      "status": "falhou",
+      "detalhe": "Respostas inesperadas: \"' OR '1'='1\" -> 403, \"admin'--\" -> 403, 'a\" OR \"\"=\"a' -> 403",
+      "como_reproduzir": "POST /api/v1/auth/login com email \"' OR '1'='1\" e \"admin'--\""
+    },
+    {
+      "id": "seg:login-json-invalido",
+      "grupo": "autenticacao",
+      "titulo": "Login recusa JSON malformado com 400/422 (sem erro 500)",
+      "status": "falhou",
+      "detalhe": "Respondeu 403.",
+      "como_reproduzir": "POST /api/v1/auth/login com corpo '{json-quebrado'"
+    },
+    {
+      "id": "seg:token-invalido",
+      "grupo": "autenticacao",
+      "titulo": "API recusa token malformado e JWT com alg:none (401)",
+      "status": "falhou",
+      "detalhe": "Respostas inesperadas: malformado -> 403, alg:none -> 403",
+      "como_reproduzir": "GET /api/v1/auth/me com Bearer inválido e JWT alg:none"
+    },
+    {
+      "id": "seg:rate-limit-login",
+      "grupo": "autenticacao",
+      "titulo": "Proteção contra tentativas repetidas de login (rate limit)",
+      "status": "aviso",
+      "detalhe": "6 tentativas seguidas sem 429 (respostas: [403, 403, 403, 403, 403, 403]); conferir política de rate limit.",
+      "como_reproduzir": "6x POST /api/v1/auth/login seguidos com e-mail fictício"
+    },
+    {
+      "id": "seg:enumeracao-usuario",
+      "grupo": "autenticacao",
+      "titulo": "Login não revela se o e-mail existe (resposta genérica)",
+      "status": "aviso",
+      "detalhe": "Inexistente: 403 (None) | Existente com senha errada: 403 (None)",
+      "como_reproduzir": "Comparar POST /api/v1/auth/login com e-mail inexistente vs e-mail válido e senha errada"
+    },
+    {
+      "id": "seg:headers-seguranca",
+      "grupo": "infraestrutura",
+      "titulo": "Gateway envia cabeçalhos básicos de segurança HTTP",
+      "status": "aviso",
+      "detalhe": "Ausentes em /health/ready: x-content-type-options, x-frame-options",
+      "como_reproduzir": "curl -skI https://portal-b2b-integracao-alb-846612406.us-east-2.elb.amazonaws.com/health/ready"
+    },
+    {
+      "id": "infrabd:http-para-https",
+      "grupo": "infraestrutura",
+      "titulo": "Acesso por HTTP é redirecionado para HTTPS",
+      "status": "passou",
+      "detalhe": "HTTP 301 → https://portal-b2b.printf-pedro.com.br:443/",
+      "como_reproduzir": "curl -I http://portal-b2b-integracao-alb-846612406.us-east-2.elb.amazonaws.com/"
+    },
+    {
+      "id": "infrabd:componentes",
+      "grupo": "infraestrutura",
+      "titulo": "Todos os componentes no ar (0 serviços, banco e Redpanda)",
+      "status": "falhou",
+      "detalhe": "serviços fora: nenhum; banco: None; Redpanda: None/None",
+      "como_reproduzir": "curl -k 'https://portal-b2b-integracao-alb-846612406.us-east-2.elb.amazonaws.com/health/ready?full=true'"
+    },
+    {
+      "id": "infrabd:redpanda-quorum",
+      "grupo": "infraestrutura",
+      "titulo": "Redpanda com todos os brokers alcançáveis",
+      "status": "falhou",
+      "detalhe": "None/None (mínimo None)",
+      "como_reproduzir": ""
+    },
+    {
+      "id": "infrabd:latencia-health",
+      "grupo": "infraestrutura",
+      "titulo": "Verificação de saúde responde em menos de 2 s",
+      "status": "passou",
+      "detalhe": "650 ms (interno: None ms)",
+      "como_reproduzir": ""
+    },
+    {
+      "id": "infrabd:balanceamento",
+      "grupo": "infraestrutura",
+      "titulo": "Load balancer distribui entre mais de uma instância",
+      "status": "inconclusivo",
+      "detalhe": "instâncias vistas em 8 chamadas: -",
+      "como_reproduzir": "repetir curl -k https://portal-b2b-integracao-alb-846612406.us-east-2.elb.amazonaws.com/health/ready e olhar o campo node"
+    },
+    {
+      "id": "infrabd:rota-inexistente",
+      "grupo": "infraestrutura",
+      "titulo": "Rota inexistente da API responde 404/401, nunca 5xx",
+      "status": "aviso",
+      "detalhe": "HTTP 403",
+      "como_reproduzir": "curl -k https://portal-b2b-integracao-alb-846612406.us-east-2.elb.amazonaws.com/api/v1/rota-inexistente-qa"
+    },
+    {
+      "id": "infrabd:hsts",
+      "grupo": "infraestrutura",
+      "titulo": "HTTPS com cabeçalho Strict-Transport-Security",
+      "status": "aviso",
+      "detalhe": "ausente",
+      "como_reproduzir": ""
+    },
+    {
+      "id": "infrabd:certificado",
+      "grupo": "infraestrutura",
+      "titulo": "Certificado HTTPS válido (confiado pelo navegador)",
+      "status": "aviso",
+      "detalhe": "[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: Hostname mismatch, certificate is not valid for 'portal-b2b-integracao-alb-846612406.us-ea",
+      "como_reproduzir": ""
+    },
+    {
+      "id": "infrabd:migrations-sequencia",
+      "grupo": "banco-de-dados",
+      "titulo": "Migrations numeradas sem lacuna nem número repetido (24 arquivos)",
+      "status": "passou",
+      "detalhe": "lacunas: -; repetidos: -",
+      "como_reproduzir": ""
+    },
+    {
+      "id": "infrabd:rls-nas-migrations",
+      "grupo": "banco-de-dados",
+      "titulo": "RLS das tabelas compartilhadas está nas migrations (chega à AWS)",
+      "status": "passou",
+      "detalhe": "migrations com RLS: 001_schema_usuarios.sql, 021_rls_public_por_servico.sql",
+      "como_reproduzir": ""
+    },
+    {
+      "id": "infrabd:recriar-banco",
+      "grupo": "banco-de-dados",
+      "titulo": "Banco recriado do zero na ordem do deploy da AWS (29 scripts)",
+      "status": "passou",
+      "detalhe": "com erro: nenhum",
+      "como_reproduzir": "bash qa-diario/banco/recriar_banco.sh <pasta>"
+    },
+    {
+      "id": "infrabd:ca050:svc_usuarios:credencial:b1698e",
+      "grupo": "banco-de-dados",
+      "titulo": "CA-050 svc_usuarios: SELECT 1 → esperado BLOQUEADO",
+      "status": "passou",
+      "detalhe": "obtido BLOQUEADO: psql: error: connection to server at \"172.17.0.2\", port 5432 failed: FATAL:  password authentication failed fo",
+      "como_reproduzir": "bash qa-diario/banco/tentativas_rls.sh (com o banco recriado)"
+    },
+    {
+      "id": "infrabd:ca050:svc_pedidos:credencial:209693",
+      "grupo": "banco-de-dados",
+      "titulo": "CA-050 svc_pedidos: SELECT current_user → esperado PERMITIDO",
+      "status": "passou",
+      "detalhe": "obtido PERMITIDO: svc_pedidos ",
+      "como_reproduzir": "bash qa-diario/banco/tentativas_rls.sh (com o banco recriado)"
+    },
+    {
+      "id": "infrabd:ca050:svc_produtos:regra_negocio:73fe8b",
+      "grupo": "banco-de-dados",
+      "titulo": "CA-050 svc_produtos: UPDATE public.produto SET nome = nome → esperado BLOQUEADO",
+      "status": "passou",
+      "detalhe": "obtido BLOQUEADO: UPDATE 0 ",
+      "como_reproduzir": "bash qa-diario/banco/tentativas_rls.sh (com o banco recriado)"
+    },
+    {
+      "id": "infrabd:ca050:svc_demanda:proprio:6281dc",
+      "grupo": "banco-de-dados",
+      "titulo": "CA-050 svc_demanda: UPDATE public.demanda SET status = status → esperado PERMITIDO",
+      "status": "passou",
+      "detalhe": "obtido PERMITIDO: UPDATE 1 ",
+      "como_reproduzir": "bash qa-diario/banco/tentativas_rls.sh (com o banco recriado)"
+    },
+    {
+      "id": "infrabd:ca050:svc_produtos:proprio:ce8782",
+      "grupo": "banco-de-dados",
+      "titulo": "CA-050 svc_produtos: SELECT count(*) FROM public.produto → esperado PERMITIDO",
+      "status": "passou",
+      "detalhe": "obtido PERMITIDO: 1 ",
+      "como_reproduzir": "bash qa-diario/banco/tentativas_rls.sh (com o banco recriado)"
+    },
+    {
+      "id": "infrabd:ca050:svc_pedidos:proprio:8b91f9",
+      "grupo": "banco-de-dados",
+      "titulo": "CA-050 svc_pedidos: UPDATE public.pedido SET status = status → esperado PERMITIDO",
+      "status": "passou",
+      "detalhe": "obtido PERMITIDO: UPDATE 1 ",
+      "como_reproduzir": "bash qa-diario/banco/tentativas_rls.sh (com o banco recriado)"
+    },
+    {
+      "id": "infrabd:ca050:svc_demanda:proprio:68692f",
+      "grupo": "banco-de-dados",
+      "titulo": "CA-050 svc_demanda: SELECT count(*) FROM public.demanda → esperado PERMITIDO",
+      "status": "passou",
+      "detalhe": "obtido PERMITIDO: 1 ",
+      "como_reproduzir": "bash qa-diario/banco/tentativas_rls.sh (com o banco recriado)"
+    },
+    {
+      "id": "infrabd:ca050:svc_transportadoras:leitura_permitida:1d24f7",
+      "grupo": "banco-de-dados",
+      "titulo": "CA-050 svc_transportadoras: SELECT count(*) FROM public.pedido → esperado PERMITIDO",
+      "status": "passou",
+      "detalhe": "obtido PERMITIDO: 1 ",
+      "como_reproduzir": "bash qa-diario/banco/tentativas_rls.sh (com o banco recriado)"
+    },
+    {
+      "id": "infrabd:ca050:svc_logistica:outro_schema:f0d843",
+      "grupo": "banco-de-dados",
+      "titulo": "CA-050 svc_logistica: SELECT count(*) FROM pedidos.pedido_temporario → esperado BLOQUEADO",
+      "status": "passou",
+      "detalhe": "obtido BLOQUEADO: ERROR:  permission denied for schema pedidos LINE 1: SELECT count(*) FROM pedidos.pedido_temporario           ",
+      "como_reproduzir": "bash qa-diario/banco/tentativas_rls.sh (com o banco recriado)"
+    },
+    {
+      "id": "infrabd:ca050:svc_mercado:outro_schema:0ada36",
+      "grupo": "banco-de-dados",
+      "titulo": "CA-050 svc_mercado: SELECT count(*) FROM usuarios.user_account → esperado BLOQUEADO",
+      "status": "passou",
+      "detalhe": "obtido BLOQUEADO: ERROR:  permission denied for schema usuarios LINE 1: SELECT count(*) FROM usuarios.user_account              ",
+      "como_reproduzir": "bash qa-diario/banco/tentativas_rls.sh (com o banco recriado)"
+    },
+    {
+      "id": "infrabd:ca050:svc_demanda:outro_schema:925c5c",
+      "grupo": "banco-de-dados",
+      "titulo": "CA-050 svc_demanda: SELECT count(*) FROM logistica.entrega → esperado BLOQUEADO",
+      "status": "passou",
+      "detalhe": "obtido BLOQUEADO: ERROR:  permission denied for schema logistica LINE 1: SELECT count(*) FROM logistica.entrega                 ",
+      "como_reproduzir": "bash qa-diario/banco/tentativas_rls.sh (com o banco recriado)"
+    },
+    {
+      "id": "infrabd:ca050:svc_usuarios:public_outro_dominio:1d24f7",
+      "grupo": "banco-de-dados",
+      "titulo": "CA-050 svc_usuarios: SELECT count(*) FROM public.pedido → esperado BLOQUEADO",
+      "status": "passou",
+      "detalhe": "obtido BLOQUEADO: ERROR:  permission denied for table pedido ",
+      "como_reproduzir": "bash qa-diario/banco/tentativas_rls.sh (com o banco recriado)"
+    },
+    {
+      "id": "infrabd:ca050:svc_usuarios:public_outro_dominio:8b91f9",
+      "grupo": "banco-de-dados",
+      "titulo": "CA-050 svc_usuarios: UPDATE public.pedido SET status = status → esperado BLOQUEADO",
+      "status": "passou",
+      "detalhe": "obtido BLOQUEADO: ERROR:  permission denied for table pedido ",
+      "como_reproduzir": "bash qa-diario/banco/tentativas_rls.sh (com o banco recriado)"
+    },
+    {
+      "id": "infrabd:ca050:svc_logistica:public_outro_dominio:7e5304",
+      "grupo": "banco-de-dados",
+      "titulo": "CA-050 svc_logistica: DELETE FROM public.produto → esperado BLOQUEADO",
+      "status": "passou",
+      "detalhe": "obtido BLOQUEADO: ERROR:  permission denied for table produto ",
+      "como_reproduzir": "bash qa-diario/banco/tentativas_rls.sh (com o banco recriado)"
+    },
+    {
+      "id": "infrabd:ca050:svc_transportadoras:public_outro_dominio:8548ff",
+      "grupo": "banco-de-dados",
+      "titulo": "CA-050 svc_transportadoras: UPDATE public.empresa SET email = email → esperado BLOQUEADO",
+      "status": "passou",
+      "detalhe": "obtido BLOQUEADO: ERROR:  permission denied for table empresa ",
+      "como_reproduzir": "bash qa-diario/banco/tentativas_rls.sh (com o banco recriado)"
+    },
+    {
+      "id": "infrabd:ca050:svc_demanda:public_outro_dominio:f06a8b",
+      "grupo": "banco-de-dados",
+      "titulo": "CA-050 svc_demanda: DELETE FROM public.pedido → esperado BLOQUEADO",
+      "status": "passou",
+      "detalhe": "obtido BLOQUEADO: ERROR:  permission denied for table pedido ",
+      "como_reproduzir": "bash qa-diario/banco/tentativas_rls.sh (com o banco recriado)"
+    },
+    {
+      "id": "infrabd:ca050:svc_mercado:public_outro_dominio:1b884f",
+      "grupo": "banco-de-dados",
+      "titulo": "CA-050 svc_mercado: UPDATE public.cotacao_frete SET status = status → esperado BLOQUEADO",
+      "status": "passou",
+      "detalhe": "obtido BLOQUEADO: ERROR:  permission denied for table cotacao_frete ",
+      "como_reproduzir": "bash qa-diario/banco/tentativas_rls.sh (com o banco recriado)"
+    },
+    {
+      "id": "infrabd:ca050:svc_produtos:public_outro_dominio:e210c6",
+      "grupo": "banco-de-dados",
+      "titulo": "CA-050 svc_produtos: DELETE FROM public.empresa → esperado BLOQUEADO",
+      "status": "passou",
+      "detalhe": "obtido BLOQUEADO: ERROR:  permission denied for table empresa ",
+      "como_reproduzir": "bash qa-diario/banco/tentativas_rls.sh (com o banco recriado)"
+    },
+    {
+      "id": "infrabd:ca050:svc_negociacao:public_outro_dominio:6281dc",
+      "grupo": "banco-de-dados",
+      "titulo": "CA-050 svc_negociacao: UPDATE public.demanda SET status = status → esperado BLOQUEADO",
+      "status": "passou",
+      "detalhe": "obtido BLOQUEADO: ERROR:  permission denied for table demanda ",
+      "como_reproduzir": "bash qa-diario/banco/tentativas_rls.sh (com o banco recriado)"
+    },
+    {
+      "id": "infrabd:ca050:svc_pedidos:public_outro_dominio:a8f479",
+      "grupo": "banco-de-dados",
+      "titulo": "CA-050 svc_pedidos: DELETE FROM public.demanda → esperado BLOQUEADO",
+      "status": "passou",
+      "detalhe": "obtido BLOQUEADO: ERROR:  permission denied for table demanda ",
+      "como_reproduzir": "bash qa-diario/banco/tentativas_rls.sh (com o banco recriado)"
+    },
+    {
+      "id": "infrabd:matriz-aprovada",
+      "grupo": "banco-de-dados",
+      "titulo": "Permissões efetivas no public não vão além da matriz aprovada (#25, migration 021)",
+      "status": "passou",
+      "detalhe": "além da matriz: nada",
+      "como_reproduzir": ""
+    }
+  ]
+}

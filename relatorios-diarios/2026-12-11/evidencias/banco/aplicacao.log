@@ -1,0 +1,569 @@
+CREATE ROLE
+CREATE ROLE
+CREATE ROLE
+CREATE ROLE
+CREATE ROLE
+CREATE ROLE
+CREATE ROLE
+CREATE ROLE
+CREATE ROLE
+CREATE ROLE
+00_criar_roles (Infra) rc=0
+BEGIN
+SET
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+COMMIT
+01_estrutura (BDSD) rc=0
+BEGIN
+INSERT 0 3
+COMMIT
+02_carga_perfis (BDSD) rc=0
+psql:/bdsd/migrations/001_schema_usuarios.sql:3: WARNING:  there is already a transaction in progress
+BEGIN
+CREATE SCHEMA
+SET
+CREATE TABLE
+DO
+DO
+DO
+DO
+DO
+DO
+DO
+DO
+DO
+DO
+DO
+DO
+DO
+DO
+DO
+DO
+DO
+DO
+DO
+DO
+DO
+DO
+DO
+DO
+DO
+DO
+DO
+DO
+DO
+DO
+DO
+DO
+DO
+DO
+DO
+DO
+DO
+DO
+DO
+DO
+DO
+DO
+DO
+DO
+DO
+DO
+COMMIT
+WARNING:  there is no transaction in progress
+migrations/001_schema_usuarios.sql rc=0
+BEGIN
+psql:/bdsd/migrations/002_add_user_provisioning.sql:5: WARNING:  there is already a transaction in progress
+SET
+ALTER TABLE
+ALTER TABLE
+psql:/bdsd/migrations/002_add_user_provisioning.sql:18: NOTICE:  constraint "ck_user_account_temporary_password" of relation "user_account" does not exist, skipping
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+UPDATE 1
+INSERT 0 1
+COMMIT
+WARNING:  there is no transaction in progress
+migrations/002_add_user_provisioning.sql rc=0
+psql:/bdsd/migrations/003_permissoes_usuarios.sql:4: WARNING:  there is already a transaction in progress
+BEGIN
+GRANT
+REVOKE
+DO
+REVOKE
+DO
+DO
+COMMIT
+WARNING:  there is no transaction in progress
+migrations/003_permissoes_usuarios.sql rc=0
+BEGIN
+psql:/bdsd/migrations/004_permissao_leitura_historico_ef.sql:4: WARNING:  there is already a transaction in progress
+DO
+COMMIT
+WARNING:  there is no transaction in progress
+migrations/004_permissao_leitura_historico_ef.sql rc=0
+DO
+migrations/005_pedidos.sql rc=0
+BEGIN
+psql:/bdsd/migrations/006_negociacao.sql:3: WARNING:  there is already a transaction in progress
+SET
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+DO
+COMMIT
+WARNING:  there is no transaction in progress
+migrations/006_negociacao.sql rc=0
+BEGIN
+psql:/bdsd/migrations/007_demanda_schema.sql:9: WARNING:  there is already a transaction in progress
+DO
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE INDEX
+DO
+COMMIT
+WARNING:  there is no transaction in progress
+migrations/007_demanda_schema.sql rc=0
+BEGIN
+psql:/bdsd/migrations/008_fornecimentos.sql:8: WARNING:  there is already a transaction in progress
+DO
+CREATE TABLE
+CREATE INDEX
+CREATE TABLE
+CREATE FUNCTION
+CREATE TRIGGER
+CREATE TABLE
+DO
+COMMIT
+WARNING:  there is no transaction in progress
+migrations/008_fornecimentos.sql rc=0
+psql:/bdsd/migrations/009_pedido_temporario.sql:7: WARNING:  there is already a transaction in progress
+BEGIN
+DO
+CREATE TABLE
+DO
+COMMIT
+WARNING:  there is no transaction in progress
+migrations/009_pedido_temporario.sql rc=0
+BEGIN
+psql:/bdsd/migrations/010_logistica_transportadoras.sql:9: WARNING:  there is already a transaction in progress
+DO
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE INDEX
+CREATE INDEX
+CREATE TABLE
+CREATE INDEX
+CREATE TABLE
+CREATE TABLE
+CREATE INDEX
+CREATE TABLE
+CREATE TABLE
+CREATE INDEX
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE INDEX
+CREATE TABLE
+CREATE INDEX
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE INDEX
+CREATE TABLE
+CREATE TABLE
+DO
+COMMIT
+WARNING:  there is no transaction in progress
+migrations/010_logistica_transportadoras.sql rc=0
+BEGIN
+psql:/bdsd/migrations/011_mercado_provisorio.sql:16: WARNING:  there is already a transaction in progress
+DO
+CREATE TABLE
+CREATE TABLE
+CREATE INDEX
+CREATE TABLE
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE INDEX
+CREATE INDEX
+CREATE TABLE
+CREATE TABLE
+CREATE INDEX
+CREATE INDEX
+CREATE TABLE
+CREATE INDEX
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE INDEX
+CREATE TABLE
+INSERT 0 1
+DO
+RESET
+COMMIT
+WARNING:  there is no transaction in progress
+migrations/011_mercado_provisorio.sql rc=0
+psql:/bdsd/migrations/012_produto_detalhe.sql:7: WARNING:  there is already a transaction in progress
+BEGIN
+DO
+CREATE TABLE
+DO
+RESET
+COMMIT
+WARNING:  there is no transaction in progress
+migrations/012_produto_detalhe.sql rc=0
+BEGIN
+psql:/bdsd/migrations/013_leitura_ofertas_produtos.sql:7: WARNING:  there is already a transaction in progress
+DO
+COMMIT
+WARNING:  there is no transaction in progress
+migrations/013_leitura_ofertas_produtos.sql rc=0
+psql:/bdsd/migrations/014_schema_negociacao.sql:15: WARNING:  there is already a transaction in progress
+BEGIN
+DO
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE INDEX
+DO
+COMMIT
+WARNING:  there is no transaction in progress
+migrations/014_schema_negociacao.sql rc=0
+BEGIN
+psql:/bdsd/migrations/015_identity_grava_empresa.sql:10: WARNING:  there is already a transaction in progress
+DO
+COMMIT
+WARNING:  there is no transaction in progress
+migrations/015_identity_grava_empresa.sql rc=0
+psql:/bdsd/migrations/016_carga_empresas_identity.sql:21: WARNING:  there is already a transaction in progress
+BEGIN
+ set_config 
+------------
+ true
+(1 row)
+
+INSERT 0 0
+INSERT 0 0
+DO
+psql:/bdsd/migrations/016_carga_empresas_identity.sql:60: NOTICE:  Carga de empresas: 0 tenant(s) no Identity, 0 em public.empresa.
+ set_config 
+------------
+ 
+(1 row)
+
+COMMIT
+WARNING:  there is no transaction in progress
+migrations/016_carga_empresas_identity.sql rc=0
+BEGIN
+psql:/bdsd/migrations/017_restringir_escrita_service_account.sql:3: WARNING:  there is already a transaction in progress
+DO
+COMMIT
+WARNING:  there is no transaction in progress
+migrations/017_restringir_escrita_service_account.sql rc=0
+BEGIN
+psql:/bdsd/migrations/018_retirar_acesso_identity_ao_cadastro.sql:3: WARNING:  there is already a transaction in progress
+REVOKE
+REVOKE
+REVOKE
+COMMIT
+WARNING:  there is no transaction in progress
+migrations/018_retirar_acesso_identity_ao_cadastro.sql rc=0
+BEGIN
+psql:/bdsd/migrations/019_permitir_vinculo_oferta_negociacao.sql:3: WARNING:  there is already a transaction in progress
+DO
+COMMIT
+WARNING:  there is no transaction in progress
+migrations/019_permitir_vinculo_oferta_negociacao.sql rc=0
+psql:/bdsd/migrations/020_permitir_evento_empresa_na_outbox.sql:2: WARNING:  there is already a transaction in progress
+BEGIN
+SET
+DO
+ALTER TABLE
+INSERT 0 1
+COMMIT
+WARNING:  there is no transaction in progress
+migrations/020_permitir_evento_empresa_na_outbox.sql rc=0
+BEGIN
+psql:/bdsd/migrations/021_rls_public_por_servico.sql:6: WARNING:  there is already a transaction in progress
+SET
+SET
+DO
+CREATE FUNCTION
+REVOKE
+CREATE POLICY
+CREATE POLICY
+CREATE POLICY
+CREATE POLICY
+CREATE POLICY
+CREATE POLICY
+CREATE POLICY
+CREATE POLICY
+CREATE POLICY
+DO
+COMMIT
+WARNING:  there is no transaction in progress
+migrations/021_rls_public_por_servico.sql rc=0
+BEGIN
+SET
+psql:/bdsd/migrations/022_trilha_auditoria.sql:13: WARNING:  there is already a transaction in progress
+SET
+CREATE SCHEMA
+REVOKE
+CREATE TABLE
+COMMENT
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+CREATE TABLE
+INSERT 0 7
+CREATE TABLE
+CREATE FUNCTION
+CREATE FUNCTION
+REVOKE
+CREATE FUNCTION
+REVOKE
+CREATE TRIGGER
+CREATE TRIGGER
+CREATE FUNCTION
+REVOKE
+CREATE FUNCTION
+REVOKE
+CREATE FUNCTION
+REVOKE
+CREATE FUNCTION
+REVOKE
+CREATE VIEW
+psql:/bdsd/migrations/022_trilha_auditoria.sql:368: NOTICE:  trigger "zz_auditoria" for relation "demanda.detalhe" does not exist, skipping
+psql:/bdsd/migrations/022_trilha_auditoria.sql:368: NOTICE:  trigger "zz_auditoria_truncate" for relation "demanda.detalhe" does not exist, skipping
+psql:/bdsd/migrations/022_trilha_auditoria.sql:368: NOTICE:  trigger "zz_auditoria" for relation "demanda.ocorrencia" does not exist, skipping
+psql:/bdsd/migrations/022_trilha_auditoria.sql:368: NOTICE:  trigger "zz_auditoria_truncate" for relation "demanda.ocorrencia" does not exist, skipping
+psql:/bdsd/migrations/022_trilha_auditoria.sql:368: NOTICE:  trigger "zz_auditoria" for relation "fornecimentos.fornecimento_oferta" does not exist, skipping
+psql:/bdsd/migrations/022_trilha_auditoria.sql:368: NOTICE:  trigger "zz_auditoria_truncate" for relation "fornecimentos.fornecimento_oferta" does not exist, skipping
+psql:/bdsd/migrations/022_trilha_auditoria.sql:368: NOTICE:  trigger "zz_auditoria" for relation "fornecimentos.oferta" does not exist, skipping
+psql:/bdsd/migrations/022_trilha_auditoria.sql:368: NOTICE:  trigger "zz_auditoria_truncate" for relation "fornecimentos.oferta" does not exist, skipping
+psql:/bdsd/migrations/022_trilha_auditoria.sql:368: NOTICE:  trigger "zz_auditoria" for relation "logistica.entrega" does not exist, skipping
+psql:/bdsd/migrations/022_trilha_auditoria.sql:368: NOTICE:  trigger "zz_auditoria_truncate" for relation "logistica.entrega" does not exist, skipping
+psql:/bdsd/migrations/022_trilha_auditoria.sql:368: NOTICE:  trigger "zz_auditoria" for relation "logistica.evento_rastreio" does not exist, skipping
+psql:/bdsd/migrations/022_trilha_auditoria.sql:368: NOTICE:  trigger "zz_auditoria_truncate" for relation "logistica.evento_rastreio" does not exist, skipping
+psql:/bdsd/migrations/022_trilha_auditoria.sql:368: NOTICE:  trigger "zz_auditoria" for relation "logistica.notificacao" does not exist, skipping
+psql:/bdsd/migrations/022_trilha_auditoria.sql:368: NOTICE:  trigger "zz_auditoria_truncate" for relation "logistica.notificacao" does not exist, skipping
+psql:/bdsd/migrations/022_trilha_auditoria.sql:368: NOTICE:  trigger "zz_auditoria" for relation "logistica.ocorrencia" does not exist, skipping
+psql:/bdsd/migrations/022_trilha_auditoria.sql:368: NOTICE:  trigger "zz_auditoria_truncate" for relation "logistica.ocorrencia" does not exist, skipping
+psql:/bdsd/migrations/022_trilha_auditoria.sql:368: NOTICE:  trigger "zz_auditoria" for relation "logistica.pedido_aguardando" does not exist, skipping
+psql:/bdsd/migrations/022_trilha_auditoria.sql:368: NOTICE:  trigger "zz_auditoria_truncate" for relation "logistica.pedido_aguardando" does not exist, skipping
+psql:/bdsd/migrations/022_trilha_auditoria.sql:368: NOTICE:  trigger "zz_auditoria" for relation "logistica.pedido_cancelado" does not exist, skipping
+psql:/bdsd/migrations/022_trilha_auditoria.sql:368: NOTICE:  trigger "zz_auditoria_truncate" for relation "logistica.pedido_cancelado" does not exist, skipping
+psql:/bdsd/migrations/022_trilha_auditoria.sql:368: NOTICE:  trigger "zz_auditoria" for relation "logistica.solicitacao_frete_detalhe" does not exist, skipping
+psql:/bdsd/migrations/022_trilha_auditoria.sql:368: NOTICE:  trigger "zz_auditoria_truncate" for relation "logistica.solicitacao_frete_detalhe" does not exist, skipping
+psql:/bdsd/migrations/022_trilha_auditoria.sql:368: NOTICE:  trigger "zz_auditoria" for relation "mercado.aceite_leilao" does not exist, skipping
+psql:/bdsd/migrations/022_trilha_auditoria.sql:368: NOTICE:  trigger "zz_auditoria_truncate" for relation "mercado.aceite_leilao" does not exist, skipping
+psql:/bdsd/migrations/022_trilha_auditoria.sql:368: NOTICE:  trigger "zz_auditoria" for relation "mercado.cancelamento_antecipado" does not exist, skipping
+psql:/bdsd/migrations/022_trilha_auditoria.sql:368: NOTICE:  trigger "zz_auditoria_truncate" for relation "mercado.cancelamento_antecipado" does not exist, skipping
+psql:/bdsd/migrations/022_trilha_auditoria.sql:368: NOTICE:  trigger "zz_auditoria" for relation "mercado.demanda" does not exist, skipping
+psql:/bdsd/migrations/022_trilha_auditoria.sql:368: NOTICE:  trigger "zz_auditoria_truncate" for relation "mercado.demanda" does not exist, skipping
+psql:/bdsd/migrations/022_trilha_auditoria.sql:368: NOTICE:  trigger "zz_auditoria" for relation "mercado.demanda_modelo" does not exist, skipping
+psql:/bdsd/migrations/022_trilha_auditoria.sql:368: NOTICE:  trigger "zz_auditoria_truncate" for relation "mercado.demanda_modelo" does not exist, skipping
+psql:/bdsd/migrations/022_trilha_auditoria.sql:368: NOTICE:  trigger "zz_auditoria" for relation "mercado.negociacao" does not exist, skipping
+psql:/bdsd/migrations/022_trilha_auditoria.sql:368: NOTICE:  trigger "zz_auditoria_truncate" for relation "mercado.negociacao" does not exist, skipping
+psql:/bdsd/migrations/022_trilha_auditoria.sql:368: NOTICE:  trigger "zz_auditoria" for relation "mercado.negociacao_item" does not exist, skipping
+psql:/bdsd/migrations/022_trilha_auditoria.sql:368: NOTICE:  trigger "zz_auditoria_truncate" for relation "mercado.negociacao_item" does not exist, skipping
+psql:/bdsd/migrations/022_trilha_auditoria.sql:368: NOTICE:  trigger "zz_auditoria" for relation "mercado.oferta" does not exist, skipping
+psql:/bdsd/migrations/022_trilha_auditoria.sql:368: NOTICE:  trigger "zz_auditoria_truncate" for relation "mercado.oferta" does not exist, skipping
+psql:/bdsd/migrations/022_trilha_auditoria.sql:368: NOTICE:  trigger "zz_auditoria" for relation "mercado.produto" does not exist, skipping
+psql:/bdsd/migrations/022_trilha_auditoria.sql:368: NOTICE:  trigger "zz_auditoria_truncate" for relation "mercado.produto" does not exist, skipping
+psql:/bdsd/migrations/022_trilha_auditoria.sql:368: NOTICE:  trigger "zz_auditoria" for relation "mercado.produto_lock" does not exist, skipping
+psql:/bdsd/migrations/022_trilha_auditoria.sql:368: NOTICE:  trigger "zz_auditoria_truncate" for relation "mercado.produto_lock" does not exist, skipping
+psql:/bdsd/migrations/022_trilha_auditoria.sql:368: NOTICE:  trigger "zz_auditoria" for relation "mercado.sugestao_leilao" does not exist, skipping
+psql:/bdsd/migrations/022_trilha_auditoria.sql:368: NOTICE:  trigger "zz_auditoria_truncate" for relation "mercado.sugestao_leilao" does not exist, skipping
+psql:/bdsd/migrations/022_trilha_auditoria.sql:368: NOTICE:  trigger "zz_auditoria" for relation "negociacao.negociacao" does not exist, skipping
+psql:/bdsd/migrations/022_trilha_auditoria.sql:368: NOTICE:  trigger "zz_auditoria_truncate" for relation "negociacao.negociacao" does not exist, skipping
+psql:/bdsd/migrations/022_trilha_auditoria.sql:368: NOTICE:  trigger "zz_auditoria" for relation "negociacao.oferta_leilao" does not exist, skipping
+psql:/bdsd/migrations/022_trilha_auditoria.sql:368: NOTICE:  trigger "zz_auditoria_truncate" for relation "negociacao.oferta_leilao" does not exist, skipping
+psql:/bdsd/migrations/022_trilha_auditoria.sql:368: NOTICE:  trigger "zz_auditoria" for relation "pedidos.audit_log" does not exist, skipping
+psql:/bdsd/migrations/022_trilha_auditoria.sql:368: NOTICE:  trigger "zz_auditoria_truncate" for relation "pedidos.audit_log" does not exist, skipping
+psql:/bdsd/migrations/022_trilha_auditoria.sql:368: NOTICE:  trigger "zz_auditoria" for relation "pedidos.pedido_historico" does not exist, skipping
+psql:/bdsd/migrations/022_trilha_auditoria.sql:368: NOTICE:  trigger "zz_auditoria_truncate" for relation "pedidos.pedido_historico" does not exist, skipping
+psql:/bdsd/migrations/022_trilha_auditoria.sql:368: NOTICE:  trigger "zz_auditoria" for relation "pedidos.pedido_temporario" does not exist, skipping
+psql:/bdsd/migrations/022_trilha_auditoria.sql:368: NOTICE:  trigger "zz_auditoria_truncate" for relation "pedidos.pedido_temporario" does not exist, skipping
+psql:/bdsd/migrations/022_trilha_auditoria.sql:368: NOTICE:  trigger "zz_auditoria" for relation "produtos.produto_detalhe" does not exist, skipping
+psql:/bdsd/migrations/022_trilha_auditoria.sql:368: NOTICE:  trigger "zz_auditoria_truncate" for relation "produtos.produto_detalhe" does not exist, skipping
+psql:/bdsd/migrations/022_trilha_auditoria.sql:368: NOTICE:  trigger "zz_auditoria" for relation "public.negociacao_detalhe" does not exist, skipping
+psql:/bdsd/migrations/022_trilha_auditoria.sql:368: NOTICE:  trigger "zz_auditoria_truncate" for relation "public.negociacao_detalhe" does not exist, skipping
+psql:/bdsd/migrations/022_trilha_auditoria.sql:368: NOTICE:  trigger "zz_auditoria" for relation "public.negociacao_lance" does not exist, skipping
+psql:/bdsd/migrations/022_trilha_auditoria.sql:368: NOTICE:  trigger "zz_auditoria_truncate" for relation "public.negociacao_lance" does not exist, skipping
+psql:/bdsd/migrations/022_trilha_auditoria.sql:368: NOTICE:  trigger "zz_auditoria" for relation "public.negociacao_proposta" does not exist, skipping
+psql:/bdsd/migrations/022_trilha_auditoria.sql:368: NOTICE:  trigger "zz_auditoria_truncate" for relation "public.negociacao_proposta" does not exist, skipping
+psql:/bdsd/migrations/022_trilha_auditoria.sql:368: NOTICE:  trigger "zz_auditoria" for relation "transportadoras.cotacao_frete_detalhe" does not exist, skipping
+psql:/bdsd/migrations/022_trilha_auditoria.sql:368: NOTICE:  trigger "zz_auditoria_truncate" for relation "transportadoras.cotacao_frete_detalhe" does not exist, skipping
+psql:/bdsd/migrations/022_trilha_auditoria.sql:368: NOTICE:  trigger "zz_auditoria" for relation "transportadoras.motorista" does not exist, skipping
+psql:/bdsd/migrations/022_trilha_auditoria.sql:368: NOTICE:  trigger "zz_auditoria_truncate" for relation "transportadoras.motorista" does not exist, skipping
+psql:/bdsd/migrations/022_trilha_auditoria.sql:368: NOTICE:  trigger "zz_auditoria" for relation "transportadoras.regra_cotacao" does not exist, skipping
+psql:/bdsd/migrations/022_trilha_auditoria.sql:368: NOTICE:  trigger "zz_auditoria_truncate" for relation "transportadoras.regra_cotacao" does not exist, skipping
+psql:/bdsd/migrations/022_trilha_auditoria.sql:368: NOTICE:  trigger "zz_auditoria" for relation "transportadoras.transportadora_detalhe" does not exist, skipping
+psql:/bdsd/migrations/022_trilha_auditoria.sql:368: NOTICE:  trigger "zz_auditoria_truncate" for relation "transportadoras.transportadora_detalhe" does not exist, skipping
+psql:/bdsd/migrations/022_trilha_auditoria.sql:368: NOTICE:  trigger "zz_auditoria" for relation "transportadoras.veiculo" does not exist, skipping
+psql:/bdsd/migrations/022_trilha_auditoria.sql:368: NOTICE:  trigger "zz_auditoria_truncate" for relation "transportadoras.veiculo" does not exist, skipping
+psql:/bdsd/migrations/022_trilha_auditoria.sql:368: NOTICE:  trigger "zz_auditoria" for relation "transportadoras.viagem" does not exist, skipping
+psql:/bdsd/migrations/022_trilha_auditoria.sql:368: NOTICE:  trigger "zz_auditoria_truncate" for relation "transportadoras.viagem" does not exist, skipping
+psql:/bdsd/migrations/022_trilha_auditoria.sql:368: NOTICE:  trigger "zz_auditoria" for relation "usuarios.auth_audit_log" does not exist, skipping
+psql:/bdsd/migrations/022_trilha_auditoria.sql:368: NOTICE:  trigger "zz_auditoria_truncate" for relation "usuarios.auth_audit_log" does not exist, skipping
+psql:/bdsd/migrations/022_trilha_auditoria.sql:368: NOTICE:  trigger "zz_auditoria" for relation "usuarios.economic_group" does not exist, skipping
+psql:/bdsd/migrations/022_trilha_auditoria.sql:368: NOTICE:  trigger "zz_auditoria_truncate" for relation "usuarios.economic_group" does not exist, skipping
+psql:/bdsd/migrations/022_trilha_auditoria.sql:368: NOTICE:  trigger "zz_auditoria" for relation "usuarios.member_role" does not exist, skipping
+psql:/bdsd/migrations/022_trilha_auditoria.sql:368: NOTICE:  trigger "zz_auditoria_truncate" for relation "usuarios.member_role" does not exist, skipping
+psql:/bdsd/migrations/022_trilha_auditoria.sql:368: NOTICE:  trigger "zz_auditoria" for relation "usuarios.refresh_token" does not exist, skipping
+psql:/bdsd/migrations/022_trilha_auditoria.sql:368: NOTICE:  trigger "zz_auditoria_truncate" for relation "usuarios.refresh_token" does not exist, skipping
+psql:/bdsd/migrations/022_trilha_auditoria.sql:368: NOTICE:  trigger "zz_auditoria" for relation "usuarios.role" does not exist, skipping
+psql:/bdsd/migrations/022_trilha_auditoria.sql:368: NOTICE:  trigger "zz_auditoria_truncate" for relation "usuarios.role" does not exist, skipping
+psql:/bdsd/migrations/022_trilha_auditoria.sql:368: NOTICE:  trigger "zz_auditoria" for relation "usuarios.service_account" does not exist, skipping
+psql:/bdsd/migrations/022_trilha_auditoria.sql:368: NOTICE:  trigger "zz_auditoria_truncate" for relation "usuarios.service_account" does not exist, skipping
+psql:/bdsd/migrations/022_trilha_auditoria.sql:368: NOTICE:  trigger "zz_auditoria" for relation "usuarios.tenant" does not exist, skipping
+psql:/bdsd/migrations/022_trilha_auditoria.sql:368: NOTICE:  trigger "zz_auditoria_truncate" for relation "usuarios.tenant" does not exist, skipping
+psql:/bdsd/migrations/022_trilha_auditoria.sql:368: NOTICE:  trigger "zz_auditoria" for relation "usuarios.tenant_member" does not exist, skipping
+psql:/bdsd/migrations/022_trilha_auditoria.sql:368: NOTICE:  trigger "zz_auditoria_truncate" for relation "usuarios.tenant_member" does not exist, skipping
+psql:/bdsd/migrations/022_trilha_auditoria.sql:368: NOTICE:  trigger "zz_auditoria" for relation "usuarios.tenant_scope" does not exist, skipping
+psql:/bdsd/migrations/022_trilha_auditoria.sql:368: NOTICE:  trigger "zz_auditoria_truncate" for relation "usuarios.tenant_scope" does not exist, skipping
+psql:/bdsd/migrations/022_trilha_auditoria.sql:368: NOTICE:  trigger "zz_auditoria" for relation "usuarios.user_account" does not exist, skipping
+psql:/bdsd/migrations/022_trilha_auditoria.sql:368: NOTICE:  trigger "zz_auditoria_truncate" for relation "usuarios.user_account" does not exist, skipping
+DO
+DO
+GRANT
+GRANT
+COMMIT
+WARNING:  there is no transaction in progress
+migrations/022_trilha_auditoria.sql rc=0
+psql:/bdsd/migrations/023_proteger_gatilhos_auditoria.sql:3: WARNING:  there is already a transaction in progress
+BEGIN
+SET
+SET
+CREATE FUNCTION
+REVOKE
+ALTER TABLE
+CREATE FUNCTION
+CREATE FUNCTION
+ count 
+-------
+    46
+(1 row)
+
+ALTER TABLE
+CREATE FUNCTION
+REVOKE
+CREATE EVENT TRIGGER
+ALTER EVENT TRIGGER
+COMMIT
+WARNING:  there is no transaction in progress
+migrations/023_proteger_gatilhos_auditoria.sql rc=0
+psql:/bdsd/migrations/024_preservar_leitura_empresa.sql:3: WARNING:  there is already a transaction in progress
+BEGIN
+SET
+SET
+CREATE FUNCTION
+REVOKE
+ restringir_leitura_empresa 
+----------------------------
+ 
+(1 row)
+
+CREATE FUNCTION
+REVOKE
+CREATE EVENT TRIGGER
+ALTER EVENT TRIGGER
+COMMIT
+WARNING:  there is no transaction in progress
+migrations/024_preservar_leitura_empresa.sql rc=0
+BEGIN
+GRANT
+GRANT
+DO
+GRANT
+ALTER DEFAULT PRIVILEGES
+ALTER DEFAULT PRIVILEGES
+COMMIT
+01_roles_e_permissoes (Infra) rc=0
+03_dados_demonstracao (BDSD) rc=0
