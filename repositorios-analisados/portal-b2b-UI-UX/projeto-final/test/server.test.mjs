@@ -2,6 +2,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { createServer, ROUTES } from '../server.js';
+import { visibleMenu, matchRoute, routePerfis } from '../public/js/core.js';
 
 test('servidor: rotas NAV-01, assets e rota desconhecida', async () => {
   const srv = createServer().listen(0, '127.0.0.1');
@@ -13,6 +14,8 @@ test('servidor: rotas NAV-01, assets e rota desconhecida', async () => {
       assert.equal(res.status, 200, r);
       assert.match(await res.text(), /<main id="main-content"/);
     }
+    assert.equal((await fetch(base + '/pedidos', { redirect: 'manual' })).status, 200);
+    assert.equal((await fetch(base + '/pedidos/', { redirect: 'manual' })).status, 200);
     assert.equal((await fetch(base + '/pedidos/32000000-0000-4000-8000-000000000001')).status, 200);
     assert.equal((await fetch(base + '/pedidos/abc')).status, 404);
     assert.equal((await fetch(base + '/mercado/produtos/35000000-0000-4000-8000-000000000001/ofertas?demandaId=x')).status, 200);
@@ -37,8 +40,33 @@ test('servidor: rotas NAV-01, assets e rota desconhecida', async () => {
     // Modo de autenticação: sem AUTH_MODE o servidor segue como demo (200 JSON, sem erro no console do navegador).
     const mode = await fetch(base + '/api/auth/mode');
     assert.equal(mode.status, 200);
-    assert.deepEqual(await mode.json(), { mode: process.env.AUTH_MODE === 'identity' ? 'identity' : 'demo', logistica: process.env.AUTH_MODE === 'identity' && !!process.env.LOGISTICA_BASE_URL, demandas: process.env.AUTH_MODE === 'identity' && !!process.env.DEMANDA_BASE_URL, pedidos: process.env.AUTH_MODE === 'identity' && !!process.env.PEDIDOS_BASE_URL });
+    assert.deepEqual(await mode.json(), {
+      mode: process.env.AUTH_MODE === 'identity' ? 'identity' : 'demo',
+      logistica: process.env.AUTH_MODE === 'identity' && !!process.env.LOGISTICA_BASE_URL,
+      demandas: process.env.AUTH_MODE === 'identity' && !!process.env.DEMANDA_BASE_URL,
+      pedidos: process.env.AUTH_MODE === 'identity' && !!process.env.PEDIDOS_BASE_URL,
+      produtos: process.env.AUTH_MODE === 'identity' && !!process.env.PRODUTOS_BASE_URL,
+      fornecimentos: process.env.AUTH_MODE === 'identity' && !!process.env.FORNECIMENTOS_BASE_URL,
+      mercado: process.env.AUTH_MODE === 'identity' && !!(process.env.MERCADO_BASE_URL || process.env.NODE_ENV === 'production'),
+      negociacoes: process.env.AUTH_MODE === 'identity' && !!(process.env.NEGOCIACAO_BASE_URL || process.env.NEGOCIACOES_BASE_URL || process.env.NODE_ENV === 'production'),
+    });
   } finally {
     srv.close();
+  }
+});
+
+test('visibleMenu: cada perfil vê apenas as abas permitidas ao seu escopo', () => {
+  const keys = (perfil) => visibleMenu({ perfil, demandas: true, logistica: true }).map((m) => m.key);
+  assert.deepEqual(keys('comprador'), ['dashboard', 'produtos', 'demandas', 'mercado', 'negociacoes', 'pedidos', 'fretes']);
+  assert.deepEqual(keys('fornecedor'), ['produtos', 'fornecimentos', 'mercado', 'negociacoes', 'pedidos']);
+  assert.deepEqual(keys('transportadora'), ['fretes']);
+  assert.deepEqual(keys('admin'), ['produtos', 'fornecimentos', 'pedidos']);
+  assert.deepEqual(keys('suporte'), ['pedidos']);
+
+  for (const perfil of ['comprador', 'fornecedor', 'transportadora', 'admin', 'suporte']) {
+    for (const item of visibleMenu({ perfil, demandas: true, logistica: true })) {
+      const r = matchRoute(item.resolvedHref);
+      assert.ok(r && routePerfis(r).includes(perfil), `${perfil} -> ${item.resolvedHref}`);
+    }
   }
 });

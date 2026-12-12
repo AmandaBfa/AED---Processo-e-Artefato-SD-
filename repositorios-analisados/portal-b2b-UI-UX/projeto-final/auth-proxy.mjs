@@ -8,7 +8,7 @@ import { createCipheriv, createDecipheriv, createHash, randomBytes } from 'node:
 // pelo lado deste servidor; o access token vale 15 min e o refresh é revogado no Identity.
 const MAX_BODY = 8 * 1024;
 const TIMEOUT_MS = 10_000;
-const DEFAULT_BASE = 'https://identity.matheus-alves.dev';
+const DEFAULT_BASE = 'https://portal-b2b.printf-pedro.com.br';
 const U = '[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}';
 // Módulos do grupo 5 (ESP-LOG-001 e ESP-TRP-001, issue #20), cada um na sua origem: só as rotas que as telas de Fretes
 // usam, por método. Lista fechada, nunca um repasse genérico de /api/v1/*.
@@ -33,8 +33,9 @@ const GRUPO5 = {
     },
   },
 };
-// Idempotency-Key da escolha do frete (API-06, até 100 caracteres): o navegador gera, o proxy só repassa.
+// Idempotency-Key (ESP-LOG-001 RN-15: até 100; Pedidos, Mercado e Negociação: até 128): o navegador gera, o proxy só repassa.
 const IDEMPOTENCY_KEY = /^[\w.:-]{1,100}$/;
+const IDEMPOTENCY_KEY_128 = /^[\w.:-]{1,128}$/;
 // Demandas (grupo Compra e Demanda, issue #14): só o que a tela usa. Lista fechada, nunca um repasse genérico de /api/v1/*.
 const UUID = new RegExp(`^/${U}$`);
 const DEMANDAS_METODOS = { '': ['GET', 'POST'], id: ['GET', 'DELETE'] };
@@ -46,16 +47,82 @@ const PEDIDOS = [
   ['GET', new RegExp(`^/${U}/historico$`), ['page', 'size']],
   ['PUT', new RegExp(`^/${U}/destino$`), []],
 ];
+// Produtos e Fornecimentos (issue #30): segmento único de ID (UUID ou identificador alfanumérico sem barras).
+const ID_SEG = /^\/[A-Za-z0-9_-]{1,64}$/;
+const PRODUTOS_ROTAS = [
+  ['GET', /^$/, ['page', 'size', 'categoria', 'tipo_transporte', 'nome', 'q', 'sort']],
+  ['POST', /^$/, []],
+  ['GET', ID_SEG, []],
+  ['PUT', ID_SEG, []],
+  ['DELETE', ID_SEG, []],
+];
+const FORNECIMENTOS_ROTAS = [
+  ['GET', /^$/, ['page', 'size', 'produto_id', 'categoria', 'sort']],
+  ['POST', /^$/, []],
+  ['GET', ID_SEG, []],
+  ['PATCH', ID_SEG, []],
+];
+// Mercado (ESP-MRC-001 API-04 a API-13, issue #24): lista fechada de rotas e queries aceitas por rota.
+const SEG = '[A-Za-z0-9_-]{1,64}';
+const MERCADO_ROTAS = [
+  ['GET', new RegExp(`^/produtos/${SEG}/balanco$`), []],
+  ['GET', new RegExp(`^/produtos/${SEG}/ofertas$`), ['demandaId', 'page', 'size']],
+  ['GET', new RegExp(`^/demandas/${SEG}$`), []],
+  ['POST', /^\/negociacoes$/, []],
+  ['GET', /^\/negociacoes$/, ['modo', 'situacao', 'page', 'size']],
+  ['GET', new RegExp(`^/negociacoes/${SEG}$`), []],
+  ['GET', /^\/sugestoes-leilao$/, ['page', 'size']],
+  ['POST', new RegExp(`^/sugestoes-leilao/${SEG}/aceites$`), []],
+  ['PUT', new RegExp(`^/sugestoes-leilao/${SEG}/aceites/${SEG}$`), []],
+  ['DELETE', new RegExp(`^/sugestoes-leilao/${SEG}/aceites/${SEG}$`), []],
+];
+// Negociação (ESP-NEG-001 API-04 a API-11, issue #24): lista fechada de rotas e queries aceitas por rota.
+const NEGOCIACOES_ROTAS = [
+  ['GET', /^$/, ['modo', 'status', 'page', 'size']],
+  ['GET', new RegExp(`^/${SEG}$`), []],
+  ['GET', new RegExp(`^/${SEG}/lances$`), ['page', 'size']],
+  ['POST', new RegExp(`^/${SEG}/lances$`), []],
+  ['GET', new RegExp(`^/${SEG}/propostas$`), ['page', 'size']],
+  ['POST', new RegExp(`^/${SEG}/propostas$`), []],
+  ['POST', new RegExp(`^/${SEG}/aceitar$`), []],
+  ['POST', new RegExp(`^/${SEG}/recusar$`), []],
+];
 
 // logisticaBase (LOGISTICA_BASE_URL): origem do logistica-service, sem /api/v1/logistica. Sem ela, Fretes fica no modo simulado.
 // transportadorasBase (TRANSPORTADORAS_BASE_URL): origem do transportadoras-service, sem /api/v1/transportadoras. Na AWS é outro
 // serviço; sem ela, usa logisticaBase (no ambiente local do grupo 5, o portal deles responde os dois).
 // demandaBase (DEMANDA_BASE_URL): origem do demanda-service, sem /api/v1/demandas. Sem ela, /api/demandas/* não existe.
 // pedidosBase (PEDIDOS_BASE_URL): origem do pedidos-service, sem /api/v1/pedidos. Sem ela, Pedidos fica no mock da aba.
+// produtosBase (PRODUTOS_BASE_URL): origem do produtos-service, sem /api/v1/produtos.
+// fornecimentosBase (FORNECIMENTOS_BASE_URL): origem do fornecimentos-service, sem /api/v1/fornecimentos.
+// mercadoBase (MERCADO_BASE_URL): origem do mercado-service, sem /api/v1/mercado. Em produção AWS com identity, usa o ALB por padrão se omitida.
+// negociacaoBase (NEGOCIACAO_BASE_URL): origem do negociacao-service, sem /api/v1/negociacoes. Em produção AWS com identity, usa o ALB por padrão se omitida.
 // O fetch do Node verifica o certificado TLS; nunca desligar isso para alcançar um host com certificado inválido.
 // Segredo aleatório só no uso local. Na Vercel e na AWS (NODE_ENV=production) cada instância teria o seu e o cookie
 // de uma não abriria na outra (app1/app2 atrás do ALB); sem SESSION_SECRET, o login responde ERR-CONFIG.
-export function createAuthProxy({ base = process.env.IDENTITY_BASE_URL || DEFAULT_BASE, logisticaBase = process.env.LOGISTICA_BASE_URL || '', transportadorasBase = process.env.TRANSPORTADORAS_BASE_URL || '', demandaBase = process.env.DEMANDA_BASE_URL || '', pedidosBase = process.env.PEDIDOS_BASE_URL || '', fetchFn = fetch, secret = process.env.SESSION_SECRET || (process.env.VERCEL || process.env.NODE_ENV === 'production' ? '' : randomBytes(32).toString('hex')) } = {}) {
+export function createAuthProxy({
+  base = process.env.IDENTITY_BASE_URL || DEFAULT_BASE,
+  logisticaBase = process.env.LOGISTICA_BASE_URL || '',
+  transportadorasBase = process.env.TRANSPORTADORAS_BASE_URL || '',
+  demandaBase = process.env.DEMANDA_BASE_URL || '',
+  pedidosBase = process.env.PEDIDOS_BASE_URL || '',
+  produtosBase = process.env.PRODUTOS_BASE_URL || '',
+  fornecimentosBase = process.env.FORNECIMENTOS_BASE_URL || '',
+  mercadoBase = process.env.MERCADO_BASE_URL || (process.env.AUTH_MODE === 'identity' && process.env.NODE_ENV === 'production' ? DEFAULT_BASE : ''),
+  negociacaoBase = process.env.NEGOCIACAO_BASE_URL || process.env.NEGOCIACOES_BASE_URL || (process.env.AUTH_MODE === 'identity' && process.env.NODE_ENV === 'production' ? DEFAULT_BASE : ''),
+  fetchFn = fetch,
+  secret = process.env.SESSION_SECRET || (process.env.VERCEL || process.env.NODE_ENV === 'production' ? '' : randomBytes(32).toString('hex')),
+} = {}) {
+  const cleanOrigin = (u) => String(u || '').replace(/\/+$/, '');
+  const idOrigin = cleanOrigin(base);
+  const logOrigin = cleanOrigin(logisticaBase);
+  const trpOrigin = cleanOrigin(transportadorasBase);
+  const demOrigin = cleanOrigin(demandaBase);
+  const pedOrigin = cleanOrigin(pedidosBase);
+  const produtosOrigin = cleanOrigin(produtosBase);
+  const fornecimentosOrigin = cleanOrigin(fornecimentosBase);
+  const mercadoOrigin = cleanOrigin(mercadoBase);
+  const negociacaoOrigin = cleanOrigin(negociacaoBase);
   const key = secret && createHash('sha256').update(secret).digest();
   const seal = (o) => {
     const iv = randomBytes(12), c = createCipheriv('aes-256-gcm', key, iv);
@@ -83,7 +150,7 @@ export function createAuthProxy({ base = process.env.IDENTITY_BASE_URL || DEFAUL
     try { return JSON.parse(Buffer.concat(chunks).toString('utf8') || '{}'); } catch { return undefined; }
   }
 
-  async function upstream(path, { method = 'GET', token, body, origin = base, idem } = {}) {
+  async function upstream(path, { method = 'GET', token, body, origin = idOrigin, idem } = {}) {
     const headers = { Accept: path.includes('/documentos/') ? 'application/pdf' : 'application/json' };
     if (token) headers.Authorization = `Bearer ${token}`;
     if (idem) headers['Idempotency-Key'] = idem;
@@ -95,7 +162,7 @@ export function createAuthProxy({ base = process.env.IDENTITY_BASE_URL || DEFAUL
     }
     const text = await r.text();
     let data = null; try { data = text ? JSON.parse(text) : null; } catch { /* corpo não-JSON do upstream */ }
-    return { status: r.status, data, location: r.headers?.get('location') };
+    return { status: r.status, data, location: r.headers?.get('location'), cid: r.headers?.get('x-correlation-id') };
   }
 
   // Chama o upstream com o token da sessão; em 401 renova uma vez com o refresh token e repete.
@@ -120,7 +187,7 @@ export function createAuthProxy({ base = process.env.IDENTITY_BASE_URL || DEFAUL
   // Repassa <path> ao módulo em <origin> com o token da sessão (o navegador nunca o vê). Status e corpo do módulo passam como vieram.
   // Só os parâmetros de `query` seguem; em POST e PATCH, o corpo JSON (até MAX_BODY); o Idempotency-Key, se bem formado.
   // `local` reescreve o Location para o caminho do proxy.
-  async function repasse(req, res, { origin, path, query, nome, local }) {
+  async function repasse(req, res, { origin, path, query, nome, local, idemRe = IDEMPOTENCY_KEY }) {
     if (!key) return problem(res, 500, 'ERR-CONFIG', 'SESSION_SECRET não configurado no servidor');
     const session = sessionOf(req);
     if (!session) return problem(res, 401, 'ERR-AUTH-002', 'Sem sessão');
@@ -128,7 +195,7 @@ export function createAuthProxy({ base = process.env.IDENTITY_BASE_URL || DEFAUL
     if (['POST', 'PATCH', 'PUT'].includes(req.method) && (body = await readJson(req)) === undefined) return problem(res, 400, 'ERR-BAD-REQUEST', 'Envie um corpo JSON');
     const before = { access: session.access, refresh: session.refresh };
     const q = new URLSearchParams([...new URL(req.url, 'http://local').searchParams].filter(([k]) => query.includes(k)));
-    const idem = IDEMPOTENCY_KEY.test(req.headers['idempotency-key'] || '') ? req.headers['idempotency-key'] : undefined;
+    const idem = idemRe.test(req.headers['idempotency-key'] || '') ? req.headers['idempotency-key'] : undefined;
     try {
       const r = await authed(session, `${path}${q.size ? `?${q}` : ''}`, { origin, method: req.method, body, idem });
       persist(req, res, session, before);
@@ -138,7 +205,8 @@ export function createAuthProxy({ base = process.env.IDENTITY_BASE_URL || DEFAUL
         return res.end(r.pdf);
       }
       const loc = r.location && local?.(r.location);
-      send(res, r.status, r.data ?? { status: r.status, code: 'ERR-UPSTREAM', detail: `Resposta inválida do ${nome}` }, loc ? { Location: loc } : {});
+      const extra = { ...(loc && { Location: loc }), ...(/^[\w.-]{1,128}$/.test(r.cid || '') && { 'X-Correlation-Id': r.cid }) };
+      send(res, r.status, r.data ?? { status: r.status, code: 'ERR-UPSTREAM', detail: `Resposta inválida do ${nome}` }, extra);
     } catch {
       problem(res, 502, 'ERR-UPSTREAM', `${nome} indisponível`);
     }
@@ -146,33 +214,77 @@ export function createAuthProxy({ base = process.env.IDENTITY_BASE_URL || DEFAUL
 
   // Devolve true quando tratou a requisição.
   async function handle(req, res, pathname) {
-    // /api/logistica/<rota> -> <logisticaBase>/api/v1/logistica/<rota>; /api/transportadoras/<rota> -> <transportadorasBase>/api/v1/transportadoras/<rota>
-    const modulo = logisticaBase && Object.keys(GRUPO5).find((p) => pathname.startsWith(`${p}/`));
+    // /api/logistica/<rota> -> <logOrigin>/api/v1/logistica/<rota>; /api/transportadoras/<rota> -> <trpOrigin>/api/v1/transportadoras/<rota>
+    const modulo = logOrigin && Object.keys(GRUPO5).find((p) => pathname.startsWith(`${p}/`));
     if (modulo) {
       const { nome, query, rotas } = GRUPO5[modulo];
       const rota = pathname.slice(modulo.length);
       if (!Object.hasOwn(rotas, req.method) || !rotas[req.method].test(rota)) return false;
-      const origin = modulo === '/api/transportadoras' ? transportadorasBase || logisticaBase : logisticaBase;
+      const origin = modulo === '/api/transportadoras' ? trpOrigin || logOrigin : logOrigin;
       await repasse(req, res, { origin, path: `/api/v1${modulo.slice('/api'.length)}${rota}`, query, nome });
       return true;
     }
-    // GET|POST /api/demandas e GET|DELETE /api/demandas/{id} -> <demandaBase>/api/v1/demandas[/{id}]
-    if (demandaBase && /^\/api\/demandas(\/|$)/.test(pathname)) {
+    // GET|POST /api/demandas e GET|DELETE /api/demandas/{id} -> <demOrigin>/api/v1/demandas[/{id}]
+    if (demOrigin && /^\/api\/demandas(\/|$)/.test(pathname)) {
       const id = pathname.slice('/api/demandas'.length);
       const metodos = id === '' ? DEMANDAS_METODOS[''] : UUID.test(id) ? DEMANDAS_METODOS.id : [];
       if (!metodos.includes(req.method)) return false;
       await repasse(req, res, {
-        origin: demandaBase, path: `/api/v1/demandas${id}`, query: ['page', 'size', 'sort'], nome: 'serviço de Demandas',
+        origin: demOrigin, path: `/api/v1/demandas${id}`, query: ['page', 'size', 'sort'], nome: 'serviço de Demandas',
         local: (l) => { const m = /\/api\/v1\/demandas(\/[^/?#]+)$/.exec(l); return m && `/api/demandas${m[1]}`; },
       });
       return true;
     }
-    // /api/pedidos[/{uuid}[/historico|/destino]] -> <pedidosBase>/api/v1/pedidos/... (o nginx da frente já leva /api/v1/* direto aos serviços)
-    if (pedidosBase && /^\/api\/pedidos(\/|$)/.test(pathname)) {
+    // /api/pedidos[/{uuid}[/historico|/destino]] -> <pedOrigin>/api/v1/pedidos/... (o nginx da frente já leva /api/v1/* direto aos serviços)
+    if (pedOrigin && /^\/api\/pedidos(\/|$)/.test(pathname)) {
       const rota = pathname.slice('/api/pedidos'.length);
       const r = PEDIDOS.find(([m, re]) => m === req.method && re.test(rota));
       if (!r) return false;
-      await repasse(req, res, { origin: pedidosBase, path: `/api/v1/pedidos${rota}`, query: r[2], nome: 'serviço de Pedidos' });
+      await repasse(req, res, { origin: pedOrigin, path: `/api/v1/pedidos${rota}`, query: r[2], nome: 'serviço de Pedidos', idemRe: IDEMPOTENCY_KEY_128 });
+      return true;
+    }
+    // /api/produtos[/{id}] -> <produtosOrigin>/api/v1/produtos[/{id}] (issue #30)
+    if (produtosOrigin && /^\/api\/produtos(\/|$)/.test(pathname)) {
+      const rota = pathname.slice('/api/produtos'.length);
+      const r = PRODUTOS_ROTAS.find(([m, re]) => m === req.method && re.test(rota));
+      if (!r) return false;
+      await repasse(req, res, {
+        origin: produtosOrigin, path: `/api/v1/produtos${rota}`, query: r[2], nome: 'serviço de Produtos',
+        local: (l) => { const m = /\/api\/v1\/produtos(\/[^/?#]+)$/.exec(l); return m && `/api/produtos${m[1]}`; },
+      });
+      return true;
+    }
+    // /api/fornecimentos[/{id}] -> <fornecimentosOrigin>/api/v1/fornecimentos[/{id}] (issue #30)
+    if (fornecimentosOrigin && /^\/api\/fornecimentos(\/|$)/.test(pathname)) {
+      const rota = pathname.slice('/api/fornecimentos'.length);
+      const r = FORNECIMENTOS_ROTAS.find(([m, re]) => m === req.method && re.test(rota));
+      if (!r) return false;
+      await repasse(req, res, {
+        origin: fornecimentosOrigin, path: `/api/v1/fornecimentos${rota}`, query: r[2], nome: 'serviço de Fornecimentos',
+        local: (l) => { const m = /\/api\/v1\/fornecimentos(\/[^/?#]+)$/.exec(l); return m && `/api/fornecimentos${m[1]}`; },
+      });
+      return true;
+    }
+    // /api/mercado/* -> <mercadoOrigin>/api/v1/mercado/* (issue #24)
+    if (mercadoOrigin && /^\/api\/mercado(\/|$)/.test(pathname)) {
+      const rota = pathname.slice('/api/mercado'.length);
+      const r = MERCADO_ROTAS.find(([m, re]) => m === req.method && re.test(rota));
+      if (!r) return false;
+      await repasse(req, res, {
+        origin: mercadoOrigin, path: `/api/v1/mercado${rota}`, query: r[2], nome: 'serviço de Mercado', idemRe: IDEMPOTENCY_KEY_128,
+        local: (l) => { const m = /\/api\/v1\/mercado(\/[^?#]+)$/.exec(l); return m && `/api/mercado${m[1]}`; },
+      });
+      return true;
+    }
+    // /api/negociacoes[/*] -> <negociacaoOrigin>/api/v1/negociacoes[/*] (issue #24)
+    if (negociacaoOrigin && /^\/api\/negociacoes(\/|$)/.test(pathname)) {
+      const rota = pathname.slice('/api/negociacoes'.length);
+      const r = NEGOCIACOES_ROTAS.find(([m, re]) => m === req.method && re.test(rota));
+      if (!r) return false;
+      await repasse(req, res, {
+        origin: negociacaoOrigin, path: `/api/v1/negociacoes${rota}`, query: r[2], nome: 'serviço de Negociação', idemRe: IDEMPOTENCY_KEY_128,
+        local: (l) => { const m = /\/api\/v1\/negociacoes(\/[^?#]+)$/.exec(l); return m && `/api/negociacoes${m[1]}`; },
+      });
       return true;
     }
     try {
@@ -194,7 +306,14 @@ export function createAuthProxy({ base = process.env.IDENTITY_BASE_URL || DEFAUL
         const r = await upstream('/api/v1/auth/login', { method: 'POST', body });
         if (r.status !== 200 || !r.data?.access_token) { relay(res, r); return true; }
         const { id, email, name } = r.data.user ?? {};
-        const session = { access: r.data.access_token, refresh: r.data.refresh_token, user: { id, email, name } };
+        const contexts = Array.isArray(r.data.available_contexts)
+          ? r.data.available_contexts.map((c) => ({
+            tenant_id: c.tenant_id,
+            ...(c.legal_name && { legal_name: c.legal_name }),
+            available_scopes: Array.isArray(c.available_scopes) ? c.available_scopes : [],
+          }))
+          : [];
+        const session = { access: r.data.access_token, refresh: r.data.refresh_token, user: { id, email, name }, contexts };
         send(res, 200, { user: session.user, contexts: r.data.available_contexts, context: r.data.context ?? null }, { 'Set-Cookie': cookie(req, seal(session), r.data.refresh_expires_in ?? 900) });
         return true;
       }
@@ -205,10 +324,18 @@ export function createAuthProxy({ base = process.env.IDENTITY_BASE_URL || DEFAUL
         const b = await readJson(req);
         if (!b || !b.tenant_id || !b.scope) { problem(res, 400, 'ERR-BAD-REQUEST', 'Envie JSON com tenant_id e scope'); return true; }
         const r = await authed(session, '/api/v1/auth/switch-context', { method: 'POST', body: { view_mode: 'SINGLE', target_scope: b.scope, target_tenant_id: b.tenant_id } });
-        if (r.status === 200 && r.data?.access_token) { session.access = r.data.access_token; persist(req, res, session, before); send(res, 200, { context: r.data.context }); } else relay(res, r);
+        if (r.status === 200 && r.data?.access_token) {
+          session.access = r.data.access_token;
+          if (r.data.refresh_token) session.refresh = r.data.refresh_token;
+          persist(req, res, session, before);
+          send(res, 200, { context: r.data.context });
+        } else relay(res, r);
       } else if (route === 'GET /api/auth/me') {
         const r = await authed(session, '/api/v1/auth/me');
-        if (r.status === 200 && r.data) { persist(req, res, session, before); send(res, 200, { ...r.data, user: session.user }); } else relay(res, r);
+        if (r.status === 200 && r.data) {
+          persist(req, res, session, before);
+          send(res, 200, { ...(session.contexts?.length ? { available_contexts: session.contexts } : {}), ...r.data, user: session.user });
+        } else relay(res, r);
       } else {
         await authed(session, '/api/v1/auth/logout', { method: 'POST' }).catch(() => {}); // o cookie cai mesmo se o upstream falhar
         send(res, 204, null, { 'Set-Cookie': cookie(req, '', 0) });
@@ -223,5 +350,9 @@ export function createAuthProxy({ base = process.env.IDENTITY_BASE_URL || DEFAUL
   handle.logistica = !!logisticaBase;
   handle.demandas = !!demandaBase;
   handle.pedidos = !!pedidosBase;
+  handle.produtos = !!produtosOrigin;
+  handle.fornecimentos = !!fornecimentosOrigin;
+  handle.mercado = !!mercadoOrigin;
+  handle.negociacoes = !!negociacaoOrigin;
   return handle;
 }

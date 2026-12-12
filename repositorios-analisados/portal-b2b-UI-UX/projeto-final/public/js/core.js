@@ -3,7 +3,7 @@
 // MOCK: nenhum dado sai do navegador; não há backend, autenticação nem GPS.
 import * as L from './logic.js';
 import { createPedidosApi, AGORA_REF } from './pedidos.js';
-import { createMercadoApi } from './mercado.js';
+import { createMercadoApi, PRODUTOS } from './mercado.js';
 import { createNegociacaoApi } from './negociacao.js';
 
 export const PROFILES = {
@@ -17,7 +17,9 @@ export const PROFILES = {
 
 export const ROUTES = {
   '/dashboard': { page: 'dashboard', perfil: 'comprador', menu: 'dashboard', title: 'Visão geral' },
+  '/produtos': { page: 'produtos', perfis: ['comprador', 'fornecedor', 'admin'], menu: 'produtos', title: 'Produtos' },
   '/fornecimentos': { page: 'fornecimentos', perfis: ['fornecedor', 'admin'], menu: 'fornecimentos', title: 'Fornecimentos' },
+  '/demandas': { page: 'demandas', perfil: 'comprador', menu: 'demandas', title: 'Demandas' },
   '/demandas/nova': { page: 'demanda', perfil: 'comprador', menu: 'demandas', title: 'Nova demanda' },
   '/negociacoes/NG-2048': { page: 'negociacao', perfil: 'comprador', menu: 'negociacoes', title: 'Negociação #NG-2048' },
   '/pedidos/PD-4578': { page: 'pedido', perfil: 'comprador', menu: 'pedidos', title: 'Pedido #4578' },
@@ -60,6 +62,32 @@ export function matchRoute(path) {
 }
 export const routePerfis = (route) => route.perfis || [route.perfil];
 
+const firstMercadoProdutoId = (s) => {
+  const first = s.produtos && s.data?.produtos?._realLoaded && s.data.produtos.find((p) => /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(p.produto_id ?? p.id ?? ''));
+  return first ? (first.produto_id ?? first.id) : PRODUTOS[0].produtoId;
+};
+
+export const MENU = [
+  { key: 'dashboard', label: 'Visão geral', href: () => '/dashboard', icon: '⌂' },
+  { key: 'produtos', label: 'Produtos', href: () => '/produtos', icon: '◇' },
+  { key: 'fornecimentos', label: 'Fornecimentos', href: () => '/fornecimentos', icon: '▣' },
+  { key: 'demandas', label: 'Demandas', href: (s) => (s.demandas ? '/demandas' : '/demandas/nova'), icon: '▤' },
+  // Mercado (issue #5): fica entre a Demanda e a Negociação. Comprador entra pela vitrine; fornecedor, pelo próprio mercado.
+  { key: 'mercado', label: 'Mercado', href: (s) => (s.perfil === 'fornecedor' ? '/mercado/fornecedor' : `/mercado/produtos/${firstMercadoProdutoId(s)}/ofertas`), icon: '◈', perfis: ['comprador', 'fornecedor'] },
+  { key: 'negociacoes', label: 'Negociações', href: () => '/negociacoes', icon: '⇄' },
+  { key: 'pedidos', label: 'Pedidos', href: () => '/pedidos', icon: '☰' },
+  { key: 'fretes', label: 'Fretes', href: (s) => (s.perfil === 'comprador' ? (s.logistica ? '/fretes/entregas' : '/fretes/entregas/FR-1084') : '/fretes/solicitacoes'), icon: '⛟', perfis: ['comprador', 'transportadora'] },
+];
+
+export function visibleMenu(s = state) {
+  return MENU.flatMap((m) => {
+    const href = m.href(s);
+    const r = matchRoute(href);
+    const allowed = m.perfis || (r ? routePerfis(r) : []);
+    return allowed.includes(s.perfil) ? [{ ...m, resolvedHref: href }] : [];
+  });
+}
+
 export const MOCK_LABELS = {
   latencia: 'Atraso de 800 ms nas leituras e envios',
   falhaLeitura: 'Falha de leitura (carga de listas e blocos)',
@@ -75,7 +103,14 @@ export const state = {
   fixtures: null,
   perfil: 'comprador',
   logistica: false, // true quando o servidor repassa /api/logistica/* ao módulo do grupo 5 (identidade real + LOGISTICA_BASE_URL)
+  demandas: false, // true quando o servidor repassa /api/demandas/* ao demanda-service (identidade real + DEMANDA_BASE_URL)
   pedidos: false, // true quando o servidor repassa /api/pedidos/* ao pedidos-service (identidade real + PEDIDOS_BASE_URL)
+  produtos: false, // true quando o servidor repassa /api/produtos/* ao produtos-service (identidade real + PRODUTOS_BASE_URL)
+  fornecimentos: false, // true quando o servidor repassa /api/fornecimentos/* ao fornecimentos-service (identidade real + FORNECIMENTOS_BASE_URL)
+  mercado: false, // true quando o servidor repassa /api/mercado/* ao mercado-service (identidade real + MERCADO_BASE_URL)
+  negociacoes: false, // true quando o servidor repassa /api/negociacoes/* ao negociacao-service (identidade real + NEGOCIACAO_BASE_URL)
+  tenantId: null,
+  legalName: '',
   forDataset: 'FOR-A',
   data: null,
   counters: null,
@@ -118,7 +153,7 @@ export function buildData() {
       aoAbrir: (e) => (e.modo === 'LEILAO_DIRETO' ? negociacaoApi.abrirLeilao({ ...e, disponivelEm: now() + 15000 }) : negociacaoApi.abrirDireta({ ...e, disponivelEm: now() + 15000 })),
     }),
   };
-  state.counters = { FOR: 0, DEM: 0, CTP: 0, COT: 0, OCR: 0 };
+  state.counters = { FOR: 0, PRD: 0, DEM: 0, CTP: 0, COT: 0, OCR: 0 };
   state.drafts = { demanda: null };
 }
 
@@ -160,8 +195,7 @@ export async function loadBlock(el, { label, load, render, isEmpty = (d) => Arra
   el.removeAttribute('aria-busy');
   if (state.mocks.falhaLeitura) {
     el.innerHTML = `<div class="state state-error" role="alert"><p><strong>Erro:</strong> não foi possível carregar ${esc(label)} (falha simulada). Nenhum dado foi alterado.</p>
-      <div class="row-actions"><button type="button" class="btn btn-secondary" data-retry>Tentar novamente</button>
-      <button type="button" class="btn btn-ghost" data-open-demo>Abrir painel demo</button></div></div>`;
+      <div class="row-actions"><button type="button" class="btn btn-secondary" data-retry>Tentar novamente</button></div></div>`;
     el.querySelector('[data-retry]').addEventListener('click', () => loadBlock(el, { label, load, render, isEmpty, renderEmpty, token }));
     return;
   }
@@ -189,8 +223,7 @@ export async function submitDemo({ button, busyText = 'Enviando…', onSuccess, 
 
 export function sendErrorHtml(what) {
   return `<p><strong>Erro:</strong> ${esc(what)} não foi concluído (falha simulada de envio). Seus dados foram mantidos; nenhum registro foi criado.</p>
-    <div class="row-actions"><button type="submit" class="btn btn-secondary" data-retry-submit>Tentar novamente</button>
-    <button type="button" class="btn btn-ghost" data-open-demo>Abrir painel demo</button></div>`;
+    <div class="row-actions"><button type="submit" class="btn btn-secondary" data-retry-submit>Tentar novamente</button></div>`;
 }
 
 // ---------- Avisos ----------
