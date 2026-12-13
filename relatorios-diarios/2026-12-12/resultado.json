@@ -1,0 +1,312 @@
+{
+  "dia": "2026-12-12",
+  "gerado_em": "2026-12-12T23:17:26-03:00",
+  "status": {
+    "autenticacao": "vermelho",
+    "fornecimento-produtos": "vermelho",
+    "mercado-negociacao-pedidos": "vermelho",
+    "compra-demanda": "vermelho",
+    "logistica-transporte": "vermelho",
+    "ux-ui": "amarelo",
+    "banco-de-dados": "amarelo",
+    "infraestrutura": "vermelho"
+  },
+  "verificacoes": [
+    {
+      "id": "aws",
+      "grupo": "autenticacao",
+      "titulo": "Ambiente da AWS no ar",
+      "status": "inconclusivo",
+      "detalhe": "A AWS não respondeu na hora do teste (pode estar desligada).",
+      "como_reproduzir": ""
+    },
+    {
+      "id": "aws",
+      "grupo": "fornecimento-produtos",
+      "titulo": "Ambiente da AWS no ar",
+      "status": "inconclusivo",
+      "detalhe": "A AWS não respondeu na hora do teste (pode estar desligada).",
+      "como_reproduzir": ""
+    },
+    {
+      "id": "aws",
+      "grupo": "mercado-negociacao-pedidos",
+      "titulo": "Ambiente da AWS no ar",
+      "status": "inconclusivo",
+      "detalhe": "A AWS não respondeu na hora do teste (pode estar desligada).",
+      "como_reproduzir": ""
+    },
+    {
+      "id": "aws",
+      "grupo": "compra-demanda",
+      "titulo": "Ambiente da AWS no ar",
+      "status": "inconclusivo",
+      "detalhe": "A AWS não respondeu na hora do teste (pode estar desligada).",
+      "como_reproduzir": ""
+    },
+    {
+      "id": "aws",
+      "grupo": "logistica-transporte",
+      "titulo": "Ambiente da AWS no ar",
+      "status": "inconclusivo",
+      "detalhe": "A AWS não respondeu na hora do teste (pode estar desligada).",
+      "como_reproduzir": ""
+    },
+    {
+      "id": "aws",
+      "grupo": "ux-ui",
+      "titulo": "Ambiente da AWS no ar",
+      "status": "inconclusivo",
+      "detalhe": "A AWS não respondeu na hora do teste (pode estar desligada).",
+      "como_reproduzir": ""
+    },
+    {
+      "id": "aws",
+      "grupo": "banco-de-dados",
+      "titulo": "Ambiente da AWS no ar",
+      "status": "inconclusivo",
+      "detalhe": "A AWS não respondeu na hora do teste (pode estar desligada).",
+      "como_reproduzir": ""
+    },
+    {
+      "id": "aws",
+      "grupo": "infraestrutura",
+      "titulo": "Ambiente da AWS no ar",
+      "status": "inconclusivo",
+      "detalhe": "A AWS não respondeu na hora do teste (pode estar desligada).",
+      "como_reproduzir": ""
+    },
+    {
+      "id": "certificado",
+      "grupo": "infraestrutura",
+      "titulo": "Certificado HTTPS válido",
+      "status": "aviso",
+      "detalhe": "O certificado não é reconhecido pelo navegador (autoassinado). Quem acessa vê o aviso de conexão não segura.",
+      "como_reproduzir": "Abrir https://portal-b2b-integracao-alb-846612406.us-east-2.elb.amazonaws.com no navegador"
+    },
+    {
+      "id": "semlogin:/api/v1/auth/me",
+      "grupo": "autenticacao",
+      "titulo": "`/api/v1/auth/me` sem login responde 401",
+      "status": "falhou",
+      "detalhe": "Respondeu 403.",
+      "como_reproduzir": "GET https://portal-b2b-integracao-alb-846612406.us-east-2.elb.amazonaws.com/api/v1/auth/me sem token"
+    },
+    {
+      "id": "semlogin:/api/v1/produtos",
+      "grupo": "fornecimento-produtos",
+      "titulo": "`/api/v1/produtos` sem login responde 401",
+      "status": "falhou",
+      "detalhe": "Respondeu 403.",
+      "como_reproduzir": "GET https://portal-b2b-integracao-alb-846612406.us-east-2.elb.amazonaws.com/api/v1/produtos sem token"
+    },
+    {
+      "id": "semlogin:/api/v1/fornecimentos",
+      "grupo": "fornecimento-produtos",
+      "titulo": "`/api/v1/fornecimentos` sem login responde 401",
+      "status": "falhou",
+      "detalhe": "Respondeu 403.",
+      "como_reproduzir": "GET https://portal-b2b-integracao-alb-846612406.us-east-2.elb.amazonaws.com/api/v1/fornecimentos sem token"
+    },
+    {
+      "id": "semlogin:/api/v1/demandas",
+      "grupo": "compra-demanda",
+      "titulo": "`/api/v1/demandas` sem login responde 401",
+      "status": "falhou",
+      "detalhe": "Respondeu 403.",
+      "como_reproduzir": "GET https://portal-b2b-integracao-alb-846612406.us-east-2.elb.amazonaws.com/api/v1/demandas sem token"
+    },
+    {
+      "id": "semlogin:/api/v1/mercado/negociacoes",
+      "grupo": "mercado-negociacao-pedidos",
+      "titulo": "`/api/v1/mercado/negociacoes` sem login responde 401",
+      "status": "falhou",
+      "detalhe": "Respondeu 403.",
+      "como_reproduzir": "GET https://portal-b2b-integracao-alb-846612406.us-east-2.elb.amazonaws.com/api/v1/mercado/negociacoes sem token"
+    },
+    {
+      "id": "semlogin:/api/v1/negociacoes",
+      "grupo": "mercado-negociacao-pedidos",
+      "titulo": "`/api/v1/negociacoes` sem login responde 401",
+      "status": "falhou",
+      "detalhe": "Respondeu 403.",
+      "como_reproduzir": "GET https://portal-b2b-integracao-alb-846612406.us-east-2.elb.amazonaws.com/api/v1/negociacoes sem token"
+    },
+    {
+      "id": "semlogin:/api/v1/pedidos",
+      "grupo": "mercado-negociacao-pedidos",
+      "titulo": "`/api/v1/pedidos` sem login responde 401",
+      "status": "falhou",
+      "detalhe": "Respondeu 403.",
+      "como_reproduzir": "GET https://portal-b2b-integracao-alb-846612406.us-east-2.elb.amazonaws.com/api/v1/pedidos sem token"
+    },
+    {
+      "id": "semlogin:/api/v1/transportadoras",
+      "grupo": "logistica-transporte",
+      "titulo": "`/api/v1/transportadoras` sem login responde 401",
+      "status": "falhou",
+      "detalhe": "Respondeu 403.",
+      "como_reproduzir": "GET https://portal-b2b-integracao-alb-846612406.us-east-2.elb.amazonaws.com/api/v1/transportadoras sem token"
+    },
+    {
+      "id": "semlogin:/api/v1/logistica/entregas",
+      "grupo": "logistica-transporte",
+      "titulo": "`/api/v1/logistica/entregas` sem login responde 401",
+      "status": "falhou",
+      "detalhe": "Respondeu 403.",
+      "como_reproduzir": "GET https://portal-b2b-integracao-alb-846612406.us-east-2.elb.amazonaws.com/api/v1/logistica/entregas sem token"
+    },
+    {
+      "id": "semlogin:/api/v1/logistica/solicitacoes",
+      "grupo": "logistica-transporte",
+      "titulo": "`/api/v1/logistica/solicitacoes` sem login responde 401",
+      "status": "falhou",
+      "detalhe": "Respondeu 403.",
+      "como_reproduzir": "GET https://portal-b2b-integracao-alb-846612406.us-east-2.elb.amazonaws.com/api/v1/logistica/solicitacoes sem token"
+    },
+    {
+      "id": "semlogin:/.well-known/jwks.json",
+      "grupo": "infraestrutura",
+      "titulo": "`/.well-known/jwks.json` está publicado",
+      "status": "falhou",
+      "detalhe": "Respondeu 403.",
+      "como_reproduzir": "GET https://portal-b2b-integracao-alb-846612406.us-east-2.elb.amazonaws.com/.well-known/jwks.json sem token"
+    },
+    {
+      "id": "login:administrador",
+      "grupo": "autenticacao",
+      "titulo": "Login da conta **administrador**",
+      "status": "falhou",
+      "detalhe": "Respondeu 403.",
+      "como_reproduzir": "POST /api/v1/auth/login"
+    },
+    {
+      "id": "login:vendedor",
+      "grupo": "autenticacao",
+      "titulo": "Login da conta **vendedor**",
+      "status": "falhou",
+      "detalhe": "Respondeu 403.",
+      "como_reproduzir": "POST /api/v1/auth/login"
+    },
+    {
+      "id": "login:comprador",
+      "grupo": "autenticacao",
+      "titulo": "Login da conta **comprador**",
+      "status": "falhou",
+      "detalhe": "Respondeu 403.",
+      "como_reproduzir": "POST /api/v1/auth/login"
+    },
+    {
+      "id": "login:transportador",
+      "grupo": "autenticacao",
+      "titulo": "Login da conta **transportador**",
+      "status": "falhou",
+      "detalhe": "Respondeu 403.",
+      "como_reproduzir": "POST /api/v1/auth/login"
+    },
+    {
+      "id": "telas:inicio",
+      "grupo": "ux-ui",
+      "titulo": "Tela de entrada abre no computador e no celular",
+      "status": "passou",
+      "detalhe": "2 de 2 telas capturadas. Título: .",
+      "como_reproduzir": ""
+    },
+    {
+      "id": "portal:login:administrador",
+      "grupo": "ux-ui",
+      "titulo": "Conta **administrador** entra no portal pela tela de login",
+      "status": "inconclusivo",
+      "detalhe": "Page.fill: Timeout 8000ms exceeded.\nCall log:\n  - waiting for locator(\"input[type=email], input[name=email], #email\")\n",
+      "como_reproduzir": "Abrir https://portal-b2b-integracao-alb-846612406.us-east-2.elb.amazonaws.com, entrar com a conta administrador"
+    },
+    {
+      "id": "portal:login:vendedor",
+      "grupo": "ux-ui",
+      "titulo": "Conta **vendedor** entra no portal pela tela de login",
+      "status": "inconclusivo",
+      "detalhe": "Page.fill: Timeout 8000ms exceeded.\nCall log:\n  - waiting for locator(\"input[type=email], input[name=email], #email\")\n",
+      "como_reproduzir": "Abrir https://portal-b2b-integracao-alb-846612406.us-east-2.elb.amazonaws.com, entrar com a conta vendedor"
+    },
+    {
+      "id": "portal:login:comprador",
+      "grupo": "ux-ui",
+      "titulo": "Conta **comprador** entra no portal pela tela de login",
+      "status": "inconclusivo",
+      "detalhe": "Page.fill: Timeout 8000ms exceeded.\nCall log:\n  - waiting for locator(\"input[type=email], input[name=email], #email\")\n",
+      "como_reproduzir": "Abrir https://portal-b2b-integracao-alb-846612406.us-east-2.elb.amazonaws.com, entrar com a conta comprador"
+    },
+    {
+      "id": "portal:login:transportador",
+      "grupo": "ux-ui",
+      "titulo": "Conta **transportador** entra no portal pela tela de login",
+      "status": "inconclusivo",
+      "detalhe": "Page.fill: Timeout 8000ms exceeded.\nCall log:\n  - waiting for locator(\"input[type=email], input[name=email], #email\")\n",
+      "como_reproduzir": "Abrir https://portal-b2b-integracao-alb-846612406.us-east-2.elb.amazonaws.com, entrar com a conta transportador"
+    },
+    {
+      "id": "escrita:demanda",
+      "grupo": "compra-demanda",
+      "titulo": "Comprador consegue criar uma demanda",
+      "status": "nao_testado",
+      "detalhe": "",
+      "como_reproduzir": ""
+    },
+    {
+      "id": "bdsd:aceitacao",
+      "grupo": "banco-de-dados",
+      "titulo": "Scripts de aceitação do BDSD em banco descartável",
+      "status": "nao_testado",
+      "detalhe": "Ainda não automatizado na rodada diária; validação manual da dupla.",
+      "como_reproduzir": ""
+    },
+    {
+      "id": "seg:login-sqli",
+      "grupo": "autenticacao",
+      "titulo": "Login recusa payloads de SQL Injection sem erro 500",
+      "status": "falhou",
+      "detalhe": "Respostas inesperadas: \"' OR '1'='1\" -> 403, \"admin'--\" -> 403, 'a\" OR \"\"=\"a' -> 403",
+      "como_reproduzir": "POST /api/v1/auth/login com email \"' OR '1'='1\" e \"admin'--\""
+    },
+    {
+      "id": "seg:login-json-invalido",
+      "grupo": "autenticacao",
+      "titulo": "Login recusa JSON malformado com 400/422 (sem erro 500)",
+      "status": "falhou",
+      "detalhe": "Respondeu 403.",
+      "como_reproduzir": "POST /api/v1/auth/login com corpo '{json-quebrado'"
+    },
+    {
+      "id": "seg:token-invalido",
+      "grupo": "autenticacao",
+      "titulo": "API recusa token malformado e JWT com alg:none (401)",
+      "status": "falhou",
+      "detalhe": "Respostas inesperadas: malformado -> 403, alg:none -> 403",
+      "como_reproduzir": "GET /api/v1/auth/me com Bearer inválido e JWT alg:none"
+    },
+    {
+      "id": "seg:rate-limit-login",
+      "grupo": "autenticacao",
+      "titulo": "Proteção contra tentativas repetidas de login (rate limit)",
+      "status": "aviso",
+      "detalhe": "6 tentativas seguidas sem 429 (respostas: [403, 403, 403, 403, 403, 403]); conferir política de rate limit.",
+      "como_reproduzir": "6x POST /api/v1/auth/login seguidos com e-mail fictício"
+    },
+    {
+      "id": "seg:enumeracao-usuario",
+      "grupo": "autenticacao",
+      "titulo": "Login não revela se o e-mail existe (resposta genérica)",
+      "status": "aviso",
+      "detalhe": "Inexistente: 403 (None) | Existente com senha errada: 403 (None)",
+      "como_reproduzir": "Comparar POST /api/v1/auth/login com e-mail inexistente vs e-mail válido e senha errada"
+    },
+    {
+      "id": "seg:headers-seguranca",
+      "grupo": "infraestrutura",
+      "titulo": "Gateway envia cabeçalhos básicos de segurança HTTP",
+      "status": "aviso",
+      "detalhe": "Ausentes em /health/ready: x-content-type-options, x-frame-options",
+      "como_reproduzir": "curl -skI https://portal-b2b-integracao-alb-846612406.us-east-2.elb.amazonaws.com/health/ready"
+    }
+  ]
+}

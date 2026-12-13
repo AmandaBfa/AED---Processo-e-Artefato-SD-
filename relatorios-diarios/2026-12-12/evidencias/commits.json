@@ -1,0 +1,54 @@
+{
+  "coletado_em": "2026-12-12T23:17:19-03:00",
+  "dia": "2026-12-12",
+  "grupos": {
+    "autenticacao": {
+      "repo": "Matheus-Allvz/Identity-Service",
+      "commits": null,
+      "erro": "error connecting to api.github.com\ncheck your internet connection or https://githubstatus.com",
+      "ultimo": null
+    },
+    "fornecimento-produtos": {
+      "repo": "davicalvarenga/Sistema-MicServ-SD",
+      "commits": null,
+      "erro": "error connecting to api.github.com\ncheck your internet connection or https://githubstatus.com",
+      "ultimo": null
+    },
+    "mercado-negociacao-pedidos": {
+      "repo": "brunnoalexcson/portal-b2b-mercado-negociacao-pedidos",
+      "commits": null,
+      "erro": "error connecting to api.github.com\ncheck your internet connection or https://githubstatus.com",
+      "ultimo": null
+    },
+    "compra-demanda": {
+      "repo": "LuccaStuart/portal-b2b-compra-demanda",
+      "commits": null,
+      "erro": "error connecting to api.github.com\ncheck your internet connection or https://githubstatus.com",
+      "ultimo": null
+    },
+    "logistica-transporte": {
+      "repo": "ArrozbR/portal-b2b-logistica-transporte",
+      "commits": null,
+      "erro": "error connecting to api.github.com\ncheck your internet connection or https://githubstatus.com",
+      "ultimo": null
+    },
+    "ux-ui": {
+      "repo": "HugoParzival007/portal-b2b-UI-UX",
+      "commits": null,
+      "erro": "error connecting to api.github.com\ncheck your internet connection or https://githubstatus.com",
+      "ultimo": null
+    },
+    "banco-de-dados": {
+      "repo": "zzMaverick/BDSD",
+      "commits": null,
+      "erro": "error connecting to api.github.com\ncheck your internet connection or https://githubstatus.com",
+      "ultimo": null
+    },
+    "infraestrutura": {
+      "repo": "Printf-PedroCardoso/portal-b2b-kit-infra",
+      "commits": null,
+      "erro": "error connecting to api.github.com\ncheck your internet connection or https://githubstatus.com",
+      "ultimo": null
+    }
+  }
+}
