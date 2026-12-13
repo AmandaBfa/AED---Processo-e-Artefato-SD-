@@ -1,10 +1,32 @@
-// Identidade real via Identity-Service (só quando o servidor sobe com AUTH_MODE=identity).
+// Identidade real via Identity-Service.
 // Fala apenas com o proxy same-origin /api/auth/*: o token fica no servidor, em cookie httpOnly.
 // Sem dependências do DOM no carregamento do módulo (os testes importam perfilOf em Node).
 
 // Escopo do Identity -> perfil do portal. Papel sem entrada aqui (ex.: SUPPORT_AGENT) é recusado no login.
 export const SCOPE_TO_PERFIL = { BUYER: 'comprador', SUPPLIER: 'fornecedor', CARRIER: 'transportadora', TENANT_ADMIN: 'admin' };
 export const perfilOf = (context) => SCOPE_TO_PERFIL[context?.active_scope];
+
+export const PROFILES = {
+  comprador: { label: 'Comprador', home: '/dashboard' },
+  fornecedor: { label: 'Fornecedor', home: '/fornecimentos' },
+  transportadora: { label: 'Transportadora', home: '/fretes/solicitacoes' },
+  admin: { label: 'Administrador da empresa', home: '/pedidos' },
+  suporte: { label: 'Suporte (somente leitura)', home: '/pedidos' },
+};
+
+export function availableContextOptions(contexts, current = null) {
+  return (Array.isArray(contexts) ? contexts : []).flatMap((c) =>
+    (Array.isArray(c.available_scopes) ? c.available_scopes : [])
+      .filter((s) => SCOPE_TO_PERFIL[s])
+      .map((scope) => ({
+        tenant_id: c.tenant_id,
+        legal_name: c.legal_name || '',
+        scope,
+        perfil: SCOPE_TO_PERFIL[scope],
+        current: !!current && c.tenant_id === current.tenant_id && scope === current.active_scope,
+      }))
+  );
+}
 
 async function call(path, method, body) {
   const r = await fetch(path, { method, headers: body ? { 'Content-Type': 'application/json' } : undefined, body: body && JSON.stringify(body) });
@@ -32,16 +54,23 @@ const ERRO_TROCA = {
   'ERR-AUTH-004': 'Conta suspensa. Fale com o administrador da sua empresa.',
 };
 
-// undefined = modo demonstração. Senão { me, logistica }, com me = null quando não há sessão e logistica = rastreamento real ligado.
-// Fail-closed (issue #22): só um {"mode":"demo"} explícito abre o demo. Falha de rede, timeout, status de erro ou
-// resposta inesperada de /api/auth/mode lançam erro, e o portal não abre.
+// Fail-closed: exige {"mode":"identity"} explícito de /api/auth/mode e consulta a sessão em /api/auth/me.
+// Falha de rede, timeout, status de erro ou modo inesperado lançam erro, e o portal não abre.
 export async function detect() {
   const r = await fetch('/api/auth/mode', { cache: 'no-store', signal: AbortSignal.timeout(10_000) });
   const mode = r.ok ? await r.json().catch(() => null) : null;
-  if (mode?.mode === 'demo') return undefined;
   if (mode?.mode !== 'identity') throw new Error('Modo de acesso do portal desconhecido');
   const me = await fetch('/api/auth/me', { cache: 'no-store', signal: AbortSignal.timeout(10_000) });
-  return { me: me.ok ? await me.json() : null, logistica: !!mode.logistica, pedidos: !!mode.pedidos };
+  return {
+    me: me.ok ? await me.json() : null,
+    logistica: !!mode.logistica,
+    demandas: !!mode.demandas,
+    pedidos: !!mode.pedidos,
+    produtos: !!mode.produtos,
+    fornecimentos: !!mode.fornecimentos,
+    mercado: !!mode.mercado,
+    negociacoes: !!mode.negociacoes,
+  };
 }
 
 // Tela de acesso com a rota de volta (servidor e navegador montam igual).
@@ -53,8 +82,8 @@ const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '
 const BRAND = '<div class="brand"><span class="brand-mark" aria-hidden="true">B2B</span><span class="brand-name">Portal B2B</span></div>';
 
 // Tela de acesso própria (sem topbar/menu): login e, se a conta tiver mais de um vínculo, escolha de empresa e papel.
-// Resolve com { perfil, user } quando há contexto válido. `labels` = PROFILES do core.js (perfil -> { label }).
-export function showLogin({ labels }) {
+// Resolve com { perfil, user } quando há contexto válido. `labels` = PROFILES (perfil -> { label }).
+export function showLogin({ labels = PROFILES } = {}) {
   const root = document.getElementById('auth-root');
   document.body.classList.add('auth-mode'); root.hidden = false; document.title = 'Entrar · Portal B2B';
   return new Promise((resolve) => {
@@ -63,23 +92,25 @@ export function showLogin({ labels }) {
 
     function finish(context, user) {
       const perfil = perfilOf(context);
-      if (!perfil) { logout().catch(() => {}); form(`O papel ${context.active_scope} não tem tela neste portal.`); return; }
+      if (!perfil) { logout().catch(() => { }); form(`O papel ${context.active_scope} não tem tela neste portal.`); return; }
       root.hidden = true; root.innerHTML = ''; document.body.classList.remove('auth-mode');
       resolve({ perfil, user });
     }
 
     function picker(contexts, user) {
-      const options = contexts.flatMap((c) => c.available_scopes.filter((s) => SCOPE_TO_PERFIL[s]).map((s) => [c, s]));
+      const options = availableContextOptions(contexts);
       root.innerHTML = `<main class="card auth-card" id="auth-main">${BRAND}<h1>Escolha o contexto</h1><p class="auth-sub">Selecione a empresa e o papel desta sessão.</p>
-        <div class="auth-options">${options.map(([c, s], i) => `<button type="button" class="btn btn-primary" data-i="${i}">${esc(c.legal_name)} — ${esc(labels[SCOPE_TO_PERFIL[s]].label)}</button>`).join('') || '<p class="auth-sub">Nenhum papel desta conta tem tela no portal.</p>'}</div>
+        <div class="auth-options">${options.map((o, i) => `<button type="button" class="btn btn-primary" data-i="${i}">${esc(o.legal_name)} — ${esc(labels[o.perfil].label)}</button>`).join('') || '<p class="auth-sub">Nenhum papel desta conta tem tela no portal.</p>'}</div>
         <div class="state state-error" role="alert" id="auth-err" hidden></div>
         <p class="auth-foot"><button type="button" class="btn-link" id="auth-other">Entrar com outra conta</button></p></main>`;
       const err = root.querySelector('#auth-err');
-      root.querySelectorAll('[data-i]').forEach((b) => { b.onclick = () => {
-        const [c, s] = options[Number(b.dataset.i)];
-        switchContext(c.tenant_id, s).then((r) => finish(r.context, user)).catch((e) => showError(err, e.message));
-      }; });
-      root.querySelector('#auth-other').onclick = () => { logout().catch(() => {}); form(); };
+      root.querySelectorAll('[data-i]').forEach((b) => {
+        b.onclick = () => {
+          const o = options[Number(b.dataset.i)];
+          switchContext(o.tenant_id, o.scope).then((r) => finish(r.context, user)).catch((e) => showError(err, e.message));
+        };
+      });
+      root.querySelector('#auth-other').onclick = () => { logout().catch(() => { }); form(); };
       focus();
     }
 
