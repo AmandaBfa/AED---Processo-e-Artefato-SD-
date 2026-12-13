@@ -5,7 +5,8 @@
 **Rodada 1 (QA):** 04/12/2026 — commit `a3c25a226e187b439b25551de5d60ec52b19a48a` (`a3c25a2`)  
 **Rodada 2 (Reteste limpo):** 07/12/2026 — commit `810f6af6e3cc51d075175e998abc61663e851fb3` (`810f6af`, via branch QA `qa/sincronizacao-4d36d97045a88c0798332180cb50d7388e72d1ea`)  
 **Rodada 3 (Validação ao vivo AWS — somente leitura + auditoria de contratos):** 09/12/2026 — commit `810f6af` (ambiente AWS de integração)  
-**Rodada 4 (Reteste ao vivo AWS — Issue #8 / `BUG-AWS-LOG-001`):** 10/12/2026 — deploy AWS pós-commit `1a56b9b` (origem na `main`: `15cdb38`; cópia local na `main` QA em `810f6af`)  
+**Rodada 4 (Reteste ao vivo AWS — Issue #8 / `BUG-AWS-LOG-001`):** 10/12/2026 — deploy AWS pós-commit `1a56b9b`  
+**Rodada 5 (Validação ao vivo no domínio oficial AWS + dados reais + suíte unitária):** 13/12/2026 — commit `1bcbf7df4cab717608a70df6276fe932a4aeebf0` (`1bcbf7d`, cópia local atualizada com `origin/main`)  
 **Responsável QA:** Nicole Gomes C Yssob  
 
 ---
@@ -166,10 +167,10 @@
 - **Descrição:** Na `main` do repositório de QA (`afa8bf3`, commit `348cda6`), o Redpanda do kit não inicia localmente (`opção --set não reconhecida`). Embora o repositório de Infraestrutura tenha novos commits (`55e09a7` na sincronização pendente), a validação de Logística acoplada ao kit compartilhado permanece fora de escopo até consolidação da Infraestrutura. Todos os testes de integração e carga de Logística foram executados contra o `docker-compose.yml` próprio do módulo (`redpanda:v24.2.7`).
 - **Status:** Bloqueado (responsabilidade externa — Infraestrutura)
 
-### IMP-EXT-001 — Integração ponta a ponta na AWS: ausência de transportadoras homologadas (`public.empresa`) e criação de demandas
+### IMP-EXT-001 — Integração ponta a ponta na AWS: transportadora e entrega reais validadas (13/12); ressalva externa sobre endereço antigo do ALB (11/12)
 
 - **Identificador:** `IMP-EXT-001`
-- **Título:** Dependências inter-grupos remanescentes na AWS para fluxo completo com transportadora real (Issue #7 / `Identity-Service#40` e Compra e Demanda)
-- **Serviço afetado:** Integração inter-grupos (`Identity-Service`, `BDSD`, `demanda-service`, `transportadoras-service`)
-- **Descrição:** Em 10/12/2026, após a correção `1a56b9b` (`BUG-AWS-LOG-001` validado e encerrado), foram confirmados funcionando na AWS: (a) autenticação RS256/JWKS (`Identity-Service`) e RBAC/contexto, (b) persistência de `logistica-service` e `transportadoras-service` no modelo `010` do RDS (`68/68` verificações aprovadas, `0` erros `500`), (c) criação e isolamento multi-tenant de solicitação de frete real integrada a `pedidos-service` (`1` pedido e `1` solicitação ativos), (d) provisionamento dos 4 tópicos extras pela Infraestrutura (`3b69e72`) e (e) compatibilidade de contrato `pedido_atualizado` com Pedidos (`349225b`, descartando o falso positivo do Conflito #1 de `analise-requisitos.md`). Permanece como dependência externa apenas: (1) cadastro de empresas em `public.empresa` (Issue #7 / `Identity-Service#40`), razão pela qual há `0` transportadoras homologadas na AWS (`SEM_TRANSPORTADORA` para o perfil `CARRIER`, impedindo cotação/entrega real na nuvem), e (2) HTTP 500 em `POST /api/v1/demandas` (Compra e Demanda).
-- **Status:** Bloqueado (dependência externa entre grupos — `Identity-Service` / `BDSD` e `Compra e Demanda`)
+- **Título:** Fluxo real com transportadora homologada e entrega `EM_TRANSITO` superado em `1bcbf7d` (13/12); `HTTP 403` da rodada automática de 11/12 restrito ao endereço antigo do ALB (Infraestrutura)
+- **Serviço afetado:** Infraestrutura / script automático `qa-diario/coletar_aws.py` (externo à entrega de Logística)
+- **Descrição:** Com os commits `dac8a61` e `74a71c2` (`EV-06`, até `1bcbf7d`), a pendência anterior de transportadora homologada foi **superada na AWS**: na validação ao vivo de 13/12/2026 no domínio oficial (`https://portal-b2b.printf-pedro.com.br`, TLS válido), foram validados **48/48 casos (0 falhas)** incluindo transportadora real (`GET /api/v1/transportadoras/minha` → `200`, frota com `2` motoristas e `2` veículos), solicitação `SELECIONADA` com cotação e comparação (`200`), entrega real `EM_TRANSITO` (`progresso=0.2038`, `4.469` eventos de rastreio reais), isolamento multi-tenant por ID direto (`Matriz BUYER` → `404`) e RBAC (`BUYER` na frota e `CARRIER` em entregas → `403`), além de **`249/249` testes unitários aprovados** localmente em `1bcbf7d`. Quanto à classificação `RECUSADO` no relatório automático de 11/12 (3 falhas `403` sem login), confirmou-se em 13/12 que ela **não é defeito de Logística**: o acesso pelo endereço antigo do ALB (`portal-b2b-integracao-alb-...`) passou a retornar `403` direto do `awselb/2.0` para todos os serviços após a migração para o domínio oficial (`portal-b2b.printf-pedro.com.br`), exigindo apenas atualização da URL padrão no script de coleta automática (`qa-diario/coletar_aws.py`).
+- **Status:** Superado para Logística em 13/12/2026 *(pendência residual restrita à URL do ALB antigo na coleta automática de QA / Infraestrutura)*

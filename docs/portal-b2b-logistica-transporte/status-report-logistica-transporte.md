@@ -2,18 +2,16 @@
 
 **Projeto:** Portal B2B Distribuído (Sistemas Distribuídos — 2026)  
 **Entrega avaliada:** `portal-b2b-logistica-transporte` (`logistica-service` + `transportadoras-service`)  
-**Última atualização:** 10/12/2026 (reteste ao vivo AWS — `BUG-AWS-LOG-001` / Issue #8) · **Responsável QA:** Nicole Gomes C Yssob  
-**Versão avaliada atual:** ambiente local `810f6af` (cópia sincronizada na `main` de QA); ambiente AWS de integração no deploy pós-commit `1a56b9b` (origem `main`: `15cdb38`)
+**Última atualização:** 13/12/2026 (validação ao vivo no domínio oficial AWS + dados reais + `249` unitários em `1bcbf7d`) · **Responsável QA:** Nicole Gomes C Yssob  
+**Versão avaliada atual:** commit de origem `1bcbf7d` (cópia local atualizada na `main` de QA em 13/12/2026)
 
 ---
 
 ## 1. Situação atual da entrega
 
-**Parecer atualizado:**
-- **Ambiente AWS de integração (relatório diário de 09/12 e reteste ao vivo em 10/12/2026, deploy pós-`1a56b9b`):** **APROVADO** *(evolução de `RECUSADO` para `APROVADO`: `BUG-AWS-LOG-001` corrigido e validado com **68/68** verificações aprovadas e **0 erros HTTP 500**)*.
-- **Ambiente local isolado (07/12/2026, `810f6af`):** **Aprovado com ressalvas** *(ressalva mantida apenas para `BUG-LOG-002` — latência `p95` sob carga em WSL2)*.
-
-No reteste ao vivo na AWS em 10/12/2026 (somente leitura, sem UX/UI), confirmou-se a correção do `BUG-AWS-LOG-001` (adaptação ao modelo `010` do `BDSD`, `L25`/`ADR-032`): todas as **16 rotas** da rodada diária responderam `HTTP 200` (com isolamento multi-tenant comprovado ao vivo: `Filial BUYER` e `Matriz SUPPLIER` visualizam `1` solicitação de frete real integrada a `pedidos-service`, enquanto `Matriz BUYER` visualiza `0`), e todas as **9 rotas adicionais** listadas na Issue #8 (`/minha`, `/transportadoras/solicitacoes`, `/ranking`, `/motoristas`, `/veiculos`, `/comparacao`, `/rastreio`, `/pedidos/{id}/entrega`) responderam `200`/`404`/`403` conforme especificação, sem nenhuma regressão nas demais 43 verificações. Como ressalva externa (não defeito de Logística), a AWS ainda possui `0` transportadoras homologadas (`SEM_TRANSPORTADORA` para `CARRIER`) por dependência aberta na Issue #7 / `Identity-Service#40`.
+**Parecer atualizado (`1bcbf7d` — 13/12/2026):**
+- **Ambiente AWS de integração — domínio oficial `https://portal-b2b.printf-pedro.com.br` (validação ao vivo 13/12/2026):** **APROVADO** (**48/48 verificações aprovadas**, `0` falhas, TLS válido, fluxo real ponta a ponta validado com transportadora homologada, frota `2/2`, solicitação `SELECIONADA`, entrega `EM_TRANSITO` e `4.469` eventos de rastreio). *(Nota: o `RECUSADO` de 11/12 por `403` no relatório automático foi causado pela migração de domínio/restrição no ALB antigo para todos os grupos — dependência externa de Infraestrutura / `coletar_aws.py`, não defeito de Logística; o relatório de 12/12 não foi gerado.)*
+- **Suíte unitária local (`1bcbf7d`, 13/12/2026):** **249/249 aprovados** (`19,06 s`, com `-c comum/versoes-fixas.txt`), mantendo-se apenas a ressalva local histórica `BUG-LOG-002` (latência `p95` sob carga `k6` em WSL2 de 3,72 GiB).
 
 O bloqueador crítico da rodada anterior (**`BUG-LOG-001`**) e as divergências documentais (**`BUG-LOG-003`**) foram **corrigidos e integralmente validados em build limpo sem cache**. Todos os **252 testes automatizados** (223 unitários com e sem `-c`, 20 integração distribuída e 9 complementares de QA), além das novas rotas `/health/live`, `/api/v1/auth/me` e prioridade `JWT_JWKS_URL`, passaram sem qualquer mitigação externa.
 
@@ -58,6 +56,6 @@ As **ressalvas** mantidas referem-se à latência `p95` sob carga sustentada em 
 
 ## 5. Próximas atividades
 
-1. Sincronizar a cópia local de `portal-b2b-logistica-transporte` na `main` de QA (atualmente em `810f6af`, PR de sincronização para `15cdb38`) quando a equipe de QA autorizar o merge, para executar reteste local dos novos commits (`1a56b9b`..`15cdb38`).
+1. Avisar o grupo de QA para atualizar a URL padrão de `qa-diario/coletar_aws.py` do endereço antigo do ALB para o domínio oficial `https://portal-b2b.printf-pedro.com.br` (eliminando os falsos `403` registrados em 11/12).
 2. Corrigir internamente no grupo de QA o falso positivo do Conflito #1 (`RF-10` / `pedido_cancelado`) em `docs/plano-qa-diario/analise-requisitos.md` e `analise-requisitos.csv`.
-3. Validar na AWS o fluxo completo com transportadora real (cotação, escolha, rastreio e isolamento entre empresas `CARRIER`) assim que a dependência externa de cadastro em `public.empresa` (Issue #7 / `Identity-Service#40`) for resolvida.
+3. Acompanhar eventuais novos commits de Logística até a apresentação final (18/12) e reexecutar testes de regressão se houver mudanças no código.

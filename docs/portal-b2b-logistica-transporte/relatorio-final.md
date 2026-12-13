@@ -7,7 +7,7 @@
 - **Entrega sob teste:** Grupo 5 — Logística e Transporte ([ArrozbR/portal-b2b-logistica-transporte](https://github.com/ArrozbR/portal-b2b-logistica-transporte))
 - **Repositório de QA:** [AmandaBfa/AED---Processo-e-Artefato-SD-](https://github.com/AmandaBfa/AED---Processo-e-Artefato-SD-)
 - **Responsável pela auditoria:** Nicole Gomes C Yssob (Grupo de Teste/QA)
-- **Datas das avaliações:** Rodada 1 em 04/12/2026 (`a3c25a2`); Rodada 2 (Reteste limpo local) em 07/12/2026 (`810f6af`); Rodada 3 (Validação ao vivo AWS + auditoria de contratos) em 09/12/2026 (`810f6af`); **Rodada 4 (Reteste ao vivo AWS — Issue #8) em 10/12/2026 (deploy pós-`1a56b9b`)**
+- **Datas das avaliações:** Rodada 1 em 04/12/2026 (`a3c25a2`); Rodada 2 (Reteste limpo local) em 07/12/2026 (`810f6af`); Rodada 3 (Validação ao vivo AWS + auditoria de contratos) em 09/12/2026 (`810f6af`); Rodada 4 (Reteste ao vivo AWS — Issue #8) em 10/12/2026 (`1a56b9b`); **Rodada 5 (Domínio oficial AWS com dados reais + 249 unitários) em 13/12/2026 (`1bcbf7d`)**
 
 ## 2. Objetivo da avaliação
 
@@ -128,6 +128,17 @@ Após o commit `1a56b9b` (adaptação ao modelo `010` do `BDSD`, `L25`/`ADR-032`
 - **Nenhuma regressão** em saúde (`200 UP`), `401` (3/3), `403` sem contexto (12/12), `403` RBAC (13/13), `422` RFC 7807 (8/8), eco de `X-Correlation-Id` (3/3), `/notificacoes` (`200`) e `/relogio` (`200`).
 - **Ressalva externa remanescente (`IMP-EXT-001`):** `0` transportadoras homologadas na AWS (`SEM_TRANSPORTADORA` para `CARRIER`) por dependência aberta na Issue #7 / `Identity-Service#40` (`public.empresa`).
 
+### 13.3 Validação no domínio oficial da AWS com dados reais e suíte unitária (13/12/2026 — commit `1bcbf7d`)
+
+Em 13/12/2026 (15:05–15:18 BRT), após sincronização da cópia local para **`1bcbf7d`** (incorporando `1a56b9b` e `74a71c2` / `EV-06`), foram executadas **48 verificações somente leitura** na AWS e a suíte unitária completa em ambiente isolado:
+- **Diagnóstico do `403` de 11/12:** o endereço antigo do ALB (`portal-b2b-integracao-alb-...`) passou a responder `403` direto do `awselb/2.0` (com `Hostname mismatch` no TLS), enquanto o domínio oficial **`https://portal-b2b.printf-pedro.com.br`** respondeu com **certificado TLS válido (`200`)**, `/health/ready?full=true` `200 READY` (`database: UP`, `redpanda: UP`) e `401 NAO_AUTENTICADO` sem login — confirmando que o `RECUSADO` de 11/12 foi uma mudança de Infraestrutura / URL no `coletar_aws.py`, e não defeito de Logística.
+- **48/48 verificações aprovadas no domínio oficial com dados reais (`0` falhas):**
+  - Transportadora homologada (`01a252e8-96bc-7a41-af46-0a68654a42ab`): `GET /api/v1/transportadoras/minha` (`200`), `/transportadoras/solicitacoes` (`200`, `1` carga), `/ranking` (`200`, `1`), `/motoristas` (`200`, `2` motoristas) e `/veiculos` (`200`, `2` veículos), com RBAC bloqueando `BUYER` na frota (`403`).
+  - Solicitação (`0b000ef6-bdc5-46ee-8a75-9e013250b616`) e entrega real (`26f6fe65-1fff-4af0-9c03-55d0eb44b85f`): `/solicitacoes/{id}` (`200`, `SELECIONADA`, `1` cotação), `/comparacao` (`200`), `/entregas/{id}` (`200`, `EM_TRANSITO`, progresso `20,38%`, `11` pontos de rota), `/rastreio` (`200`, **`4.469` eventos reais**) e `/ocorrencias` (`200`, `0` itens).
+  - Isolamento multi-tenant por ID direto: `Matriz BUYER` recebeu `404` em todas as 4 tentativas sobre recursos da `Filial`; `CARRIER` recebeu `403` em `/entregas/{id}`.
+  - Regressão: `/notificacoes` (`200`, `4` itens), `/relogio` (`200`) e `422 DADOS_INVALIDOS` com eco exato de `X-Correlation-Id`.
+- **Suíte unitária atualizada (`1bcbf7d`):** **`249/249` testes aprovados em `19,06 s`** com `-c comum/versoes-fixas.txt` (evolução de `223` → `249` casos, validando `test_modelo_bdsd.py`, `test_ids_e_demonstracao.py`, `RN-39` e `EV-06`).
+
 ## 14. Resultados dos testes de carga (Reteste 07/12/2026 — `810f6af`)
 
 Executados em rede Docker local isolada (`qa-logistica-nicole-r2_default`, Docker Desktop WSL2 8 CPUs / 3,722 GiB RAM):
@@ -142,7 +153,7 @@ Em relação à Rodada 1, o cenário de escrita concluiu mais iterações (`412`
 ## 15. Limitações e impedimentos
 
 - **`IMP-INFRA-001` (Infraestrutura):** kit compartilhado na `main` QA (`afa8bf3`) não inicia o Redpanda localmente no Windows; testes validados no `docker-compose.yml` próprio do módulo.
-- **`IMP-EXT-001` (Inter-grupos):** após a correção `1a56b9b` (`BUG-AWS-LOG-001` resolvido e validado em 10/12), autenticação RS256, persistência no modelo `010` do RDS, 4 tópicos na Infra, contrato `pedido_atualizado` e criação de solicitação integrada a `pedidos-service` foram validados na AWS; permanece pendente apenas o cadastro de empresas em `public.empresa` (Issue #7 / `Identity-Service#40`, causando `0` transportadoras homologadas na AWS) e o HTTP 500 em Compra e Demanda.
+- **`IMP-EXT-001` (Inter-grupos — superado para Logística em 13/12):** transportadora real homologada, frota (`2/2`), solicitação `SELECIONADA`, entrega `EM_TRANSITO` e `4.469` eventos de rastreio foram todos validados ao vivo na AWS em 13/12 (`1bcbf7d`). Resta apenas pendência externa de atualização da URL padrão em `qa-diario/coletar_aws.py` para o domínio oficial (`portal-b2b.printf-pedro.com.br`), evitando os falsos `403` registrados em 11/12 pelo ALB antigo.
 
 ## 16. Riscos identificados
 
@@ -158,15 +169,19 @@ Em relação à Rodada 1, o cenário de escrita concluiu mais iterações (`412`
 
 ## 18. Conclusão
 
-**Classificação geral da entrega:**
-- **Ambiente AWS de integração (relatório diário de 09/12 e reteste ao vivo em 10/12/2026 — deploy pós-`1a56b9b`):** **APROVADO** *(evolução de `RECUSADO` para `APROVADO` após correção e validação de `BUG-AWS-LOG-001` com **68/68** verificações aprovadas e **0 erros HTTP 500**)*.
-- **Ambiente local isolado (07/12/2026 — commit `810f6af`):** **Aprovado com ressalvas**.
+**Classificação geral da entrega (`1bcbf7d`, 13/12/2026):**
+- **Ambiente AWS de integração (`https://portal-b2b.printf-pedro.com.br`):** **APROVADO** (**48/48 verificações aprovadas** com TLS válido, transportadora real, frota, cotação, entrega `EM_TRANSITO`, `4.469` eventos de rastreio e isolamento multi-tenant/RBAC; `403` de 11/12 confirmado como restrição do ALB antigo).
+- **Ambiente local isolado:** **Aprovado com ressalvas** (`249/249` unitários em `1bcbf7d` + `20` integração e `9` complementares validados em build limpo; ressalva única mantida para `BUG-LOG-002` — `p95` sob carga `k6` em WSL2 de 3,72 GiB, com `0%` de erro HTTP e `0` duplicações).
 
-**Justificativa objetiva:** os bloqueadores críticos `BUG-LOG-001` (build limpo local) e **`BUG-AWS-LOG-001` (persistência no modelo `010` do RDS na AWS, Issue #8)**, além das divergências documentais (`BUG-LOG-003`), foram todos **corrigidos e validados** com evidências reproduzíveis (**252/252** testes automatizados locais em `810f6af` + **68/68** verificações ao vivo na AWS em 10/12/2026, incluindo isolamento multi-tenant real). Mantêm-se apenas a ressalva local de desempenho `BUG-LOG-002` (`p95` sob carga em WSL2, com `0%` de erro HTTP e `0` duplicações) e dependências externas fora do escopo do grupo (`IMP-INFRA-001` e `IMP-EXT-001`, especialmente homologação de transportadora em `public.empresa` via Issue #7 / `Identity-Service#40`).
+**Justificativa objetiva:** todos os defeitos críticos (`BUG-LOG-001` e `BUG-AWS-LOG-001`), documentais (`BUG-LOG-003`) e históricos (`BUG-HIST-001`, `BUG-HIST-002`) foram corrigidos e validados com evidências reproduzíveis, e o fluxo real de Logística e Transporte na AWS está operacional de ponta a ponta no domínio oficial.
 
 ## 19. Referências às evidências
 
 - Documentos consolidados: `registro-de-falhas.md`, `matriz-de-rastreabilidade.csv`, `status-report-logistica-transporte.md`, `LEIA-ME-testes.md`, `testes/test_complementares_qa.py`.
+- **Evidências da Rodada 5 (13/12/2026 — `1bcbf7d`, domínio oficial AWS com dados reais e `249` unitários):**
+  - `evidencias/2026-12-13-validacao-aws-dominio-e-dados-reais-nicole.log`
+  - `evidencias/2026-12-13-pytest-logistica-1bcbf7d-nicole.log`
+  - `relatorios-diarios/2026-12-10/grupos/logistica-transporte-2026-12-10.md`
 - **Evidências da Rodada 4 (10/12/2026 — deploy AWS pós-`1a56b9b`, reteste `BUG-AWS-LOG-001` / Issue #8):**
   - `evidencias/2026-12-10-reteste-aws-bug-aws-log-001-nicole.log`
   - `relatorios-diarios/2026-12-09/grupos/logistica-transporte-2026-12-09.md`

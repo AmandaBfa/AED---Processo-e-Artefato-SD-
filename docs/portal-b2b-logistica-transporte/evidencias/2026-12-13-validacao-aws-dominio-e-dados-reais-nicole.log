@@ -1,0 +1,64 @@
+=== VALIDACAO SOMENTE LEITURA AWS — DOMINIO OFICIAL E DADOS REAIS (13/12/2026 — 1bcbf7d) ===
+Data/Hora:       2026-12-13 15:05 -03:00
+Responsavel QA:  Nicole Gomes C Yssob
+Commit avaliado: 1bcbf7df4cab717608a70df6276fe932a4aeebf0 (1bcbf7d — copia local atualizada com origin/main)
+Operacoes:       Somente leitura (GET + POST /auth/login e /auth/switch-context). Nenhum dado criado/alterado/excluido. Sem UX/UI. Sem credenciais ou tokens.
+
+--- 1. DIAGNOSTICO DO HTTP 403 DE 11/12 (ALB ANTIGO VS DOMINIO OFICIAL) ---
+[INFRA] ALB antigo (https://portal-b2b-integracao-alb-846612406.us-east-2.elb.amazonaws.com):
+  - GET /health/ready?full=true     -> HTTP 403 (server=awselb/2.0)
+  - GET /api/v1/transportadoras     -> HTTP 403 (server=awselb/2.0)
+  - TLS verificado                  -> CERTIFICATE_VERIFY_FAILED (Hostname mismatch)
+[APROVADO] Dominio oficial (https://portal-b2b.printf-pedro.com.br):
+  - TLS verificado (HTTPS valido)   -> HTTP 200 (487 ms, certificado valido para o dominio)
+  - GET /health/ready?full=true     -> HTTP 200 (status=READY, database=UP, redpanda=UP)
+  - GET /api/v1/transportadoras     -> HTTP 401 (NAO_AUTENTICADO, RFC 7807)
+Conclusao: o RECUSADO (403) de 11/12 foi causado pela migracao de dominio/regra do ALB (dependencia externa de Infraestrutura / URL no coletar_aws.py), nao por defeito de Logistica.
+
+--- 2. SEM LOGIN E RODADA DIARIA NO DOMINIO OFICIAL (24/24 APROVADOS, 0 FALHAS) ---
+[APROVADO] Sem login (3/3): /api/v1/transportadoras (55c749a8e085be07c7c8453465243860), /api/v1/logistica/entregas (c4e74dd6110292ff556725b7a57a464b), /api/v1/logistica/solicitacoes (481b212206fffa3d0f9bd0ca096538dd) -> HTTP 401 NAO_AUTENTICADO.
+[APROVADO] Perfis bloqueados (5/5): TENANT_ADMIN (3/3) e CARRIER em entregas/solicitacoes (2/2) -> HTTP 403 PERFIL_NAO_PERMITIDO.
+[APROVADO] Perfis autorizados (16/16): todos HTTP 200 com dados reais e isolamento multi-tenant:
+  - /api/v1/transportadoras: 1 registro em todos os 6 contextos autorizados.
+  - /api/v1/logistica/solicitacoes e /entregas: 1 registro em Filial BUYER e Matriz SUPPLIER; 0 registros em Matriz BUYER.
+
+--- 3. VALIDACAO DOS DADOS REAIS, FROTA, RASTREIO E ISOLAMENTO (24/24 APROVADOS) ---
+IDs reais descobertos via GET:
+  - transportadora_id = 01a252e8-96bc-7a41-af46-0a68654a42ab (Transportadora B2B Integracao)
+  - solicitacao_id    = 0b000ef6-bdc5-46ee-8a75-9e013250b616 (status=SELECIONADA)
+  - entrega_id        = 26f6fe65-1fff-4af0-9c03-55d0eb44b85f (status=EM_TRANSITO, progresso=0.2038)
+
+Transportadora real (CARRIER — commit 74a71c2 / EV-06):
+[APROVADO] REAL-CARRIER-01 | GET /api/v1/transportadoras/minha               -> HTTP 200 (Transportadora B2B Integracao) | cid=d45ff54a2df948c77abe229d26666921
+[APROVADO] REAL-CARRIER-02 | GET /api/v1/transportadoras/solicitacoes        -> HTTP 200 (total=1)                       | cid=607d0db031e532f7cddfd0d05f0d2ea9
+[APROVADO] REAL-CARRIER-03 | GET /api/v1/transportadoras/ranking             -> HTTP 200 (total=1)                       | cid=eec56d4ba386728244d5800c38e8e93c
+[APROVADO] REAL-CARRIER-04 | GET /api/v1/transportadoras/{id}                -> HTTP 200 (Transportadora B2B Integracao) | cid=b2df860f9776f8ccb22bb1d292007822
+[APROVADO] REAL-CARRIER-05 | GET /api/v1/transportadoras/{id}/motoristas     -> HTTP 200 (total=2)                       | cid=34113bd31380e330844434ed553f2c6a
+[APROVADO] REAL-CARRIER-06 | GET /api/v1/transportadoras/{id}/veiculos       -> HTTP 200 (total=2)                       | cid=d42af2997e0b77858a26136b5f0fe70b
+[APROVADO] REAL-RBAC-01    | BUYER GET /api/v1/transportadoras/{id}/motoristas -> HTTP 403 PERFIL_NAO_PERMITIDO          | cid=679cdbc5e1428743737a3b0c47767d6b
+[APROVADO] REAL-RBAC-02    | BUYER GET /api/v1/transportadoras/{id}/veiculos   -> HTTP 403 PERFIL_NAO_PERMITIDO          | cid=c4696c70c11908a9c81be4b4d4b09a41
+
+Solicitacao real, comparacao e isolamento multi-tenant:
+[APROVADO] REAL-SOL-01     | Filial BUYER GET /solicitacoes/{id}             -> HTTP 200 (status=SELECIONADA, cotacoes=1) | cid=b0e69ec7f3d7404c7cb98ac9d94e42ab
+[APROVADO] REAL-SOL-02     | Filial BUYER GET /solicitacoes/{id}/comparacao  -> HTTP 200 (cotacoes=1)                     | cid=c80fc22f24a49b14d52cfead4992deea
+[APROVADO] REAL-SOL-03     | Matriz SUPPLIER GET /solicitacoes/{id}/comparacao -> HTTP 200 (cotacoes=1)                   | cid=58b36e9b282fdbfec1d256aa315d3bcf
+[APROVADO] REAL-ISO-SOL-01 | Matriz BUYER GET /solicitacoes/{id}             -> HTTP 404 SOLICITACAO_NAO_ENCONTRADA       | cid=6b40293244c3872b0aa44f4abdc7b69c
+[APROVADO] REAL-ISO-SOL-02 | Matriz BUYER GET /solicitacoes/{id}/comparacao  -> HTTP 404 SOLICITACAO_NAO_ENCONTRADA       | cid=0e2ec285790e3b41f141afd07ede8571
+
+Entrega real, rastreio, ocorrencias e isolamento:
+[APROVADO] REAL-ENT-01     | Filial BUYER GET /entregas/{id}                 -> HTTP 200 (EM_TRANSITO, progresso=0.2038, rota=11) | cid=c31f3018e3e4811ff61d62674205fe52
+[APROVADO] REAL-ENT-02     | Matriz SUPPLIER GET /entregas/{id}              -> HTTP 200 (EM_TRANSITO, progresso=0.2038, rota=11) | cid=a7ea1fb3da76fbb393d73f21f39ccb8d
+[APROVADO] REAL-ENT-03     | Filial BUYER GET /entregas/{id}/rastreio        -> HTTP 200 (EM_TRANSITO, 4469 eventos, rota=11)     | cid=a0b2059e628464741de326803964a59c
+[APROVADO] REAL-ENT-04     | Filial BUYER GET /entregas/{id}/ocorrencias     -> HTTP 200 (items=0)                                | cid=7c7f8b0ca810017000c669afdcf32192
+[APROVADO] REAL-ISO-ENT-01 | Matriz BUYER GET /entregas/{id}                 -> HTTP 404 ENTREGA_NAO_ENCONTRADA                   | cid=68a302a8fc6767201b962f72fc74b1fe
+[APROVADO] REAL-ISO-ENT-02 | Matriz BUYER GET /entregas/{id}/rastreio        -> HTTP 404 ENTREGA_NAO_ENCONTRADA                   | cid=07688a33f71b4361ed91d6bdda285d02
+[APROVADO] REAL-ISO-ENT-03 | CARRIER GET /entregas/{id}                      -> HTTP 403 PERFIL_NAO_PERMITIDO                     | cid=5c7a777220da868602e5b8baf7321349
+
+Regressao notificacoes, relogio, 422 e X-Correlation-Id:
+[APROVADO] REG-NOTIF-01    | Filial BUYER GET /logistica/notificacoes        -> HTTP 200 (total=4) | cid=467a1ba746185d0f0691e80b2f1615ee
+[APROVADO] REG-RELOGIO-01  | Filial BUYER GET /logistica/relogio             -> HTTP 200           | cid=1fd3dbc91494bbaecb614ba8bca93220
+[APROVADO] REG-422-01      | Filial BUYER GET /logistica/solicitacoes?size=101 -> HTTP 422 DADOS_INVALIDOS | eco X-Correlation-Id=qa-13-12-val-log
+[APROVADO] REG-422-02      | CARRIER GET /transportadoras?size=101           -> HTTP 422 DADOS_INVALIDOS | eco X-Correlation-Id=qa-13-12-val-trp
+
+--- RESUMO FINAL ---
+48/48 verificacoes no dominio oficial aprovadas (0 falhas). Fluxo real de transportadora homologada, frota (2 motoristas/2 veiculos), cotacao, comparacao, entrega EM_TRANSITO, rastreio (4.469 eventos) e isolamento multi-tenant/RBAC validado ao vivo na AWS.
