@@ -1,10 +1,10 @@
 # Relatório diário de QA — Logística/Transporte
-<p class='meta'>Dia: 14/12/2026 (segunda-feira) · Gerado em: 2026-12-14 19:49 · Repositório: ArrozbR/portal-b2b-logistica-transporte<br>Responsáveis no QA: Lavínia Maria Moreira Silva, Nicole Gomes C Yssob</p>
+<p class='meta'>Dia: 14/12/2026 (segunda-feira) · Gerado em: 2026-12-14 20:02 · Repositório: ArrozbR/portal-b2b-logistica-transporte<br>Responsáveis no QA: Lavínia Maria Moreira Silva, Nicole Gomes C Yssob</p>
 
 ## Resumo
 **Situação:** <span class='st-v'>APROVADO</span>
 
-Verificações automáticas: **25**. 25 passaram, 0 falharam, 0 com atenção, 0 inconclusivas e 0 sem teste automático.
+Verificações automáticas: **27**. 25 passaram, 0 falharam, 0 com atenção, 0 inconclusivas e 2 sem teste automático.
 
 ## Evolução desde 10/12
 | Dia | Commits | Passou | Falhou | Atenção | Não testado | Situação |
@@ -13,7 +13,7 @@ Verificações automáticas: **25**. 25 passaram, 0 falharam, 0 com atenção, 0
 | 11/12 | 0 | 0 | 0 | 0 | 1 | <span class='st-c'>SEM TESTE</span> |
 | 12/12 | 0 | 0 | 0 | 0 | 1 | <span class='st-c'>SEM TESTE</span> |
 | 13/12 | 0 | 0 | 0 | 0 | 1 | <span class='st-c'>SEM TESTE</span> |
-| 14/12 | 3 | 25 | 0 | 0 | 0 | <span class='st-v'>APROVADO</span> |
+| 14/12 | 3 | 25 | 0 | 0 | 2 | <span class='st-v'>APROVADO</span> |
 
 ## Erros: o que foi corrigido e o que continua
 ### Nos testes automáticos
@@ -99,6 +99,13 @@ Inclui erros, dúvidas e pendências entre grupos.
 | Passou | `GET /api/v1/logistica/entregas` como **transportador** (Transportadora B2B Integracao / CARRIER) | Acesso negado a esse perfil (403): O perfil 'transportadora' não pode usar esta rota. Perfis permitidos: comprador, fornecedor, admin. |
 | Passou | `GET /api/v1/logistica/solicitacoes` como **transportador** (Transportadora B2B Integracao / CARRIER) | Acesso negado a esse perfil (403): O perfil 'transportadora' não pode usar esta rota. Perfis permitidos: comprador, fornecedor, admin. |
 | Passou | Nenhum pedido tem entrega repetida na mesma tentativa | 3 entregas conferidas; repetidas: nenhuma |
+| Não testado | Uma empresa não abre entregas de outra pelo id | 3 tentativas bloqueadas (403/404), 0 delas com o mesmo perfil da dona; acessos indevidos: nenhum; nenhuma com o mesmo perfil, então o bloqueio pode ser do perfil e não da empresa. Falta conta de uma terceira empresa |
+| Não testado | Uma empresa não abre solicitações de frete de outra pelo id | 3 tentativas bloqueadas (403/404), 0 delas com o mesmo perfil da dona; acessos indevidos: nenhum; nenhuma com o mesmo perfil, então o bloqueio pode ser do perfil e não da empresa. Falta conta de uma terceira empresa |
+
+## Pontos de atenção
+
+- **Uma empresa não abre entregas de outra pelo id:** 3 tentativas bloqueadas (403/404), 0 delas com o mesmo perfil da dona; acessos indevidos: nenhum; nenhuma com o mesmo perfil, então o bloqueio pode ser do perfil e não da empresa. Falta conta de uma terceira empresa
+- **Uma empresa não abre solicitações de frete de outra pelo id:** 3 tentativas bloqueadas (403/404), 0 delas com o mesmo perfil da dona; acessos indevidos: nenhum; nenhuma com o mesmo perfil, então o bloqueio pode ser do perfil e não da empresa. Falta conta de uma terceira empresa
 
 ## Como ler este relatório
 - **Passou:** o sistema respondeu como esperado. Um 403 (acesso negado) conta como passou quando o perfil não deveria ter acesso.

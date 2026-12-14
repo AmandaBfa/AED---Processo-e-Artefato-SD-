@@ -1,10 +1,10 @@
 # Relatório diário de QA — Fornecimento e Produtos
-<p class='meta'>Dia: 14/12/2026 (segunda-feira) · Gerado em: 2026-12-14 19:49 · Repositório: davicalvarenga/Sistema-MicServ-SD<br>Responsáveis no QA: Kayky Momoli, Gabriel Jonas Lucio</p>
+<p class='meta'>Dia: 14/12/2026 (segunda-feira) · Gerado em: 2026-12-14 20:02 · Repositório: davicalvarenga/Sistema-MicServ-SD<br>Responsáveis no QA: Kayky Momoli, Gabriel Jonas Lucio</p>
 
 ## Resumo
 **Situação:** <span class='st-a'>ATENÇÃO</span>
 
-Verificações automáticas: **18**. 17 passaram, 0 falharam, 1 com atenção, 0 inconclusivas e 0 sem teste automático.
+Verificações automáticas: **19**. 17 passaram, 0 falharam, 2 com atenção, 0 inconclusivas e 0 sem teste automático.
 
 ## Evolução desde 10/12
 | Dia | Commits | Passou | Falhou | Atenção | Não testado | Situação |
@@ -13,13 +13,14 @@ Verificações automáticas: **18**. 17 passaram, 0 falharam, 1 com atenção, 0
 | 11/12 | 0 | 0 | 0 | 0 | 1 | <span class='st-c'>SEM TESTE</span> |
 | 12/12 | 0 | 0 | 0 | 0 | 1 | <span class='st-c'>SEM TESTE</span> |
 | 13/12 | 0 | 0 | 0 | 0 | 1 | <span class='st-c'>SEM TESTE</span> |
-| 14/12 | 2 | 17 | 0 | 1 | 0 | <span class='st-a'>ATENÇÃO</span> |
+| 14/12 | 2 | 17 | 0 | 2 | 0 | <span class='st-a'>ATENÇÃO</span> |
 
 ## Erros: o que foi corrigido e o que continua
 ### Nos testes automáticos
 | Verificação | Tipo | Desde | Situação |
 |---|---|---|---|
 | Toda oferta ativa de Fornecimentos aparece no Mercado | Atenção | 14/12 | Aberto |
+| Produtos cadastrados com unidade do contrato (KG, TON, UN, CX, L) | Atenção | 14/12 | Aberto |
 
 ### Issues no repositório do grupo
 Inclui erros, dúvidas e pendências entre grupos.
@@ -42,6 +43,7 @@ Inclui erros, dúvidas e pendências entre grupos.
 | Verificação | Antes | Agora |
 |---|---|---|
 | Toda oferta ativa de Fornecimentos aparece no Mercado | novo | Atenção |
+| Produtos cadastrados com unidade do contrato (KG, TON, UN, CX, L) | novo | Atenção |
 
 ## Todas as verificações
 | Resultado | Verificação | Detalhe |
@@ -64,10 +66,12 @@ Inclui erros, dúvidas e pendências entre grupos.
 | Passou | `GET /api/v1/fornecimentos` como **transportador** (Transportadora B2B Integracao / CARRIER) | Acesso negado a esse perfil (403): O escopo CARRIER não tem permissão para esta operação. |
 | Passou | Busca de produtos trata ou bloqueia SQLi/XSS em query params (sem 500) | SQLi -> 200 \| XSS -> 403 (403 indica bloqueio pelo WAF) |
 | Atenção | Toda oferta ativa de Fornecimentos aparece no Mercado | 12 ofertas ativas; ausentes no Mercado: 3d238c7c (unidade kg); 4fa4896a (unidade kg); 9f91de13 (unidade pacote); fb71f150 (unidade pacote). 4 com unidade fora do contrato (KG, TON, UN, CX, L), que o Mercado recusa (issue #61 do Mercado) |
+| Atenção | Produtos cadastrados com unidade do contrato (KG, TON, UN, CX, L) | 32 produtos; fora do contrato: Arroz branco (pacote); Banana-prata (kg); Cebola amarela (kg); Iogurte natural (pote); Pão de queijo (pacote) |
 
 ## Pontos de atenção
 
 - **Toda oferta ativa de Fornecimentos aparece no Mercado:** 12 ofertas ativas; ausentes no Mercado: 3d238c7c (unidade kg); 4fa4896a (unidade kg); 9f91de13 (unidade pacote); fb71f150 (unidade pacote). 4 com unidade fora do contrato (KG, TON, UN, CX, L), que o Mercado recusa (issue #61 do Mercado)
+- **Produtos cadastrados com unidade do contrato (KG, TON, UN, CX, L):** 32 produtos; fora do contrato: Arroz branco (pacote); Banana-prata (kg); Cebola amarela (kg); Iogurte natural (pote); Pão de queijo (pacote)
 
 ## Como ler este relatório
 - **Passou:** o sistema respondeu como esperado. Um 403 (acesso negado) conta como passou quando o perfil não deveria ter acesso.

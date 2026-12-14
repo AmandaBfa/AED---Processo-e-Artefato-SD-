@@ -1,12 +1,12 @@
 {
   "dia": "2026-12-14",
-  "gerado_em": "2026-12-14T19:49:23-03:00",
+  "gerado_em": "2026-12-14T20:02:01-03:00",
   "ambiente_valido": true,
   "status": {
     "autenticacao": "amarelo",
     "fornecimento-produtos": "amarelo",
     "mercado-negociacao-pedidos": "verde",
-    "compra-demanda": "verde",
+    "compra-demanda": "amarelo",
     "logistica-transporte": "verde",
     "ux-ui": "verde",
     "banco-de-dados": "amarelo",
@@ -19,7 +19,7 @@
     "compra-demanda": 0,
     "logistica-transporte": 3,
     "ux-ui": 10,
-    "banco-de-dados": 0,
+    "banco-de-dados": 2,
     "infraestrutura": 1
   },
   "verificacoes": [
@@ -1316,7 +1316,7 @@
       "grupo": "mercado-negociacao-pedidos",
       "titulo": "Nenhuma negociação tem dois pedidos para o mesmo fornecimento",
       "status": "passou",
-      "detalhe": "18 pedidos conferidos; repetidos: nenhum",
+      "detalhe": "19 pedidos conferidos; repetidos: nenhum",
       "como_reproduzir": "GET /api/v1/pedidos, todas as páginas"
     },
     {
@@ -1342,6 +1342,78 @@
       "status": "aviso",
       "detalhe": "12 ofertas ativas; ausentes no Mercado: 3d238c7c (unidade kg); 4fa4896a (unidade kg); 9f91de13 (unidade pacote); fb71f150 (unidade pacote). 4 com unidade fora do contrato (KG, TON, UN, CX, L), que o Mercado recusa (issue #61 do Mercado)",
       "como_reproduzir": "Comparar GET /api/v1/fornecimentos com GET /api/v1/mercado/produtos/{id}/ofertas, como comprador"
+    },
+    {
+      "id": "dup:unidade-produto",
+      "grupo": "fornecimento-produtos",
+      "titulo": "Produtos cadastrados com unidade do contrato (KG, TON, UN, CX, L)",
+      "status": "aviso",
+      "detalhe": "32 produtos; fora do contrato: Arroz branco (pacote); Banana-prata (kg); Cebola amarela (kg); Iogurte natural (pote); Pão de queijo (pacote)",
+      "como_reproduzir": "GET /api/v1/produtos, todas as páginas"
+    },
+    {
+      "id": "dup:demanda-divergente",
+      "grupo": "compra-demanda",
+      "titulo": "Demandas iguais em Compra e Demanda e no Mercado",
+      "status": "aviso",
+      "detalhe": "36 demandas comparadas; diferentes: ef28b256: 2 pacote na Demanda, 2 KG no Mercado; 225d2506: 2 pote na Demanda, 2 TON no Mercado; mais 3 já canceladas com unidade diferente",
+      "como_reproduzir": "Comparar GET /api/v1/demandas com GET /api/v1/mercado/demandas/{id}, como comprador"
+    },
+    {
+      "id": "dup:negociacao-divergente",
+      "grupo": "mercado-negociacao-pedidos",
+      "titulo": "Negociações iguais no Mercado e na Negociação",
+      "status": "passou",
+      "detalhe": "19 negociações comparadas; diferentes: nenhuma",
+      "como_reproduzir": "Comparar GET /api/v1/mercado/negociacoes/{id} com GET /api/v1/negociacoes/{id}, como comprador"
+    },
+    {
+      "id": "iso:/api/v1/demandas",
+      "grupo": "compra-demanda",
+      "titulo": "Uma empresa não abre demandas de outra pelo id",
+      "status": "passou",
+      "detalhe": "40 tentativas bloqueadas (403/404), 15 delas com o mesmo perfil da dona; acessos indevidos: nenhum",
+      "como_reproduzir": "GET /api/v1/demandas/{id de outra empresa}"
+    },
+    {
+      "id": "iso:/api/v1/pedidos",
+      "grupo": "mercado-negociacao-pedidos",
+      "titulo": "Uma empresa não abre pedidos de outra pelo id",
+      "status": "nao_testado",
+      "detalhe": "9 tentativas bloqueadas (403/404), 0 delas com o mesmo perfil da dona; acessos indevidos: nenhum; nenhuma com o mesmo perfil, então o bloqueio pode ser do perfil e não da empresa. Falta conta de uma terceira empresa",
+      "como_reproduzir": "GET /api/v1/pedidos/{id de outra empresa}"
+    },
+    {
+      "id": "iso:/api/v1/negociacoes",
+      "grupo": "mercado-negociacao-pedidos",
+      "titulo": "Uma empresa não abre negociações de outra pelo id",
+      "status": "nao_testado",
+      "detalhe": "6 tentativas bloqueadas (403/404), 0 delas com o mesmo perfil da dona; acessos indevidos: nenhum; nenhuma com o mesmo perfil, então o bloqueio pode ser do perfil e não da empresa. Falta conta de uma terceira empresa",
+      "como_reproduzir": "GET /api/v1/negociacoes/{id de outra empresa}"
+    },
+    {
+      "id": "iso:/api/v1/mercado/negociacoes",
+      "grupo": "mercado-negociacao-pedidos",
+      "titulo": "Uma empresa não abre negociações do Mercado de outra pelo id",
+      "status": "nao_testado",
+      "detalhe": "6 tentativas bloqueadas (403/404), 0 delas com o mesmo perfil da dona; acessos indevidos: nenhum; nenhuma com o mesmo perfil, então o bloqueio pode ser do perfil e não da empresa. Falta conta de uma terceira empresa",
+      "como_reproduzir": "GET /api/v1/mercado/negociacoes/{id de outra empresa}"
+    },
+    {
+      "id": "iso:/api/v1/logistica/entregas",
+      "grupo": "logistica-transporte",
+      "titulo": "Uma empresa não abre entregas de outra pelo id",
+      "status": "nao_testado",
+      "detalhe": "3 tentativas bloqueadas (403/404), 0 delas com o mesmo perfil da dona; acessos indevidos: nenhum; nenhuma com o mesmo perfil, então o bloqueio pode ser do perfil e não da empresa. Falta conta de uma terceira empresa",
+      "como_reproduzir": "GET /api/v1/logistica/entregas/{id de outra empresa}"
+    },
+    {
+      "id": "iso:/api/v1/logistica/solicitacoes",
+      "grupo": "logistica-transporte",
+      "titulo": "Uma empresa não abre solicitações de frete de outra pelo id",
+      "status": "nao_testado",
+      "detalhe": "3 tentativas bloqueadas (403/404), 0 delas com o mesmo perfil da dona; acessos indevidos: nenhum; nenhuma com o mesmo perfil, então o bloqueio pode ser do perfil e não da empresa. Falta conta de uma terceira empresa",
+      "como_reproduzir": "GET /api/v1/logistica/solicitacoes/{id de outra empresa}"
     }
   ]
 }

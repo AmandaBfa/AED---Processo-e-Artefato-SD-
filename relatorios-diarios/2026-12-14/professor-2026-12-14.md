@@ -2,18 +2,18 @@
 <p class='meta'>PUC Goiás · Ciência da Computação · Sistemas Distribuídos · Professor: André Luiz Barreto Esperidião<br>Grupo de QA: Amanda Barbosa Ferreira Agapito, Matheus Silva Pains, Antônio Calixto da Silva, Gabriel Jonas Lucio, Igor Nascimento Balduíno, Igor Santos Chediack Pimenta Bueno, Kayky Momoli, Lavínia Maria Moreira Silva, Nicole Gomes C Yssob</p>
 
 ## 1. Resumo
-Em 14/12/2026 (segunda-feira), a rodada automatizada do QA (scripts criados e executados pelo Claude, agente de IA) testou o ambiente da AWS e o banco recriado do zero. 9 de 9 microsserviços responderam a chamadas com login. Os 8 grupos fizeram **16 commits** na branch principal. Das **165 verificações**, 159 passaram, 0 falharam, 4 pedem atenção e 2 ficaram inconclusivas ou sem teste automático.
+Em 14/12/2026 (segunda-feira), a rodada automatizada do QA (scripts criados e executados pelo Claude, agente de IA) testou o ambiente da AWS e o banco recriado do zero. 9 de 9 microsserviços responderam a chamadas com login. Os 8 grupos fizeram **18 commits** na branch principal. Das **174 verificações**, 161 passaram, 0 falharam, 6 pedem atenção e 7 ficaram inconclusivas ou sem teste automático.
 
 ## 2. Situação por grupo
 | Grupo | Situação | Commits | Passou | Falhou |
 |---|---|---|---|---|
 | Autenticação | <span class='st-a'>ATENÇÃO</span> | 0 | 31 | 0 |
 | Fornecimento e Produtos | <span class='st-a'>ATENÇÃO</span> | 2 | 17 | 0 |
-| Mercado, Negociação e Pedidos | <span class='st-v'>APROVADO</span> | 0 | 26 | 0 |
-| Compra e Demanda | <span class='st-v'>APROVADO</span> | 0 | 9 | 0 |
+| Mercado, Negociação e Pedidos | <span class='st-v'>APROVADO</span> | 0 | 27 | 0 |
+| Compra e Demanda | <span class='st-a'>ATENÇÃO</span> | 0 | 10 | 0 |
 | Logística/Transporte | <span class='st-v'>APROVADO</span> | 3 | 25 | 0 |
 | UX/UI | <span class='st-v'>APROVADO</span> | 10 | 15 | 0 |
-| Banco de Dados | <span class='st-a'>ATENÇÃO</span> | 0 | 25 | 0 |
+| Banco de Dados | <span class='st-a'>ATENÇÃO</span> | 2 | 25 | 0 |
 | Infraestrutura | <span class='st-v'>APROVADO</span> | 1 | 11 | 0 |
 
 **Critério:** RECUSADO quando há ao menos uma falha; ATENÇÃO quando há ponto de atenção ou teste inconclusivo; APROVADO quando tudo passou; SEM TESTE quando não houve teste automático válido no dia.
@@ -40,21 +40,21 @@ Nenhuma falha automática neste dia.
 | 11/12 | 5 | 24 | 0 | 0 | 8 | 1 <span class='st-a'>ATENÇÃO</span> · 7 <span class='st-c'>SEM TESTE</span> |
 | 12/12 | 10 | 24 | 0 | 0 | 8 | 1 <span class='st-a'>ATENÇÃO</span> · 7 <span class='st-c'>SEM TESTE</span> |
 | 13/12 | 14 | 24 | 0 | 0 | 8 | 1 <span class='st-a'>ATENÇÃO</span> · 7 <span class='st-c'>SEM TESTE</span> |
-| 14/12 | 16 | 159 | 0 | 4 | 2 | 5 <span class='st-v'>APROVADO</span> · 3 <span class='st-a'>ATENÇÃO</span> |
+| 14/12 | 18 | 161 | 0 | 6 | 7 | 4 <span class='st-v'>APROVADO</span> · 4 <span class='st-a'>ATENÇÃO</span> |
 
 Em relação ao último teste válido de cada item:
 
 - Corrigido: **4** — Certificado HTTPS válido; Portal mostra dados reais dos microsserviços; Tela de Mercado usa a API real; Tela de Negociações usa a API real
 - Quebrou: **0**
-- Verificações novas: **9**
+- Verificações novas: **13**
 
 ### Erros por grupo
 | Grupo | Testes: abertos | Testes: corrigidos | Registro do QA: abertos / resolvidos | Issues abertas | Issues fechadas no dia |
 |---|---|---|---|---|---|
 | Autenticação | 1 | 0 | — | 2 | 1 |
-| Fornecimento e Produtos | 1 | 0 | — | 2 | 3 |
+| Fornecimento e Produtos | 2 | 0 | — | 2 | 3 |
 | Mercado, Negociação e Pedidos | 0 | 0 | — | 2 | 3 |
-| Compra e Demanda | 0 | 4 | — | 2 | 0 |
+| Compra e Demanda | 1 | 4 | — | 2 | 0 |
 | Logística/Transporte | 0 | 16 | 2 / 6 | 4 | 1 |
 | UX/UI | 0 | 4 | 13 / 18 | 4 | 3 |
 | Banco de Dados | 2 | 0 | 0 / 1 | 4 | 0 |
@@ -77,7 +77,7 @@ Nenhum.
 | Compra e Demanda | 0 | c86753d |
 | Logística/Transporte | 3 | 326d31e |
 | UX/UI | 10 | 3ff9f60 |
-| Banco de Dados | 0 | 23bbfac |
+| Banco de Dados | 2 | 504362f |
 | Infraestrutura | 1 | 0faafb9 |
 
 ## 7. Evidências

@@ -671,9 +671,10 @@ def main():
     seguranca = ler(bruto / "seguranca.json")
     infrabd = ler(bruto / "infra-bd.json")
     dup = ler(bruto / "duplicidade.json")
+    iso = ler(bruto / "isolamento.json")
     commits = (ler(bruto / "commits.json") or {}).get("grupos", {})
     vs = verificacoes(aws, escrita) + ((seguranca or {}).get("verificacoes") or []) + ((infrabd or {}).get("verificacoes") or []) \
-        + ((dup or {}).get("verificacoes") or [])
+        + ((dup or {}).get("verificacoes") or []) + ((iso or {}).get("verificacoes") or [])
     mud = comparar(vs, H.ultimo_valido(dia))
     nota = ler(bruto / "nota.json")
     valido = ((aws or {}).get("ambiente") or {"valido": bool(aws)})["valido"]
@@ -686,7 +687,7 @@ def main():
     telas += [{"arquivo": t["print"], "tela": f"VALOR QUEBRADO: {t['rota'][:40]}"} for t in ((aws or {}).get("telas_api") or []) if t.get("print")]
     for t in telas:
         shutil.copy2(bruto / "prints" / t["arquivo"], ev / t["arquivo"])
-    for nome in ("aws.json", "commits.json", "escrita-demanda.json", "seguranca.json", "infra-bd.json", "duplicidade.json", "nota.json"):
+    for nome in ("aws.json", "commits.json", "escrita-demanda.json", "seguranca.json", "infra-bd.json", "duplicidade.json", "isolamento.json", "nota.json"):
         if (bruto / nome).exists():
             shutil.copy2(bruto / nome, ev / nome)
     if (bruto / "banco").is_dir():

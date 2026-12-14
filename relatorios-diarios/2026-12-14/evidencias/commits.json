@@ -1,5 +1,5 @@
 {
-  "coletado_em": "2026-12-14T19:46:03-03:00",
+  "coletado_em": "2026-12-14T20:01:49-03:00",
   "dia": "2026-12-14",
   "grupos": {
     "autenticacao": {
@@ -1313,7 +1313,24 @@
     },
     "banco-de-dados": {
       "repo": "zzMaverick/BDSD",
-      "commits": [],
+      "commits": [
+        {
+          "autor": "joaopedrolima",
+          "data": "2026-12-14T23:01:11Z",
+          "mensagem": "fix(ci): reconhece extensão SKU no contrato integrado",
+          "merge": false,
+          "sha": "504362f",
+          "hora": "20:01"
+        },
+        {
+          "autor": "joaopedrolima",
+          "data": "2026-12-14T22:51:29Z",
+          "mensagem": "feat(produto): adiciona SKU e bloqueia duplicados",
+          "merge": false,
+          "sha": "5786cc2",
+          "hora": "19:51"
+        }
+      ],
       "erro": null,
       "issues": [
         {
@@ -1486,8 +1503,8 @@
         }
       ],
       "ultimo": {
-        "data": "2026-12-10T22:34:52Z",
-        "sha": "23bbfac"
+        "data": "2026-12-14T23:01:11Z",
+        "sha": "504362f"
       }
     },
     "infraestrutura": {

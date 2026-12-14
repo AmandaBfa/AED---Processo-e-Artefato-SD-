@@ -1,10 +1,10 @@
 # Relatório diário de QA — Mercado, Negociação e Pedidos
-<p class='meta'>Dia: 14/12/2026 (segunda-feira) · Gerado em: 2026-12-14 19:49 · Repositório: brunnoalexcson/portal-b2b-mercado-negociacao-pedidos<br>Responsáveis no QA: Igor Santos Chediack Pimenta Bueno, Igor Nascimento Balduíno</p>
+<p class='meta'>Dia: 14/12/2026 (segunda-feira) · Gerado em: 2026-12-14 20:02 · Repositório: brunnoalexcson/portal-b2b-mercado-negociacao-pedidos<br>Responsáveis no QA: Igor Santos Chediack Pimenta Bueno, Igor Nascimento Balduíno</p>
 
 ## Resumo
 **Situação:** <span class='st-v'>APROVADO</span>
 
-Verificações automáticas: **26**. 26 passaram, 0 falharam, 0 com atenção, 0 inconclusivas e 0 sem teste automático.
+Verificações automáticas: **30**. 27 passaram, 0 falharam, 0 com atenção, 0 inconclusivas e 3 sem teste automático.
 
 ## Evolução desde 10/12
 | Dia | Commits | Passou | Falhou | Atenção | Não testado | Situação |
@@ -13,7 +13,7 @@ Verificações automáticas: **26**. 26 passaram, 0 falharam, 0 com atenção, 0
 | 11/12 | 1 | 0 | 0 | 0 | 1 | <span class='st-c'>SEM TESTE</span> |
 | 12/12 | 4 | 0 | 0 | 0 | 1 | <span class='st-c'>SEM TESTE</span> |
 | 13/12 | 9 | 0 | 0 | 0 | 1 | <span class='st-c'>SEM TESTE</span> |
-| 14/12 | 0 | 26 | 0 | 0 | 0 | <span class='st-v'>APROVADO</span> |
+| 14/12 | 0 | 27 | 0 | 0 | 3 | <span class='st-v'>APROVADO</span> |
 
 ## Erros: o que foi corrigido e o que continua
 ### Nos testes automáticos
@@ -38,6 +38,7 @@ Nenhum commit na `main` neste dia.
 |---|---|---|
 | Nenhuma negociação tem dois pedidos para o mesmo fornecimento | novo | Passou |
 | Preço e quantidade das ofertas iguais em Fornecimentos e no Mercado | novo | Passou |
+| Negociações iguais no Mercado e na Negociação | novo | Passou |
 
 ## Todas as verificações
 | Resultado | Verificação | Detalhe |
@@ -66,8 +67,18 @@ Nenhum commit na `main` neste dia.
 | Passou | `GET /api/v1/mercado/negociacoes` como **transportador** (Transportadora B2B Integracao / CARRIER) | Acesso negado a esse perfil (403): Você não tem permissão para esta operação. |
 | Passou | `GET /api/v1/negociacoes` como **transportador** (Transportadora B2B Integracao / CARRIER) | Acesso negado a esse perfil (403): Você não tem permissão para esta operação. |
 | Passou | `GET /api/v1/pedidos` como **transportador** (Transportadora B2B Integracao / CARRIER) | Acesso negado a esse perfil (403): Você não tem permissão para esta operação. |
-| Passou | Nenhuma negociação tem dois pedidos para o mesmo fornecimento | 18 pedidos conferidos; repetidos: nenhum |
+| Passou | Nenhuma negociação tem dois pedidos para o mesmo fornecimento | 19 pedidos conferidos; repetidos: nenhum |
 | Passou | Preço e quantidade das ofertas iguais em Fornecimentos e no Mercado | 8 ofertas comparadas; diferentes: nenhuma |
+| Passou | Negociações iguais no Mercado e na Negociação | 19 negociações comparadas; diferentes: nenhuma |
+| Não testado | Uma empresa não abre pedidos de outra pelo id | 9 tentativas bloqueadas (403/404), 0 delas com o mesmo perfil da dona; acessos indevidos: nenhum; nenhuma com o mesmo perfil, então o bloqueio pode ser do perfil e não da empresa. Falta conta de uma terceira empresa |
+| Não testado | Uma empresa não abre negociações de outra pelo id | 6 tentativas bloqueadas (403/404), 0 delas com o mesmo perfil da dona; acessos indevidos: nenhum; nenhuma com o mesmo perfil, então o bloqueio pode ser do perfil e não da empresa. Falta conta de uma terceira empresa |
+| Não testado | Uma empresa não abre negociações do Mercado de outra pelo id | 6 tentativas bloqueadas (403/404), 0 delas com o mesmo perfil da dona; acessos indevidos: nenhum; nenhuma com o mesmo perfil, então o bloqueio pode ser do perfil e não da empresa. Falta conta de uma terceira empresa |
+
+## Pontos de atenção
+
+- **Uma empresa não abre pedidos de outra pelo id:** 9 tentativas bloqueadas (403/404), 0 delas com o mesmo perfil da dona; acessos indevidos: nenhum; nenhuma com o mesmo perfil, então o bloqueio pode ser do perfil e não da empresa. Falta conta de uma terceira empresa
+- **Uma empresa não abre negociações de outra pelo id:** 6 tentativas bloqueadas (403/404), 0 delas com o mesmo perfil da dona; acessos indevidos: nenhum; nenhuma com o mesmo perfil, então o bloqueio pode ser do perfil e não da empresa. Falta conta de uma terceira empresa
+- **Uma empresa não abre negociações do Mercado de outra pelo id:** 6 tentativas bloqueadas (403/404), 0 delas com o mesmo perfil da dona; acessos indevidos: nenhum; nenhuma com o mesmo perfil, então o bloqueio pode ser do perfil e não da empresa. Falta conta de uma terceira empresa
 
 ## Como ler este relatório
 - **Passou:** o sistema respondeu como esperado. Um 403 (acesso negado) conta como passou quando o perfil não deveria ter acesso.

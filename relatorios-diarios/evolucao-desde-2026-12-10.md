@@ -1,5 +1,5 @@
 # Evolução do QA — Portal B2B — 10/12 a 14/12/2026
-<p class='meta'>Gerado em: 2026-12-14 19:49 · Testes automáticos criados e executados pelo Claude (agente de IA) para o grupo de QA</p>
+<p class='meta'>Gerado em: 2026-12-14 20:02 · Testes automáticos criados e executados pelo Claude (agente de IA) para o grupo de QA</p>
 
 > **Dias sem teste válido da AWS: 11/12, 12/12, 13/12.** A rodada usou o endereço antigo da AWS, que a Infra passou a recusar em 10/12 às 23:37. Foi erro do QA, não dos grupos. Nesses dias só valem os testes do banco, os commits, as issues e os testes manuais das duplas.
 
@@ -9,7 +9,7 @@
 | Autenticação | <span class='st-a'>ATENÇÃO</span> | <span class='st-c'>SEM TESTE</span> | <span class='st-c'>SEM TESTE</span> | <span class='st-c'>SEM TESTE</span> | <span class='st-a'>ATENÇÃO</span> |
 | Fornecimento e Produtos | <span class='st-v'>APROVADO</span> | <span class='st-c'>SEM TESTE</span> | <span class='st-c'>SEM TESTE</span> | <span class='st-c'>SEM TESTE</span> | <span class='st-a'>ATENÇÃO</span> |
 | Mercado, Negociação e Pedidos | <span class='st-v'>APROVADO</span> | <span class='st-c'>SEM TESTE</span> | <span class='st-c'>SEM TESTE</span> | <span class='st-c'>SEM TESTE</span> | <span class='st-v'>APROVADO</span> |
-| Compra e Demanda | <span class='st-v'>APROVADO</span> | <span class='st-c'>SEM TESTE</span> | <span class='st-c'>SEM TESTE</span> | <span class='st-c'>SEM TESTE</span> | <span class='st-v'>APROVADO</span> |
+| Compra e Demanda | <span class='st-v'>APROVADO</span> | <span class='st-c'>SEM TESTE</span> | <span class='st-c'>SEM TESTE</span> | <span class='st-c'>SEM TESTE</span> | <span class='st-a'>ATENÇÃO</span> |
 | Logística/Transporte | <span class='st-v'>APROVADO</span> | <span class='st-c'>SEM TESTE</span> | <span class='st-c'>SEM TESTE</span> | <span class='st-c'>SEM TESTE</span> | <span class='st-v'>APROVADO</span> |
 | UX/UI | <span class='st-a'>ATENÇÃO</span> | <span class='st-c'>SEM TESTE</span> | <span class='st-c'>SEM TESTE</span> | <span class='st-c'>SEM TESTE</span> | <span class='st-v'>APROVADO</span> |
 | Banco de Dados | <span class='st-v'>APROVADO</span> | <span class='st-a'>ATENÇÃO</span> | <span class='st-a'>ATENÇÃO</span> | <span class='st-a'>ATENÇÃO</span> | <span class='st-a'>ATENÇÃO</span> |
@@ -24,18 +24,18 @@
 | Compra e Demanda | 4 | 0 | 4 | 5 | 0 | 13 |
 | Logística/Transporte | 7 | 0 | 0 | 0 | 3 | 10 |
 | UX/UI | 30 | 3 | 2 | 0 | 10 | 45 |
-| Banco de Dados | 14 | 0 | 0 | 0 | 0 | 14 |
+| Banco de Dados | 14 | 0 | 0 | 0 | 2 | 16 |
 | Infraestrutura | 11 | 1 | 0 | 0 | 1 | 13 |
-| **Total** | 104 | 5 | 10 | 14 | 16 | 149 |
+| **Total** | 104 | 5 | 10 | 14 | 18 | 151 |
 
 ## Testes automáticos por dia
 | Resultado | 10/12 | 11/12 | 12/12 | 13/12 | 14/12 |
 |---|---|---|---|---|---|
-| Passou | 159 | 24 | 24 | 24 | 159 |
+| Passou | 159 | 24 | 24 | 24 | 161 |
 | Falhou | 0 | 0 | 0 | 0 | 0 |
-| Atenção | 6 | 0 | 0 | 0 | 4 |
+| Atenção | 6 | 0 | 0 | 0 | 6 |
 | Inconclusivo | 1 | 8 | 8 | 8 | 0 |
-| Não testado | 1 | 0 | 0 | 0 | 2 |
+| Não testado | 1 | 0 | 0 | 0 | 7 |
 
 ## Corrigidos desde 10/12 (testes automáticos): 10
 | Grupo | Verificação | Tipo | Desde | Passou em |
@@ -64,6 +64,8 @@
 | Banco de Dados | Sem tabelas provisórias que copiam dados de outro schema (migrations 011 e 014) | Atenção | 14/12 | Aberto | mercado.produto repete public.produto; mercado.oferta repete public.fornecimento; mercado.demanda repete public.demanda; negociacao.negociacao repete demanda, oferta e pedido; negociacao.oferta_leilao |
 | Banco de Dados | Sem índices iguais na mesma tabela | Atenção | 14/12 | Aberto | usuarios.tenant_member: usuarios.ak_tenant_member_id_tenant_id = usuarios.uq_tenant_member_id_tenant_id |
 | Fornecimento e Produtos | Toda oferta ativa de Fornecimentos aparece no Mercado | Atenção | 14/12 | Aberto | 12 ofertas ativas; ausentes no Mercado: 3d238c7c (unidade kg); 4fa4896a (unidade kg); 9f91de13 (unidade pacote); fb71f150 (unidade pacote). 4 com unidade fora do contrato (KG, TON, UN, CX, L), que o M |
+| Fornecimento e Produtos | Produtos cadastrados com unidade do contrato (KG, TON, UN, CX, L) | Atenção | 14/12 | Aberto | 32 produtos; fora do contrato: Arroz branco (pacote); Banana-prata (kg); Cebola amarela (kg); Iogurte natural (pote); Pão de queijo (pacote) |
+| Compra e Demanda | Demandas iguais em Compra e Demanda e no Mercado | Atenção | 14/12 | Aberto | 36 demandas comparadas; diferentes: ef28b256: 2 pacote na Demanda, 2 KG no Mercado; 225d2506: 2 pote na Demanda, 2 TON no Mercado; mais 3 já canceladas com unidade diferente |
 
 ## Ainda abertos (registro de falhas do QA)
 | Grupo | ID | Falha | Prioridade |

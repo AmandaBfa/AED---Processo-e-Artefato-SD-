@@ -1,5 +1,5 @@
 # Relatório diário de QA — Banco de Dados
-<p class='meta'>Dia: 14/12/2026 (segunda-feira) · Gerado em: 2026-12-14 19:49 · Repositório: zzMaverick/BDSD<br>Responsáveis no QA: Amanda Barbosa Ferreira Agapito, Antônio Calixto da Silva, Matheus Silva Pains</p>
+<p class='meta'>Dia: 14/12/2026 (segunda-feira) · Gerado em: 2026-12-14 20:02 · Repositório: zzMaverick/BDSD<br>Responsáveis no QA: Amanda Barbosa Ferreira Agapito, Antônio Calixto da Silva, Matheus Silva Pains</p>
 
 ## Resumo
 **Situação:** <span class='st-a'>ATENÇÃO</span>
@@ -13,7 +13,7 @@ Verificações automáticas: **28**. 25 passaram, 0 falharam, 2 com atenção, 0
 | 11/12 | 0 | 24 | 0 | 0 | 1 | <span class='st-a'>ATENÇÃO</span> |
 | 12/12 | 0 | 24 | 0 | 0 | 1 | <span class='st-a'>ATENÇÃO</span> |
 | 13/12 | 0 | 24 | 0 | 0 | 1 | <span class='st-a'>ATENÇÃO</span> |
-| 14/12 | 0 | 25 | 0 | 2 | 1 | <span class='st-a'>ATENÇÃO</span> |
+| 14/12 | 2 | 25 | 0 | 2 | 1 | <span class='st-a'>ATENÇÃO</span> |
 
 ## Erros: o que foi corrigido e o que continua
 ### Nos testes automáticos
@@ -38,7 +38,10 @@ Inclui erros, dúvidas e pendências entre grupos.
 | #23 | [QA] Revisão do banco: migration 006 quebra o contrato, testes não cobrem o estado atual e verificações no RDS | 07/12 | Aberta |
 
 ## O que mudou no código no dia
-Nenhum commit na `main` neste dia.
+| Hora | Commit | Autor | Mensagem |
+|---|---|---|---|
+| 19:51 | `5786cc2` | joaopedrolima | feat(produto): adiciona SKU e bloqueia duplicados |
+| 20:01 | `504362f` | joaopedrolima | fix(ci): reconhece extensão SKU no contrato integrado |
 
 ## Mudanças em relação ao último teste válido
 | Verificação | Antes | Agora |
