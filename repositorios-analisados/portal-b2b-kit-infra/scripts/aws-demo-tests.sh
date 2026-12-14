@@ -4,7 +4,7 @@
 # Valida os requisitos de jurisdicao da Infraestrutura para a banca:
 #   - borda     : Redirect 301, HTTPS, Balanceamento app1/app2, 9 APIs, 7 Fronts, JWKS
 #   - ratelimit : Rate limiting 100 req/s burst 50 (429) e limite de payload 1MB (413)
-#   - redpanda  : Cluster 3 brokers (2+1), recusa sem TLS, 29 topicos + 9 DLTs RF=3, BACKWARD
+#   - redpanda  : Cluster 3 brokers (2+1), recusa sem TLS, 30 topicos + 9 DLTs RF=3, BACKWARD
 #   - seguranca : SGs sem porta 22/0.0.0.0, RDS Multi-AZ, rotacao 90d, .env sem DB_ADMIN, ECR
 #   - failover  : Demo controlada parando gateway na app1 e provando 0 erros 5xx via app2
 #   - all       : Executa borda + redpanda + seguranca + ratelimit em sequencia
@@ -38,14 +38,33 @@ get_alb_dns() {
   echo "${dns}"
 }
 
+get_edge_host() {
+  if [[ -n "${PUBLIC_DOMAIN:-}" ]]; then
+    echo "${PUBLIC_DOMAIN}"
+    return
+  fi
+  local tfvars="${SCRIPT_DIR}/../terraform/envs/${ENVIRONMENT}/terraform.tfvars"
+  if [[ -f "${tfvars}" ]]; then
+    local dom
+    dom=$(awk -F= '/^[[:space:]]*domain_name[[:space:]]*=/{gsub(/["[:space:]]/,"",$2); print $2; exit}' "${tfvars}")
+    if [[ -n "${dom}" && "${dom}" != *.local ]]; then
+      echo "${dom}"
+      return
+    fi
+  fi
+  get_alb_dns
+}
+
 test_borda() {
-  local alb
+  local alb edge
   alb=$(get_alb_dns)
+  edge=$(get_edge_host)
   echo "========================================================================"
   echo "  TESTE 1 — BORDA, HTTPS/301, BALANCEAMENTO, 9 APIS E 7 FRONT-ENDS"
   echo "  Requisitos: INF-03, INF-04, RFI-02, RFI-04, RFI-05, RF-15, RNF-16, CA-02"
   echo "========================================================================"
-  echo "  ALB: https://${alb}"
+  echo "  Borda : https://${edge}"
+  echo "  ALB   : https://${alb}"
   echo ""
 
   # 1. Redirect 301
@@ -59,11 +78,22 @@ test_borda() {
     log_fail "Redirect 301 falhou (HTTP ${code:-timeout}, Location=${loc:-vazio})"
   fi
 
+  # 1b. Bloqueio de acesso direto pelo DNS cru do ALB quando ha dominio oficial
+  if [[ "${edge}" != "${alb}" ]]; then
+    local raw_code
+    raw_code=$(curl -ksS --max-time 6 -o /dev/null -w "%{http_code}" "https://${alb}/" || echo "000")
+    if [[ "${raw_code}" == "403" ]]; then
+      log_pass "Acesso direto pelo DNS cru do ALB recusado com HTTP 403 (Host obrigatorio: ${edge})"
+    else
+      log_warn "Acesso direto pelo DNS cru do ALB retornou HTTP ${raw_code} (esperado 403 apos terraform apply)"
+    fi
+  fi
+
   # 2. Balanceamento ativo-ativo (20 reqs)
   local counts app1_n app2_n
   counts=$(
     for _ in $(seq 1 20); do
-      (curl -ksSI --max-time 5 "https://${alb}/health" 2>/dev/null || true) \
+      (curl -ksSI --max-time 5 "https://${edge}/health" 2>/dev/null || true) \
         | awk 'tolower($1)=="x-served-by:"{gsub(/\r/,"",$2); print $2}'
     done | sort | uniq -c
   )
@@ -77,9 +107,18 @@ test_borda() {
     log_fail "Balanceamento desbalanceado (20 reqs): app1=${app1_n} | app2=${app2_n}"
   fi
 
+  # 2b. /health/ready publico sanitizado (sem vazar RDS/IPs privados)
+  local ready_body
+  ready_body=$(curl -ksS --max-time 6 "https://${edge}/health/ready?full=true" 2>/dev/null || true)
+  if [[ "${ready_body}" == *"READY"* ]] && [[ "${ready_body}" != *".rds.amazonaws.com"* && "${ready_body}" != *"10.0."* ]]; then
+    log_pass "/health/ready publico sanitizado (sem hostname RDS ou IPs privados da VPC)"
+  else
+    log_warn "/health/ready publico ainda expoe detalhes internos ou indisponivel (redeploy gateway/health-aggregator)"
+  fi
+
   # 3. JWKS RS256
   local jwks_code
-  jwks_code=$(curl -ksS --max-time 6 -o /dev/null -w "%{http_code}" "https://${alb}/.well-known/jwks.json" || echo "000")
+  jwks_code=$(curl -ksS --max-time 6 -o /dev/null -w "%{http_code}" "https://${edge}/.well-known/jwks.json" || echo "000")
   if [[ "${jwks_code}" == "200" ]]; then
     log_pass "JWKS (/.well-known/jwks.json): HTTP 200"
   else
@@ -103,7 +142,7 @@ test_borda() {
     local path="${item%%:*}"
     local expected="${item##*:}"
     local resp svc corr corr_count
-    resp=$(curl -ksSI --max-time 6 "https://${alb}${path}" 2>/dev/null || true)
+    resp=$(curl -ksSI --max-time 6 "https://${edge}${path}" 2>/dev/null || true)
     svc=$(printf '%s\n' "${resp}" | awk 'tolower($1)=="x-service-name:"{gsub(/\r/,"",$2); print $2; exit}')
     corr=$(printf '%s\n' "${resp}" | awk 'tolower($1)=="x-correlation-id:"{gsub(/\r/,"",$2); print $2; exit}')
     corr_count=$(printf '%s\n' "${resp}" | awk 'tolower($1)=="x-correlation-id:"{c++} END{print c+0}')
@@ -122,7 +161,7 @@ test_borda() {
   local front_ok=0
   for fp in "${fronts[@]}"; do
     local fhdrs fc floc
-    fhdrs=$(curl -ksS -D - -o /dev/null --max-time 6 "https://${alb}${fp}" 2>/dev/null || true)
+    fhdrs=$(curl -ksS -D - -o /dev/null --max-time 6 "https://${edge}${fp}" 2>/dev/null || true)
     fc=$(printf '%s\n' "${fhdrs}" | awk 'NR==1{print $2}')
     floc=$(printf '%s\n' "${fhdrs}" | awk 'tolower($1)=="location:"{gsub(/\r/,"",$2); print $2; exit}')
     if [[ "${fc}" == "200" || ( "${fc}" == "302" && "${floc}" == /login* ) ]]; then
@@ -138,7 +177,7 @@ test_borda() {
 
 test_ratelimit() {
   local alb
-  alb=$(get_alb_dns)
+  alb=$(get_edge_host)
   echo ""
   echo "========================================================================"
   echo "  TESTE 2 — RATE LIMITING (HTTP 429) E LIMITE DE CORPO 1MB (HTTP 413)"
@@ -216,7 +255,7 @@ PY
 test_redpanda() {
   echo ""
   echo "========================================================================"
-  echo "  TESTE 3 — REDPANDA 3 NOS (2+1), TLS/SASL, 29 TOPICOS RF=3 E BACKWARD"
+  echo "  TESTE 3 — REDPANDA 3 NOS (2+1), TLS/SASL, 30 TOPICOS RF=3 E BACKWARD"
   echo "  Requisitos: RFI-07, RNF-20, RNF-42, RNF-43, CT-E07, CT-E09, CA-04, CA-05"
   echo "========================================================================"
 
@@ -272,10 +311,10 @@ echo "SCHEMA_REGISTRY=${SR}"
     log_fail "Conexao sem TLS na porta 19092 NAO foi recusada!"
   fi
 
-  if [[ -n "${total}" && "${rf3}" == "${total}" && "${total}" -ge 38 ]]; then
-    log_pass "Topicos verificados: ${rf3}/${total} com RF=3 e quorum Raft 2/3 (29 oficiais + 9 DLTs)"
+  if [[ -n "${total}" && "${rf3}" == "${total}" && "${total}" -ge 39 ]]; then
+    log_pass "Topicos verificados: ${rf3}/${total} com RF=3 e quorum Raft 2/3 (30 oficiais + 9 DLTs)"
   else
-    log_fail "Topicos com RF=3: ${rf3:-0}/${total:-0} (esperado >= 38)"
+    log_fail "Topicos com RF=3: ${rf3:-0}/${total:-0} (esperado >= 39)"
   fi
 
   if [[ "${max_bytes}" == "262144" && "${ret_ms}" == "604800000" && "${dlt_ret_ms}" == "1209600000" ]]; then
@@ -392,7 +431,7 @@ echo "ADMIN_UP=$(docker ps --filter "name=portal-b2b-(pgadmin|kafka-ui|uptime-ku
 
 test_failover() {
   local alb tg_arn
-  alb=$(get_alb_dns)
+  alb=$(get_edge_host)
   tg_arn=$(aws elbv2 describe-target-groups --region "${AWS_REGION}" \
     --names "${PROJECT_NAME}-${ENVIRONMENT}-tg" \
     --query "TargetGroups[0].TargetGroupArn" --output text)

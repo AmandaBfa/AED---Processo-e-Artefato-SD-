@@ -4,7 +4,7 @@
 **Sistema:** Portal B2B Distribuído (disciplina de Sistemas Distribuídos, 2026)  
 **Serviços:** `mercado-service` (8105), `negociacao-service` (8106) e `pedidos-service` (8107)  
 **Integrantes:** Brunno Alexcson (Mercado), Caio Almeida Oliveira (Negociação/Leilão), Daniel Junio (Pedidos)  
-**Especificações:** ESP-MRC-001 v0.21, ESP-NEG-001 v1.14, ESP-PED-001 v2.4  
+**Especificações:** ESP-MRC-001 v0.23, ESP-NEG-001 v1.15, ESP-PED-001 v2.4  
 **Data:** 07/12/2026  
 **Repositório:** <https://github.com/brunnoalexcson/portal-b2b-mercado-negociacao-pedidos>
 
@@ -59,6 +59,14 @@ O grupo cobre o meio do fluxo do portal: do momento em que oferta e demanda exis
   - login e empresas: Autenticação;
   - modelo do banco: Banco de Dados;
   - ambiente AWS: Infraestrutura.
+
+### 1.4 Uso de inteligência artificial
+
+No **Mercado**, o responsável (Brunno Alexcson) usou o modelo **Claude Opus 5.5**, da Anthropic, na especificação (ESP-MRC-001), no código e nos testes do `mercado-service` e na revisão e análise das issues. As decisões de negócio, a revisão do que a IA produziu e os commits ficaram com o responsável. O detalhe está no [relatório geral do Mercado](mercado/relatorio-geral.md), seção 1.4.
+
+Na **Negociação/Leilão**, o responsável (Caio Almeida Oliveira) usou o modelo **Claude Opus 5.5**, da Anthropic, pelo Claude Code, na especificação (ESP-NEG-001), no código e nos testes do `negociacao-service`, nos roteiros de validação (`validacao/`) e na análise das issues e das migrações do grupo de Banco. Em algumas rodadas de validação no Docker, tarefas foram repassadas a um modelo **Gemini**, do Google, pela CLI `agy`. As decisões de negócio (registradas na ESP), a revisão do que a IA produziu e os commits ficaram com o responsável; o que foi gerado passou pela suíte automatizada (seção 11.1) e pela avaliação do grupo de Teste e Qualidade (seção 11.2).
+
+Em **Pedidos**, o responsável (Daniel Junio) usou o modelo **Claude Opus 5.5**, da Anthropic, pelo Claude Code, na especificação (ESP-PED-001), no código e nos testes do `pedidos-service`, nos roteiros de validação (`services/pedidos-service/validacao/`), nos testes manuais na AWS e na análise das issues. As decisões de negócio (registradas no §13 da ESP), a revisão do que a IA produziu e os commits ficaram com o responsável; o que foi gerado passou pela suíte automatizada (seção 11.1) e pela avaliação do grupo de Teste e Qualidade (seção 11.2).
 
 ---
 
@@ -333,8 +341,8 @@ Nenhum serviço roda migração na AWS.
 | Serviço | Testes (com os parametrizados) | Resultado em 07/12 |
 |---|---|---|
 | Mercado | 260 | 256 aprovados com PostgreSQL; 4 só rodam no compose de demonstração, onde também passam |
-| Negociação | 234 | Em 10/12: 218 aprovados sem banco e 16 de fluxo real no compose de demonstração, também na CI do deploy |
-| Pedidos | 128, mais 46 testes Node do cliente de UX | Todos aprovados no deploy (relatório de Pedidos, seção 13) |
+| Negociação | 234, mais 46 testes Node do cliente de UX | Em 10/12: 218 aprovados sem banco e 16 de fluxo real no compose de demonstração, também na CI do deploy |
+| Pedidos | 129, mais 46 testes Node do cliente de UX | Todos aprovados no deploy (relatório de Pedidos, seção 13) |
 
 **O que os testes cobrem:**
 - **Nos três:**
@@ -343,6 +351,7 @@ Nenhum serviço roda migração na AWS.
   - o Kafka seguro;
   - um fluxo real com Redpanda, duas réplicas e gateway.
 - **Teste integrado dos três serviços:** foi feito em 28 e 29/11 e está registrado em `services/negociacao-service/validacao/relatorio-integrado.md`.
+- **Validação operacional da Negociação:** feita em 29/11 e repetida em 10/12 no modelo do grupo de Banco, e registrada em `services/negociacao-service/validacao/relatorio-operacional.md`. Em 10/12, com o Redpanda parado, o `/health/ready` passou a 503 em 2,36 s e voltou a 200 em 6,75 s depois de religado; com o PostgreSQL, em 0,23 s e 0,86 s, dentro dos 10 s do RNF-12. O reinício de cada réplica atrás do gateway não teve falha nas chamadas, e o CA-55 (a mesma recusa entregue 5 vezes fecha a venda direta uma vez só) passou.
 
 ### 11.2 Avaliação do grupo de Teste e Qualidade
 
@@ -354,13 +363,17 @@ Nenhum serviço roda migração na AWS.
 
 Mercado e Pedidos ficam acima da meta de 85%. A Negociação, isolada, não comprova a meta (limite inferior de 80,1% no relatório do QA); os três serviços juntos, sim (154 de 161, 95,7%). Os relatórios estão no repositório do QA (`AmandaBfa/AED---Processo-e-Artefato-SD-`, `docs/portal-b2b-mercado-negociacao-pedidos/`).
 
-### 11.3 Ambiente da AWS (07/12/2026)
+### 11.3 Ambiente da AWS (07/12, 10/12 e 13/12/2026)
 
 | Teste | Resultado |
 |---|---|
 | `GET /health/ready?full=true` no ALB | `READY`: os três serviços `HTTP 200`, banco UP, Redpanda 3/3 brokers |
 | `GET /api/v1/mercado/negociacoes` sem token | 401 `TOKEN_INVALIDO` em RFC 7807, com `X-Service-Name: mercado-service` |
-| Fluxo completo autenticado | Não executado: sem usuários e empresas no ambiente novo (seção 14) |
+| Fluxo completo autenticado (10/12, pela API) | Venda direta: compra imediata (201) até o pedido em `VENDA_CONCLUIDA` e depois `AGUARDANDO_FRETE`, com o frete aberto na Logística. Leilão: sugestão aberta por demanda acima da oferta, aceite do fornecedor, `LEILAO_DIRETO`, reserva confirmada, lance do comprador e encerramento pela Negociação, com o Mercado em `CONCLUIDA` e o pedido em `VENDA_CONCLUIDA`. IDs no relatório geral do Mercado, seção 13.3 |
+| API de Pedidos por perfil (13/12) | 153 de 153 verificações com 4 personas, 7 contextos e 5 pedidos reais: o comprador vê só o que comprou, o fornecedor vê também o pedido temporário cancelado sem comprador, a transportadora recebe 403 e outra empresa recebe 404; destino com 422, 403, 404, 200 sem versão nova e 409 conforme a ESP. Detalhe em `services/pedidos-service/validacao/testes-manuais-aws-2026-12-13/` |
+| Fluxo completo pelo portal (13/12) | Comprador da Filial: demanda, vitrine, venda direta com compra imediata, pedido em `VENDA_CONCLUIDA` em 1,5 s, destino pela tela de Pedidos, solicitação de frete aberta pela Logística em 0,45 s, cotação da transportadora e frete escolhido pela tela, com o pedido em `FRETE_SELECIONADO` e a entrega criada em `AGUARDANDO_COLETA`. Só a entrega não foi conferida |
+
+Desde a noite de 10/12, a API só responde pelo domínio oficial `https://portal-b2b.printf-pedro.com.br` (o ALB direto devolve 403), e o `/health/ready` público não mostra mais o detalhe de cada serviço. No relatório diário do QA de 10/12, o grupo passou nas 27 verificações feitas na AWS.
 
 ---
 
@@ -368,7 +381,7 @@ Mercado e Pedidos ficam acima da meta de 85%. A Negociação, isolada, não comp
 
 As decisões de cada serviço estão nas especificações:
 - **Mercado:** DG-01 a DG-72 na ESP-MRC-001, resumidas em ADRs no relatório do Mercado;
-- **Negociação:** D1 a D60 na ESP-NEG-001;
+- **Negociação:** D1 a D61 na ESP-NEG-001, com as principais resumidas no fim desta seção;
 - **Pedidos:** ADR-001 a ADR-026 no relatório de Pedidos.
 
 Aqui ficam as decisões que envolvem o grupo inteiro.
@@ -456,6 +469,27 @@ Aqui ficam as decisões que envolvem o grupo inteiro.
 - **Evidência:** `negociacao-service/app/adaptadores/postgres.py`; commits `1e85310` e `a1b59d3`.
 - **Situação:** Aceita (07/12).
 
+### Principais decisões da Negociação/Leilão
+
+As decisões D1 a D61 estão na seção 13 da ESP-NEG-001 ([`docs/negociacao/requisitos.md`](negociacao/requisitos.md)), cada uma com data, autor e motivo; as substituídas continuam lá, marcadas como tal. A tabela resume as que mais definem o serviço. As que envolvem os outros serviços estão nas GRP acima: D35 na GRP-003; D36, D47 e D48 na GRP-004; D44 na GRP-005; D55 e D59 na GRP-007. Todas estão aceitas e implementadas.
+
+| Decisão | O que ficou |
+|---|---|
+| D5 | Dois modos na v1, o leilão (`LEILAO_DIRETO`) e a venda direta (`VENDA_DIRETA`), sem leilão reverso (regra P11 do professor) |
+| D8 | Encerramento automático no prazo, por um agendador idempotente que funciona com duas réplicas e também fecha o que venceu com o serviço parado; sem rota de encerramento manual |
+| D9 | Dinheiro com até 2 casas na API, `Decimal` no código e `NUMERIC(18,4)` no banco, para seguir o `DECIMAL(18,4)` do modelo do grupo de Banco e não perder centavos no rateio. Era a ADR 0001 |
+| D14 | Sigilo: os valores dos lances são visíveis a todos, o nome dos compradores concorrentes aparece como `"OCULTO"` e os fornecedores do leilão veem os nomes |
+| D15 | Leilão conjunto já na v1: várias ofertas do mesmo produto num lote, um pedido temporário por oferta e o valor vencedor rateado entre elas. Era a ADR 0002 |
+| D23 | Todo final publica `negociacao_fechada`; o Pedidos cancela os pedidos temporários que não estão nas alocações, sem tópico de liberação |
+| D28 | O lance é o valor total do lote, e não o preço unitário (regras P5 e P10 do professor); na venda direta, a proposta continua sendo o preço unitário |
+| D32 | Sem regra de "líder": quem tem o melhor lance pode cobrir o próprio lance, respeitando o incremento mínimo |
+| D33 | O Mercado forma o lote pela sugestão de leilão e publica `leilao_iniciado`; a Negociação abre o leilão com o mesmo `negociacaoId` (decisão do grupo) |
+| D43 | Nenhuma proposta da venda direta passa do preço da oferta, como no modelo de ofertas do eBay, o que mantém o resultado dentro do preço máximo que o Mercado conferiu ao abrir a direta |
+| D49 e D50 | A Negociação grava no `public` do grupo de Banco e não cria nem altera tabelas (GRP-006 e GRP-007) |
+| D61 | O CA-58 (p95 de leitura com 200 usuários) fica como não atendido na entrega (seção 14) |
+
+As ADRs 0001 (dinheiro) e 0002 (leilão conjunto), de 13/11, foram incorporadas às D9 e D15 da ESP em 03/12 (commit `4d9947b`), e os arquivos saíram de `docs/negociacao/adr/`.
+
 ---
 
 ## 13. Observabilidade
@@ -465,7 +499,7 @@ Aqui ficam as decisões que envolvem o grupo inteiro.
 | Métricas | `/metrics` no formato Prometheus, com `http_requests_total` e `http_request_duration_seconds` do kit, mais as métricas próprias de cada serviço (eventos consumidos, outbox pendente) |
 | Rastreio | OpenTelemetry; o `traceparent` segue nos cabeçalhos Kafka de um serviço para o outro |
 | Logs | Com `correlationId` em toda requisição e evento |
-| Prontidão | `/health/ready` confere banco e tópicos; o gateway agrega os três no `/health/ready?full=true` |
+| Prontidão | `/health/ready` de cada serviço confere banco e tópicos; o gateway agrega os serviços, e, desde 10/12, o `/health/ready` público mostra só o resumo |
 
 ---
 
@@ -473,10 +507,9 @@ Aqui ficam as decisões que envolvem o grupo inteiro.
 
 | Item | Efeito |
 |---|---|
-| Sem usuários e empresas (`public.empresa`) no ambiente novo da AWS | O fluxo autenticado de ponta a ponta não roda na AWS; foi demonstrado no compose local |
 | Schemas `mercado` e `negociacao` provisórios | Parte dos dados repete o `public`. No `mercado`, até as migrations que o grupo de Banco vai fazer (BDSD#12); no `negociacao`, a Negociação enxuga depois da apresentação e o Banco aplica a migração (BDSD#13) |
 | Id da oferta diferente no `public.fornecimento` e nos eventos | A Negociação grava a ligação entre os dois ids em `fornecimentos.fornecimento_oferta` (D60); o `INSERT` nessa tabela para o `svc_negociacao` veio na migração 019 do Banco, em 10/12 |
-| Dois critérios de tempo da Negociação abertos | Fechamento do leilão e p95 de leitura acima do limite no ambiente do QA |
+| p95 de leitura da Negociação acima do limite sob carga (NEG-CA-58, não atendido; D61 da ESP) | No modelo do Banco, medido em 10/12 na demo local: lances com p95 de 93 ms e nenhum 5xx, mas leituras com p95 de 1,18 s no roteiro completo do k6 e de 502 a 611 ms num ciclo curto só de leituras (200 usuários por 30 s). Sem carga, a lista leva de 16 a 41 ms e o detalhe de 5 a 8 ms, o que aponta para espera sob carga (provavelmente o pool de 5 conexões por réplica); a causa não foi confirmada. No NEG-CA-57, a retomada depois de religar as réplicas passou a contar do `/health/ready` e ficou em 0,3 s (1,6 a 2,3 s contando do comando); o encerramento com as réplicas no ar não foi medido de novo no modelo do Banco |
 | Teste de carga não executado na AWS | Sem medida de desempenho com muitos usuários no ambiente real |
 | Token revogado aceito até expirar | Validação local do token nos três |
 | Outbox, eventos processados e auditoria sem limpeza | As tabelas crescem com o uso |
@@ -491,7 +524,7 @@ Aqui ficam as decisões que envolvem o grupo inteiro.
 | `LEILAO_REVERSO` como modo de negociação | Vitrine pelo menor preço no Mercado | Definição do professor |
 | Quantidades decimais | Inteiras nos três | Colunas `INT` do modelo do banco |
 | Mercado gravar uma tabela `public.mercado` | Não entrou | Decisão do grupo de Banco (BDSD#12) |
-| Fluxo completo validado na AWS | Prontidão e autenticação conferidas na AWS; fluxo completo no compose | Falta de usuários e empresas no ambiente novo |
+| Fluxo completo validado na AWS | Fluxo validado na AWS até o frete selecionado (10/12 pela API e 13/12 pelo portal); a entrega ainda não foi conferida | Depende da Logística e da transportadora no ambiente |
 
 ---
 
@@ -499,11 +532,14 @@ Aqui ficam as decisões que envolvem o grupo inteiro.
 
 | Grupo | Pendência | Afeta |
 |---|---|---|
-| Autenticação e Banco | Gravar as empresas em `public.empresa` e ter usuários no ambiente da AWS | Os três (issue #55 e Identity-Service#40) |
-| Banco de Dados | Migrations que enxugam o schema provisório `mercado` | Mercado (BDSD#12) |
+| Banco de Dados | Migrations que enxugam o schema provisório `mercado`, quando o serviço passar a usar o `public` | Mercado (BDSD#12, fechada em 09/12) |
 | Fornecimento | Corrigir a documentação que atribui ao Mercado a gravação de `public.fornecimento` | Mercado |
-| UX | Ligar as telas à API real dos três serviços | Os três |
+| UX | Telas do Mercado e da Negociação no portal publicado, vistas em 13/12: preço da oferta como "R$ NaN,NaN" (a API devolve o número), demanda nova como "Encerrada" (a API devolve `AGUARDANDO`), fornecedor "—" e data de abertura "NaN" na negociação; o proxy do portal devolve 404/400 onde a API de Pedidos daria 422. A UI-UX#24 foi fechada em 12/12 | Mercado, Negociação e Pedidos |
+| Logística | Conferir na AWS a entrega até `ENTREGUE` (o pedido `f3c7115d` tem coleta prevista para 14/12) | Pedidos |
+| Banco de Dados, Infra e Logística | Limpar os dados de teste da AWS; os pedidos de teste do QA já têm frete aberto (issue #63) | Pedidos |
 | QA | Reteste sobre as versões atuais das especificações | Os três |
+
+Resolvida desde 07/12: empresas em `public.empresa` e usuários na AWS (issue #55 e Identity-Service#40 fechadas; logins de comprador e vendedor funcionando em 10/12).
 
 ---
 
@@ -525,3 +561,8 @@ Aqui ficam as decisões que envolvem o grupo inteiro.
 | 1.0 | 07/12/2026 | Primeira versão do relatório do grupo, consolidando os três serviços |
 | 1.1 | 09/12/2026 | Ligação entre o `public.fornecimento` e a oferta gravada pela Negociação (D60) |
 | 1.2 | 10/12/2026 | Negociação: testes de 10/12, parecer do QA pelo relatório final de 07/12 e `INSERT` do vínculo aplicado pelo Banco; enxugar o schema `negociacao` passa a ser tarefa da Negociação (§14 e §16) |
+| 1.3 | 13/12/2026 | Negociação: uso de IA (§1.4), testes Node no deploy (§11.1), venda direta na AWS (§11.3 e §14), situação do CA-57 e do CA-58, não atendido pela D61 da ESP v1.15 (§12 e §14), e UI-UX#24 fechada (§16) |
+| 1.4 | 13/12/2026 | Mercado: fluxo completo na AWS em 10/12 (§11.3), prontidão pelo domínio oficial (§13) e limitação de usuários na AWS removida (§14) |
+| 1.5 | 13/12/2026 | Negociação: validação operacional (§11.1), principais decisões da ESP-NEG-001 e destino das ADRs 0001 e 0002 (§12) |
+| 1.6 | 13/12/2026 | Pedidos: uso de IA (§1.4), testes manuais na AWS e fluxo completo pelo portal (§11.3), pendências com UX, Logística e Banco (§16); fluxo até `FRETE_SELECIONADO` |
+| 1.7 | 13/12/2026 | Mercado: ESP-MRC-001 v0.23, com a duração do leilão em minutos no aceite que já fecha o lote (DG-73), testada na AWS em 13/12 |
