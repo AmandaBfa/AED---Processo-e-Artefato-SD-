@@ -402,7 +402,7 @@ def rel_grupo(g, vs, cm_g, mud, dia, telas, pasta, nota, atual):
           f"**Situação:** {SEMAFORO[st]}",
           "",
           f"Verificações automáticas: **{len(vs)}**. "
-          f"{c['passou']} passaram, {c['falhou']} falharam, {c['aviso']} com atenção, "
+          f"{c['passou']} {'passou' if c['passou'] == 1 else 'passaram'}, {c['falhou']} {'falhou' if c['falhou'] == 1 else 'falharam'}, {c['aviso']} com atenção, "
           f"{c['inconclusivo']} inconclusivas e {c['nao_testado']} sem teste automático.",
           "", "## Evolução desde 10/12", bloco_evolucao(dia, atual, g["id"]), ""]
     if (nota or {}).get("testes_das_duplas"):
@@ -511,8 +511,8 @@ def rel_professor(dia, por_grupo, commits, mud, logs, aws, telas, nota, atual):
              "(scripts criados e executados pelo Claude, agente de IA). ")
     md = capa + bloco_nota(nota) + [
         "## 1. Resumo",
-        frase + f"Os 8 grupos fizeram **{n_cm} commits** na branch principal. "
-        f"Das **{len(total)} verificações**, {c['passou']} passaram, {c['falhou']} falharam, "
+        frase + f"Os 8 grupos fizeram **{n_cm} {'commit' if n_cm == 1 else 'commits'}** na branch principal. "
+        f"Das **{len(total)} verificações**, {c['passou']} {'passou' if c['passou'] == 1 else 'passaram'}, {c['falhou']} {'falhou' if c['falhou'] == 1 else 'falharam'}, "
         f"{c['aviso']} pedem atenção e {c['inconclusivo'] + c['nao_testado']} ficaram inconclusivas ou sem teste automático.",
         "",
         "## 2. Situação por grupo",
