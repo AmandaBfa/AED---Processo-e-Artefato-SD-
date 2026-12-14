@@ -1,11 +1,61 @@
 {
-  "coletado_em": "2026-12-13T23:02:59-03:00",
+  "coletado_em": "2026-12-14T06:50:50-03:00",
   "dia": "2026-12-13",
   "grupos": {
     "autenticacao": {
       "repo": "Matheus-Allvz/Identity-Service",
       "commits": [],
       "erro": null,
+      "issues": [
+        {
+          "numero": 47,
+          "titulo": "[Fornecimento e Produtos] Primeiro acesso com senha temporária (ERR-AUTH-011) não redireciona para troca de senha",
+          "aberta": "2026-12-08T00:30:58Z",
+          "fechada": null,
+          "autor": "rafaelcnoleto",
+          "url": "https://github.com/Matheus-Allvz/Identity-Service/issues/47"
+        },
+        {
+          "numero": 41,
+          "titulo": "[Fornecimento e Produtos] Usuário com escopo SUPPLIER ou TENANT_ADMIN no RDS",
+          "aberta": "2026-12-07T21:09:46Z",
+          "fechada": null,
+          "autor": "rafaelcnoleto",
+          "url": "https://github.com/Matheus-Allvz/Identity-Service/issues/41"
+        },
+        {
+          "numero": 40,
+          "titulo": "Quem grava public.empresa e public.empresa_perfil no RDS",
+          "aberta": "2026-12-07T14:03:23Z",
+          "fechada": "2026-12-10T10:42:38Z",
+          "autor": "Marcux777",
+          "url": "https://github.com/Matheus-Allvz/Identity-Service/issues/40"
+        },
+        {
+          "numero": 39,
+          "titulo": "[Compra e Demanda] Valores de iss/aud do token e previsão de empresas em public.empresa",
+          "aberta": "2026-12-07T02:11:09Z",
+          "fechada": null,
+          "autor": "LuccaStuart",
+          "url": "https://github.com/Matheus-Allvz/Identity-Service/issues/39"
+        },
+        {
+          "numero": 33,
+          "titulo": "[Infra] Suporte a TLS + SASL/SCRAM-SHA-256 (RNF-20) no produtor Kafka (M14Eventos)",
+          "aberta": "2026-12-06T21:19:18Z",
+          "fechada": "2026-12-07T21:09:28Z",
+          "autor": "Printf-PedroCardoso",
+          "url": "https://github.com/Matheus-Allvz/Identity-Service/issues/33"
+        },
+        {
+          "numero": 27,
+          "titulo": "Pedidos × Autenticação: iss, aud, JWKS, escopos e formato de erro",
+          "aberta": "2026-11-23T13:35:22Z",
+          "fechada": "2026-11-23T17:01:21Z",
+          "autor": "dev-danielJunio",
+          "url": "https://github.com/Matheus-Allvz/Identity-Service/issues/27"
+        }
+      ],
       "ultimo": {
         "data": "2026-12-10T15:34:15Z",
         "sha": "26f2fe5"
@@ -15,6 +65,272 @@
       "repo": "davicalvarenga/Sistema-MicServ-SD",
       "commits": [],
       "erro": null,
+      "issues": [
+        {
+          "numero": 74,
+          "titulo": "Consulta de demandas abertas por produto para o fornecedor (`GET /api/v1/demandas/abertas`)",
+          "aberta": "2026-12-12T18:38:23Z",
+          "fechada": null,
+          "autor": "MACADEAL",
+          "url": "https://github.com/davicalvarenga/Sistema-MicServ-SD/issues/74"
+        },
+        {
+          "numero": 72,
+          "titulo": "Identity-Service: evento empresa_atualizada (EV-06), estado em 2026-12-10",
+          "aberta": "2026-12-10T13:28:26Z",
+          "fechada": null,
+          "autor": "Matheus-Allvz",
+          "url": "https://github.com/davicalvarenga/Sistema-MicServ-SD/issues/72"
+        },
+        {
+          "numero": 69,
+          "titulo": "Identity: como trocar a senha temporária do fornecedor@b2b.com (primeiro acesso)",
+          "aberta": "2026-12-08T12:14:57Z",
+          "fechada": null,
+          "autor": "Matheus-Allvz",
+          "url": "https://github.com/davicalvarenga/Sistema-MicServ-SD/issues/69"
+        },
+        {
+          "numero": 63,
+          "titulo": "Banco: 013 no RDS, empresa e endereço da oferta",
+          "aberta": "2026-12-07T14:03:28Z",
+          "fechada": "2026-12-07T23:14:58Z",
+          "autor": "Marcux777",
+          "url": "https://github.com/davicalvarenga/Sistema-MicServ-SD/issues/63"
+        },
+        {
+          "numero": 60,
+          "titulo": "[Compra e Demanda] Quem grava public.produto no RDS?",
+          "aberta": "2026-12-07T02:17:09Z",
+          "fechada": "2026-12-07T23:15:00Z",
+          "autor": "LuccaStuart",
+          "url": "https://github.com/davicalvarenga/Sistema-MicServ-SD/issues/60"
+        },
+        {
+          "numero": 52,
+          "titulo": "Adaptação ao banco do grupo de BD (public do BDSD)",
+          "aberta": "2026-12-03T13:58:13Z",
+          "fechada": "2026-12-07T23:15:03Z",
+          "autor": "davicalvarenga",
+          "url": "https://github.com/davicalvarenga/Sistema-MicServ-SD/issues/52"
+        },
+        {
+          "numero": 44,
+          "titulo": "Mercado × Fornecimento/Produtos: alinhar o documento de requisitos e a ESP-PRD-001 aos 5 eventos que o Mercado consome",
+          "aberta": "2026-11-25T18:39:42Z",
+          "fechada": "2026-11-25T18:59:16Z",
+          "autor": "brunnoalexcson",
+          "url": "https://github.com/davicalvarenga/Sistema-MicServ-SD/issues/44"
+        },
+        {
+          "numero": 35,
+          "titulo": "Autenticação pede definição sobre auto-negociação (self-dealing); nossos eventos não levam o grupo econômico",
+          "aberta": "2026-11-17T23:20:21Z",
+          "fechada": "2026-11-23T12:30:42Z",
+          "autor": "davicalvarenga",
+          "url": "https://github.com/davicalvarenga/Sistema-MicServ-SD/issues/35"
+        },
+        {
+          "numero": 34,
+          "titulo": "Revogação imediata de token não chega aos nossos serviços (denylist só no Identity-Service)",
+          "aberta": "2026-11-17T23:20:14Z",
+          "fechada": "2026-11-18T12:21:03Z",
+          "autor": "davicalvarenga",
+          "url": "https://github.com/davicalvarenga/Sistema-MicServ-SD/issues/34"
+        },
+        {
+          "numero": 33,
+          "titulo": "Token em visão de grupo econômico (MACRO_GROUP) é recusado pelos nossos serviços sem regra definida",
+          "aberta": "2026-11-17T23:20:07Z",
+          "fechada": "2026-11-18T12:21:01Z",
+          "autor": "davicalvarenga",
+          "url": "https://github.com/davicalvarenga/Sistema-MicServ-SD/issues/33"
+        },
+        {
+          "numero": 32,
+          "titulo": "Tolerância de relógio na expiração do token: Autenticação recomenda 60 s, nossos serviços usam zero",
+          "aberta": "2026-11-17T23:19:59Z",
+          "fechada": "2026-11-18T12:20:12Z",
+          "autor": "davicalvarenga",
+          "url": "https://github.com/davicalvarenga/Sistema-MicServ-SD/issues/32"
+        },
+        {
+          "numero": 31,
+          "titulo": "Autenticação: códigos de erro do exemplo de validação para FastAPI não batem com o catálogo de erros deles",
+          "aberta": "2026-11-17T23:19:52Z",
+          "fechada": "2026-11-18T12:00:19Z",
+          "autor": "davicalvarenga",
+          "url": "https://github.com/davicalvarenga/Sistema-MicServ-SD/issues/31"
+        },
+        {
+          "numero": 30,
+          "titulo": "Formato do corpo de erro: Autenticação usa code e correlation_id (RFC 9457), nós usamos codigo e correlationId",
+          "aberta": "2026-11-17T23:19:46Z",
+          "fechada": "2026-12-08T00:46:28Z",
+          "autor": "davicalvarenga",
+          "url": "https://github.com/davicalvarenga/Sistema-MicServ-SD/issues/30"
+        },
+        {
+          "numero": 29,
+          "titulo": "Autenticação: exemplo de branch_type no documento (HEADQUARTERS) diferente do código (HQ)",
+          "aberta": "2026-11-17T23:19:39Z",
+          "fechada": "2026-11-18T12:00:17Z",
+          "autor": "davicalvarenga",
+          "url": "https://github.com/davicalvarenga/Sistema-MicServ-SD/issues/29"
+        },
+        {
+          "numero": 28,
+          "titulo": "Autenticação: empresa_cadastrada publicado em snake_case e fora do envelope do kit, diferente do combinado na issue #2",
+          "aberta": "2026-11-17T23:19:35Z",
+          "fechada": "2026-11-18T12:02:46Z",
+          "autor": "davicalvarenga",
+          "url": "https://github.com/davicalvarenga/Sistema-MicServ-SD/issues/28"
+        },
+        {
+          "numero": 27,
+          "titulo": "Autenticação: escopos de cadastro de produto (SUPPLIER e BUYER) divergentes; correção da análise anterior",
+          "aberta": "2026-11-17T23:19:28Z",
+          "fechada": "2026-11-19T18:10:13Z",
+          "autor": "davicalvarenga",
+          "url": "https://github.com/davicalvarenga/Sistema-MicServ-SD/issues/27"
+        },
+        {
+          "numero": 25,
+          "titulo": "Avisar os outros grupos das mudanças da versão 2.0 (API e eventos)",
+          "aberta": "2026-11-16T17:47:58Z",
+          "fechada": "2026-12-07T23:15:05Z",
+          "autor": "davicalvarenga",
+          "url": "https://github.com/davicalvarenga/Sistema-MicServ-SD/issues/25"
+        },
+        {
+          "numero": 24,
+          "titulo": "Teste de fumaça no kit: falha intermitente no consumo de produto_cadastrado logo após a subida",
+          "aberta": "2026-11-12T18:53:26Z",
+          "fechada": "2026-11-19T11:32:26Z",
+          "autor": "davicalvarenga",
+          "url": "https://github.com/davicalvarenga/Sistema-MicServ-SD/issues/24"
+        },
+        {
+          "numero": 23,
+          "titulo": "Confirmar com a Autenticação o iss e o aud do token e o acesso ao Identity-Service",
+          "aberta": "2026-11-12T18:53:19Z",
+          "fechada": "2026-11-19T18:10:16Z",
+          "autor": "davicalvarenga",
+          "url": "https://github.com/davicalvarenga/Sistema-MicServ-SD/issues/23"
+        },
+        {
+          "numero": 22,
+          "titulo": "Protótipo do UX/UI diverge do contrato da API de Produtos e Fornecimentos",
+          "aberta": "2026-11-12T18:53:13Z",
+          "fechada": null,
+          "autor": "davicalvarenga",
+          "url": "https://github.com/davicalvarenga/Sistema-MicServ-SD/issues/22"
+        },
+        {
+          "numero": 21,
+          "titulo": "Integração com Compra e Demanda: catálogo de produtos e estoque_atualizado",
+          "aberta": "2026-11-12T18:53:05Z",
+          "fechada": "2026-11-29T17:06:30Z",
+          "autor": "davicalvarenga",
+          "url": "https://github.com/davicalvarenga/Sistema-MicServ-SD/issues/21"
+        },
+        {
+          "numero": 13,
+          "titulo": "Conflitos entre o professor e o kit: momento do pedido, comprador cadastrando produto e empresa com vários perfis",
+          "aberta": "2026-10-26T17:31:25Z",
+          "fechada": "2026-11-12T18:46:02Z",
+          "autor": "davicalvarenga",
+          "url": "https://github.com/davicalvarenga/Sistema-MicServ-SD/issues/13"
+        },
+        {
+          "numero": 12,
+          "titulo": "Kit de infraestrutura: correções e ajustes a pedir ao grupo de Infraestrutura",
+          "aberta": "2026-10-26T17:31:18Z",
+          "fechada": null,
+          "autor": "davicalvarenga",
+          "url": "https://github.com/davicalvarenga/Sistema-MicServ-SD/issues/12"
+        },
+        {
+          "numero": 10,
+          "titulo": "Decisões internas do grupo: stack, banco e organização do repositório",
+          "aberta": "2026-10-09T14:23:34Z",
+          "fechada": "2026-12-08T00:49:08Z",
+          "autor": "davicalvarenga",
+          "url": "https://github.com/davicalvarenga/Sistema-MicServ-SD/issues/10"
+        },
+        {
+          "numero": 9,
+          "titulo": "Telas do módulo: quem implementa e critérios de UX e acessibilidade",
+          "aberta": "2026-10-09T14:23:29Z",
+          "fechada": "2026-11-10T12:35:09Z",
+          "autor": "davicalvarenga",
+          "url": "https://github.com/davicalvarenga/Sistema-MicServ-SD/issues/9"
+        },
+        {
+          "numero": 8,
+          "titulo": "Infra e banco de dados: ferramentas obrigatórias, papel do grupo de banco e metas de desempenho",
+          "aberta": "2026-10-09T14:23:25Z",
+          "fechada": "2026-11-10T12:35:03Z",
+          "autor": "davicalvarenga",
+          "url": "https://github.com/davicalvarenga/Sistema-MicServ-SD/issues/8"
+        },
+        {
+          "numero": 7,
+          "titulo": "Esclarecer o \"pedido de fornecimento entre fornecedor e grupo\"",
+          "aberta": "2026-10-09T14:23:20Z",
+          "fechada": "2026-12-10T10:29:04Z",
+          "autor": "davicalvarenga",
+          "url": "https://github.com/davicalvarenga/Sistema-MicServ-SD/issues/7"
+        },
+        {
+          "numero": 6,
+          "titulo": "Permissões sobre produtos e regra de exclusão",
+          "aberta": "2026-10-09T14:23:16Z",
+          "fechada": "2026-11-29T17:06:42Z",
+          "autor": "davicalvarenga",
+          "url": "https://github.com/davicalvarenga/Sistema-MicServ-SD/issues/6"
+        },
+        {
+          "numero": 5,
+          "titulo": "Modelo de dados do fornecimento: origem, estoque, preço e regras de cadastro",
+          "aberta": "2026-10-09T14:23:12Z",
+          "fechada": "2026-12-10T10:29:01Z",
+          "autor": "davicalvarenga",
+          "url": "https://github.com/davicalvarenga/Sistema-MicServ-SD/issues/5"
+        },
+        {
+          "numero": 4,
+          "titulo": "Modelo de dados do produto: atributos, unidade, tipo de transporte e categorias",
+          "aberta": "2026-10-09T14:23:06Z",
+          "fechada": "2026-11-29T17:08:24Z",
+          "autor": "davicalvarenga",
+          "url": "https://github.com/davicalvarenga/Sistema-MicServ-SD/issues/4"
+        },
+        {
+          "numero": 3,
+          "titulo": "Contrato de eventos Kafka: serialização, envelope, tópicos e consumidores",
+          "aberta": "2026-10-09T14:23:02Z",
+          "fechada": "2026-11-10T12:34:54Z",
+          "autor": "davicalvarenga",
+          "url": "https://github.com/davicalvarenga/Sistema-MicServ-SD/issues/3"
+        },
+        {
+          "numero": 2,
+          "titulo": "Integração com autenticação: validação do token, perfil ativo e evento empresa_cadastrada",
+          "aberta": "2026-10-09T14:22:57Z",
+          "fechada": "2026-11-19T11:32:24Z",
+          "autor": "davicalvarenga",
+          "url": "https://github.com/davicalvarenga/Sistema-MicServ-SD/issues/2"
+        },
+        {
+          "numero": 1,
+          "titulo": "Integração com Pedidos: responsável, contrato dos eventos e pedido acima do estoque",
+          "aberta": "2026-10-09T14:22:52Z",
+          "fechada": "2026-11-19T17:50:05Z",
+          "autor": "davicalvarenga",
+          "url": "https://github.com/davicalvarenga/Sistema-MicServ-SD/issues/1"
+        }
+      ],
       "ultimo": {
         "data": "2026-12-10T21:59:45Z",
         "sha": "f11dc5d"
@@ -23,6 +339,14 @@
     "mercado-negociacao-pedidos": {
       "repo": "brunnoalexcson/portal-b2b-mercado-negociacao-pedidos",
       "commits": [
+        {
+          "autor": "Brunno Alexcson",
+          "data": "2026-12-14T02:34:52Z",
+          "mensagem": "docs: documento de requisitos são as três ESPs e relatório com a ESP-MRC-001 v0.23 (#42) [skip ci]",
+          "merge": false,
+          "sha": "3ca1fff",
+          "hora": "23:34"
+        },
         {
           "autor": "Brunno Alexcson",
           "data": "2026-12-13T22:31:41Z",
@@ -89,9 +413,379 @@
         }
       ],
       "erro": null,
+      "issues": [
+        {
+          "numero": 64,
+          "titulo": "Negociação: deploy ainda no modelo de 27/11 (app1 e app2 ao mesmo tempo e sem Trivy)",
+          "aberta": "2026-12-12T03:38:50Z",
+          "fechada": "2026-12-13T19:41:53Z",
+          "autor": "brunnoalexcson",
+          "url": "https://github.com/brunnoalexcson/portal-b2b-mercado-negociacao-pedidos/issues/64"
+        },
+        {
+          "numero": 63,
+          "titulo": "[QA] Sem rota para retirar oferta de teste e sem limpeza de pedidos e negociações na AWS",
+          "aberta": "2026-12-10T19:41:32Z",
+          "fechada": null,
+          "autor": "1kookieh",
+          "url": "https://github.com/brunnoalexcson/portal-b2b-mercado-negociacao-pedidos/issues/63"
+        },
+        {
+          "numero": 62,
+          "titulo": "[QA] Demanda recém-criada responde 404/422 no Mercado por alguns segundos",
+          "aberta": "2026-12-10T19:41:30Z",
+          "fechada": null,
+          "autor": "1kookieh",
+          "url": "https://github.com/brunnoalexcson/portal-b2b-mercado-negociacao-pedidos/issues/62"
+        },
+        {
+          "numero": 61,
+          "titulo": "[QA] Oferta criada em POST /fornecimentos não aparece na vitrine do Mercado nem abre negociação",
+          "aberta": "2026-12-10T19:41:29Z",
+          "fechada": null,
+          "autor": "1kookieh",
+          "url": "https://github.com/brunnoalexcson/portal-b2b-mercado-negociacao-pedidos/issues/61"
+        },
+        {
+          "numero": 60,
+          "titulo": "Negociação: leilão na AWS, telas do portal na API real e fechamento das issues antes da apresentação",
+          "aberta": "2026-12-10T16:34:05Z",
+          "fechada": "2026-12-13T20:40:31Z",
+          "autor": "dev-danielJunio",
+          "url": "https://github.com/brunnoalexcson/portal-b2b-mercado-negociacao-pedidos/issues/60"
+        },
+        {
+          "numero": 59,
+          "titulo": "Mercado: telas do portal na API real e leilão testado na AWS antes da apresentação",
+          "aberta": "2026-12-10T16:34:01Z",
+          "fechada": "2026-12-12T02:18:07Z",
+          "autor": "dev-danielJunio",
+          "url": "https://github.com/brunnoalexcson/portal-b2b-mercado-negociacao-pedidos/issues/59"
+        },
+        {
+          "numero": 58,
+          "titulo": "Identity-Service: evento empresa_atualizada (EV-06), estado em 2026-12-10",
+          "aberta": "2026-12-10T13:28:28Z",
+          "fechada": "2026-12-13T19:37:10Z",
+          "autor": "Matheus-Allvz",
+          "url": "https://github.com/brunnoalexcson/portal-b2b-mercado-negociacao-pedidos/issues/58"
+        },
+        {
+          "numero": 57,
+          "titulo": "[QA] svc_negociacao lê e altera tabelas do public, contra o NEG-CA-60",
+          "aberta": "2026-12-08T14:13:21Z",
+          "fechada": null,
+          "autor": "1kookieh",
+          "url": "https://github.com/brunnoalexcson/portal-b2b-mercado-negociacao-pedidos/issues/57"
+        },
+        {
+          "numero": 56,
+          "titulo": "Negociação: gravar o vínculo fornecimentos.fornecimento_oferta junto com public.fornecimento",
+          "aberta": "2026-12-08T00:14:53Z",
+          "fechada": "2026-12-10T16:06:32Z",
+          "autor": "dev-danielJunio",
+          "url": "https://github.com/brunnoalexcson/portal-b2b-mercado-negociacao-pedidos/issues/56"
+        },
+        {
+          "numero": 55,
+          "titulo": "Banco: empresa e endereço de destino do pedido",
+          "aberta": "2026-12-07T14:03:32Z",
+          "fechada": "2026-12-07T16:33:30Z",
+          "autor": "Marcux777",
+          "url": "https://github.com/brunnoalexcson/portal-b2b-mercado-negociacao-pedidos/issues/55"
+        },
+        {
+          "numero": 53,
+          "titulo": "Pedidos e Negociação: conexão Kafka com SASL_SSL para o cluster seguro da Infra (RNF-20)",
+          "aberta": "2026-12-05T15:58:35Z",
+          "fechada": "2026-12-10T03:02:33Z",
+          "autor": "brunnoalexcson",
+          "url": "https://github.com/brunnoalexcson/portal-b2b-mercado-negociacao-pedidos/issues/53"
+        },
+        {
+          "numero": 52,
+          "titulo": "Fornecimentos: quantidades inteiras e quantidadeReservada sempre 0",
+          "aberta": "2026-12-04T16:52:25Z",
+          "fechada": "2026-12-10T03:02:44Z",
+          "autor": "davicalvarenga",
+          "url": "https://github.com/brunnoalexcson/portal-b2b-mercado-negociacao-pedidos/issues/52"
+        },
+        {
+          "numero": 49,
+          "titulo": "[QA] validar-operacao.sh não roda no Windows nem com date do uutils, e a app2 falha ao reiniciar sob carga",
+          "aberta": "2026-11-30T20:01:12Z",
+          "fechada": "2026-12-03T22:10:18Z",
+          "autor": "1kookieh",
+          "url": "https://github.com/brunnoalexcson/portal-b2b-mercado-negociacao-pedidos/issues/49"
+        },
+        {
+          "numero": 48,
+          "titulo": "[QA] idempotency_keys e processed_events nunca são expurgadas",
+          "aberta": "2026-11-30T20:01:11Z",
+          "fechada": "2026-12-03T22:10:15Z",
+          "autor": "1kookieh",
+          "url": "https://github.com/brunnoalexcson/portal-b2b-mercado-negociacao-pedidos/issues/48"
+        },
+        {
+          "numero": 47,
+          "titulo": "[QA] Workflows de deploy da Negociação e do Mercado publicam na AWS sem rodar os testes",
+          "aberta": "2026-11-30T20:01:09Z",
+          "fechada": "2026-12-03T22:10:13Z",
+          "autor": "1kookieh",
+          "url": "https://github.com/brunnoalexcson/portal-b2b-mercado-negociacao-pedidos/issues/47"
+        },
+        {
+          "numero": 46,
+          "titulo": "[QA] Reteste na AWS: leituras com p95 de 750 ms (NEG-CA-58) e fechamento em 10,4 s após subir as réplicas (NEG-CA-57)",
+          "aberta": "2026-11-30T20:01:08Z",
+          "fechada": "2026-12-13T19:35:02Z",
+          "autor": "1kookieh",
+          "url": "https://github.com/brunnoalexcson/portal-b2b-mercado-negociacao-pedidos/issues/46"
+        },
+        {
+          "numero": 45,
+          "titulo": "[QA] Outbox publica um evento por transação e forma backlog sob carga, atrasando o negociacao_fechada",
+          "aberta": "2026-11-30T20:01:07Z",
+          "fechada": "2026-12-03T22:10:10Z",
+          "autor": "1kookieh",
+          "url": "https://github.com/brunnoalexcson/portal-b2b-mercado-negociacao-pedidos/issues/45"
+        },
+        {
+          "numero": 44,
+          "titulo": "[QA] Migração 0001 da Negociação apaga linhas das tabelas existentes e o anexo de DDL omite cinco diferenças do DR-BD-002",
+          "aberta": "2026-11-30T20:01:05Z",
+          "fechada": "2026-12-10T16:49:30Z",
+          "autor": "1kookieh",
+          "url": "https://github.com/brunnoalexcson/portal-b2b-mercado-negociacao-pedidos/issues/44"
+        },
+        {
+          "numero": 43,
+          "titulo": "[QA] Contrato de eventos diverge entre Mercado e Pedidos em produto_cadastrado, produto_atualizado e fornecimento_criado",
+          "aberta": "2026-11-30T20:01:04Z",
+          "fechada": "2026-12-02T03:20:23Z",
+          "autor": "1kookieh",
+          "url": "https://github.com/brunnoalexcson/portal-b2b-mercado-negociacao-pedidos/issues/43"
+        },
+        {
+          "numero": 42,
+          "titulo": "Grupo: consolidar relatório técnico final e documento de requisitos para entrega",
+          "aberta": "2026-11-29T18:54:55Z",
+          "fechada": "2026-12-14T02:33:51Z",
+          "autor": "CaioA34",
+          "url": "https://github.com/brunnoalexcson/portal-b2b-mercado-negociacao-pedidos/issues/42"
+        },
+        {
+          "numero": 41,
+          "titulo": "Negociação: concluir deploy na AWS e validar fluxo pelo gateway",
+          "aberta": "2026-11-29T18:28:30Z",
+          "fechada": "2026-12-10T16:49:26Z",
+          "autor": "CaioA34",
+          "url": "https://github.com/brunnoalexcson/portal-b2b-mercado-negociacao-pedidos/issues/41"
+        },
+        {
+          "numero": 35,
+          "titulo": "Negociação: apresentação em um comando",
+          "aberta": "2026-11-28T13:42:11Z",
+          "fechada": "2026-11-29T16:27:58Z",
+          "autor": "CaioA34",
+          "url": "https://github.com/brunnoalexcson/portal-b2b-mercado-negociacao-pedidos/issues/35"
+        },
+        {
+          "numero": 34,
+          "titulo": "Negociação: caminhos negativos no teste integrado com Mercado e Pedidos",
+          "aberta": "2026-11-28T13:42:09Z",
+          "fechada": "2026-11-29T16:27:54Z",
+          "autor": "CaioA34",
+          "url": "https://github.com/brunnoalexcson/portal-b2b-mercado-negociacao-pedidos/issues/34"
+        },
+        {
+          "numero": 33,
+          "titulo": "Negociação × Banco de Dados: alinhar o schema negociacao com o DR-BD-002",
+          "aberta": "2026-11-28T13:42:06Z",
+          "fechada": "2026-12-10T02:36:30Z",
+          "autor": "CaioA34",
+          "url": "https://github.com/brunnoalexcson/portal-b2b-mercado-negociacao-pedidos/issues/33"
+        },
+        {
+          "numero": 32,
+          "titulo": "Negociação × UX/UI: revisar e publicar a issue das telas de leilão e de negociação direta",
+          "aberta": "2026-11-28T13:42:04Z",
+          "fechada": "2026-11-29T17:47:46Z",
+          "autor": "CaioA34",
+          "url": "https://github.com/brunnoalexcson/portal-b2b-mercado-negociacao-pedidos/issues/32"
+        },
+        {
+          "numero": 31,
+          "titulo": "Negociação: validação operacional (queda do broker e do banco), no padrão do Pedidos",
+          "aberta": "2026-11-28T13:42:01Z",
+          "fechada": "2026-11-29T16:26:32Z",
+          "autor": "CaioA34",
+          "url": "https://github.com/brunnoalexcson/portal-b2b-mercado-negociacao-pedidos/issues/31"
+        },
+        {
+          "numero": 30,
+          "titulo": "Negociação: submeter a ESP-NEG-001 v1.6 ao gate G1 do QA",
+          "aberta": "2026-11-28T13:41:56Z",
+          "fechada": "2026-12-03T00:16:51Z",
+          "autor": "CaioA34",
+          "url": "https://github.com/brunnoalexcson/portal-b2b-mercado-negociacao-pedidos/issues/30"
+        },
+        {
+          "numero": 29,
+          "titulo": "Mercado: `/health/ready` responde 503 desde a migração `0002_duracao_leilao`",
+          "aberta": "2026-11-28T01:26:02Z",
+          "fechada": "2026-11-28T20:46:42Z",
+          "autor": "CaioA34",
+          "url": "https://github.com/brunnoalexcson/portal-b2b-mercado-negociacao-pedidos/issues/29"
+        },
+        {
+          "numero": 21,
+          "titulo": "Negociação 7/7: encerrar o leilão em dataFim e ratear",
+          "aberta": "2026-11-26T01:31:54Z",
+          "fechada": "2026-11-26T23:39:10Z",
+          "autor": "CaioA34",
+          "url": "https://github.com/brunnoalexcson/portal-b2b-mercado-negociacao-pedidos/issues/21"
+        },
+        {
+          "numero": 20,
+          "titulo": "Negociação 6/7: dar lance no leilão",
+          "aberta": "2026-11-26T01:31:50Z",
+          "fechada": "2026-11-26T23:39:10Z",
+          "autor": "CaioA34",
+          "url": "https://github.com/brunnoalexcson/portal-b2b-mercado-negociacao-pedidos/issues/20"
+        },
+        {
+          "numero": 19,
+          "titulo": "Negociação 5/7: abrir o leilão, reservar e liberar os lances",
+          "aberta": "2026-11-26T01:31:47Z",
+          "fechada": "2026-11-26T23:38:45Z",
+          "autor": "CaioA34",
+          "url": "https://github.com/brunnoalexcson/portal-b2b-mercado-negociacao-pedidos/issues/19"
+        },
+        {
+          "numero": 18,
+          "titulo": "Negociação 4/7: compra imediata",
+          "aberta": "2026-11-26T01:31:44Z",
+          "fechada": "2026-11-26T22:56:22Z",
+          "autor": "CaioA34",
+          "url": "https://github.com/brunnoalexcson/portal-b2b-mercado-negociacao-pedidos/issues/18"
+        },
+        {
+          "numero": 17,
+          "titulo": "Negociação 3/7: contraproposta, aceite, recusa e expiração da negociação direta",
+          "aberta": "2026-11-26T01:31:41Z",
+          "fechada": "2026-11-26T23:38:44Z",
+          "autor": "CaioA34",
+          "url": "https://github.com/brunnoalexcson/portal-b2b-mercado-negociacao-pedidos/issues/17"
+        },
+        {
+          "numero": 16,
+          "titulo": "Negociação 2/7: abrir, reservar e consultar a negociação direta",
+          "aberta": "2026-11-26T01:31:38Z",
+          "fechada": "2026-11-26T23:38:12Z",
+          "autor": "CaioA34",
+          "url": "https://github.com/brunnoalexcson/portal-b2b-mercado-negociacao-pedidos/issues/16"
+        },
+        {
+          "numero": 15,
+          "titulo": "Negociação 1/7: esqueleto que sobe",
+          "aberta": "2026-11-26T01:31:34Z",
+          "fechada": "2026-11-26T21:43:46Z",
+          "autor": "CaioA34",
+          "url": "https://github.com/brunnoalexcson/portal-b2b-mercado-negociacao-pedidos/issues/15"
+        },
+        {
+          "numero": 14,
+          "titulo": "Negociação: implementar o negociacao-service conforme a ESP-NEG-001 v1.3",
+          "aberta": "2026-11-26T01:18:14Z",
+          "fechada": "2026-11-26T23:46:32Z",
+          "autor": "CaioA34",
+          "url": "https://github.com/brunnoalexcson/portal-b2b-mercado-negociacao-pedidos/issues/14"
+        },
+        {
+          "numero": 13,
+          "titulo": "Pedidos × Negociação: fechamento no código, migração no kit, referência e exemplos",
+          "aberta": "2026-11-26T01:14:57Z",
+          "fechada": "2026-11-26T20:25:50Z",
+          "autor": "CaioA34",
+          "url": "https://github.com/brunnoalexcson/portal-b2b-mercado-negociacao-pedidos/issues/13"
+        },
+        {
+          "numero": 11,
+          "titulo": "Mercado × Negociação: rateio pelo valor exato, incremento pelo percentual do Mercado e motivo da D40",
+          "aberta": "2026-11-26T00:29:12Z",
+          "fechada": "2026-11-26T01:54:43Z",
+          "autor": "brunnoalexcson",
+          "url": "https://github.com/brunnoalexcson/portal-b2b-mercado-negociacao-pedidos/issues/11"
+        },
+        {
+          "numero": 10,
+          "titulo": "Mercado × Negociação: negociacao.dlt com 3 execuções e stackTrace preenchido, como o kit",
+          "aberta": "2026-11-25T21:27:54Z",
+          "fechada": "2026-11-26T01:40:39Z",
+          "autor": "brunnoalexcson",
+          "url": "https://github.com/brunnoalexcson/portal-b2b-mercado-negociacao-pedidos/issues/10"
+        },
+        {
+          "numero": 9,
+          "titulo": "Pedidos × Fornecimento/Produtos: cidade até 255 caracteres e peso unitário até 999.999.999,999 kg",
+          "aberta": "2026-11-23T00:16:48Z",
+          "fechada": "2026-11-23T17:01:24Z",
+          "autor": "brunnoalexcson",
+          "url": "https://github.com/brunnoalexcson/portal-b2b-mercado-negociacao-pedidos/issues/9"
+        },
+        {
+          "numero": 7,
+          "titulo": "Mercado × Negociação: IDs com até 64 caracteres (INT-NEG-12)",
+          "aberta": "2026-11-19T23:23:41Z",
+          "fechada": "2026-11-23T00:07:32Z",
+          "autor": "CaioA34",
+          "url": "https://github.com/brunnoalexcson/portal-b2b-mercado-negociacao-pedidos/issues/7"
+        },
+        {
+          "numero": 6,
+          "titulo": "Pedidos × QA: revisão da ESP-PED-001 v2.1 no gate G1",
+          "aberta": "2026-11-19T17:26:23Z",
+          "fechada": "2026-11-23T13:35:37Z",
+          "autor": "dev-danielJunio",
+          "url": "https://github.com/brunnoalexcson/portal-b2b-mercado-negociacao-pedidos/issues/6"
+        },
+        {
+          "numero": 5,
+          "titulo": "Pedidos × UX/UI: tela de destino do comprador, lista, detalhe e histórico",
+          "aberta": "2026-11-19T17:26:21Z",
+          "fechada": "2026-11-23T13:35:31Z",
+          "autor": "dev-danielJunio",
+          "url": "https://github.com/brunnoalexcson/portal-b2b-mercado-negociacao-pedidos/issues/5"
+        },
+        {
+          "numero": 4,
+          "titulo": "Pedidos × Autenticação: iss, aud, JWKS, escopos e formato de erro",
+          "aberta": "2026-11-19T17:26:20Z",
+          "fechada": "2026-11-23T13:35:24Z",
+          "autor": "dev-danielJunio",
+          "url": "https://github.com/brunnoalexcson/portal-b2b-mercado-negociacao-pedidos/issues/4"
+        },
+        {
+          "numero": 3,
+          "titulo": "Pedidos × Infra: tópicos novos, CONTRACTS.md e rota no gateway",
+          "aberta": "2026-11-19T17:26:18Z",
+          "fechada": "2026-11-23T13:35:19Z",
+          "autor": "dev-danielJunio",
+          "url": "https://github.com/brunnoalexcson/portal-b2b-mercado-negociacao-pedidos/issues/3"
+        },
+        {
+          "numero": 2,
+          "titulo": "Pedidos × Logística: início da cotação, pedido temporário e frete indisponível",
+          "aberta": "2026-11-19T17:26:17Z",
+          "fechada": "2026-11-23T13:35:13Z",
+          "autor": "dev-danielJunio",
+          "url": "https://github.com/brunnoalexcson/portal-b2b-mercado-negociacao-pedidos/issues/2"
+        }
+      ],
       "ultimo": {
-        "data": "2026-12-13T22:31:41Z",
-        "sha": "0c38e19"
+        "data": "2026-12-14T02:34:52Z",
+        "sha": "3ca1fff"
       }
     },
     "compra-demanda": {
@@ -139,6 +833,208 @@
         }
       ],
       "erro": null,
+      "issues": [
+        {
+          "numero": 39,
+          "titulo": "[QA] Exemplos de evento de demanda em comum/contratos usam ids que não são UUID e o schema do Mercado rejeita",
+          "aberta": "2026-12-08T14:13:20Z",
+          "fechada": "2026-12-10T14:28:31Z",
+          "autor": "1kookieh",
+          "url": "https://github.com/LuccaStuart/portal-b2b-compra-demanda/issues/39"
+        },
+        {
+          "numero": 38,
+          "titulo": "[QA] GET /api/v1/demandas responde 500 na AWS para perfis com escopo BUYER",
+          "aberta": "2026-12-08T14:13:19Z",
+          "fechada": "2026-12-10T03:37:07Z",
+          "autor": "1kookieh",
+          "url": "https://github.com/LuccaStuart/portal-b2b-compra-demanda/issues/38"
+        },
+        {
+          "numero": 37,
+          "titulo": "Banco: comprador em public.empresa para gravar demanda",
+          "aberta": "2026-12-07T14:03:29Z",
+          "fechada": "2026-12-10T14:14:08Z",
+          "autor": "Marcux777",
+          "url": "https://github.com/LuccaStuart/portal-b2b-compra-demanda/issues/37"
+        },
+        {
+          "numero": 35,
+          "titulo": "Adaptar demanda-service ao desenho da migração 006 do Banco",
+          "aberta": "2026-12-06T23:32:53Z",
+          "fechada": null,
+          "autor": "Daniel-XDU",
+          "url": "https://github.com/LuccaStuart/portal-b2b-compra-demanda/issues/35"
+        },
+        {
+          "numero": 34,
+          "titulo": "[Banco] Aplicar o schema demanda no banco da AWS",
+          "aberta": "2026-12-06T21:06:31Z",
+          "fechada": "2026-12-06T23:26:06Z",
+          "autor": "LuccaStuart",
+          "url": "https://github.com/LuccaStuart/portal-b2b-compra-demanda/issues/34"
+        },
+        {
+          "numero": 28,
+          "titulo": "Adaptar demanda-service ao DDL do Banco (DR-BD-002)",
+          "aberta": "2026-12-03T23:46:57Z",
+          "fechada": "2026-12-03T23:51:52Z",
+          "autor": "Daniel-XDU",
+          "url": "https://github.com/LuccaStuart/portal-b2b-compra-demanda/issues/28"
+        },
+        {
+          "numero": 23,
+          "titulo": "[QA] Token HS256 com segredo compartilhado é incompatível com o RS256 do Identity",
+          "aberta": "2026-11-30T21:08:40Z",
+          "fechada": "2026-12-06T19:51:41Z",
+          "autor": "1kookieh",
+          "url": "https://github.com/LuccaStuart/portal-b2b-compra-demanda/issues/23"
+        },
+        {
+          "numero": 20,
+          "titulo": "[QA] requirements.txt sem dependências de teste e sem especificação em docs/especificacoes",
+          "aberta": "2026-11-30T20:01:17Z",
+          "fechada": "2026-12-06T19:51:42Z",
+          "autor": "1kookieh",
+          "url": "https://github.com/LuccaStuart/portal-b2b-compra-demanda/issues/20"
+        },
+        {
+          "numero": 19,
+          "titulo": "[QA] /health/ready responde sempre UP, mesmo sem banco ou broker",
+          "aberta": "2026-11-30T20:01:16Z",
+          "fechada": "2026-12-06T19:51:42Z",
+          "autor": "1kookieh",
+          "url": "https://github.com/LuccaStuart/portal-b2b-compra-demanda/issues/19"
+        },
+        {
+          "numero": 18,
+          "titulo": "[QA] Demandas só em memória: sem Postgres, sem outbox e estado diferente em cada réplica",
+          "aberta": "2026-11-30T20:01:14Z",
+          "fechada": "2026-12-06T19:51:47Z",
+          "autor": "1kookieh",
+          "url": "https://github.com/LuccaStuart/portal-b2b-compra-demanda/issues/18"
+        },
+        {
+          "numero": 15,
+          "titulo": "[Contratos] Revisar campos dos eventos do Fornecimento (contrato v2.6, seção 5)",
+          "aberta": "2026-11-26T19:57:37Z",
+          "fechada": "2026-11-29T17:13:44Z",
+          "autor": "Daniel-XDU",
+          "url": "https://github.com/LuccaStuart/portal-b2b-compra-demanda/issues/15"
+        },
+        {
+          "numero": 14,
+          "titulo": "[Eventos] Consumo de produto_cadastrado para preencher produto_referencia",
+          "aberta": "2026-11-26T19:56:07Z",
+          "fechada": "2026-12-06T19:51:41Z",
+          "autor": "Daniel-XDU",
+          "url": "https://github.com/LuccaStuart/portal-b2b-compra-demanda/issues/14"
+        },
+        {
+          "numero": 13,
+          "titulo": "[Docker] Dockerfile e compose do demanda-service",
+          "aberta": "2026-11-26T19:55:13Z",
+          "fechada": "2026-12-03T20:20:22Z",
+          "autor": "Daniel-XDU",
+          "url": "https://github.com/LuccaStuart/portal-b2b-compra-demanda/issues/13"
+        },
+        {
+          "numero": 12,
+          "titulo": "[Auth] Validação de JWT RS256 via JWKS",
+          "aberta": "2026-11-26T19:53:14Z",
+          "fechada": "2026-12-06T19:51:41Z",
+          "autor": "Daniel-XDU",
+          "url": "https://github.com/LuccaStuart/portal-b2b-compra-demanda/issues/12"
+        },
+        {
+          "numero": 11,
+          "titulo": "[Modelo de dados] Rascunho das tabelas do schema demanda, para aprovação do grupo de Banco",
+          "aberta": "2026-11-26T19:49:37Z",
+          "fechada": "2026-12-10T14:36:19Z",
+          "autor": "Daniel-XDU",
+          "url": "https://github.com/LuccaStuart/portal-b2b-compra-demanda/issues/11"
+        },
+        {
+          "numero": 10,
+          "titulo": "[Eventos] Outbox e publicação de demanda_criada no Kafka",
+          "aberta": "2026-11-26T19:48:59Z",
+          "fechada": "2026-12-03T20:03:49Z",
+          "autor": "Daniel-XDU",
+          "url": "https://github.com/LuccaStuart/portal-b2b-compra-demanda/issues/10"
+        },
+        {
+          "numero": 9,
+          "titulo": "[API] Endpoints de demanda: criar, listar, consultar e cancelar",
+          "aberta": "2026-11-26T19:48:04Z",
+          "fechada": "2026-12-06T19:51:46Z",
+          "autor": "Daniel-XDU",
+          "url": "https://github.com/LuccaStuart/portal-b2b-compra-demanda/issues/9"
+        },
+        {
+          "numero": 8,
+          "titulo": "[Eventos] Consumir produto_excluido e cancelar demandas do produto",
+          "aberta": "2026-11-26T19:16:09Z",
+          "fechada": "2026-12-06T19:51:42Z",
+          "autor": "Daniel-XDU",
+          "url": "https://github.com/LuccaStuart/portal-b2b-compra-demanda/issues/8"
+        },
+        {
+          "numero": 7,
+          "titulo": "[Eventos] Ocorrências de demanda recorrente: primeira na criação, UUID e parada após cancelamento",
+          "aberta": "2026-11-26T19:15:49Z",
+          "fechada": "2026-12-06T19:51:45Z",
+          "autor": "Daniel-XDU",
+          "url": "https://github.com/LuccaStuart/portal-b2b-compra-demanda/issues/7"
+        },
+        {
+          "numero": 6,
+          "titulo": "[API] Validar quantidade e precoMaximo com no maximo 2 casas e limpar campos de texto",
+          "aberta": "2026-11-26T19:15:06Z",
+          "fechada": "2026-12-06T19:51:43Z",
+          "autor": "Daniel-XDU",
+          "url": "https://github.com/LuccaStuart/portal-b2b-compra-demanda/issues/6"
+        },
+        {
+          "numero": 5,
+          "titulo": "[Docs] Registrar regras de eventos acordadas com o Mercado",
+          "aberta": "2026-11-26T19:14:00Z",
+          "fechada": "2026-11-30T20:13:33Z",
+          "autor": "Daniel-XDU",
+          "url": "https://github.com/LuccaStuart/portal-b2b-compra-demanda/issues/5"
+        },
+        {
+          "numero": 4,
+          "titulo": "[Contratos] Exemplos de demanda_recorrente_gerada e demanda_cancelada",
+          "aberta": "2026-11-26T19:12:57Z",
+          "fechada": "2026-11-30T19:57:34Z",
+          "autor": "Daniel-XDU",
+          "url": "https://github.com/LuccaStuart/portal-b2b-compra-demanda/issues/4"
+        },
+        {
+          "numero": 3,
+          "titulo": "[Contratos] Validações nos schemas (preço, UF, cidade, IDs)",
+          "aberta": "2026-11-26T18:57:08Z",
+          "fechada": "2026-11-29T17:49:39Z",
+          "autor": "Daniel-XDU",
+          "url": "https://github.com/LuccaStuart/portal-b2b-compra-demanda/issues/3"
+        },
+        {
+          "numero": 2,
+          "titulo": "Mercado × Compra e Demanda: produto excluído, demanda recorrente, casas decimais e chave das mensagens",
+          "aberta": "2026-11-25T20:00:29Z",
+          "fechada": "2026-11-26T18:40:54Z",
+          "autor": "brunnoalexcson",
+          "url": "https://github.com/LuccaStuart/portal-b2b-compra-demanda/issues/2"
+        },
+        {
+          "numero": 1,
+          "titulo": "Mercado × Compra e Demanda: confirmar os 3 eventos de demanda e alinhar preço máximo, UF, cidade e tamanho dos IDs",
+          "aberta": "2026-11-25T19:42:28Z",
+          "fechada": "2026-11-26T18:30:57Z",
+          "autor": "brunnoalexcson",
+          "url": "https://github.com/LuccaStuart/portal-b2b-compra-demanda/issues/1"
+        }
+      ],
       "ultimo": {
         "data": "2026-12-13T16:29:23Z",
         "sha": "c86753d"
@@ -148,6 +1044,72 @@
       "repo": "ArrozbR/portal-b2b-logistica-transporte",
       "commits": [],
       "erro": null,
+      "issues": [
+        {
+          "numero": 8,
+          "titulo": "[QA] BUG-AWS-LOG-001 (Crítico): HTTP 500 na AWS de integração nas rotas de Logística e Transportadoras (status RECUSADO)",
+          "aberta": "2026-12-09T20:45:13Z",
+          "fechada": "2026-12-10T19:42:39Z",
+          "autor": "nicoleyssob",
+          "url": "https://github.com/ArrozbR/portal-b2b-logistica-transporte/issues/8"
+        },
+        {
+          "numero": 7,
+          "titulo": "Banco: transportadora sem empresa e origem/destino da solicitação",
+          "aberta": "2026-12-07T14:03:31Z",
+          "fechada": null,
+          "autor": "Marcux777",
+          "url": "https://github.com/ArrozbR/portal-b2b-logistica-transporte/issues/7"
+        },
+        {
+          "numero": 6,
+          "titulo": "[QA] BUG-LOG-001 (Crítico): build limpo retorna HTTP 500 em todas as rotas por dependências não fixadas (fastapi 0.165.1 + opentelemetry-api 1.46.0)",
+          "aberta": "2026-12-04T19:58:44Z",
+          "fechada": "2026-12-07T19:41:13Z",
+          "autor": "nicoleyssob",
+          "url": "https://github.com/ArrozbR/portal-b2b-logistica-transporte/issues/6"
+        },
+        {
+          "numero": 5,
+          "titulo": "Perguntas ao professor e decisões da turma (P1, P2, P3, P5 e formato dos erros)",
+          "aberta": "2026-11-23T14:32:39Z",
+          "fechada": null,
+          "autor": "ArrozbR",
+          "url": "https://github.com/ArrozbR/portal-b2b-logistica-transporte/issues/5"
+        },
+        {
+          "numero": 4,
+          "titulo": "Logística × Autenticação: tipos de carga no empresa_cadastrada e refresh com contexto",
+          "aberta": "2026-11-23T14:32:38Z",
+          "fechada": null,
+          "autor": "ArrozbR",
+          "url": "https://github.com/ArrozbR/portal-b2b-logistica-transporte/issues/4"
+        },
+        {
+          "numero": 3,
+          "titulo": "Logística × Banco de Dados: aplicar as migrações dos schemas logistica e transportadoras",
+          "aberta": "2026-11-23T14:32:36Z",
+          "fechada": null,
+          "autor": "ArrozbR",
+          "url": "https://github.com/ArrozbR/portal-b2b-logistica-transporte/issues/3"
+        },
+        {
+          "numero": 2,
+          "titulo": "Logística × Infraestrutura: tópicos novos, rotas no gateway e build dos serviços",
+          "aberta": "2026-11-23T14:32:35Z",
+          "fechada": "2026-11-30T17:02:06Z",
+          "autor": "ArrozbR",
+          "url": "https://github.com/ArrozbR/portal-b2b-logistica-transporte/issues/2"
+        },
+        {
+          "numero": 1,
+          "titulo": "Pedidos × Logística: início da cotação, pedido temporário e frete indisponível",
+          "aberta": "2026-11-23T13:35:10Z",
+          "fechada": "2026-11-24T01:36:51Z",
+          "autor": "dev-danielJunio",
+          "url": "https://github.com/ArrozbR/portal-b2b-logistica-transporte/issues/1"
+        }
+      ],
       "ultimo": {
         "data": "2026-12-10T20:14:40Z",
         "sha": "1bcbf7d"
@@ -157,6 +1119,128 @@
       "repo": "HugoParzival007/portal-b2b-UI-UX",
       "commits": [],
       "erro": null,
+      "issues": [
+        {
+          "numero": 35,
+          "titulo": "Portal: telas do Mercado com campos diferentes da API (NaN), proxy do Pedidos trocando o 422 e duração do leilão em minutos",
+          "aberta": "2026-12-14T00:11:54Z",
+          "fechada": null,
+          "autor": "brunnoalexcson",
+          "url": "https://github.com/HugoParzival007/portal-b2b-UI-UX/issues/35"
+        },
+        {
+          "numero": 33,
+          "titulo": "Remover 100% dos mocks de dados/fixtures e concluir integração total com todas as APIs reais",
+          "aberta": "2026-12-11T02:45:33Z",
+          "fechada": "2026-12-12T17:49:15Z",
+          "autor": "Printf-PedroCardoso",
+          "url": "https://github.com/HugoParzival007/portal-b2b-UI-UX/issues/33"
+        },
+        {
+          "numero": 32,
+          "titulo": "[Segurança / Hardening] Restringir arquivos JS internos e flags de módulos antes do login (AUTH_MODE=identity)",
+          "aberta": "2026-12-11T02:32:16Z",
+          "fechada": "2026-12-12T16:28:01Z",
+          "autor": "Printf-PedroCardoso",
+          "url": "https://github.com/HugoParzival007/portal-b2b-UI-UX/issues/32"
+        },
+        {
+          "numero": 31,
+          "titulo": "Demanda (grupo Compra e Demanda): ligar as telas à API real na AWS",
+          "aberta": "2026-12-10T20:29:29Z",
+          "fechada": "2026-12-12T15:27:57Z",
+          "autor": "LuccaStuart",
+          "url": "https://github.com/HugoParzival007/portal-b2b-UI-UX/issues/31"
+        },
+        {
+          "numero": 30,
+          "titulo": "Integração de Produtos e Fornecimentos no projeto-final + ajuste de validações",
+          "aberta": "2026-12-10T19:38:21Z",
+          "fechada": "2026-12-12T15:27:56Z",
+          "autor": "gvicentte",
+          "url": "https://github.com/HugoParzival007/portal-b2b-UI-UX/issues/30"
+        },
+        {
+          "numero": 27,
+          "titulo": "Portal aponta para o Identity da VPS; o ambiente de teste certo é a AWS",
+          "aberta": "2026-12-10T18:37:33Z",
+          "fechada": "2026-12-12T15:27:55Z",
+          "autor": "Matheus-Allvz",
+          "url": "https://github.com/HugoParzival007/portal-b2b-UI-UX/issues/27"
+        },
+        {
+          "numero": 24,
+          "titulo": "Pedidos (grupo Mercado, Negociação e Pedidos): ligar as telas à API real na AWS",
+          "aberta": "2026-12-10T16:27:19Z",
+          "fechada": "2026-12-12T15:28:22Z",
+          "autor": "dev-danielJunio",
+          "url": "https://github.com/HugoParzival007/portal-b2b-UI-UX/issues/24"
+        },
+        {
+          "numero": 22,
+          "titulo": "[Segurança/Auth] Ir direto para login no servidor e remover fallback fail-open para modo demo (AUTH_MODE=identity)",
+          "aberta": "2026-12-08T13:36:32Z",
+          "fechada": "2026-12-10T18:27:36Z",
+          "autor": "Printf-PedroCardoso",
+          "url": "https://github.com/HugoParzival007/portal-b2b-UI-UX/issues/22"
+        },
+        {
+          "numero": 21,
+          "titulo": "Primeiro acesso: tratar 403 ERR-AUTH-011 abrindo a troca de senha (POST /api/v1/auth/change-password)",
+          "aberta": "2026-12-08T11:27:25Z",
+          "fechada": "2026-12-10T18:09:50Z",
+          "autor": "Matheus-Allvz",
+          "url": "https://github.com/HugoParzival007/portal-b2b-UI-UX/issues/21"
+        },
+        {
+          "numero": 20,
+          "titulo": "Logística (grupo 5): ligar as telas de Fretes à API real",
+          "aberta": "2026-12-08T00:31:56Z",
+          "fechada": null,
+          "autor": "ArrozbR",
+          "url": "https://github.com/HugoParzival007/portal-b2b-UI-UX/issues/20"
+        },
+        {
+          "numero": 14,
+          "titulo": "[Demandas] Telas de demanda no contrato do demanda-service (RF-13) + token para /api/v1",
+          "aberta": "2026-12-06T21:45:14Z",
+          "fechada": null,
+          "autor": "LuccaStuart",
+          "url": "https://github.com/HugoParzival007/portal-b2b-UI-UX/issues/14"
+        },
+        {
+          "numero": 8,
+          "titulo": "Negociação/Leilão × UX/UI: telas de leilão, negociação direta e lista",
+          "aberta": "2026-11-29T17:42:58Z",
+          "fechada": "2026-11-30T16:45:21Z",
+          "autor": "CaioA34",
+          "url": "https://github.com/HugoParzival007/portal-b2b-UI-UX/issues/8"
+        },
+        {
+          "numero": 5,
+          "titulo": "Mercado × UX/UI: vitrine do produto, mercado do fornecedor e negociações do Mercado",
+          "aberta": "2026-11-29T16:47:15Z",
+          "fechada": "2026-11-29T18:10:23Z",
+          "autor": "brunnoalexcson",
+          "url": "https://github.com/HugoParzival007/portal-b2b-UI-UX/issues/5"
+        },
+        {
+          "numero": 2,
+          "titulo": "Pedidos: telas no padrão do site/ e pontos de design a confirmar",
+          "aberta": "2026-11-27T23:20:23Z",
+          "fechada": "2026-12-12T17:53:47Z",
+          "autor": "dev-danielJunio",
+          "url": "https://github.com/HugoParzival007/portal-b2b-UI-UX/issues/2"
+        },
+        {
+          "numero": 1,
+          "titulo": "Pedidos × UX/UI: tela de destino do comprador, lista, detalhe e histórico",
+          "aberta": "2026-11-23T13:35:28Z",
+          "fechada": "2026-12-12T17:53:39Z",
+          "autor": "dev-danielJunio",
+          "url": "https://github.com/HugoParzival007/portal-b2b-UI-UX/issues/1"
+        }
+      ],
       "ultimo": {
         "data": "2026-12-12T17:34:54Z",
         "sha": "d15b935"
@@ -166,6 +1250,168 @@
       "repo": "zzMaverick/BDSD",
       "commits": [],
       "erro": null,
+      "issues": [
+        {
+          "numero": 35,
+          "titulo": "Trilha de auditoria (022): o login de migração pode desligar a gravação",
+          "aberta": "2026-12-10T15:34:00Z",
+          "fechada": "2026-12-10T18:14:30Z",
+          "autor": "AmandaBfa",
+          "url": "https://github.com/zzMaverick/BDSD/issues/35"
+        },
+        {
+          "numero": 34,
+          "titulo": "Implantação da 021 no RDS antes dos patches da Infra e de Produtos",
+          "aberta": "2026-12-10T15:32:34Z",
+          "fechada": null,
+          "autor": "AmandaBfa",
+          "url": "https://github.com/zzMaverick/BDSD/issues/34"
+        },
+        {
+          "numero": 30,
+          "titulo": "Identity: DDL do tópico empresa_atualizada (ck_outbox_message_topic), antes do próximo deploy",
+          "aberta": "2026-12-08T16:06:49Z",
+          "fechada": "2026-12-10T01:42:27Z",
+          "autor": "Matheus-Allvz",
+          "url": "https://github.com/zzMaverick/BDSD/issues/30"
+        },
+        {
+          "numero": 28,
+          "titulo": "Identity: REVOKE INSERT, UPDATE em usuarios.service_account para svc_usuarios",
+          "aberta": "2026-12-08T11:28:06Z",
+          "fechada": "2026-12-08T16:07:21Z",
+          "autor": "Matheus-Allvz",
+          "url": "https://github.com/zzMaverick/BDSD/issues/28"
+        },
+        {
+          "numero": 27,
+          "titulo": "Identity: empresas por evento (CDC) — o Identity não grava em public.empresa",
+          "aberta": "2026-12-08T00:03:29Z",
+          "fechada": "2026-12-10T02:02:41Z",
+          "autor": "Matheus-Allvz",
+          "url": "https://github.com/zzMaverick/BDSD/issues/27"
+        },
+        {
+          "numero": 25,
+          "titulo": "Quem grava cada tabela do public",
+          "aberta": "2026-12-07T20:52:30Z",
+          "fechada": null,
+          "autor": "Marcux777",
+          "url": "https://github.com/zzMaverick/BDSD/issues/25"
+        },
+        {
+          "numero": 23,
+          "titulo": "[QA] Revisão do banco: migration 006 quebra o contrato, testes não cobrem o estado atual e verificações no RDS",
+          "aberta": "2026-12-07T15:04:09Z",
+          "fechada": null,
+          "autor": "AmandaBfa",
+          "url": "https://github.com/zzMaverick/BDSD/issues/23"
+        },
+        {
+          "numero": 16,
+          "titulo": "Criar schema demanda no RDS para o demanda-service",
+          "aberta": "2026-12-06T22:54:36Z",
+          "fechada": "2026-12-07T14:42:26Z",
+          "autor": "Daniel-XDU",
+          "url": "https://github.com/zzMaverick/BDSD/issues/16"
+        },
+        {
+          "numero": 15,
+          "titulo": "Schema usuarios (Identity): bloqueante — serviço em loop na AWS",
+          "aberta": "2026-12-06T22:13:53Z",
+          "fechada": "2026-12-07T14:42:32Z",
+          "autor": "Matheus-Allvz",
+          "url": "https://github.com/zzMaverick/BDSD/issues/15"
+        },
+        {
+          "numero": 13,
+          "titulo": "Negociação: Ajustes para o modelo de public",
+          "aberta": "2026-12-05T21:37:44Z",
+          "fechada": "2026-12-10T00:24:59Z",
+          "autor": "CaioA34",
+          "url": "https://github.com/zzMaverick/BDSD/issues/13"
+        },
+        {
+          "numero": 12,
+          "titulo": "Mercado: tabela public.mercado para o matching (P0: 503 na AWS desde o reset)",
+          "aberta": "2026-12-05T17:34:44Z",
+          "fechada": "2026-12-10T01:07:30Z",
+          "autor": "brunnoalexcson",
+          "url": "https://github.com/zzMaverick/BDSD/issues/12"
+        },
+        {
+          "numero": 10,
+          "titulo": "Pedidos: ajustes para usar o modelo do Banco",
+          "aberta": "2026-12-04T11:06:05Z",
+          "fechada": "2026-12-07T14:42:24Z",
+          "autor": "dev-danielJunio",
+          "url": "https://github.com/zzMaverick/BDSD/issues/10"
+        },
+        {
+          "numero": 8,
+          "titulo": "Logística e Transporte × Banco de Dados: schemas logistica e transportadoras no migrations/ (P0: serviços sem tabelas desde o reset)",
+          "aberta": "2026-12-03T15:06:15Z",
+          "fechada": "2026-12-07T14:42:22Z",
+          "autor": "ArrozbR",
+          "url": "https://github.com/zzMaverick/BDSD/issues/8"
+        },
+        {
+          "numero": 7,
+          "titulo": "Fornecimento e Produtos: dois ajustes no modelo para o fluxo oficial funcionar",
+          "aberta": "2026-12-03T13:57:41Z",
+          "fechada": "2026-12-07T14:42:19Z",
+          "autor": "davicalvarenga",
+          "url": "https://github.com/zzMaverick/BDSD/issues/7"
+        },
+        {
+          "numero": 6,
+          "titulo": "Negociação × Banco de Dados: o que o DR-BD-002 precisa para a Negociação funcionar (duas opções)",
+          "aberta": "2026-12-02T22:56:58Z",
+          "fechada": "2026-12-05T11:50:48Z",
+          "autor": "CaioA34",
+          "url": "https://github.com/zzMaverick/BDSD/issues/6"
+        },
+        {
+          "numero": 5,
+          "titulo": "Pedidos × Banco de Dados: schema pedidos e revisão 0002 no RDS de integração",
+          "aberta": "2026-12-02T13:24:20Z",
+          "fechada": "2026-12-04T11:06:03Z",
+          "autor": "dev-danielJunio",
+          "url": "https://github.com/zzMaverick/BDSD/issues/5"
+        },
+        {
+          "numero": 4,
+          "titulo": "Mercado × Banco de Dados: DDL oficial do schema mercado e convivência com DR-BD-002",
+          "aberta": "2026-12-02T02:59:12Z",
+          "fechada": "2026-12-05T16:33:06Z",
+          "autor": "brunnoalexcson",
+          "url": "https://github.com/zzMaverick/BDSD/issues/4"
+        },
+        {
+          "numero": 3,
+          "titulo": "Autenticação / Identity-Service × Banco de Dados: DDL oficial do schema usuarios e alinhamento com DR-BD-002",
+          "aberta": "2026-12-01T11:28:15Z",
+          "fechada": "2026-12-07T14:42:29Z",
+          "autor": "Matheus-Allvz",
+          "url": "https://github.com/zzMaverick/BDSD/issues/3"
+        },
+        {
+          "numero": 2,
+          "titulo": "Fornecimento e Produtos × Banco de Dados: DDL oficial dos schemas produtos e fornecimentos e convivência com DR-BD-002",
+          "aberta": "2026-11-30T23:48:46Z",
+          "fechada": "2026-12-03T16:11:46Z",
+          "autor": "davicalvarenga",
+          "url": "https://github.com/zzMaverick/BDSD/issues/2"
+        },
+        {
+          "numero": 1,
+          "titulo": "CA-050 / RNF-002 — Isolamento dos nove bancos por domínio",
+          "aberta": "2026-11-30T19:27:41Z",
+          "fechada": "2026-12-10T01:42:30Z",
+          "autor": "greenBalding",
+          "url": "https://github.com/zzMaverick/BDSD/issues/1"
+        }
+      ],
       "ultimo": {
         "data": "2026-12-10T22:34:52Z",
         "sha": "23bbfac"
@@ -175,6 +1421,144 @@
       "repo": "Printf-PedroCardoso/portal-b2b-kit-infra",
       "commits": [],
       "erro": null,
+      "issues": [
+        {
+          "numero": 19,
+          "titulo": "Portal: PEDIDOS_BASE_URL no app1/app2 e redirecionamento de /pedidos para :8080",
+          "aberta": "2026-12-10T18:50:24Z",
+          "fechada": "2026-12-13T20:40:29Z",
+          "autor": "dev-danielJunio",
+          "url": "https://github.com/Printf-PedroCardoso/portal-b2b-kit-infra/issues/19"
+        },
+        {
+          "numero": 17,
+          "titulo": "Modelo de deploy dos microsserviços: deploys simultâneos sem fila e Re-run falhando (tag repetida no ECR)",
+          "aberta": "2026-12-10T16:07:30Z",
+          "fechada": "2026-12-10T18:50:00Z",
+          "autor": "Matheus-Allvz",
+          "url": "https://github.com/Printf-PedroCardoso/portal-b2b-kit-infra/issues/17"
+        },
+        {
+          "numero": 16,
+          "titulo": "Reteste QA 10/12 (849af5d): patch de RLS pendente, Redpanda não inicia e gateway em loop no infra-up",
+          "aberta": "2026-12-10T15:35:04Z",
+          "fechada": "2026-12-10T18:52:21Z",
+          "autor": "AmandaBfa",
+          "url": "https://github.com/Printf-PedroCardoso/portal-b2b-kit-infra/issues/16"
+        },
+        {
+          "numero": 15,
+          "titulo": "[Identity] Tópico empresa_atualizada (compactado) e variáveis da recuperação de senha no usuarios-service",
+          "aberta": "2026-12-08T16:07:08Z",
+          "fechada": "2026-12-10T16:53:44Z",
+          "autor": "Matheus-Allvz",
+          "url": "https://github.com/Printf-PedroCardoso/portal-b2b-kit-infra/issues/15"
+        },
+        {
+          "numero": 14,
+          "titulo": "[Alinhamento Identity] Endereço HTTPS oficial da AWS, rotas novas no Nginx da VPS e aviso do tópico empresa_atualizada",
+          "aberta": "2026-12-08T11:27:46Z",
+          "fechada": "2026-12-10T15:16:19Z",
+          "autor": "Matheus-Allvz",
+          "url": "https://github.com/Printf-PedroCardoso/portal-b2b-kit-infra/issues/14"
+        },
+        {
+          "numero": 13,
+          "titulo": "Grupo 5: acesso do frontend do UX à API de Logística sem erro de certificado",
+          "aberta": "2026-12-08T00:32:18Z",
+          "fechada": "2026-12-10T15:16:15Z",
+          "autor": "ArrozbR",
+          "url": "https://github.com/Printf-PedroCardoso/portal-b2b-kit-infra/issues/13"
+        },
+        {
+          "numero": 12,
+          "titulo": "[QA] Health check sem checar serviços, permissões amplas no public e evidências pendentes",
+          "aberta": "2026-12-07T14:49:14Z",
+          "fechada": "2026-12-08T00:32:53Z",
+          "autor": "AmandaBfa",
+          "url": "https://github.com/Printf-PedroCardoso/portal-b2b-kit-infra/issues/12"
+        },
+        {
+          "numero": 11,
+          "titulo": "[Compra e Demanda] Variáveis de JWT do demanda-service no ambiente de integração",
+          "aberta": "2026-12-07T02:04:20Z",
+          "fechada": "2026-12-10T15:16:11Z",
+          "autor": "LuccaStuart",
+          "url": "https://github.com/Printf-PedroCardoso/portal-b2b-kit-infra/issues/11"
+        },
+        {
+          "numero": 10,
+          "titulo": "usuarios-service (Identity): o que falta na AWS",
+          "aberta": "2026-12-06T22:13:51Z",
+          "fechada": "2026-12-07T03:40:03Z",
+          "autor": "Matheus-Allvz",
+          "url": "https://github.com/Printf-PedroCardoso/portal-b2b-kit-infra/issues/10"
+        },
+        {
+          "numero": 9,
+          "titulo": "Mercado × Infra: consumidores no CONTRACTS.md e tópico demanda_cancelada (substitui #6)",
+          "aberta": "2026-12-02T02:21:11Z",
+          "fechada": "2026-12-04T12:49:33Z",
+          "autor": "brunnoalexcson",
+          "url": "https://github.com/Printf-PedroCardoso/portal-b2b-kit-infra/issues/9"
+        },
+        {
+          "numero": 8,
+          "titulo": "Fornecimento e Produtos × Infra: deploy na AWS, DDL no RDS e 4 tópicos",
+          "aberta": "2026-11-29T17:17:11Z",
+          "fechada": "2026-11-30T15:46:47Z",
+          "autor": "davicalvarenga",
+          "url": "https://github.com/Printf-PedroCardoso/portal-b2b-kit-infra/issues/8"
+        },
+        {
+          "numero": 7,
+          "titulo": "[Alinhamento Identity] Variáveis de Ambiente AWS (RSA/RS256, Redis e Porta 8101)",
+          "aberta": "2026-11-27T10:20:07Z",
+          "fechada": "2026-12-01T23:58:32Z",
+          "autor": "Matheus-Allvz",
+          "url": "https://github.com/Printf-PedroCardoso/portal-b2b-kit-infra/issues/7"
+        },
+        {
+          "numero": 6,
+          "titulo": "Mercado × Infra: tópicos que o Mercado consome, consumidores no CONTRACTS.md e tabelas de exemplo do schema mercado",
+          "aberta": "2026-11-26T20:25:08Z",
+          "fechada": "2026-12-02T02:26:11Z",
+          "autor": "brunnoalexcson",
+          "url": "https://github.com/Printf-PedroCardoso/portal-b2b-kit-infra/issues/6"
+        },
+        {
+          "numero": 5,
+          "titulo": "Logística × Infra: tópicos novos, CONTRACTS.md e build dos serviços do grupo 5",
+          "aberta": "2026-11-24T01:36:37Z",
+          "fechada": "2026-11-30T14:30:54Z",
+          "autor": "ArrozbR",
+          "url": "https://github.com/Printf-PedroCardoso/portal-b2b-kit-infra/issues/5"
+        },
+        {
+          "numero": 3,
+          "titulo": "Pedidos × Infra: tópicos novos, CONTRACTS.md e rota no gateway",
+          "aberta": "2026-11-23T13:35:16Z",
+          "fechada": "2026-12-07T23:33:34Z",
+          "autor": "dev-danielJunio",
+          "url": "https://github.com/Printf-PedroCardoso/portal-b2b-kit-infra/issues/3"
+        },
+        {
+          "numero": 2,
+          "titulo": "[Alinhamento Identity] Roteamento Nginx, container Redis, tópicos Kafka e permissões PostgreSQL",
+          "aberta": "2026-11-09T23:41:39Z",
+          "fechada": "2026-12-07T23:33:06Z",
+          "autor": "Matheus-Allvz",
+          "url": "https://github.com/Printf-PedroCardoso/portal-b2b-kit-infra/issues/2"
+        },
+        {
+          "numero": 1,
+          "titulo": "[Alinhamento Identity] Roteamento Nginx, container Redis, tópicos Kafka e permissões PostgreSQL",
+          "aberta": "2026-11-09T23:38:57Z",
+          "fechada": "2026-11-09T23:40:48Z",
+          "autor": "Matheus-Allvz-Actuar",
+          "url": "https://github.com/Printf-PedroCardoso/portal-b2b-kit-infra/issues/1"
+        }
+      ],
       "ultimo": {
         "data": "2026-12-11T03:00:47Z",
         "sha": "f0e866e"

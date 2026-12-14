@@ -128,8 +128,8 @@ DO
 COMMIT
 WARNING:  there is no transaction in progress
 migrations/001_schema_usuarios.sql rc=0
-BEGIN
 psql:/bdsd/migrations/002_add_user_provisioning.sql:5: WARNING:  there is already a transaction in progress
+BEGIN
 SET
 ALTER TABLE
 ALTER TABLE
@@ -145,8 +145,8 @@ INSERT 0 1
 COMMIT
 WARNING:  there is no transaction in progress
 migrations/002_add_user_provisioning.sql rc=0
-psql:/bdsd/migrations/003_permissoes_usuarios.sql:4: WARNING:  there is already a transaction in progress
 BEGIN
+psql:/bdsd/migrations/003_permissoes_usuarios.sql:4: WARNING:  there is already a transaction in progress
 GRANT
 REVOKE
 DO
@@ -164,8 +164,8 @@ WARNING:  there is no transaction in progress
 migrations/004_permissao_leitura_historico_ef.sql rc=0
 DO
 migrations/005_pedidos.sql rc=0
-BEGIN
 psql:/bdsd/migrations/006_negociacao.sql:3: WARNING:  there is already a transaction in progress
+BEGIN
 SET
 CREATE TABLE
 CREATE TABLE
@@ -196,8 +196,8 @@ DO
 COMMIT
 WARNING:  there is no transaction in progress
 migrations/007_demanda_schema.sql rc=0
-BEGIN
 psql:/bdsd/migrations/008_fornecimentos.sql:8: WARNING:  there is already a transaction in progress
+BEGIN
 DO
 CREATE TABLE
 CREATE INDEX
@@ -209,16 +209,16 @@ DO
 COMMIT
 WARNING:  there is no transaction in progress
 migrations/008_fornecimentos.sql rc=0
-psql:/bdsd/migrations/009_pedido_temporario.sql:7: WARNING:  there is already a transaction in progress
 BEGIN
+psql:/bdsd/migrations/009_pedido_temporario.sql:7: WARNING:  there is already a transaction in progress
 DO
 CREATE TABLE
 DO
 COMMIT
 WARNING:  there is no transaction in progress
 migrations/009_pedido_temporario.sql rc=0
-BEGIN
 psql:/bdsd/migrations/010_logistica_transportadoras.sql:9: WARNING:  there is already a transaction in progress
+BEGIN
 DO
 CREATE TABLE
 CREATE TABLE
@@ -294,8 +294,8 @@ RESET
 COMMIT
 WARNING:  there is no transaction in progress
 migrations/012_produto_detalhe.sql rc=0
-BEGIN
 psql:/bdsd/migrations/013_leitura_ofertas_produtos.sql:7: WARNING:  there is already a transaction in progress
+BEGIN
 DO
 COMMIT
 WARNING:  there is no transaction in progress
@@ -319,8 +319,8 @@ DO
 COMMIT
 WARNING:  there is no transaction in progress
 migrations/015_identity_grava_empresa.sql rc=0
-psql:/bdsd/migrations/016_carga_empresas_identity.sql:21: WARNING:  there is already a transaction in progress
 BEGIN
+psql:/bdsd/migrations/016_carga_empresas_identity.sql:21: WARNING:  there is already a transaction in progress
  set_config 
 ------------
  true
@@ -344,16 +344,16 @@ DO
 COMMIT
 WARNING:  there is no transaction in progress
 migrations/017_restringir_escrita_service_account.sql rc=0
-BEGIN
 psql:/bdsd/migrations/018_retirar_acesso_identity_ao_cadastro.sql:3: WARNING:  there is already a transaction in progress
+BEGIN
 REVOKE
 REVOKE
 REVOKE
 COMMIT
 WARNING:  there is no transaction in progress
 migrations/018_retirar_acesso_identity_ao_cadastro.sql rc=0
-BEGIN
 psql:/bdsd/migrations/019_permitir_vinculo_oferta_negociacao.sql:3: WARNING:  there is already a transaction in progress
+BEGIN
 DO
 COMMIT
 WARNING:  there is no transaction in progress
@@ -367,8 +367,8 @@ INSERT 0 1
 COMMIT
 WARNING:  there is no transaction in progress
 migrations/020_permitir_evento_empresa_na_outbox.sql rc=0
-BEGIN
 psql:/bdsd/migrations/021_rls_public_por_servico.sql:6: WARNING:  there is already a transaction in progress
+BEGIN
 SET
 SET
 DO
@@ -387,9 +387,9 @@ DO
 COMMIT
 WARNING:  there is no transaction in progress
 migrations/021_rls_public_por_servico.sql rc=0
+psql:/bdsd/migrations/022_trilha_auditoria.sql:13: WARNING:  there is already a transaction in progress
 BEGIN
 SET
-psql:/bdsd/migrations/022_trilha_auditoria.sql:13: WARNING:  there is already a transaction in progress
 SET
 CREATE SCHEMA
 REVOKE
@@ -539,9 +539,9 @@ ALTER EVENT TRIGGER
 COMMIT
 WARNING:  there is no transaction in progress
 migrations/023_proteger_gatilhos_auditoria.sql rc=0
-psql:/bdsd/migrations/024_preservar_leitura_empresa.sql:3: WARNING:  there is already a transaction in progress
 BEGIN
 SET
+psql:/bdsd/migrations/024_preservar_leitura_empresa.sql:3: WARNING:  there is already a transaction in progress
 SET
 CREATE FUNCTION
 REVOKE
@@ -557,6 +557,39 @@ ALTER EVENT TRIGGER
 COMMIT
 WARNING:  there is no transaction in progress
 migrations/024_preservar_leitura_empresa.sql rc=0
+psql:/bdsd/migrations/025_catalogo_funcoes_acesso.sql:24: WARNING:  there is already a transaction in progress
+BEGIN
+DO
+CREATE TABLE
+COMMENT
+CREATE TABLE
+CREATE INDEX
+COMMENT
+REVOKE
+GRANT
+psql:/bdsd/migrations/025_catalogo_funcoes_acesso.sql:86: NOTICE:  trigger "zz_auditoria" for relation "usuarios.funcao_sistema" does not exist, skipping
+psql:/bdsd/migrations/025_catalogo_funcoes_acesso.sql:86: NOTICE:  trigger "zz_auditoria_truncate" for relation "usuarios.funcao_sistema" does not exist, skipping
+psql:/bdsd/migrations/025_catalogo_funcoes_acesso.sql:86: NOTICE:  trigger "zz_auditoria" for relation "usuarios.tipo_usuario_funcao" does not exist, skipping
+psql:/bdsd/migrations/025_catalogo_funcoes_acesso.sql:86: NOTICE:  trigger "zz_auditoria_truncate" for relation "usuarios.tipo_usuario_funcao" does not exist, skipping
+DO
+INSERT 0 20
+INSERT 0 23
+INSERT 0 0
+INSERT 0 0
+CREATE FUNCTION
+REVOKE
+CREATE TRIGGER
+CREATE FUNCTION
+REVOKE
+CREATE TRIGGER
+CREATE VIEW
+COMMENT
+REVOKE
+GRANT
+DO
+COMMIT
+WARNING:  there is no transaction in progress
+migrations/025_catalogo_funcoes_acesso.sql rc=0
 BEGIN
 GRANT
 GRANT

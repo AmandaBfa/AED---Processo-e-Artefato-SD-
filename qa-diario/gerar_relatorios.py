@@ -18,6 +18,7 @@ import markdown
 
 from coletar_aws import BASE, TZ, agora
 from grupos import GRUPOS, VALIDACAO_MANUAL
+import historico as H
 
 RAIZ_QA = Path(__file__).resolve().parent
 REPO = RAIZ_QA.parent
@@ -33,7 +34,8 @@ PROFESSOR = "André Luiz Barreto Esperidião"
 ROTULO = {"passou": "Passou", "falhou": "Falhou", "aviso": "Atenção", "inconclusivo": "Inconclusivo",
           "nao_testado": "Não testado"}
 SEMAFORO = {"vermelho": "<span class='st-r'>RECUSADO</span>", "amarelo": "<span class='st-a'>ATENÇÃO</span>",
-            "verde": "<span class='st-v'>APROVADO</span>"}
+            "verde": "<span class='st-v'>APROVADO</span>",
+            "cinza": "<span class='st-c'>SEM TESTE</span>"}
 DIAS_SEMANA = ["segunda-feira", "terça-feira", "quarta-feira", "quinta-feira", "sexta-feira", "sábado", "domingo"]
 
 
@@ -64,9 +66,21 @@ def verificacoes(aws, escrita):
             add(g["id"], "aws", "Ambiente da AWS", "inconclusivo", "Não houve coleta na AWS neste dia.")
         return v
 
+    amb = aws.get("ambiente") or {"valido": True}
+    if not amb["valido"]:
+        for g in GRUPOS:
+            add(g["id"], "aws", "Testes na AWS", "inconclusivo", amb["motivo"])
+        return v
+
     saude = aws.get("saude", {})
     checks = saude.get("checks") or {}
-    servicos = (checks.get("services") or {})
+    estado = lambda x: (x.get("status") if isinstance(x, dict) else x)
+    servicos = checks.get("services") or {}
+    resumida = isinstance(servicos, str)  # desde 10/12 a prontidão pública não detalha os serviços
+    if resumida:
+        add("infraestrutura", "saude:servicos", "Serviços declarados no ar pela prontidão", "passou" if servicos == "UP" else "falhou",
+            f"services: {servicos}", f"GET {BASE}/health/ready")
+        servicos = {}
     if saude.get("status") is None:
         for g in GRUPOS:
             add(g["id"], "aws", "Ambiente da AWS no ar", "inconclusivo",
@@ -82,19 +96,22 @@ def verificacoes(aws, escrita):
                     f"GET {BASE}/health/ready?full=true")
         db = checks.get("database") or {}
         add("banco-de-dados", "saude:database", "Banco PostgreSQL (RDS) acessível",
-            "passou" if db.get("status") == "UP" else "falhou", db.get("detail", ""))
+            "passou" if estado(db) == "UP" else "falhou", db.get("detail", "") if isinstance(db, dict) else f"database: {db}")
         rp = checks.get("redpanda") or {}
         add("infraestrutura", "saude:redpanda", "Redpanda (Kafka) com brokers suficientes",
-            "passou" if rp.get("status") == "UP" else "falhou",
-            f"{rp.get('reachable')} de {rp.get('total')} brokers no ar (mínimo {rp.get('min_required')})")
+            "passou" if estado(rp) == "UP" else "falhou",
+            f"{rp.get('reachable')} de {rp.get('total')} brokers no ar (mínimo {rp.get('min_required')})" if isinstance(rp, dict)
+            else f"redpanda: {rp}")
         add("infraestrutura", "saude:geral", "Verificação geral de prontidão (`/health/ready`)",
             "passou" if saude.get("status") == "READY" else "falhou",
-            f"status {saude.get('status')}, nó {checks and saude.get('geral', {}).get('ms')} ms")
+            f"status {saude.get('status')}, em {(saude.get('geral') or {}).get('ms')} ms")
 
-    if aws.get("certificado_valido") is False:
-        add("infraestrutura", "certificado", "Certificado HTTPS válido", "aviso",
-            "O certificado não é reconhecido pelo navegador (autoassinado). Quem acessa vê o aviso de conexão não segura.",
-            f"Abrir {BASE} no navegador")
+    if aws.get("certificado_valido") is not None:
+        ok = aws["certificado_valido"]
+        add("infraestrutura", "certificado", "Certificado HTTPS válido", "passou" if ok else "aviso",
+            "Certificado aceito, sem aviso no navegador." if ok else
+            f"O navegador não aceita o certificado no endereço testado: {aws.get('certificado_erro', '')[:120]}",
+            f"Abrir {aws.get('base', BASE)} no navegador")
 
     for r in aws.get("sem_login", []):
         gid = servico_grupo.get(r["servico"], "infraestrutura")
@@ -159,9 +176,9 @@ def verificacoes(aws, escrita):
         "passou" if len(inicio) >= 2 else ("falhou" if telas else "inconclusivo"),
         f"{len(inicio)} de 2 telas capturadas. Título: {inicio[0]['titulo'] if inicio else '—'}.")
     err404 = sorted({e for t in inicio for e in t.get("erros_console", []) if "404" in e})
-    if err404:
-        add("ux-ui", "telas:console404", "Tela de entrada carrega todos os arquivos", "aviso",
-            "O navegador registrou recurso não encontrado (404) ao abrir a página.", f"Abrir {BASE} com o console do navegador aberto")
+    if inicio:
+        add("ux-ui", "telas:console404", "Tela de entrada carrega todos os arquivos", "aviso" if err404 else "passou",
+            "O navegador registrou recurso não encontrado (404) ao abrir a página." if err404 else "Nenhum arquivo em falta (404).", f"Abrir {BASE} com o console do navegador aberto")
     for t in telas:
         if not t.get("tela", "").startswith("login-") or t["tela"].endswith("-contexto"):
             continue
@@ -190,6 +207,12 @@ def verificacoes(aws, escrita):
             add("ux-ui", f"portal:api:{area}", f"Tela de {area} usa a API real",
                 "passou" if ok else "aviso",
                 "; ".join(f"{t['rota']}: {', '.join(t.get('chamadas') or []) or 'nenhuma chamada de API'}" for t in ts)[:300])
+        ruins = [t for t in ta if t.get("valores_invalidos")]
+        if any("valores_invalidos" in t for t in ta):
+            add("ux-ui", "portal:valores-invalidos", "Telas sem valores quebrados (NaN, undefined)", "falhou" if ruins else "passou",
+                "; ".join(f"{t['rota']} ({t['perfil']}): {', '.join(t['valores_invalidos'][:3])}" for t in ruins)[:400]
+                or f"{len(ta)} telas abertas, nenhuma com valor quebrado.",
+                "Abrir as telas indicadas e procurar por NaN nos preços e nas datas")
     elif any(t.get("aviso_demo") for t in telas):
         add("ux-ui", "portal:demo", "Portal mostra dados reais dos microsserviços", "aviso",
             "O login é real (Identity-Service), mas a tela avisa: \"Dados de negócio fictícios, guardados só na memória desta aba\". "
@@ -212,11 +235,22 @@ def verificacoes(aws, escrita):
     return v
 
 
+def servicos_respondendo(vs):
+    """Microsserviços que responderam a uma chamada com login (prova direta, sem depender da prontidão)."""
+    rotas = {"/api/v1/auth/me": "usuarios", "/api/v1/produtos": "produtos", "/api/v1/fornecimentos": "fornecimentos",
+             "/api/v1/demandas": "demanda", "/api/v1/mercado/negociacoes": "mercado", "/api/v1/negociacoes": "negociacao",
+             "/api/v1/pedidos": "pedidos", "/api/v1/transportadoras": "transportadoras", "/api/v1/logistica/entregas": "logistica"}
+    return {rotas[x["id"].split(":")[-1]] for x in vs if x["id"].startswith("rota:") and x["status"] == "passou"
+            and x["detalhe"].startswith("Respondeu 2") and x["id"].split(":")[-1] in rotas}
+
+
 def status_grupo(vs):
     c = Counter(x["status"] for x in vs)
     if c["falhou"]:
         return "vermelho"
-    if c["aviso"] or c["inconclusivo"] or not c["passou"]:
+    if not c["passou"] and not c["aviso"]:
+        return "cinza"
+    if c["aviso"] or c["inconclusivo"]:
         return "amarelo"
     return "verde"
 
@@ -225,17 +259,18 @@ def status_grupo(vs):
 # 2. Comparação com o dia anterior
 # ---------------------------------------------------------------------------
 
-def comparar(hoje, ontem):
-    if not ontem:
+def comparar(hoje, ult):
+    """Compara cada verificação com o último resultado conclusivo dela, mesmo que não seja de ontem."""
+    if not ult:
         return None
-    antes = {x["id"]: x["status"] for x in ontem["verificacoes"]}
     mud = []
     for x in hoje:
-        a = antes.get(x["id"])
-        if a and a != x["status"]:
-            mud.append({**x, "antes": a})
-        elif a is None:
-            mud.append({**x, "antes": "novo"})
+        if x["status"] not in H.CONCLUSIVO:
+            continue
+        if x["id"] not in ult:
+            mud.append({**x, "antes": "novo", "antes_dia": None})
+        elif ult[x["id"]][1] != x["status"]:
+            mud.append({**x, "antes": ult[x["id"]][1], "antes_dia": ult[x["id"]][0]})
     return mud
 
 
@@ -276,8 +311,8 @@ def log_do_dia(dia):
 def bloco_log(itens):
     if not itens:
         return "Nenhum dado foi criado pelo QA neste dia."
-    linhas = [(x["quando"][11:19], x["acao"], x.get("recurso", ""), x.get("id") or "—", x.get("perfil", ""),
-               x.get("rota", ""), x.get("detalhe") or x.get("observacao") or (f"status {x.get('status')}" if x.get("status") else ""))
+    linhas = [(x["quando"][11:19], x["acao"].upper(), x.get("recurso") or x.get("tipo", ""), x.get("id") or "—", x.get("perfil", ""),
+               x.get("rota") or x.get("origem", ""), x.get("detalhe") or x.get("observacao") or (f"status {x.get('status')}" if x.get("status") else ""))
               for x in itens]
     return tabela(linhas, ["Hora", "Ação", "Recurso", "Id", "Perfil", "Rota", "Observação"])
 
@@ -301,7 +336,59 @@ def videos_extra(pasta, prefixo):
     return md + [""]
 
 
-def rel_grupo(g, vs, cm, mud, dia, telas, pasta):
+def bloco_nota(nota, grupo=None):
+    """Aviso de relatório refeito e testes feitos pelas duplas naquele dia."""
+    if not nota:
+        return []
+    md = ["> **" + nota["titulo"] + "** " + nota["texto"], ""] if nota.get("texto") else []
+    tm = [t for t in nota.get("testes_das_duplas", []) if grupo in (None, t["grupo"])]
+    if tm:
+        nomes = {g["id"]: g["nome"] for g in GRUPOS}
+        md += ["## Testes feitos pelas duplas neste dia",
+               tabela([(nomes[t["grupo"]], t["quem"], t["resultado"], f"`{t['fonte']}`") for t in tm],
+                      ["Grupo", "Quem testou", "Resultado", "Onde está"]), ""]
+    elif nota.get("texto") and grupo:
+        md += ["Nenhum teste manual registrado pela dupla neste dia.", ""]
+    return md
+
+
+def bloco_evolucao(dia, atual, gid):
+    linhas = []
+    for d, r in H.linha_do_tempo(dia, atual):
+        xs = [x for x in r["verificacoes"] if gid in (None, x["grupo"])]
+        c = Counter(x["status"] for x in xs)
+        cm = r.get("commits") or {}
+        n = sum(cm.values()) if gid is None else cm.get(gid, "—")
+        st = " · ".join(f"{q} {nome}" for nome, q in ((SEMAFORO[k], sum(1 for v in r["status"].values() if v == k))
+                        for k in ("verde", "amarelo", "vermelho", "cinza")) if q) if gid is None else SEMAFORO[r["status"][gid]]
+        linhas.append((H.dm(d), n, c["passou"], c["falhou"], c["aviso"], c["inconclusivo"] + c["nao_testado"], st))
+    return tabela(linhas, ["Dia", "Commits", "Passou", "Falhou", "Atenção", "Não testado", "Situação"])
+
+
+def bloco_erros(g, dia, vs, cm):
+    md = ["## Erros: o que foi corrigido e o que continua"]
+    auto = [e for e in H.erros_automaticos(dia, vs) if e["grupo"] == g["id"]]
+    md += ["### Nos testes automáticos",
+           tabela([(e["titulo"], ROTULO[e["tipo"]], H.dm(e["desde"]), e["situacao"]) for e in auto],
+                  ["Verificação", "Tipo", "Desde", "Situação"]) if auto else "Nenhum erro ou ponto de atenção até este dia.", ""]
+    reg = H.registro_qa(g, dia)
+    if reg:
+        reg = sorted(reg, key=lambda r: not r["aberta"])
+        md += ["### No registro de falhas do QA",
+               tabela([(r["id"].replace("-", "\u2011"), r["titulo"], r["prioridade"] or "—", ("ABERTO — " if r["aberta"] else "Resolvido — ") + r["situacao"]) for r in reg],
+                      ["ID", "Falha", "Prioridade", "Situação"]), ""]
+    ab, fe = H.issues_do_dia(cm, dia)
+    md += ["### Issues no repositório do grupo"]
+    if ab is None:
+        return md + ["_Não foi possível ler as issues._", ""]
+    linhas = [(f"#{i['numero']}", i["titulo"], H.dm(H.local(i["aberta"])), "FECHADA hoje") for i in fe] + \
+             [(f"#{i['numero']}", i["titulo"], H.dm(H.local(i["aberta"])), "Aberta") for i in ab]
+    return md + ["Inclui erros, dúvidas e pendências entre grupos.", "", tabela(linhas, ["Issue", "Assunto", "Criada em", "Situação"]) if linhas
+                 else "Nenhuma issue aberta.", ""]
+
+
+def rel_grupo(g, vs, cm_g, mud, dia, telas, pasta, nota, atual):
+    cm = (cm_g or {}).get("commits")
     st = status_grupo(vs)
     c = Counter(x["status"] for x in vs)
     falhas = [x for x in vs if x["status"] == "falhou"]
@@ -310,13 +397,16 @@ def rel_grupo(g, vs, cm, mud, dia, telas, pasta):
           f"<p class='meta'>Dia: {br(dia)} · Gerado em: {agora()[:16].replace('T', ' ')} · Repositório: {g['repo']}<br>"
           f"Responsáveis no QA: {', '.join(g['qa'])}</p>",
           "",
+          *bloco_nota({k: v for k, v in (nota or {}).items() if k != "testes_das_duplas"} if nota else None),
           "## Resumo",
           f"**Situação:** {SEMAFORO[st]}",
           "",
-          f"Foram feitas **{len(vs)} verificações** automáticas no ambiente da AWS de integração: "
+          f"Verificações automáticas: **{len(vs)}**. "
           f"{c['passou']} passaram, {c['falhou']} falharam, {c['aviso']} com atenção, "
-          f"{c['inconclusivo']} inconclusivas e {c['nao_testado']} ainda sem teste automático.",
-          ""]
+          f"{c['inconclusivo']} inconclusivas e {c['nao_testado']} sem teste automático.",
+          "", "## Evolução desde 10/12", bloco_evolucao(dia, atual, g["id"]), ""]
+    if (nota or {}).get("testes_das_duplas"):
+        md += bloco_nota({"titulo": "", "testes_das_duplas": nota["testes_das_duplas"]}, g["id"])
     if falhas:
         linhas = []
         for n, x in enumerate(falhas, 1):
@@ -329,14 +419,16 @@ def rel_grupo(g, vs, cm, mud, dia, telas, pasta):
                "Para reproduzir: entrar com a conta indicada, escolher a empresa e o perfil entre parênteses e chamar a rota. "
                "O correlation_id localiza o erro nos logs do serviço (CloudWatch).", "",
                tabela(linhas, ["#", "Verificação", "Resultado", "correlation_id"]), ""]
-    md += ["## O que mudou no código hoje", bloco_commits(cm), ""]
-    md += ["## Mudanças em relação ao dia anterior"]
+    md += bloco_erros(g, dia, vs, cm_g)
+    md += ["## O que mudou no código no dia", bloco_commits(cm), ""]
+    md += ["## Mudanças em relação ao último teste válido"]
     if mud is None:
         md += ["Este é o primeiro relatório: ele serve de **linha de base** para os próximos dias."]
     else:
         mm = [x for x in mud if x["grupo"] == g["id"]]
-        md += [tabela([(x["titulo"], ROTULO.get(x["antes"], x["antes"]), ROTULO[x["status"]]) for x in mm],
-                      ["Verificação", "Antes", "Agora"]) if mm else "Nenhuma mudança de resultado em relação ao dia anterior."]
+        md += [tabela([(x["titulo"], ROTULO.get(x["antes"], x["antes"]) + (f" ({H.dm(x['antes_dia'])})" if x["antes_dia"] else ""),
+                        ROTULO[x["status"]]) for x in mm],
+                      ["Verificação", "Antes", "Agora"]) if mm else "Nenhuma mudança de resultado."]
     md += ["", "## Todas as verificações",
            tabela([(ROTULO[x["status"]], x["titulo"], x["detalhe"]) for x in vs], ["Resultado", "Verificação", "Detalhe"]), ""]
     if avisos:
@@ -352,14 +444,17 @@ def rel_grupo(g, vs, cm, mud, dia, telas, pasta):
            "- **Falhou:** o sistema respondeu errado (por exemplo, erro 500 ou rota inexistente).",
            "- **Atenção:** funciona, mas há algo a melhorar.",
            "- **Inconclusivo:** não deu para testar (ambiente fora do ar ou tempo esgotado). Não conta como defeito do grupo.",
+           "- **SEM TESTE:** nenhum teste automático válido no dia. Não é aprovação nem reprovação.",
            "",
            f"Dúvidas ou correções sobre este relatório: falar com {', '.join(g['qa'])} (grupo de QA)."]
     return "\n".join(md), st
 
 
-def rel_qa(dia, por_grupo, commits, mud, logs):
+def rel_qa(dia, por_grupo, commits, mud, logs, nota, atual):
     md = [f"# Relatório diário do grupo de QA", f"<p class='meta'>Dia: {br(dia)} · Gerado em: {agora()[:16].replace('T', ' ')}</p>", "",
           "Este relatório é interno: diz o que cada dupla precisa validar à mão a partir da rodada automática.", "",
+          *bloco_nota(nota),
+          "## Evolução desde 10/12", bloco_evolucao(dia, atual, None), "",
           "## Quadro geral",
           tabela([(g["nome"], SEMAFORO[por_grupo[g["id"]]["status"]],
                    len((commits.get(g["id"]) or {}).get("commits") or []),
@@ -378,6 +473,8 @@ def rel_qa(dia, por_grupo, commits, mud, logs):
             md += [f"### {g['nome']} — {SEMAFORO[pg['status']]}",
                    f"{n_cm} commit(s) no dia. {len(falhas)} falha(s) automática(s). Relatório do grupo: `grupos/{g['id']}-{dia.isoformat()}.pdf`.", ""]
             tarefas = []
+            for r in [r for r in H.registro_qa(g, dia) if r["aberta"] and r["prioridade"].lower() in ("alta", "crítica")]:
+                tarefas.append(f"- [ ] Retestar o erro aberto **{r['id']}**: {r['titulo']}")
             for x in falhas[:8]:
                 tarefas.append(f"- [ ] Confirmar a falha: **{x['titulo']}** — {x['detalhe']}")
             if len(falhas) > 8:
@@ -398,21 +495,23 @@ def rel_qa(dia, por_grupo, commits, mud, logs):
     return "\n".join(md)
 
 
-def rel_professor(dia, por_grupo, commits, mud, logs, aws, telas):
+def rel_professor(dia, por_grupo, commits, mud, logs, aws, telas, nota, atual):
     total = [x for g in GRUPOS for x in por_grupo[g["id"]]["vs"]]
     c = Counter(x["status"] for x in total)
     n_cm = sum(len((commits.get(g["id"]) or {}).get("commits") or []) for g in GRUPOS)
+    valido = ((aws or {}).get("ambiente") or {"valido": bool(aws)})["valido"]
     saude = (aws or {}).get("saude", {})
-    servs = ((saude.get("checks") or {}).get("services") or {})
-    up = sum(1 for s in servs.values() if s.get("status") == "UP")
+    up = servicos_respondendo(total)
     capa = [f"# STATUS REPORT DIÁRIO DE QA — PORTAL B2B DISTRIBUÍDO — {dia.strftime('%d/%m/%Y')}",
             "<p class='meta'>PUC Goiás · Ciência da Computação · Sistemas Distribuídos · Professor: " + PROFESSOR + "<br>"
             "Grupo de QA: " + ", ".join(INTEGRANTES) + "</p>", ""]
-    md = capa + [
+    frase = (f"Em {br(dia)}, a rodada automatizada do QA (scripts criados e executados pelo Claude, agente de IA) testou o ambiente da AWS e o banco recriado do zero. "
+             f"{len(up)} de 9 microsserviços responderam a chamadas com login. " if valido else
+             f"Em {br(dia)}, **não há teste automático válido da AWS**. O banco foi testado numa cópia recriada do zero com os scripts daquele dia "
+             "(scripts criados e executados pelo Claude, agente de IA). ")
+    md = capa + bloco_nota(nota) + [
         "## 1. Resumo",
-        f"Em {br(dia)}, a rodada automatizada do QA (scripts criados e executados pelo Claude, agente de IA) testou o ambiente de integração da AWS e o banco recriado do zero. "
-        f"Os 8 grupos fizeram **{n_cm} commits** na branch principal. "
-        f"{up} de {len(servs) or 9} microsserviços responderam à verificação de saúde. "
+        frase + f"Os 8 grupos fizeram **{n_cm} commits** na branch principal. "
         f"Das **{len(total)} verificações**, {c['passou']} passaram, {c['falhou']} falharam, "
         f"{c['aviso']} pedem atenção e {c['inconclusivo'] + c['nao_testado']} ficaram inconclusivas ou sem teste automático.",
         "",
@@ -423,14 +522,14 @@ def rel_professor(dia, por_grupo, commits, mud, logs, aws, telas):
                  sum(1 for x in por_grupo[g["id"]]["vs"] if x["status"] == "falhou")) for g in GRUPOS],
                ["Grupo", "Situação", "Commits", "Passou", "Falhou"]),
         "",
-        "**Critério:** RECUSADO quando há ao menos uma falha; ATENÇÃO quando há ponto de atenção ou teste inconclusivo; APROVADO quando tudo passou.",
+        "**Critério:** RECUSADO quando há ao menos uma falha; ATENÇÃO quando há ponto de atenção ou teste inconclusivo; APROVADO quando tudo passou; SEM TESTE quando não houve teste automático válido no dia.",
         "",
         "## 3. Integração entre os serviços",
     ]
     integ = []
     integ.append(("Banco PostgreSQL (RDS)", ROTULO[next((x["status"] for x in total if x["id"] == "saude:database"), "inconclusivo")]))
     integ.append(("Mensageria Redpanda (Kafka)", ROTULO[next((x["status"] for x in total if x["id"] == "saude:redpanda"), "inconclusivo")]))
-    integ.append(("Microsserviços no ar", f"{up} de {len(servs) or 9}"))
+    integ.append(("Microsserviços respondendo com login", f"{len(up)} de 9"))
     logins = [x for x in total if x["id"].startswith("login:")]
     integ.append(("Login com as contas de teste", f"{sum(1 for x in logins if x['status'] == 'passou')} de {len(logins)}"))
     ctx = [x for x in total if x["id"].startswith("contexto:")]
@@ -441,7 +540,7 @@ def rel_professor(dia, por_grupo, commits, mud, logs, aws, telas):
     integ.append(("Login pelo portal web", f"{sum(1 for x in pl if x['status'] == 'passou')} de {len(pl)} contas"))
     pdemo = next((x for x in total if x["id"] == "portal:demo"), None)
     integ.append(("Portal web mostra dados das APIs", "Sim" if not pdemo or pdemo["status"] == "passou" else f"Em parte: {pdemo['detalhe']}"))
-    md += [tabela(integ, ["Item", "Situação"]), ""]
+    md += [tabela(integ, ["Item", "Situação"]) if valido else "Não testado neste dia.", ""]
     falhas = [x for x in total if x["status"] == "falhou"]
     md += ["## 4. Principais falhas encontradas"]
     if falhas:
@@ -460,15 +559,36 @@ def rel_professor(dia, por_grupo, commits, mud, logs, aws, telas):
                 md.append(f"- {x['titulo'].split(' como ')[0]}: {x['detalhe'].split(' (correlation_id')[0]}")
             md.append("")
     else:
-        md += ["Nenhuma falha automática neste dia.", ""]
-    md += ["## 5. Evolução em relação ao dia anterior"]
+        md += ["Nenhuma falha automática neste dia." if valido else "Sem teste válido da AWS; nenhuma falha no teste do banco.", ""]
+    md += ["## 5. Evolução", bloco_evolucao(dia, atual, None), ""]
     if mud is None:
         md += ["Primeiro relatório da série: serve de linha de base para os próximos dias.", ""]
     else:
-        melhor = [x for x in mud if x["antes"] in ("falhou", "inconclusivo") and x["status"] == "passou"]
+        melhor = [x for x in mud if x["antes"] in ("falhou", "aviso") and x["status"] == "passou"]
         pior = [x for x in mud if x["antes"] == "passou" and x["status"] == "falhou"]
-        md += [f"- Corrigido desde ontem: **{len(melhor)}**", f"- Quebrou desde ontem: **{len(pior)}**",
+        md += ["Em relação ao último teste válido de cada item:",
+               "", f"- Corrigido: **{len(melhor)}**" + (" — " + "; ".join(x["titulo"].replace("**", "") for x in melhor[:8]) if melhor else ""),
+               f"- Quebrou: **{len(pior)}**" + (" — " + "; ".join(x["titulo"].replace("**", "") for x in pior[:8]) if pior else ""),
                f"- Verificações novas: **{sum(1 for x in mud if x['antes'] == 'novo')}**", ""]
+    nomes = {g["id"]: g["nome"] for g in GRUPOS}
+    linhas = []
+    for g in GRUPOS:
+        auto = [e for e in H.erros_automaticos(dia, total) if e["grupo"] == g["id"]]
+        reg = H.registro_qa(g, dia)
+        ab, fe = H.issues_do_dia(commits.get(g["id"]), dia)
+        linhas.append((g["nome"], sum(1 for e in auto if not e["corrigido"]), sum(1 for e in auto if e["corrigido"]),
+                       f"{sum(1 for r in reg if r['aberta'])} / {sum(1 for r in reg if not r['aberta'])}" if reg else "—",
+                       "—" if ab is None else len(ab), "—" if fe is None else len(fe)))
+    md += ["### Erros por grupo",
+           tabela(linhas, ["Grupo", "Testes: abertos", "Testes: corrigidos", "Registro do QA: abertos / resolvidos", "Issues abertas", "Issues fechadas no dia"]), ""]
+    altas = [(nomes[g["id"]], f"{r['id']}: {r['titulo']}", r["situacao"]) for g in GRUPOS for r in H.registro_qa(g, dia)
+             if r["prioridade"].lower() in ("alta", "crítica") and r["aberta"]]
+    altas += [(nomes[e["grupo"]], e["titulo"], e["situacao"]) for e in H.erros_automaticos(dia, total) if e["tipo"] == "falhou" and not e["corrigido"]]
+    qa = [("Grupo de QA", r["titulo"], r["situacao"]) for r in H.registro_qa({"id": "qa", "docs_qa": "docs/nenhum"}, dia)]
+    md += ["### Erros graves em aberto", tabela(altas + [q for q in qa if q[2] == "Aberto"], ["Grupo", "Erro", "Situação"])
+           if altas or any(q[2] == "Aberto" for q in qa) else "Nenhum.", ""]
+    if [q for q in qa if q[2] != "Aberto"]:
+        md += ["### Erros do próprio QA já corrigidos", tabela([q for q in qa if q[2] != "Aberto"], ["Grupo", "Erro", "Situação"]), ""]
     md += ["## 6. Commits por grupo no dia",
            tabela([(g["nome"], len((commits.get(g["id"]) or {}).get("commits") or []),
                     (((commits.get(g["id"]) or {}).get("ultimo") or {}).get("sha") or "—")) for g in GRUPOS],
@@ -481,7 +601,7 @@ def rel_professor(dia, por_grupo, commits, mud, logs, aws, telas):
     md += videos_extra(SAIDA_RAIZ / str(dia), "evidencias/")
     md += ["## 8. Dados criados pelo QA no ambiente", bloco_log(logs), "",
            "## 9. Metodologia e limitações",
-           "- A rodada da AWS roda às 23:00, porque o ambiente é desligado às 00:00. Os relatórios do dia são gerados às 00:01.",
+           "- A rodada automática é às 23:00, porque o ambiente é desligado às 00:00. Quando há uma rodada extra durante o dia, ela é refeita às 23:00.",
            "- São testadas as 4 contas de teste fornecidas pelo grupo de Autenticação, em todas as empresas e perfis de cada uma.",
            "- Os testes são caixa-preta (pelas APIs públicas). Senhas e tokens não são gravados.",
            "- Resultados inconclusivos (ambiente fora do ar, tempo esgotado) não são contados como defeito do grupo.",
@@ -502,6 +622,7 @@ h2 { font-size: 9pt; margin: 12px 0 4px; text-transform: uppercase; }
 h2::before { content: "## "; }
 h3 { font-size: 8.5pt; margin: 9px 0 3px; }
 p { margin: 3px 0; } ul, ol { margin: 3px 0; padding-left: 16px; } li { margin: 1px 0; }
+blockquote { margin: 6px 0; padding: 4px 6px; border: 1px solid #000; }
 .meta { font-size: 7.5pt; margin-bottom: 6px; }
 table { border-collapse: collapse; width: 100%; margin: 4px 0 8px; font-size: 7.5pt; }
 tr { page-break-inside: avoid; }
@@ -509,7 +630,7 @@ th { text-align: left; border-top: 1px solid #000; border-bottom: 1px solid #000
 td { border-bottom: 1px dotted #999; padding: 2px 4px; vertical-align: top; }
 code { font-family: inherit; font-size: inherit; }
 strong { font-weight: bold; }
-.st-r { color: #c00000; font-weight: bold; } .st-a { color: #b8860b; font-weight: bold; } .st-v { color: #007a1f; font-weight: bold; }
+.st-r { color: #c00000; font-weight: bold; } .st-a { color: #b8860b; font-weight: bold; } .st-v { color: #007a1f; font-weight: bold; } .st-c { color: #555; font-weight: bold; }
 .grade { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin: 4px 0; }
 figure { margin: 0; page-break-inside: avoid; }
 figure img { width: 100%; height: 6.2cm; object-fit: cover; object-position: top; border: 1px solid #000; display: block; }
@@ -551,17 +672,19 @@ def main():
     infrabd = ler(bruto / "infra-bd.json")
     commits = (ler(bruto / "commits.json") or {}).get("grupos", {})
     vs = verificacoes(aws, escrita) + ((seguranca or {}).get("verificacoes") or []) + ((infrabd or {}).get("verificacoes") or [])
-    ontem = ler(SAIDA_RAIZ / (dia - timedelta(days=1)).isoformat() / "resultado.json")
-    mud = comparar(vs, ontem)
+    mud = comparar(vs, H.ultimo_valido(dia))
+    nota = ler(bruto / "nota.json")
+    valido = ((aws or {}).get("ambiente") or {"valido": bool(aws)})["valido"]
 
     pasta = SAIDA_RAIZ / dia.isoformat()
     (pasta / "grupos").mkdir(parents=True, exist_ok=True)
     ev = pasta / "evidencias"
     ev.mkdir(exist_ok=True)
-    telas = [t for t in ((aws or {}).get("telas") or []) if t.get("arquivo")]
+    telas = [t for t in ((aws or {}).get("telas") or []) if t.get("arquivo")] if valido else []
+    telas += [{"arquivo": t["print"], "tela": f"VALOR QUEBRADO: {t['rota'][:40]}"} for t in ((aws or {}).get("telas_api") or []) if t.get("print")]
     for t in telas:
         shutil.copy2(bruto / "prints" / t["arquivo"], ev / t["arquivo"])
-    for nome in ("aws.json", "commits.json", "escrita-demanda.json", "seguranca.json", "infra-bd.json"):
+    for nome in ("aws.json", "commits.json", "escrita-demanda.json", "seguranca.json", "infra-bd.json", "nota.json"):
         if (bruto / nome).exists():
             shutil.copy2(bruto / nome, ev / nome)
     if (bruto / "banco").is_dir():
@@ -571,18 +694,19 @@ def main():
     dia_str = dia.isoformat()
     por_grupo = {}
     htmls = []
+    atual = {"dia": dia_str, "gerado_em": agora(), "ambiente_valido": valido,
+             "status": {g["id"]: status_grupo([x for x in vs if x["grupo"] == g["id"]]) for g in GRUPOS},
+             "commits": {g["id"]: len((commits.get(g["id"]) or {}).get("commits") or []) for g in GRUPOS}, "verificacoes": vs}
     for g in GRUPOS:
         gvs = [x for x in vs if x["grupo"] == g["id"]]
-        md, st = rel_grupo(g, gvs, (commits.get(g["id"]) or {}).get("commits"), mud, dia, telas, pasta)
+        md, st = rel_grupo(g, gvs, commits.get(g["id"]), mud, dia, telas, pasta, nota, atual)
         por_grupo[g["id"]] = {"status": st, "vs": gvs}
         htmls.append(para_pdf(md, pasta / "grupos" / f"{g['id']}-{dia_str}.md", f"QA — {g['nome']} ({dia_str})"))
-    htmls.append(para_pdf(rel_qa(dia, por_grupo, commits, mud, logs), pasta / f"qa-{dia_str}.md", f"QA — grupo de QA ({dia_str})"))
-    htmls.append(para_pdf(rel_professor(dia, por_grupo, commits, mud, logs, aws, telas), pasta / f"professor-{dia_str}.md",
+    htmls.append(para_pdf(rel_qa(dia, por_grupo, commits, mud, logs, nota, atual), pasta / f"qa-{dia_str}.md", f"QA — grupo de QA ({dia_str})"))
+    htmls.append(para_pdf(rel_professor(dia, por_grupo, commits, mud, logs, aws, telas, nota, atual), pasta / f"professor-{dia_str}.md",
                           f"QA — status report diário ({dia_str})"))
     imprimir(htmls)
-    (pasta / "resultado.json").write_text(json.dumps(
-        {"dia": dia.isoformat(), "gerado_em": agora(), "status": {k: v["status"] for k, v in por_grupo.items()},
-         "verificacoes": vs}, ensure_ascii=False, indent=2), encoding="utf-8")
+    (pasta / "resultado.json").write_text(json.dumps(atual, ensure_ascii=False, indent=2), encoding="utf-8")
     print("Relatórios em", pasta)
     for g in GRUPOS:
         print(f"  {g['nome']}: {por_grupo[g['id']]['status']}")

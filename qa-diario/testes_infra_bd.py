@@ -7,6 +7,7 @@ import csv
 import hashlib
 import json
 import re
+import shutil
 import subprocess
 import sys
 import time
@@ -14,10 +15,25 @@ from datetime import datetime
 
 import httpx
 
-from coletar_aws import BASE, RAIZ, TZ, agora
+from coletar_aws import BASE, RAIZ, TZ, agora, ambiente_do_dia
 
-REPOS = RAIZ.parent / "repositorios-analisados"
-SERVICOS_ESPERADOS = 9
+FONTES = {"BDSD": "https://github.com/zzMaverick/BDSD.git",
+          "portal-b2b-kit-infra": "https://github.com/Printf-PedroCardoso/portal-b2b-kit-infra.git"}
+
+
+def baixar_fontes(pasta, dia):
+    """Clona BDSD e kit da Infra na versão que estava na main ao fim do dia testado."""
+    destino = pasta / "fontes"
+    shas = {}
+    for nome, url in FONTES.items():
+        d = destino / nome
+        shutil.rmtree(d, ignore_errors=True)
+        subprocess.run(["git", "clone", "-q", url, str(d)], check=True, timeout=300)
+        sha = subprocess.run(["git", "-C", str(d), "rev-list", "-1", "--first-parent", f"--before={dia}T23:59:59-03:00", "HEAD"],
+                             capture_output=True, text=True, check=True).stdout.strip()
+        subprocess.run(["git", "-C", str(d), "checkout", "-q", sha], check=True)
+        shas[nome] = sha[:7]
+    return destino, shas
 
 
 def add(lista, grupo, id_, titulo, status, detalhe="", reproduzir=""):
@@ -27,81 +43,54 @@ def add(lista, grupo, id_, titulo, status, detalhe="", reproduzir=""):
 
 def testes_infra(v):
     g = "infraestrutura"
-    with httpx.Client(verify=False, timeout=20) as cli:
-        # HTTP -> HTTPS
+    with httpx.Client(timeout=20) as cli:
         try:
-            r = cli.get(BASE.replace("https://", "http://") + "/", follow_redirects=False)
+            r = cli.get(BASE.replace("https://", "http://") + "/login", follow_redirects=False)
             ok = r.status_code in (301, 302, 307, 308) and r.headers.get("location", "").startswith("https://")
             add(v, g, "http-para-https", "Acesso por HTTP é redirecionado para HTTPS", "passou" if ok else "falhou",
-                f"HTTP {r.status_code} → {r.headers.get('location', '-')}", f"curl -I {BASE.replace('https://', 'http://')}/")
+                f"HTTP {r.status_code} → {r.headers.get('location', '-')}", f"curl -I {BASE.replace('https://', 'http://')}/login")
         except Exception as e:
             add(v, g, "http-para-https", "Acesso por HTTP é redirecionado para HTTPS", "inconclusivo", str(e)[:150])
 
-        # Saúde completa
-        try:
-            t0 = time.time()
-            r = cli.get(f"{BASE}/health/ready?full=true")
-            ms = (time.time() - t0) * 1000
-            d = r.json()
-            ch = d.get("checks", {})
-            servs = ch.get("services", {})
-            fora = [k for k, x in servs.items() if x.get("status") != "UP"]
-            db = ch.get("database", {}).get("status")
-            rp = ch.get("redpanda", {})
-            st = "passou" if (not fora and len(servs) >= SERVICOS_ESPERADOS and db == "UP") else "falhou"
-            add(v, g, "componentes", f"Todos os componentes no ar ({len(servs)} serviços, banco e Redpanda)", st,
-                f"serviços fora: {fora or 'nenhum'}; banco: {db}; Redpanda: {rp.get('reachable')}/{rp.get('total')}",
-                f"curl -k '{BASE}/health/ready?full=true'")
-            q = rp.get("reachable", 0) == rp.get("total", -1)
-            add(v, g, "redpanda-quorum", "Redpanda com todos os brokers alcançáveis",
-                "passou" if q else ("aviso" if rp.get("reachable", 0) >= rp.get("min_required", 99) else "falhou"),
-                f"{rp.get('reachable')}/{rp.get('total')} (mínimo {rp.get('min_required')})")
-            add(v, g, "latencia-health", "Verificação de saúde responde em menos de 2 s",
-                "passou" if ms < 2000 else "aviso", f"{ms:.0f} ms (interno: {d.get('latencyMs')} ms)")
-        except Exception as e:
-            add(v, g, "componentes", "Todos os componentes no ar", "inconclusivo", str(e)[:150])
-
-        # Balanceamento entre instâncias
-        nos = set()
+        # Prontidão: desde 10/12 (7b50c67) a resposta pública é resumida, sem detalhar serviços nem brokers.
+        tempos, nos = [], set()
         for _ in range(8):
             try:
-                nos.add(cli.get(f"{BASE}/health/ready").json().get("node"))
+                t0 = time.time()
+                r = cli.get(f"{BASE}/health/ready")
+                tempos.append((time.time() - t0) * 1000)
+                nos.add(r.headers.get("x-served-by"))
             except Exception:
                 pass
         nos.discard(None)
+        if tempos:
+            med = sorted(tempos)[len(tempos) // 2]
+            add(v, g, "latencia-health", "Verificação de saúde responde em menos de 2 s",
+                "passou" if med < 2000 else "aviso", f"mediana de {med:.0f} ms em {len(tempos)} chamadas")
+        else:
+            add(v, g, "latencia-health", "Verificação de saúde responde em menos de 2 s", "inconclusivo", "sem resposta")
         add(v, g, "balanceamento", "Load balancer distribui entre mais de uma instância",
             "passou" if len(nos) >= 2 else ("aviso" if nos else "inconclusivo"),
-            f"instâncias vistas em 8 chamadas: {sorted(nos) or '-'}", f"repetir curl -k {BASE}/health/ready e olhar o campo node")
+            f"instâncias vistas em 8 chamadas: {', '.join(sorted(nos)) or '-'}", f"repetir curl -sI {BASE}/health/ready e olhar X-Served-By")
+        add(v, g, "redpanda-quorum", "Redpanda com todos os brokers alcançáveis", "nao_testado",
+            "A resposta pública só informa \"redpanda: UP\". O número de brokers deixou de ser público (medida de segurança da Infra).")
 
-        # Rota inexistente
         try:
             r = cli.get(f"{BASE}/api/v1/rota-inexistente-qa")
             st = "passou" if r.status_code in (401, 404) else ("falhou" if r.status_code >= 500 else "aviso")
             add(v, g, "rota-inexistente", "Rota inexistente da API responde 404/401, nunca 5xx", st,
-                f"HTTP {r.status_code}", f"curl -k {BASE}/api/v1/rota-inexistente-qa")
+                f"HTTP {r.status_code}", f"curl {BASE}/api/v1/rota-inexistente-qa")
         except Exception as e:
             add(v, g, "rota-inexistente", "Rota inexistente da API responde 404/401", "inconclusivo", str(e)[:150])
-
-        # HSTS e certificado
         try:
-            r = cli.get(f"{BASE}/")
-            add(v, g, "hsts", "HTTPS com cabeçalho Strict-Transport-Security",
-                "passou" if r.headers.get("strict-transport-security") else "aviso",
-                r.headers.get("strict-transport-security", "ausente"))
+            h = cli.get(f"{BASE}/login").headers.get("strict-transport-security")
+            add(v, g, "hsts", "HTTPS com cabeçalho Strict-Transport-Security", "passou" if h else "aviso", h or "ausente")
         except Exception as e:
             add(v, g, "hsts", "HTTPS com cabeçalho Strict-Transport-Security", "inconclusivo", str(e)[:150])
-        try:
-            httpx.get(f"{BASE}/health/ready", timeout=15)
-            add(v, g, "certificado", "Certificado HTTPS válido (confiado pelo navegador)", "passou")
-        except httpx.ConnectError as e:
-            add(v, g, "certificado", "Certificado HTTPS válido (confiado pelo navegador)", "aviso",
-                "certificado autoassinado: o navegador mostra alerta" if "self" in str(e).lower() else str(e)[:150])
-        except Exception as e:
-            add(v, g, "certificado", "Certificado HTTPS válido", "inconclusivo", str(e)[:150])
 
 
-def matriz_aprovada():
-    src = (REPOS / "BDSD/migrations/021_rls_public_por_servico.sql")
+def matriz_aprovada(repos):
+    src = (repos / "BDSD/migrations/021_rls_public_por_servico.sql")
     if not src.exists():
         return {}
     m = {}
@@ -110,30 +99,39 @@ def matriz_aprovada():
     return m
 
 
-def testes_banco(v, pasta):
+def testes_banco(v, pasta, dia):
     g = "banco-de-dados"
-    mig = sorted(p.name for p in (REPOS / "BDSD/migrations").glob("*.sql"))
+    try:
+        repos, shas = baixar_fontes(pasta, dia)
+    except Exception as e:
+        add(v, g, "recriar-banco", "Banco recriado do zero com BDSD + Infra", "inconclusivo", f"Não foi possível baixar os scripts: {type(e).__name__}")
+        return None
+    mig = sorted(p.name for p in (repos / "BDSD/migrations").glob("*.sql"))
     nums = [int(n[:3]) for n in mig if n[:3].isdigit()]
     buracos = sorted(set(range(1, max(nums) + 1)) - set(nums)) if nums else []
     dup = sorted({n for n in nums if nums.count(n) > 1})
     add(v, g, "migrations-sequencia", f"Migrations numeradas sem lacuna nem número repetido ({len(mig)} arquivos)",
         "passou" if not buracos and not dup else "falhou", f"lacunas: {buracos or '-'}; repetidos: {dup or '-'}")
-    rls = [n for n in mig if "row level security" in (REPOS / "BDSD/migrations" / n).read_text().lower()]
+    rls = [n for n in mig if "row level security" in (repos / "BDSD/migrations" / n).read_text().lower()]
     add(v, g, "rls-nas-migrations", "RLS das tabelas compartilhadas está nas migrations (chega à AWS)",
         "passou" if any(n.startswith("021") for n in rls) else "falhou", f"migrations com RLS: {', '.join(rls) or 'nenhuma'}")
 
     saida = pasta / "banco"
-    rc = subprocess.run(["bash", str(RAIZ / "banco/recriar_banco.sh"), str(saida)], capture_output=True, text=True,
-                        timeout=900).returncode
+    shutil.rmtree(saida, ignore_errors=True)
+    try:
+        rc = subprocess.run(["bash", str(RAIZ / "banco/recriar_banco.sh"), str(saida), str(repos)], capture_output=True,
+                            text=True, timeout=900).returncode
+    except subprocess.TimeoutExpired:
+        rc = 3
     if rc == 3:
         add(v, g, "recriar-banco", "Banco recriado do zero com BDSD + Infra", "inconclusivo",
-            "Docker indisponível nesta máquina; teste não executado")
-        return
+            "Docker indisponível ou sem resposta nesta máquina; teste não executado")
+        return shas
     log = (saida / "aplicacao.log").read_text(errors="replace") if (saida / "aplicacao.log").exists() else ""
     passos = re.findall(r"^(.*) rc=(\d+)$", log, re.M)
     erros = [p for p, c in passos if c != "0"]
     add(v, g, "recriar-banco", f"Banco recriado do zero na ordem do deploy da AWS ({len(passos)} scripts)",
-        "passou" if passos and not erros else "falhou", f"com erro: {erros or 'nenhum'}",
+        "passou" if passos and not erros else "falhou", f"BDSD {shas['BDSD']} + Infra {shas['portal-b2b-kit-infra']}; com erro: {erros or 'nenhum'}",
         "bash qa-diario/banco/recriar_banco.sh <pasta>")
 
     tent = list(csv.DictReader(open(saida / "tentativas.csv"), delimiter=";")) if (saida / "tentativas.csv").exists() else []
@@ -143,7 +141,7 @@ def testes_banco(v, pasta):
             "passou" if t["resultado"] == "OK" else "falhou", f"obtido {t['obtido']}: {t['detalhe'][:110]}",
             "bash qa-diario/banco/tentativas_rls.sh (com o banco recriado)")
 
-    m = matriz_aprovada()
+    m = matriz_aprovada(repos)
     if m and (saida / "matriz.csv").exists():
         mp = {"sel": "SELECT", "ins": "INSERT", "upd": "UPDATE", "del": "DELETE"}
         tabs = {t for t, _ in m}
@@ -157,6 +155,7 @@ def testes_banco(v, pasta):
                 extra.append(f"{l['papel']}→{l['tabela']} {'+'.join(sorted(a_mais))}")
         add(v, g, "matriz-aprovada", "Permissões efetivas no public não vão além da matriz aprovada (#25, migration 021)",
             "passou" if not extra else "falhou", f"além da matriz: {extra or 'nada'}")
+    return shas
 
 
 def main():
@@ -164,13 +163,20 @@ def main():
     pasta = RAIZ / "dados-brutos" / dia
     pasta.mkdir(parents=True, exist_ok=True)
     v = []
-    testes_infra(v)
-    testes_banco(v, pasta)
-    (pasta / "infra-bd.json").write_text(json.dumps({"gerado_em": agora(), "verificacoes": v}, ensure_ascii=False, indent=1))
+    amb = ambiente_do_dia(dia)
+    if "--so-banco" in sys.argv:
+        pass
+    elif amb["valido"]:
+        testes_infra(v)
+    else:
+        print("Infra na AWS não testada:", amb["motivo"])
+    shas = testes_banco(v, pasta, dia)
+    (pasta / "infra-bd.json").write_text(json.dumps({"gerado_em": agora(), "versoes_banco": shas, "verificacoes": v},
+                                                    ensure_ascii=False, indent=1), encoding="utf-8")
     c = {}
     for x in v:
         c[x["status"]] = c.get(x["status"], 0) + 1
-    print("infra-bd:", c)
+    print("infra-bd:", c, shas)
 
 
 if __name__ == "__main__":

@@ -9,9 +9,12 @@ from datetime import datetime, timedelta
 
 import httpx
 
-from coletar_aws import BASE, RAIZ, TZ, agora, carregar_personas, chamar
+from coletar_aws import BASE, RAIZ, TZ, agora, ambiente_do_dia, carregar_personas, chamar
 
 LOG = RAIZ / "log-dados-criados.jsonl"
+# Unidade do cadastro de Produtos -> unidade aceita pela API de Demanda (que recusa com 422 se não conferir).
+UNIDADES = {"kg": "KG", "quilo": "KG", "t": "TON", "ton": "TON", "tonelada": "TON", "un": "UN", "unidade": "UN",
+            "pacote": "UN", "cx": "CX", "caixa": "CX", "l": "L", "litro": "L"}
 
 
 def registrar(**kw):
@@ -33,17 +36,22 @@ def token_comprador(cli, p):
 
 def main():
     dia = sys.argv[1] if len(sys.argv) > 1 else datetime.now(TZ).date().isoformat()
+    amb = ambiente_do_dia(dia)
+    if not amb["valido"]:
+        print("Escrita não testada:", amb["motivo"])
+        return
     p = next(x for x in carregar_personas() if x["perfil"].lower().startswith("compr"))
     etapas = []
-    with httpx.Client(verify=False, timeout=20) as cli:
+    with httpx.Client(timeout=20) as cli:
         tk, empresa = token_comprador(cli, p)
         h = {"Authorization": f"Bearer {tk}"}
         _, rp = chamar(cli, "GET", "/api/v1/produtos", headers=h)
         prods = rp.json() if rp is not None and rp.status_code == 200 else []
         prods = prods if isinstance(prods, list) else (prods.get("items") or prods.get("itens") or prods.get("data") or [])
-        produto_id = str(next((x.get("produto_id") or x.get("produtoId") or x.get("id") for x in prods if isinstance(x, dict)), "QA-AUTO-PRODUTO"))
+        prod = next((x for x in prods if isinstance(x, dict)), {})
+        produto_id = str(prod.get("produto_id") or prod.get("produtoId") or prod.get("id") or "QA-AUTO-PRODUTO")
         corpo = {
-            "produto_id": produto_id, "unidade": "KG", "quantidade": "1.00",
+            "produto_id": produto_id, "unidade": UNIDADES.get(str(prod.get("unidade", "")).lower(), "KG"), "quantidade": "1.00",
             "destino": {"cidade": "QA-AUTO Goiania", "uf": "GO"},
             "prazo_desejado": (datetime.now(TZ) + timedelta(days=7)).isoformat(),
         }

@@ -10,7 +10,7 @@ from datetime import datetime
 
 import httpx
 
-from coletar_aws import BASE, RAIZ, TZ, agora, carregar_personas, chamar
+from coletar_aws import BASE, RAIZ, TZ, agora, ambiente_do_dia, carregar_personas, chamar
 
 
 def add(lista, grupo, id_, titulo, status, detalhe="", reproduzir=""):
@@ -34,10 +34,15 @@ def main():
     pasta = RAIZ / "dados-brutos" / dia
     pasta.mkdir(parents=True, exist_ok=True)
 
+    amb = ambiente_do_dia(dia)
+    if not amb["valido"]:
+        print("Segurança não testada:", amb["motivo"])
+        return
+
     personas = carregar_personas()
     checks = []
 
-    with httpx.Client(verify=False, timeout=20) as cli:
+    with httpx.Client(timeout=20) as cli:
         # 1. SQL Injection e caracteres especiais no login
         payloads_sqli = [
             ("' OR '1'='1", "x"),
@@ -229,7 +234,7 @@ def main():
                 "Gateway envia cabeçalhos básicos de segurança HTTP",
                 "passou" if not faltando else "aviso",
                 "Cabeçalhos presentes." if not faltando else f"Ausentes em /health/ready: {', '.join(faltando)}",
-                f"curl -skI {BASE}/health/ready",
+                f"curl -sI {BASE}/health/ready",
             )
         except Exception as e:
             add(checks, "infraestrutura", "headers-seguranca", "Cabeçalhos básicos de segurança HTTP",

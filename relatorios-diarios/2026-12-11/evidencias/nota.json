@@ -1,0 +1,4 @@
+{
+  "titulo": "Relatório refeito em 14/12/2026.",
+  "texto": "Ele substitui o da noite de 11/12, que marcou falhas falsas em 6 grupos. Os testes da AWS deste dia não podem ser refeitos e aparecem como não testados. O banco foi recriado em 14/12 com os scripts que estavam na main no fim deste dia (BDSD 23bbfac, Infra f0e866e). Commits, issues e registros do QA são os deste dia. A rodada original está em evidencias/rodada-original-invalida."
+}

@@ -7,6 +7,7 @@ Nenhum dado é criado no ambiente por este script.
 """
 import json
 import os
+import re
 import sys
 import time
 from datetime import datetime
@@ -15,7 +16,8 @@ from zoneinfo import ZoneInfo
 
 import httpx
 
-BASE = os.environ.get("QA_AWS_URL", "https://portal-b2b-integracao-alb-846612406.us-east-2.elb.amazonaws.com")
+# Domínio oficial. Desde 10/12/2026 23:37 a Infra recusa (403) qualquer acesso direto pelo endereço do ALB.
+BASE = os.environ.get("QA_AWS_URL", "https://portal-b2b.printf-pedro.com.br").rstrip("/")
 TZ = ZoneInfo("America/Sao_Paulo")
 RAIZ = Path(__file__).resolve().parent
 
@@ -87,6 +89,40 @@ def chamar(cli, metodo, rota, **kw):
         return {"status": None, "ms": round((time.perf_counter() - t0) * 1000), "erro": f"{type(e).__name__}: {e}"[:200]}, None
 
 
+def diagnosticar_ambiente(tentativas=3, espera=20):
+    """Diz se o ambiente pode ser testado. Bloqueio de endereço ou AWS desligada não é defeito dos grupos."""
+    motivo = ""
+    for i in range(tentativas):
+        try:
+            r = httpx.get(BASE + "/health/ready", timeout=20)
+            if r.status_code == 200:
+                return {"valido": True, "motivo": ""}
+            if r.status_code == 403:
+                motivo = f"O endereço usado no teste foi recusado pela borda da AWS (403): {r.text[:120]}"
+            elif r.status_code in (502, 503, 504):
+                motivo = f"AWS desligada ou sem instâncias no ar (HTTP {r.status_code})."
+                try:  # 503 do próprio sistema (JSON com status) é resultado válido, não ambiente desligado
+                    if "status" in r.json():
+                        return {"valido": True, "motivo": ""}
+                except Exception:
+                    pass
+            else:
+                motivo = f"/health/ready respondeu HTTP {r.status_code}."
+        except Exception as e:
+            motivo = f"Sem conexão com o ambiente: {type(e).__name__}: {str(e)[:120]}"
+        if i < tentativas - 1:
+            time.sleep(espera)
+    return {"valido": False, "motivo": motivo}
+
+
+def ambiente_do_dia(dia):
+    """Lê o diagnóstico que a coleta gravou, para os outros testes não rodarem contra ambiente inválido."""
+    arq = RAIZ / "dados-brutos" / dia / "aws.json"
+    if arq.exists():
+        return json.loads(arq.read_text(encoding="utf-8")).get("ambiente") or {"valido": True, "motivo": ""}
+    return diagnosticar_ambiente(1)
+
+
 def campo(d, *nomes):
     for n in nomes:
         if isinstance(d, dict) and n in d:
@@ -147,7 +183,7 @@ def prints(destino, personas):
     with sync_playwright() as pw:
         nav = pw.chromium.launch(channel="chrome", headless=True)
         for largura, nome in ((1366, "desktop"), (390, "celular")):
-            ctx = nav.new_context(ignore_https_errors=True, viewport={"width": largura, "height": 900})
+            ctx = nav.new_context(viewport={"width": largura, "height": 900})
             pg = ctx.new_page()
             erros = []
             pg.on("console", lambda m: erros.append(m.text[:200]) if m.type == "error" else None)
@@ -161,7 +197,7 @@ def prints(destino, personas):
             ctx.close()
         # Login pelo portal com cada conta (a senha é digitada no campo, nunca gravada)
         for p in personas:
-            ctx = nav.new_context(ignore_https_errors=True, viewport={"width": 1366, "height": 900})
+            ctx = nav.new_context(viewport={"width": 1366, "height": 900})
             pg = ctx.new_page()
             erros = []
             pg.on("console", lambda m: erros.append(m.text[:200]) if m.type == "error" else None)
@@ -203,22 +239,51 @@ TELAS_AREAS = [
     ("comprador", "Comprador", "/demandas/nova", "Demanda"),
     ("comprador", "Comprador", "/mercado/negociacoes", "Mercado"),
     ("vendedor", "Fornecedor", "/mercado/fornecedor", "Mercado"),
+    ("comprador", "Comprador", "/dashboard", "Visão geral"),
+    ("vendedor", "Fornecedor", "/mercado/negociacoes", "Mercado"),
     ("comprador", "Comprador", "/negociacoes", "Negociações"),
 ]
 
 
-def telas_api(personas):
+def produto_com_oferta(p):
+    """Id de um produto com oferta disponível, para abrir a vitrine do Mercado com preço na tela."""
+    with httpx.Client(timeout=20) as cli:
+        d = cli.post(BASE + "/api/v1/auth/login", json={"email": p["email"], "password": p["senha"]}).json()
+        for c in d.get("available_contexts") or []:
+            if "BUYER" not in c["available_scopes"]:
+                continue
+            t = cli.post(BASE + "/api/v1/auth/switch-context", headers={"Authorization": f"Bearer {d['access_token']}"},
+                         json={"view_mode": "SINGLE", "target_scope": "BUYER", "target_tenant_id": c["tenant_id"]}).json()
+            h = {"Authorization": f"Bearer {t['access_token']}"}
+            fs = cli.get(BASE + "/api/v1/fornecimentos", headers=h).json().get("itens") or []
+            for f in fs:
+                if (f.get("quantidade_disponivel") or 0) > 0 and (f.get("preco") or 0) > 0:
+                    r = cli.get(BASE + f"/api/v1/mercado/produtos/{f['produto_id']}/ofertas", headers=h)
+                    if r.status_code == 200 and "preco" in r.text:
+                        return f["produto_id"]
+            break
+    return None
+
+
+def telas_api(personas, pasta=None):
     """Abre cada tela do portal logado e registra as chamadas de API de negócio que o navegador faz."""
     from playwright.sync_api import sync_playwright
     P = {p["perfil"]: p for p in personas}
     out = []
+    telas = list(TELAS_AREAS)
+    try:
+        pid = produto_com_oferta(P["comprador"])
+        if pid:
+            telas.append(("comprador", "Comprador", f"/mercado/produtos/{pid}/ofertas", "Mercado"))
+    except Exception:
+        pass
     with sync_playwright() as pw:
         nav = pw.chromium.launch(channel="chrome", headless=True)
-        for perfil in dict.fromkeys(t[0] for t in TELAS_AREAS):
+        for perfil in dict.fromkeys(t[0] for t in telas):
             if perfil not in P:
                 continue
-            alvo = next(t[1] for t in TELAS_AREAS if t[0] == perfil)
-            pg = nav.new_context(ignore_https_errors=True).new_page()
+            alvo = next(t[1] for t in telas if t[0] == perfil)
+            pg = nav.new_context().new_page()
             chamadas = []
             pg.on("response", lambda r: chamadas.append(f"{r.request.method} {r.url.replace(BASE, '').split('?')[0]} {r.status}")
                   if "/api/" in r.url else None)
@@ -236,7 +301,7 @@ def telas_api(personas):
             except Exception as e:
                 out.append({"perfil": perfil, "erro": str(e)[:200]})
                 continue
-            for per, _, rota, area in TELAS_AREAS:
+            for per, _, rota, area in telas:
                 if per != perfil:
                     continue
                 chamadas.clear()
@@ -247,7 +312,13 @@ def telas_api(personas):
                     out.append({"perfil": perfil, "rota": rota, "area": area, "erro": str(e)[:200]})
                     continue
                 neg = sorted({c for c in chamadas if not c.split()[1].startswith(("/api/auth", "/api/logistica/notificacoes"))})
-                out.append({"perfil": perfil, "rota": rota, "area": area, "chamadas": neg,
+                texto = pg.locator("body").inner_text()
+                invalidos = sorted({m for m in re.findall(r"\S*(?:NaN|undefined|\[object Object\])\S*", texto)})[:5]
+                arq = None
+                if invalidos and pasta:
+                    arq = f"valor-invalido-{perfil}-{area.lower().split()[0]}-{len(out)}.png"
+                    pg.screenshot(path=str(pasta / arq))
+                out.append({"perfil": perfil, "rota": rota, "area": area, "chamadas": neg, "valores_invalidos": invalidos, "print": arq,
                             "usa_api": any(c.endswith(tuple(f" {x}" for x in range(200, 300))) for c in neg)})
         nav.close()
     return out
@@ -260,11 +331,17 @@ def main():
     rel = {"inicio": agora(), "base": BASE, "dia": dia}
     personas = carregar_personas()
     rel["personas_configuradas"] = [p["perfil"] for p in personas]
+    rel["ambiente"] = diagnosticar_ambiente()
+    if not rel["ambiente"]["valido"]:
+        rel["fim"] = agora()
+        (pasta / "aws.json").write_text(json.dumps(rel, ensure_ascii=False, indent=2), encoding="utf-8")
+        print("AWS não testada:", rel["ambiente"]["motivo"])
+        return
 
-    with httpx.Client(verify=False, timeout=20) as cli:
+    with httpx.Client(timeout=20) as cli:
         info, r = chamar(cli, "GET", "/health/ready?full=true")
         saude = {"geral": info}
-        if r is not None and r.status_code == 200:
+        if r is not None and r.status_code in (200, 503):
             d = r.json()
             saude["status"] = d.get("status")
             saude["checks"] = d.get("checks")
@@ -283,7 +360,7 @@ def main():
 
     try:
         rel["telas"] = prints(pasta / "prints", personas)
-        rel["telas_api"] = telas_api(personas)
+        rel["telas_api"] = telas_api(personas, pasta / "prints")
     except Exception as e:
         rel["telas"] = [{"erro": f"{type(e).__name__}: {e}"[:300]}]
 

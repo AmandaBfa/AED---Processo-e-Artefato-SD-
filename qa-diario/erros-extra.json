@@ -1,0 +1,20 @@
+[
+  {
+    "id": "BD F-001",
+    "grupo": "banco-de-dados",
+    "prioridade": "Alta",
+    "titulo": "CA-050: os 9 serviços podiam ler, criar, alterar e apagar todas as tabelas compartilhadas do banco",
+    "aberto_em": "2026-11-30",
+    "corrigido_em": "2026-12-10",
+    "como_corrigiu": "Corrigido em 10/12 (migration 021, RLS por serviço); 20 de 20 tentativas corretas no banco recriado"
+  },
+  {
+    "id": "QA-01",
+    "grupo": "qa",
+    "prioridade": "Alta",
+    "titulo": "Erro do próprio QA: a rodada automática usava o endereço antigo da AWS, recusado pela Infra desde 10/12 às 23:37, e marcou falhas falsas em 11, 12 e 13/12",
+    "aberto_em": "2026-12-11",
+    "corrigido_em": "2026-12-14",
+    "como_corrigiu": "Corrigido em 14/12: testes no domínio oficial, e ambiente bloqueado ou desligado não conta mais como falha"
+  }
+]

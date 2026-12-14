@@ -14,6 +14,8 @@ Gerado em 2026-11-30. Severidade segundo o roteiro de QA (Crítica, Alta, Média
 
 ## F-001 — CA-050 / RNF-002 — isolamento em nove bancos com credenciais próprias não implementado
 
+> **Atualização de 10/12/2026 — corrigido.** O grupo de BD publicou a matriz de permissões e o RLS por serviço (migration 021). O Claude (agente de IA), a pedido do QA, recriou o banco do zero e repetiu o teste: 20 de 20 tentativas com o resultado esperado e nenhuma permissão além da matriz. O mesmo teste passou de novo em 14/12 com BDSD `23bbfac` e Infra `f0e866e`. Teste em cópia recriada, não no RDS. Evidências: `relatorios-diarios/2026-12-10/evidencias/banco/` e `relatorios-diarios/2026-12-13/evidencias/banco/`.
+>
 > **Atualização de 09/12/2026 — reteste no critério v1.1.** O grupo de BD revisou o RNF-002 e o CA-050 (PR #32, commit `ee0e2e0`): banco compartilhado, com credenciais e permissões por serviço. O Claude (agente de IA), a pedido do QA, retestou nesse critério. **Continua não atendido:** os schemas de domínio estão isolados, mas o `01_roles_e_permissoes.sql` da Infra concede SELECT, INSERT, UPDATE e DELETE em todas as tabelas de `public` aos 9 serviços. Também faltam a matriz de permissões aprovada e o RLS de Demanda nas migrations. Detalhes e evidências: [reteste-ca050-v1.1](reteste-ca050-v1.1/README.md). Responsáveis: BD e Infra. O texto abaixo é o registro original, do critério v1.0.
 
 - **Componente afetado:** Arquitetura do banco (modelo relacional único `portal_b2b`)

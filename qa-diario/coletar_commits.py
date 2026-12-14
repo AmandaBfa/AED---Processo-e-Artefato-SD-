@@ -25,10 +25,22 @@ def commits_do_dia(repo, dia):
     return itens, None
 
 
-def ultimo_commit(repo):
-    r = subprocess.run(["gh", "api", f"repos/{repo}/commits?sha=main&per_page=1", "--jq",
+def ultimo_commit(repo, dia):
+    """Último commit da main até o fim do dia (não o de agora)."""
+    fim = datetime.combine(dia, time(0, 0), TZ) + timedelta(days=1)
+    r = subprocess.run(["gh", "api", f"repos/{repo}/commits?sha=main&per_page=1&until={fim.isoformat()}", "--jq",
                         '.[0] | {sha: .sha[0:7], data: .commit.author.date}'], capture_output=True, text=True)
     return json.loads(r.stdout) if r.returncode == 0 and r.stdout.strip() else None
+
+
+def issues(repo):
+    """Todas as issues, com abertura e fechamento: permite dizer como estava cada uma em qualquer dia."""
+    r = subprocess.run(["gh", "issue", "list", "-R", repo, "--state", "all", "-L", "300", "--json",
+                        "number,title,createdAt,closedAt,author,url"], capture_output=True, text=True)
+    if r.returncode != 0:
+        return None
+    return [{"numero": i["number"], "titulo": i["title"], "aberta": i["createdAt"], "fechada": i["closedAt"],
+             "autor": (i.get("author") or {}).get("login"), "url": i["url"]} for i in json.loads(r.stdout)]
 
 
 def main():
@@ -38,8 +50,8 @@ def main():
     saida = {"coletado_em": agora(), "dia": dia.isoformat(), "grupos": {}}
     for g in GRUPOS:
         itens, erro = commits_do_dia(g["repo"], dia)
-        saida["grupos"][g["id"]] = {"repo": g["repo"], "commits": itens, "erro": erro,
-                                    "ultimo": ultimo_commit(g["repo"])}
+        saida["grupos"][g["id"]] = {"repo": g["repo"], "commits": itens, "erro": erro, "issues": issues(g["repo"]),
+                                    "ultimo": ultimo_commit(g["repo"], dia)}
         print(f"{g['nome']}: {len(itens) if itens is not None else 'erro'} commits")
     (pasta / "commits.json").write_text(json.dumps(saida, ensure_ascii=False, indent=2), encoding="utf-8")
 

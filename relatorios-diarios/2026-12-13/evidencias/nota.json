@@ -1,0 +1,24 @@
+{
+  "titulo": "Relatório refeito em 14/12/2026.",
+  "texto": "Ele substitui o da noite de 13/12, que marcou falhas falsas em 6 grupos. Os testes da AWS deste dia não podem ser refeitos e aparecem como não testados. O banco foi recriado em 14/12 com os scripts que estavam na main no fim deste dia (BDSD 23bbfac, Infra f0e866e). Commits, issues e registros do QA são os deste dia. A rodada original está em evidencias/rodada-original-invalida.",
+  "testes_das_duplas": [
+    {
+      "grupo": "logistica-transporte",
+      "quem": "Nicole Yssob",
+      "resultado": "Domínio oficial, 15:05 às 15:18: 48 de 48 verificações aprovadas com dados reais; 249 de 249 testes unitários",
+      "fonte": "docs/portal-b2b-logistica-transporte/relatorio-final.md (13.3)"
+    },
+    {
+      "grupo": "ux-ui",
+      "quem": "Lavínia Maria",
+      "resultado": "Site oficial, 20:25 às 20:45, 4 contas, 35 passos: 20 OK, 9 OK com observação, 5 falharam (F-09, F-26, F-27, F-28), 1 a confirmar",
+      "fonte": "docs/portal-b2b-UI-UX/teste-manual-site-oficial-13-12.md"
+    },
+    {
+      "grupo": "infraestrutura",
+      "quem": "Antônio Calixto",
+      "resultado": "Domínio oficial, 23:08: 10 critérios aprovados (certificado, HSTS, JWKS, 404, duas instâncias, 4 logins). Quórum do Redpanda e saúde individual dos serviços inconclusivos",
+      "fonte": "docs/portal-b2b-kit-infra/reteste-2026-12-13/RELATORIO-QA-INFRA.md"
+    }
+  ]
+}

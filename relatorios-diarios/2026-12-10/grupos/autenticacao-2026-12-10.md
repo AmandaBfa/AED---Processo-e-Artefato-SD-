@@ -1,12 +1,35 @@
 # Relatório diário de QA — Autenticação
-<p class='meta'>Dia: 10/12/2026 (quinta-feira) · Gerado em: 2026-12-10 23:05 · Repositório: Matheus-Allvz/Identity-Service<br>Responsáveis no QA: Kayky Momoli, Gabriel Jonas Lucio</p>
+<p class='meta'>Dia: 10/12/2026 (quinta-feira) · Gerado em: 2026-12-14 06:53 · Repositório: Matheus-Allvz/Identity-Service<br>Responsáveis no QA: Kayky Momoli, Gabriel Jonas Lucio</p>
+
+> **Relatório completado em 14/12/2026.** Os resultados são os da rodada de 10/12 às 23:00, no endereço antigo da AWS, que ainda funcionava. Foram acrescentados a evolução, a situação dos erros, os commits feitos depois das 23:00 e os testes de Infra e Banco da rodada das 21:17, que não tinham entrado no relatório.
 
 ## Resumo
 **Situação:** <span class='st-a'>ATENÇÃO</span>
 
-Foram feitas **33 verificações** automáticas no ambiente da AWS de integração: 32 passaram, 0 falharam, 1 com atenção, 0 inconclusivas e 0 ainda sem teste automático.
+Verificações automáticas: **33**. 32 passaram, 0 falharam, 1 com atenção, 0 inconclusivas e 0 sem teste automático.
 
-## O que mudou no código hoje
+## Evolução desde 10/12
+| Dia | Commits | Passou | Falhou | Atenção | Não testado | Situação |
+|---|---|---|---|---|---|---|
+| 10/12 | 26 | 32 | 0 | 1 | 0 | <span class='st-a'>ATENÇÃO</span> |
+
+## Erros: o que foi corrigido e o que continua
+### Nos testes automáticos
+| Verificação | Tipo | Desde | Situação |
+|---|---|---|---|
+| Proteção contra tentativas repetidas de login (rate limit) | Atenção | 09/12 | Aberto |
+
+### Issues no repositório do grupo
+Inclui erros, dúvidas e pendências entre grupos.
+
+| Issue | Assunto | Criada em | Situação |
+|---|---|---|---|
+| #40 | Quem grava public.empresa e public.empresa_perfil no RDS | 07/12 | FECHADA hoje |
+| #47 | [Fornecimento e Produtos] Primeiro acesso com senha temporária (ERR-AUTH-011) não redireciona para troca de senha | 07/12 | Aberta |
+| #41 | [Fornecimento e Produtos] Usuário com escopo SUPPLIER ou TENANT_ADMIN no RDS | 07/12 | Aberta |
+| #39 | [Compra e Demanda] Valores de iss/aud do token e previsão de empresas em public.empresa | 06/12 | Aberta |
+
+## O que mudou no código no dia
 | Hora | Commit | Autor | Mensagem |
 |---|---|---|---|
 | 07:39 | `815b6b3` | Matheus-Allvz | docs(new-11): close feature 003 after BDSD#27, replaced by EV-06 from NEW-12 (D-39, C-091) |
@@ -36,8 +59,8 @@ Foram feitas **33 verificações** automáticas no ambiente da AWS de integraç�
 | 12:33 | `3815734` | Matheus Alves | Merge pull request #67 from Matheus-Allvz/docs/c-109-q4-forwarded |
 | 12:34 | `26f2fe5` | Matheus Alves | Merge pull request #68 from Matheus-Allvz/docs/c-108-remetente-por-ambiente |
 
-## Mudanças em relação ao dia anterior
-Nenhuma mudança de resultado em relação ao dia anterior.
+## Mudanças em relação ao último teste válido
+Nenhuma mudança de resultado.
 
 ## Todas as verificações
 | Resultado | Verificação | Detalhe |
@@ -90,5 +113,6 @@ Nenhuma mudança de resultado em relação ao dia anterior.
 - **Falhou:** o sistema respondeu errado (por exemplo, erro 500 ou rota inexistente).
 - **Atenção:** funciona, mas há algo a melhorar.
 - **Inconclusivo:** não deu para testar (ambiente fora do ar ou tempo esgotado). Não conta como defeito do grupo.
+- **SEM TESTE:** nenhum teste automático válido no dia. Não é aprovação nem reprovação.
 
 Dúvidas ou correções sobre este relatório: falar com Kayky Momoli, Gabriel Jonas Lucio (grupo de QA).

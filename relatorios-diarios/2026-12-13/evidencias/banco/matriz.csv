@@ -76,6 +76,7 @@ svc_demanda,transportadoras,viagem,f,f,f,f,f
 svc_demanda,usuarios,__EFMigrationsHistory,f,f,f,f,f
 svc_demanda,usuarios,auth_audit_log,f,f,f,f,f
 svc_demanda,usuarios,economic_group,f,f,f,f,f
+svc_demanda,usuarios,funcao_sistema,f,f,f,f,f
 svc_demanda,usuarios,member_role,f,f,f,f,f
 svc_demanda,usuarios,outbox_message,f,f,f,f,f
 svc_demanda,usuarios,refresh_token,f,f,f,f,f
@@ -84,6 +85,7 @@ svc_demanda,usuarios,service_account,f,f,f,f,f
 svc_demanda,usuarios,tenant,f,f,f,f,f
 svc_demanda,usuarios,tenant_member,f,f,f,f,f
 svc_demanda,usuarios,tenant_scope,f,f,f,f,f
+svc_demanda,usuarios,tipo_usuario_funcao,f,f,f,f,f
 svc_demanda,usuarios,user_account,f,f,f,f,f
 svc_fornecimentos,auditoria,coluna_sensivel,f,f,f,f,f
 svc_fornecimentos,auditoria,registro,f,f,f,f,f
@@ -160,6 +162,7 @@ svc_fornecimentos,transportadoras,viagem,f,f,f,f,f
 svc_fornecimentos,usuarios,__EFMigrationsHistory,f,f,f,f,f
 svc_fornecimentos,usuarios,auth_audit_log,f,f,f,f,f
 svc_fornecimentos,usuarios,economic_group,f,f,f,f,f
+svc_fornecimentos,usuarios,funcao_sistema,f,f,f,f,f
 svc_fornecimentos,usuarios,member_role,f,f,f,f,f
 svc_fornecimentos,usuarios,outbox_message,f,f,f,f,f
 svc_fornecimentos,usuarios,refresh_token,f,f,f,f,f
@@ -168,6 +171,7 @@ svc_fornecimentos,usuarios,service_account,f,f,f,f,f
 svc_fornecimentos,usuarios,tenant,f,f,f,f,f
 svc_fornecimentos,usuarios,tenant_member,f,f,f,f,f
 svc_fornecimentos,usuarios,tenant_scope,f,f,f,f,f
+svc_fornecimentos,usuarios,tipo_usuario_funcao,f,f,f,f,f
 svc_fornecimentos,usuarios,user_account,f,f,f,f,f
 svc_logistica,auditoria,coluna_sensivel,f,f,f,f,f
 svc_logistica,auditoria,registro,f,f,f,f,f
@@ -244,6 +248,7 @@ svc_logistica,transportadoras,viagem,t,f,f,f,f
 svc_logistica,usuarios,__EFMigrationsHistory,f,f,f,f,f
 svc_logistica,usuarios,auth_audit_log,f,f,f,f,f
 svc_logistica,usuarios,economic_group,f,f,f,f,f
+svc_logistica,usuarios,funcao_sistema,f,f,f,f,f
 svc_logistica,usuarios,member_role,f,f,f,f,f
 svc_logistica,usuarios,outbox_message,f,f,f,f,f
 svc_logistica,usuarios,refresh_token,f,f,f,f,f
@@ -252,6 +257,7 @@ svc_logistica,usuarios,service_account,f,f,f,f,f
 svc_logistica,usuarios,tenant,f,f,f,f,f
 svc_logistica,usuarios,tenant_member,f,f,f,f,f
 svc_logistica,usuarios,tenant_scope,f,f,f,f,f
+svc_logistica,usuarios,tipo_usuario_funcao,f,f,f,f,f
 svc_logistica,usuarios,user_account,f,f,f,f,f
 svc_mercado,auditoria,coluna_sensivel,f,f,f,f,f
 svc_mercado,auditoria,registro,f,f,f,f,f
@@ -328,6 +334,7 @@ svc_mercado,transportadoras,viagem,f,f,f,f,f
 svc_mercado,usuarios,__EFMigrationsHistory,f,f,f,f,f
 svc_mercado,usuarios,auth_audit_log,f,f,f,f,f
 svc_mercado,usuarios,economic_group,f,f,f,f,f
+svc_mercado,usuarios,funcao_sistema,f,f,f,f,f
 svc_mercado,usuarios,member_role,f,f,f,f,f
 svc_mercado,usuarios,outbox_message,f,f,f,f,f
 svc_mercado,usuarios,refresh_token,f,f,f,f,f
@@ -336,6 +343,7 @@ svc_mercado,usuarios,service_account,f,f,f,f,f
 svc_mercado,usuarios,tenant,f,f,f,f,f
 svc_mercado,usuarios,tenant_member,f,f,f,f,f
 svc_mercado,usuarios,tenant_scope,f,f,f,f,f
+svc_mercado,usuarios,tipo_usuario_funcao,f,f,f,f,f
 svc_mercado,usuarios,user_account,f,f,f,f,f
 svc_negociacao,auditoria,coluna_sensivel,f,f,f,f,f
 svc_negociacao,auditoria,registro,f,f,f,f,f
@@ -412,6 +420,7 @@ svc_negociacao,transportadoras,viagem,f,f,f,f,f
 svc_negociacao,usuarios,__EFMigrationsHistory,f,f,f,f,f
 svc_negociacao,usuarios,auth_audit_log,f,f,f,f,f
 svc_negociacao,usuarios,economic_group,f,f,f,f,f
+svc_negociacao,usuarios,funcao_sistema,f,f,f,f,f
 svc_negociacao,usuarios,member_role,f,f,f,f,f
 svc_negociacao,usuarios,outbox_message,f,f,f,f,f
 svc_negociacao,usuarios,refresh_token,f,f,f,f,f
@@ -420,6 +429,7 @@ svc_negociacao,usuarios,service_account,f,f,f,f,f
 svc_negociacao,usuarios,tenant,f,f,f,f,f
 svc_negociacao,usuarios,tenant_member,f,f,f,f,f
 svc_negociacao,usuarios,tenant_scope,f,f,f,f,f
+svc_negociacao,usuarios,tipo_usuario_funcao,f,f,f,f,f
 svc_negociacao,usuarios,user_account,f,f,f,f,f
 svc_pedidos,auditoria,coluna_sensivel,f,f,f,f,f
 svc_pedidos,auditoria,registro,f,f,f,f,f
@@ -496,6 +506,7 @@ svc_pedidos,transportadoras,viagem,f,f,f,f,f
 svc_pedidos,usuarios,__EFMigrationsHistory,f,f,f,f,f
 svc_pedidos,usuarios,auth_audit_log,f,f,f,f,f
 svc_pedidos,usuarios,economic_group,f,f,f,f,f
+svc_pedidos,usuarios,funcao_sistema,f,f,f,f,f
 svc_pedidos,usuarios,member_role,f,f,f,f,f
 svc_pedidos,usuarios,outbox_message,f,f,f,f,f
 svc_pedidos,usuarios,refresh_token,f,f,f,f,f
@@ -504,6 +515,7 @@ svc_pedidos,usuarios,service_account,f,f,f,f,f
 svc_pedidos,usuarios,tenant,f,f,f,f,f
 svc_pedidos,usuarios,tenant_member,f,f,f,f,f
 svc_pedidos,usuarios,tenant_scope,f,f,f,f,f
+svc_pedidos,usuarios,tipo_usuario_funcao,f,f,f,f,f
 svc_pedidos,usuarios,user_account,f,f,f,f,f
 svc_produtos,auditoria,coluna_sensivel,f,f,f,f,f
 svc_produtos,auditoria,registro,f,f,f,f,f
@@ -580,6 +592,7 @@ svc_produtos,transportadoras,viagem,f,f,f,f,f
 svc_produtos,usuarios,__EFMigrationsHistory,f,f,f,f,f
 svc_produtos,usuarios,auth_audit_log,f,f,f,f,f
 svc_produtos,usuarios,economic_group,f,f,f,f,f
+svc_produtos,usuarios,funcao_sistema,f,f,f,f,f
 svc_produtos,usuarios,member_role,f,f,f,f,f
 svc_produtos,usuarios,outbox_message,f,f,f,f,f
 svc_produtos,usuarios,refresh_token,f,f,f,f,f
@@ -588,6 +601,7 @@ svc_produtos,usuarios,service_account,f,f,f,f,f
 svc_produtos,usuarios,tenant,f,f,f,f,f
 svc_produtos,usuarios,tenant_member,f,f,f,f,f
 svc_produtos,usuarios,tenant_scope,f,f,f,f,f
+svc_produtos,usuarios,tipo_usuario_funcao,f,f,f,f,f
 svc_produtos,usuarios,user_account,f,f,f,f,f
 svc_transportadoras,auditoria,coluna_sensivel,f,f,f,f,f
 svc_transportadoras,auditoria,registro,f,f,f,f,f
@@ -664,6 +678,7 @@ svc_transportadoras,transportadoras,viagem,t,t,t,t,t
 svc_transportadoras,usuarios,__EFMigrationsHistory,f,f,f,f,f
 svc_transportadoras,usuarios,auth_audit_log,f,f,f,f,f
 svc_transportadoras,usuarios,economic_group,f,f,f,f,f
+svc_transportadoras,usuarios,funcao_sistema,f,f,f,f,f
 svc_transportadoras,usuarios,member_role,f,f,f,f,f
 svc_transportadoras,usuarios,outbox_message,f,f,f,f,f
 svc_transportadoras,usuarios,refresh_token,f,f,f,f,f
@@ -672,6 +687,7 @@ svc_transportadoras,usuarios,service_account,f,f,f,f,f
 svc_transportadoras,usuarios,tenant,f,f,f,f,f
 svc_transportadoras,usuarios,tenant_member,f,f,f,f,f
 svc_transportadoras,usuarios,tenant_scope,f,f,f,f,f
+svc_transportadoras,usuarios,tipo_usuario_funcao,f,f,f,f,f
 svc_transportadoras,usuarios,user_account,f,f,f,f,f
 svc_usuarios,auditoria,coluna_sensivel,f,f,f,f,f
 svc_usuarios,auditoria,registro,f,f,f,f,f
@@ -748,6 +764,7 @@ svc_usuarios,transportadoras,viagem,f,f,f,f,f
 svc_usuarios,usuarios,__EFMigrationsHistory,t,t,f,f,f
 svc_usuarios,usuarios,auth_audit_log,t,t,t,t,f
 svc_usuarios,usuarios,economic_group,t,t,t,t,f
+svc_usuarios,usuarios,funcao_sistema,t,t,f,f,f
 svc_usuarios,usuarios,member_role,t,t,t,t,f
 svc_usuarios,usuarios,outbox_message,t,t,t,t,f
 svc_usuarios,usuarios,refresh_token,t,t,t,t,f
@@ -756,4 +773,5 @@ svc_usuarios,usuarios,service_account,t,t,f,f,f
 svc_usuarios,usuarios,tenant,t,t,t,t,f
 svc_usuarios,usuarios,tenant_member,t,t,t,t,f
 svc_usuarios,usuarios,tenant_scope,t,t,t,t,f
+svc_usuarios,usuarios,tipo_usuario_funcao,t,t,f,f,f
 svc_usuarios,usuarios,user_account,t,t,t,t,f

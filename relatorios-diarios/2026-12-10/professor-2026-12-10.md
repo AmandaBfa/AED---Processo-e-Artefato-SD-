@@ -1,8 +1,10 @@
 # STATUS REPORT DIÁRIO DE QA — PORTAL B2B DISTRIBUÍDO — 10/12/2026
 <p class='meta'>PUC Goiás · Ciência da Computação · Sistemas Distribuídos · Professor: André Luiz Barreto Esperidião<br>Grupo de QA: Amanda Barbosa Ferreira Agapito, Matheus Silva Pains, Antônio Calixto da Silva, Gabriel Jonas Lucio, Igor Nascimento Balduíno, Igor Santos Chediack Pimenta Bueno, Kayky Momoli, Lavínia Maria Moreira Silva, Nicole Gomes C Yssob</p>
 
+> **Relatório completado em 14/12/2026.** Os resultados são os da rodada de 10/12 às 23:00, no endereço antigo da AWS, que ainda funcionava. Foram acrescentados a evolução, a situação dos erros, os commits feitos depois das 23:00 e os testes de Infra e Banco da rodada das 21:17, que não tinham entrado no relatório.
+
 ## 1. Resumo
-Em 10/12/2026 (quinta-feira), a rodada automatizada do QA (scripts criados e executados pelo Claude, agente de IA) testou o ambiente de integração da AWS e o banco recriado do zero. Os 8 grupos fizeram **103 commits** na branch principal. 9 de 9 microsserviços responderam à verificação de saúde. Das **134 verificações**, 127 passaram, 0 falharam, 5 pedem atenção e 2 ficaram inconclusivas ou sem teste automático.
+Em 10/12/2026 (quinta-feira), a rodada automatizada do QA (scripts criados e executados pelo Claude, agente de IA) testou o ambiente da AWS e o banco recriado do zero. 9 de 9 microsserviços responderam a chamadas com login. Os 8 grupos fizeram **104 commits** na branch principal. Das **167 verificações**, 159 passaram, 0 falharam, 6 pedem atenção e 2 ficaram inconclusivas ou sem teste automático.
 
 ## 2. Situação por grupo
 | Grupo | Situação | Commits | Passou | Falhou |
@@ -12,18 +14,18 @@ Em 10/12/2026 (quinta-feira), a rodada automatizada do QA (scripts criados e exe
 | Mercado, Negociação e Pedidos | <span class='st-v'>APROVADO</span> | 8 | 27 | 0 |
 | Compra e Demanda | <span class='st-v'>APROVADO</span> | 4 | 10 | 0 |
 | Logística/Transporte | <span class='st-v'>APROVADO</span> | 7 | 26 | 0 |
-| UX/UI | <span class='st-a'>ATENÇÃO</span> | 30 | 9 | 0 |
-| Banco de Dados | <span class='st-v'>APROVADO</span> | 14 | 1 | 0 |
-| Infraestrutura | <span class='st-a'>ATENÇÃO</span> | 10 | 3 | 0 |
+| UX/UI | <span class='st-a'>ATENÇÃO</span> | 30 | 10 | 0 |
+| Banco de Dados | <span class='st-v'>APROVADO</span> | 14 | 25 | 0 |
+| Infraestrutura | <span class='st-a'>ATENÇÃO</span> | 11 | 10 | 0 |
 
-**Critério:** RECUSADO quando há ao menos uma falha; ATENÇÃO quando há ponto de atenção ou teste inconclusivo; APROVADO quando tudo passou.
+**Critério:** RECUSADO quando há ao menos uma falha; ATENÇÃO quando há ponto de atenção ou teste inconclusivo; APROVADO quando tudo passou; SEM TESTE quando não houve teste automático válido no dia.
 
 ## 3. Integração entre os serviços
 | Item | Situação |
 |---|---|
 | Banco PostgreSQL (RDS) | Passou |
 | Mensageria Redpanda (Kafka) | Passou |
-| Microsserviços no ar | 9 de 9 |
+| Microsserviços respondendo com login | 9 de 9 |
 | Login com as contas de teste | 4 de 4 |
 | Troca de empresa e perfil | 7 de 7 |
 | Gravar dados de negócio (criar demanda) | Passou |
@@ -33,10 +35,31 @@ Em 10/12/2026 (quinta-feira), a rodada automatizada do QA (scripts criados e exe
 ## 4. Principais falhas encontradas
 Nenhuma falha automática neste dia.
 
-## 5. Evolução em relação ao dia anterior
-- Corrigido desde ontem: **4**
-- Quebrou desde ontem: **0**
-- Verificações novas: **6**
+## 5. Evolução
+| Dia | Commits | Passou | Falhou | Atenção | Não testado | Situação |
+|---|---|---|---|---|---|---|
+| 10/12 | 104 | 159 | 0 | 6 | 2 | 5 <span class='st-v'>APROVADO</span> · 3 <span class='st-a'>ATENÇÃO</span> |
+
+Em relação ao último teste válido de cada item:
+
+- Corrigido: **6** — `GET /api/v1/demandas` como administrador (Matriz B2B Integracao / BUYER); `GET /api/v1/demandas` como comprador (Filial B2B Integracao / BUYER); `GET /api/v1/demandas` como comprador (Matriz B2B Integracao / BUYER); Tela de entrada carrega todos os arquivos; Comprador consegue criar uma demanda; Gateway envia cabeçalhos básicos de segurança HTTP
+- Quebrou: **0**
+- Verificações novas: **38**
+
+### Erros por grupo
+| Grupo | Testes: abertos | Testes: corrigidos | Registro do QA: abertos / resolvidos | Issues abertas | Issues fechadas no dia |
+|---|---|---|---|---|---|
+| Autenticação | 1 | 0 | — | 3 | 1 |
+| Fornecimento e Produtos | 0 | 0 | — | 4 | 2 |
+| Mercado, Negociação e Pedidos | 0 | 0 | — | 9 | 5 |
+| Compra e Demanda | 0 | 4 | — | 1 | 4 |
+| Logística/Transporte | 0 | 16 | 3 / 5 | 4 | 1 |
+| UX/UI | 3 | 1 | 16 / 9 | 10 | 2 |
+| Banco de Dados | 0 | 0 | 0 / 1 | 3 | 1 |
+| Infraestrutura | 1 | 1 | — | 1 | 6 |
+
+### Erros graves em aberto
+Nenhum.
 
 ## 6. Commits por grupo no dia
 | Grupo | Commits | Último commit |
@@ -48,7 +71,7 @@ Nenhuma falha automática neste dia.
 | Logística/Transporte | 7 | 1bcbf7d |
 | UX/UI | 30 | 628c1f9 |
 | Banco de Dados | 14 | 23bbfac |
-| Infraestrutura | 10 | ece3132 |
+| Infraestrutura | 11 | 7b50c67 |
 
 ## 7. Evidências
 <div class='grade'><figure><img src='evidencias/inicio-desktop.png'><figcaption>inicio-desktop</figcaption></figure><figure><img src='evidencias/inicio-celular.png'><figcaption>inicio-celular</figcaption></figure><figure><img src='evidencias/login-administrador-contexto.png'><figcaption>login-administrador-contexto</figcaption></figure><figure><img src='evidencias/login-administrador.png'><figcaption>login-administrador</figcaption></figure><figure><img src='evidencias/login-vendedor.png'><figcaption>login-vendedor</figcaption></figure><figure><img src='evidencias/login-comprador-contexto.png'><figcaption>login-comprador-contexto</figcaption></figure><figure><img src='evidencias/login-comprador.png'><figcaption>login-comprador</figcaption></figure><figure><img src='evidencias/login-transportador.png'><figcaption>login-transportador</figcaption></figure></div>
@@ -78,31 +101,31 @@ Nenhuma falha automática neste dia.
 | 16:32:39 | CANCELADO | demanda | c60b04ef-69d3-493d-a5dd-2ad796ec62db | comprador | DELETE /api/v1/demandas/c60b04ef-69d3-493d-a5dd-2ad796ec62db |  |
 | 17:29:26 | CRIADO | demanda | f7fffb77-ce30-4be7-8be9-08b2784fb308 | comprador | POST /api/v1/demandas |  |
 | 17:29:26 | CANCELADO | demanda | f7fffb77-ce30-4be7-8be9-08b2784fb308 | comprador | DELETE /api/v1/demandas/f7fffb77-ce30-4be7-8be9-08b2784fb308 | O serviço não apaga: muda o status para CANCELADA. |
-| 18:10:24 | criado |  | — |  |  |  |
-| 18:11:39 | cancelado |  | — |  |  |  |
-| 18:12:08 | criado |  | 6dbca355-56af-4efc-a184-fd31d5bc44b2 |  |  |  |
-| 18:12:08 | cancelado |  | 6dbca355-56af-4efc-a184-fd31d5bc44b2 |  |  |  |
-| 18:13:24 | criado |  | 6f618f81-52fb-47a3-9917-142dec033719 |  |  |  |
-| 18:14:39 | cancelado |  | 6f618f81-52fb-47a3-9917-142dec033719 |  |  |  |
-| 18:19:00 | criado |  | 0131e1ab-0670-41a0-bf4f-548c4f153d7a |  |  |  |
-| 18:20:32 | cancelado |  | 0131e1ab-0670-41a0-bf4f-548c4f153d7a |  |  |  |
-| 18:34:57 | criado |  | ae38efe4-ddc0-4281-9523-dc4e6813b13e |  |  |  |
-| 18:41:22 | cancelado |  | ae38efe4-ddc0-4281-9523-dc4e6813b13e |  |  |  |
-| 18:46:28 | criado |  | 43e3f730-56b2-42cd-a20f-05b8a7ce831d |  |  |  |
-| 18:49:52 | cancelado |  | 43e3f730-56b2-42cd-a20f-05b8a7ce831d |  |  |  |
-| 19:24:53 | criado |  | 751d5a88-380c-44d0-85da-d79b4c3c44b7 |  |  |  |
-| 19:28:12 | cancelado |  | 751d5a88-380c-44d0-85da-d79b4c3c44b7 |  |  |  |
-| 20:03:46 | criado |  | d19fc80e-10c0-467b-a342-17e90cb48ba6 |  |  |  |
-| 20:07:21 | cancelado |  | d19fc80e-10c0-467b-a342-17e90cb48ba6 |  |  |  |
-| 20:10:38 | criado |  | e08a0fcf-ffb4-44ed-870c-74c28a093187 |  |  |  |
-| 20:13:53 | cancelado |  | e08a0fcf-ffb4-44ed-870c-74c28a093187 |  |  |  |
+| 18:10:24 | CRIADO | demanda | — |  | video_demo.py |  |
+| 18:11:39 | CANCELADO | demanda | — |  | video_demo.py |  |
+| 18:12:08 | CRIADO | demanda | 6dbca355-56af-4efc-a184-fd31d5bc44b2 |  | diagnóstico manual do vídeo (Claude) |  |
+| 18:12:08 | CANCELADO | demanda | 6dbca355-56af-4efc-a184-fd31d5bc44b2 |  | diagnóstico manual do vídeo (Claude) |  |
+| 18:13:24 | CRIADO | demanda | 6f618f81-52fb-47a3-9917-142dec033719 |  | video_demo.py |  |
+| 18:14:39 | CANCELADO | demanda | 6f618f81-52fb-47a3-9917-142dec033719 |  | video_demo.py |  |
+| 18:19:00 | CRIADO | demanda | 0131e1ab-0670-41a0-bf4f-548c4f153d7a |  | video_demo.py |  |
+| 18:20:32 | CANCELADO | demanda | 0131e1ab-0670-41a0-bf4f-548c4f153d7a |  | video_demo.py |  |
+| 18:34:57 | CRIADO | demanda | ae38efe4-ddc0-4281-9523-dc4e6813b13e |  | video_demo.py |  |
+| 18:41:22 | CANCELADO | demanda | ae38efe4-ddc0-4281-9523-dc4e6813b13e |  | video_demo.py |  |
+| 18:46:28 | CRIADO | demanda | 43e3f730-56b2-42cd-a20f-05b8a7ce831d |  | video_demo.py |  |
+| 18:49:52 | CANCELADO | demanda | 43e3f730-56b2-42cd-a20f-05b8a7ce831d |  | video_demo.py |  |
+| 19:24:53 | CRIADO | demanda | 751d5a88-380c-44d0-85da-d79b4c3c44b7 |  | video_demo.py |  |
+| 19:28:12 | CANCELADO | demanda | 751d5a88-380c-44d0-85da-d79b4c3c44b7 |  | video_demo.py |  |
+| 20:03:46 | CRIADO | demanda | d19fc80e-10c0-467b-a342-17e90cb48ba6 |  | video_demo.py |  |
+| 20:07:21 | CANCELADO | demanda | d19fc80e-10c0-467b-a342-17e90cb48ba6 |  | limpeza manual após falha de rede no video_demo.py (Claude) |  |
+| 20:10:38 | CRIADO | demanda | e08a0fcf-ffb4-44ed-870c-74c28a093187 |  | video_demo.py |  |
+| 20:13:53 | CANCELADO | demanda | e08a0fcf-ffb4-44ed-870c-74c28a093187 |  | video_demo.py |  |
 | 21:16:25 | CRIADO | demanda | 78b0b6b2-9ded-4c9d-aa64-249ca061e8fb | comprador | POST /api/v1/demandas |  |
 | 21:16:25 | CANCELADO | demanda | 78b0b6b2-9ded-4c9d-aa64-249ca061e8fb | comprador | DELETE /api/v1/demandas/78b0b6b2-9ded-4c9d-aa64-249ca061e8fb | O serviço não apaga: muda o status para CANCELADA. |
 | 23:05:08 | CRIADO | demanda | 01007d5a-f053-41db-8cfc-e8c7a36b5a35 | comprador | POST /api/v1/demandas |  |
 | 23:05:08 | CANCELADO | demanda | 01007d5a-f053-41db-8cfc-e8c7a36b5a35 | comprador | DELETE /api/v1/demandas/01007d5a-f053-41db-8cfc-e8c7a36b5a35 | O serviço não apaga: muda o status para CANCELADA. |
 
 ## 9. Metodologia e limitações
-- A rodada da AWS roda às 23:00, porque o ambiente é desligado às 00:00. Os relatórios do dia são gerados às 00:01.
+- A rodada automática é às 23:00, porque o ambiente é desligado às 00:00. Quando há uma rodada extra durante o dia, ela é refeita às 23:00.
 - São testadas as 4 contas de teste fornecidas pelo grupo de Autenticação, em todas as empresas e perfis de cada uma.
 - Os testes são caixa-preta (pelas APIs públicas). Senhas e tokens não são gravados.
 - Resultados inconclusivos (ambiente fora do ar, tempo esgotado) não são contados como defeito do grupo.
