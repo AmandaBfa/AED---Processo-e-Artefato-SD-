@@ -13,6 +13,7 @@ cd .. && git pull --rebase --autostash -q origin main; cd qa-diario
 .venv/bin/python -W ignore coletar_aws.py "$DIA"
 .venv/bin/python -W ignore teste_criar_demanda.py "$DIA"
 .venv/bin/python -W ignore testes_seguranca.py "$DIA"
+.venv/bin/python -W ignore testes_duplicidade.py "$DIA"
 .venv/bin/python -W ignore testes_infra_bd.py "$DIA"
 .venv/bin/python -W ignore coletar_commits.py "$DIA"
 .venv/bin/python -W ignore gerar_relatorios.py "$DIA" || exit 1

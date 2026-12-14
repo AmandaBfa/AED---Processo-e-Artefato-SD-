@@ -1,7 +1,7 @@
 #!/bin/bash
 # Recria o banco do zero (PostgreSQL 17 em Docker) com as cópias atuais do BDSD e do kit da Infra,
 # na ordem do deploy da AWS, carrega os dados fictícios do BDSD e gera:
-#   $1/aplicacao.log  $1/tentativas.csv  $1/matriz.csv
+#   $1/aplicacao.log  $1/tentativas.csv  $1/matriz.csv  $1/duplicidade.csv
 # Sai com 3 se o Docker não estiver disponível (o teste fica "inconclusivo").
 set -u
 OUT=$1; RAIZ=$(cd "$(dirname "$0")/../.." && pwd); AQUI=$(cd "$(dirname "$0")" && pwd); C=qa-ca050
@@ -22,5 +22,7 @@ echo "03_dados_demonstracao (BDSD) rc=$?" >> "$OUT/aplicacao.log"
 C=$C bash "$AQUI/tentativas_rls.sh" > "$OUT/tentativas.csv"
 docker cp "$AQUI/consulta-permissoes.sql" $C:/tmp/c.sql
 docker exec $C psql -U portal_admin -d portal_b2b -f /tmp/c.sql > "$OUT/matriz.csv"
+docker cp "$AQUI/duplicidade.sql" $C:/tmp/d.sql
+docker exec $C psql -X -q -v ON_ERROR_STOP=1 -U portal_admin -d portal_b2b -f /tmp/d.sql > "$OUT/duplicidade.csv" || rm -f "$OUT/duplicidade.csv"
 docker rm -f $C >/dev/null 2>&1
 exit 0

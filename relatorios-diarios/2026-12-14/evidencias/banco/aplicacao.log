@@ -128,13 +128,13 @@ DO
 COMMIT
 WARNING:  there is no transaction in progress
 migrations/001_schema_usuarios.sql rc=0
-psql:/bdsd/migrations/002_add_user_provisioning.sql:5: WARNING:  there is already a transaction in progress
 BEGIN
 SET
+psql:/bdsd/migrations/002_add_user_provisioning.sql:5: WARNING:  there is already a transaction in progress
+ALTER TABLE
 ALTER TABLE
 ALTER TABLE
 psql:/bdsd/migrations/002_add_user_provisioning.sql:18: NOTICE:  constraint "ck_user_account_temporary_password" of relation "user_account" does not exist, skipping
-ALTER TABLE
 ALTER TABLE
 ALTER TABLE
 ALTER TABLE
@@ -145,8 +145,8 @@ INSERT 0 1
 COMMIT
 WARNING:  there is no transaction in progress
 migrations/002_add_user_provisioning.sql rc=0
-psql:/bdsd/migrations/003_permissoes_usuarios.sql:4: WARNING:  there is already a transaction in progress
 BEGIN
+psql:/bdsd/migrations/003_permissoes_usuarios.sql:4: WARNING:  there is already a transaction in progress
 GRANT
 REVOKE
 DO
@@ -156,8 +156,8 @@ DO
 COMMIT
 WARNING:  there is no transaction in progress
 migrations/003_permissoes_usuarios.sql rc=0
-BEGIN
 psql:/bdsd/migrations/004_permissao_leitura_historico_ef.sql:4: WARNING:  there is already a transaction in progress
+BEGIN
 DO
 COMMIT
 WARNING:  there is no transaction in progress
@@ -165,8 +165,8 @@ migrations/004_permissao_leitura_historico_ef.sql rc=0
 DO
 migrations/005_pedidos.sql rc=0
 BEGIN
-psql:/bdsd/migrations/006_negociacao.sql:3: WARNING:  there is already a transaction in progress
 SET
+psql:/bdsd/migrations/006_negociacao.sql:3: WARNING:  there is already a transaction in progress
 CREATE TABLE
 CREATE TABLE
 CREATE TABLE
@@ -184,8 +184,8 @@ DO
 COMMIT
 WARNING:  there is no transaction in progress
 migrations/006_negociacao.sql rc=0
-BEGIN
 psql:/bdsd/migrations/007_demanda_schema.sql:9: WARNING:  there is already a transaction in progress
+BEGIN
 DO
 CREATE TABLE
 CREATE TABLE
@@ -209,16 +209,16 @@ DO
 COMMIT
 WARNING:  there is no transaction in progress
 migrations/008_fornecimentos.sql rc=0
-BEGIN
 psql:/bdsd/migrations/009_pedido_temporario.sql:7: WARNING:  there is already a transaction in progress
+BEGIN
 DO
 CREATE TABLE
 DO
 COMMIT
 WARNING:  there is no transaction in progress
 migrations/009_pedido_temporario.sql rc=0
-BEGIN
 psql:/bdsd/migrations/010_logistica_transportadoras.sql:9: WARNING:  there is already a transaction in progress
+BEGIN
 DO
 CREATE TABLE
 CREATE TABLE
@@ -252,8 +252,8 @@ DO
 COMMIT
 WARNING:  there is no transaction in progress
 migrations/010_logistica_transportadoras.sql rc=0
-psql:/bdsd/migrations/011_mercado_provisorio.sql:16: WARNING:  there is already a transaction in progress
 BEGIN
+psql:/bdsd/migrations/011_mercado_provisorio.sql:16: WARNING:  there is already a transaction in progress
 DO
 CREATE TABLE
 CREATE TABLE
@@ -319,8 +319,8 @@ DO
 COMMIT
 WARNING:  there is no transaction in progress
 migrations/015_identity_grava_empresa.sql rc=0
-psql:/bdsd/migrations/016_carga_empresas_identity.sql:21: WARNING:  there is already a transaction in progress
 BEGIN
+psql:/bdsd/migrations/016_carga_empresas_identity.sql:21: WARNING:  there is already a transaction in progress
  set_config 
 ------------
  true
@@ -328,8 +328,8 @@ BEGIN
 
 INSERT 0 0
 INSERT 0 0
-psql:/bdsd/migrations/016_carga_empresas_identity.sql:60: NOTICE:  Carga de empresas: 0 tenant(s) no Identity, 0 em public.empresa.
 DO
+psql:/bdsd/migrations/016_carga_empresas_identity.sql:60: NOTICE:  Carga de empresas: 0 tenant(s) no Identity, 0 em public.empresa.
  set_config 
 ------------
  
@@ -338,8 +338,8 @@ DO
 COMMIT
 WARNING:  there is no transaction in progress
 migrations/016_carga_empresas_identity.sql rc=0
-psql:/bdsd/migrations/017_restringir_escrita_service_account.sql:3: WARNING:  there is already a transaction in progress
 BEGIN
+psql:/bdsd/migrations/017_restringir_escrita_service_account.sql:3: WARNING:  there is already a transaction in progress
 DO
 COMMIT
 WARNING:  there is no transaction in progress
@@ -358,8 +358,8 @@ DO
 COMMIT
 WARNING:  there is no transaction in progress
 migrations/019_permitir_vinculo_oferta_negociacao.sql rc=0
-psql:/bdsd/migrations/020_permitir_evento_empresa_na_outbox.sql:2: WARNING:  there is already a transaction in progress
 BEGIN
+psql:/bdsd/migrations/020_permitir_evento_empresa_na_outbox.sql:2: WARNING:  there is already a transaction in progress
 SET
 DO
 ALTER TABLE
@@ -367,8 +367,8 @@ INSERT 0 1
 COMMIT
 WARNING:  there is no transaction in progress
 migrations/020_permitir_evento_empresa_na_outbox.sql rc=0
-psql:/bdsd/migrations/021_rls_public_por_servico.sql:6: WARNING:  there is already a transaction in progress
 BEGIN
+psql:/bdsd/migrations/021_rls_public_por_servico.sql:6: WARNING:  there is already a transaction in progress
 SET
 SET
 DO
@@ -517,8 +517,8 @@ GRANT
 COMMIT
 WARNING:  there is no transaction in progress
 migrations/022_trilha_auditoria.sql rc=0
-BEGIN
 psql:/bdsd/migrations/023_proteger_gatilhos_auditoria.sql:3: WARNING:  there is already a transaction in progress
+BEGIN
 SET
 SET
 CREATE FUNCTION
@@ -539,8 +539,8 @@ ALTER EVENT TRIGGER
 COMMIT
 WARNING:  there is no transaction in progress
 migrations/023_proteger_gatilhos_auditoria.sql rc=0
-BEGIN
 psql:/bdsd/migrations/024_preservar_leitura_empresa.sql:3: WARNING:  there is already a transaction in progress
+BEGIN
 SET
 SET
 CREATE FUNCTION
@@ -557,8 +557,8 @@ ALTER EVENT TRIGGER
 COMMIT
 WARNING:  there is no transaction in progress
 migrations/024_preservar_leitura_empresa.sql rc=0
-psql:/bdsd/migrations/025_catalogo_funcoes_acesso.sql:24: WARNING:  there is already a transaction in progress
 BEGIN
+psql:/bdsd/migrations/025_catalogo_funcoes_acesso.sql:24: WARNING:  there is already a transaction in progress
 DO
 CREATE TABLE
 COMMENT

@@ -1,5 +1,5 @@
 # Relatório diário de QA — Infraestrutura
-<p class='meta'>Dia: 14/12/2026 (segunda-feira) · Gerado em: 2026-12-14 10:07 · Repositório: Printf-PedroCardoso/portal-b2b-kit-infra<br>Responsáveis no QA: Amanda Barbosa Ferreira Agapito, Antônio Calixto da Silva, Matheus Silva Pains</p>
+<p class='meta'>Dia: 14/12/2026 (segunda-feira) · Gerado em: 2026-12-14 19:49 · Repositório: Printf-PedroCardoso/portal-b2b-kit-infra<br>Responsáveis no QA: Amanda Barbosa Ferreira Agapito, Antônio Calixto da Silva, Matheus Silva Pains</p>
 
 ## Resumo
 **Situação:** <span class='st-v'>APROVADO</span>
@@ -13,7 +13,7 @@ Verificações automáticas: **12**. 11 passaram, 0 falharam, 0 com atenção, 0
 | 11/12 | 1 | 0 | 0 | 0 | 1 | <span class='st-c'>SEM TESTE</span> |
 | 12/12 | 0 | 0 | 0 | 0 | 1 | <span class='st-c'>SEM TESTE</span> |
 | 13/12 | 0 | 0 | 0 | 0 | 1 | <span class='st-c'>SEM TESTE</span> |
-| 14/12 | 0 | 11 | 0 | 0 | 1 | <span class='st-v'>APROVADO</span> |
+| 14/12 | 1 | 11 | 0 | 0 | 1 | <span class='st-v'>APROVADO</span> |
 
 ## Erros: o que foi corrigido e o que continua
 ### Nos testes automáticos
@@ -25,10 +25,14 @@ Verificações automáticas: **12**. 11 passaram, 0 falharam, 0 com atenção, 0
 ### Issues no repositório do grupo
 Inclui erros, dúvidas e pendências entre grupos.
 
-Nenhuma issue aberta.
+| Issue | Assunto | Criada em | Situação |
+|---|---|---|---|
+| #20 | Identity: criar o tópico usuario_atualizado (compactado, como empresa_atualizada) | 14/12 | Aberta |
 
 ## O que mudou no código no dia
-Nenhum commit na `main` neste dia.
+| Hora | Commit | Autor | Mensagem |
+|---|---|---|---|
+| 17:02 | `0faafb9` | Flaelisnanda Dacio | feat(infra): adiciona topico compactado usuario_atualizado (issue #20) |
 
 ## Mudanças em relação ao último teste válido
 | Verificação | Antes | Agora |
@@ -41,12 +45,12 @@ Nenhum commit na `main` neste dia.
 |---|---|---|
 | Passou | Serviços declarados no ar pela prontidão | services: UP |
 | Passou | Redpanda (Kafka) com brokers suficientes | redpanda: UP |
-| Passou | Verificação geral de prontidão (`/health/ready`) | status READY, em 677 ms |
+| Passou | Verificação geral de prontidão (`/health/ready`) | status READY, em 799 ms |
 | Passou | Certificado HTTPS válido | Certificado aceito, sem aviso no navegador. |
 | Passou | `/.well-known/jwks.json` está publicado | Respondeu 200. |
 | Passou | Gateway envia cabeçalhos básicos de segurança HTTP | Cabeçalhos presentes. |
 | Passou | Acesso por HTTP é redirecionado para HTTPS | HTTP 301 → https://portal-b2b.printf-pedro.com.br:443/login |
-| Passou | Verificação de saúde responde em menos de 2 s | mediana de 209 ms em 8 chamadas |
+| Passou | Verificação de saúde responde em menos de 2 s | mediana de 231 ms em 8 chamadas |
 | Passou | Load balancer distribui entre mais de uma instância | instâncias vistas em 8 chamadas: app1, app2 |
 | Não testado | Redpanda com todos os brokers alcançáveis | A resposta pública só informa "redpanda: UP". O número de brokers deixou de ser público (medida de segurança da Infra). |
 | Passou | Rota inexistente da API responde 404/401, nunca 5xx | HTTP 404 |

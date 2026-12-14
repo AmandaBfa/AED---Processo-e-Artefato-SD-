@@ -1,5 +1,5 @@
 # Relatório diário de QA — Autenticação
-<p class='meta'>Dia: 14/12/2026 (segunda-feira) · Gerado em: 2026-12-14 10:07 · Repositório: Matheus-Allvz/Identity-Service<br>Responsáveis no QA: Kayky Momoli, Gabriel Jonas Lucio</p>
+<p class='meta'>Dia: 14/12/2026 (segunda-feira) · Gerado em: 2026-12-14 19:49 · Repositório: Matheus-Allvz/Identity-Service<br>Responsáveis no QA: Kayky Momoli, Gabriel Jonas Lucio</p>
 
 ## Resumo
 **Situação:** <span class='st-a'>ATENÇÃO</span>
@@ -26,7 +26,7 @@ Inclui erros, dúvidas e pendências entre grupos.
 
 | Issue | Assunto | Criada em | Situação |
 |---|---|---|---|
-| #47 | [Fornecimento e Produtos] Primeiro acesso com senha temporária (ERR-AUTH-011) não redireciona para troca de senha | 07/12 | Aberta |
+| #47 | [Fornecimento e Produtos] Primeiro acesso com senha temporária (ERR-AUTH-011) não redireciona para troca de senha | 07/12 | FECHADA hoje |
 | #41 | [Fornecimento e Produtos] Usuário com escopo SUPPLIER ou TENANT_ADMIN no RDS | 07/12 | Aberta |
 | #39 | [Compra e Demanda] Valores de iss/aud do token e previsão de empresas em public.empresa | 06/12 | Aberta |
 

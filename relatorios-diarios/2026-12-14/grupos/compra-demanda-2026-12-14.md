@@ -1,5 +1,5 @@
 # Relatório diário de QA — Compra e Demanda
-<p class='meta'>Dia: 14/12/2026 (segunda-feira) · Gerado em: 2026-12-14 10:07 · Repositório: LuccaStuart/portal-b2b-compra-demanda<br>Responsáveis no QA: Igor Santos Chediack Pimenta Bueno, Igor Nascimento Balduíno</p>
+<p class='meta'>Dia: 14/12/2026 (segunda-feira) · Gerado em: 2026-12-14 19:49 · Repositório: LuccaStuart/portal-b2b-compra-demanda<br>Responsáveis no QA: Igor Santos Chediack Pimenta Bueno, Igor Nascimento Balduíno</p>
 
 ## Resumo
 **Situação:** <span class='st-v'>APROVADO</span>
@@ -29,6 +29,7 @@ Inclui erros, dúvidas e pendências entre grupos.
 
 | Issue | Assunto | Criada em | Situação |
 |---|---|---|---|
+| #45 | [QA] Demandas abertas: produtoId fora do formato UUID responde 200 e o resumo ecoa o valor enviado | 14/12 | Aberta |
 | #35 | Adaptar demanda-service ao desenho da migração 006 do Banco | 06/12 | Aberta |
 
 ## O que mudou no código no dia
@@ -41,12 +42,12 @@ Nenhuma mudança de resultado.
 | Resultado | Verificação | Detalhe |
 |---|---|---|
 | Passou | `/api/v1/demandas` sem login responde 401 | Respondeu 401. |
-| Passou | `GET /api/v1/demandas` como **administrador** (Matriz B2B Integracao / BUYER) | Respondeu 200, 6 registro(s). |
+| Passou | `GET /api/v1/demandas` como **administrador** (Matriz B2B Integracao / BUYER) | Respondeu 200, 8 registro(s). |
 | Passou | `GET /api/v1/demandas` como **administrador** (Matriz B2B Integracao / SUPPLIER) | Acesso negado a esse perfil (403): Escopo BUYER exigido |
 | Passou | `GET /api/v1/demandas` como **administrador** (Matriz B2B Integracao / TENANT_ADMIN) | Acesso negado a esse perfil (403): Escopo BUYER exigido |
 | Passou | `GET /api/v1/demandas` como **vendedor** (Matriz B2B Integracao / SUPPLIER) | Acesso negado a esse perfil (403): Escopo BUYER exigido |
 | Passou | `GET /api/v1/demandas` como **comprador** (Filial B2B Integracao / BUYER) | Respondeu 200, 10 registro(s). |
-| Passou | `GET /api/v1/demandas` como **comprador** (Matriz B2B Integracao / BUYER) | Respondeu 200, 6 registro(s). |
+| Passou | `GET /api/v1/demandas` como **comprador** (Matriz B2B Integracao / BUYER) | Respondeu 200, 8 registro(s). |
 | Passou | `GET /api/v1/demandas` como **transportador** (Transportadora B2B Integracao / CARRIER) | Acesso negado a esse perfil (403): Escopo BUYER exigido |
 | Passou | Comprador consegue criar uma demanda | POST /api/v1/demandas respondeu 201:  |
 

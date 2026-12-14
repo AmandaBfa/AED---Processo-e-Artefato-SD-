@@ -1,8 +1,8 @@
 {
- "gerado_em": "2026-12-14T10:06:45-03:00",
+ "gerado_em": "2026-12-14T19:46:03-03:00",
  "versoes_banco": {
   "BDSD": "23bbfac",
-  "portal-b2b-kit-infra": "f0e866e"
+  "portal-b2b-kit-infra": "0faafb9"
  },
  "verificacoes": [
   {
@@ -18,7 +18,7 @@
    "grupo": "infraestrutura",
    "titulo": "Verificação de saúde responde em menos de 2 s",
    "status": "passou",
-   "detalhe": "mediana de 209 ms em 8 chamadas",
+   "detalhe": "mediana de 231 ms em 8 chamadas",
    "como_reproduzir": ""
   },
   {
@@ -74,7 +74,7 @@
    "grupo": "banco-de-dados",
    "titulo": "Banco recriado do zero na ordem do deploy da AWS (30 scripts)",
    "status": "passou",
-   "detalhe": "BDSD 23bbfac + Infra f0e866e; com erro: nenhum",
+   "detalhe": "BDSD 23bbfac + Infra 0faafb9; com erro: nenhum",
    "como_reproduzir": "bash qa-diario/banco/recriar_banco.sh <pasta>"
   },
   {
@@ -244,6 +244,22 @@
    "status": "passou",
    "detalhe": "além da matriz: nada",
    "como_reproduzir": ""
+  },
+  {
+   "id": "infrabd:copias-entre-schemas",
+   "grupo": "banco-de-dados",
+   "titulo": "Sem tabelas provisórias que copiam dados de outro schema (migrations 011 e 014)",
+   "status": "aviso",
+   "detalhe": "mercado.produto repete public.produto; mercado.oferta repete public.fornecimento; mercado.demanda repete public.demanda; negociacao.negociacao repete demanda, oferta e pedido; negociacao.oferta_leilao repete oferta, pedido e lote",
+   "como_reproduzir": "qa-diario/banco/duplicidade.sql no banco recriado"
+  },
+  {
+   "id": "infrabd:indices-repetidos",
+   "grupo": "banco-de-dados",
+   "titulo": "Sem índices iguais na mesma tabela",
+   "status": "aviso",
+   "detalhe": "usuarios.tenant_member: usuarios.ak_tenant_member_id_tenant_id = usuarios.uq_tenant_member_id_tenant_id",
+   "como_reproduzir": "qa-diario/banco/duplicidade.sql no banco recriado"
   }
  ]
 }

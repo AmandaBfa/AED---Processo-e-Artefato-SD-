@@ -1,10 +1,10 @@
 # Relatório diário de QA — Logística/Transporte
-<p class='meta'>Dia: 14/12/2026 (segunda-feira) · Gerado em: 2026-12-14 10:07 · Repositório: ArrozbR/portal-b2b-logistica-transporte<br>Responsáveis no QA: Lavínia Maria Moreira Silva, Nicole Gomes C Yssob</p>
+<p class='meta'>Dia: 14/12/2026 (segunda-feira) · Gerado em: 2026-12-14 19:49 · Repositório: ArrozbR/portal-b2b-logistica-transporte<br>Responsáveis no QA: Lavínia Maria Moreira Silva, Nicole Gomes C Yssob</p>
 
 ## Resumo
 **Situação:** <span class='st-v'>APROVADO</span>
 
-Verificações automáticas: **24**. 24 passaram, 0 falharam, 0 com atenção, 0 inconclusivas e 0 sem teste automático.
+Verificações automáticas: **25**. 25 passaram, 0 falharam, 0 com atenção, 0 inconclusivas e 0 sem teste automático.
 
 ## Evolução desde 10/12
 | Dia | Commits | Passou | Falhou | Atenção | Não testado | Situação |
@@ -13,7 +13,7 @@ Verificações automáticas: **24**. 24 passaram, 0 falharam, 0 com atenção, 0
 | 11/12 | 0 | 0 | 0 | 0 | 1 | <span class='st-c'>SEM TESTE</span> |
 | 12/12 | 0 | 0 | 0 | 0 | 1 | <span class='st-c'>SEM TESTE</span> |
 | 13/12 | 0 | 0 | 0 | 0 | 1 | <span class='st-c'>SEM TESTE</span> |
-| 14/12 | 0 | 24 | 0 | 0 | 0 | <span class='st-v'>APROVADO</span> |
+| 14/12 | 3 | 25 | 0 | 0 | 0 | <span class='st-v'>APROVADO</span> |
 
 ## Erros: o que foi corrigido e o que continua
 ### Nos testes automáticos
@@ -53,16 +53,23 @@ Inclui erros, dúvidas e pendências entre grupos.
 
 | Issue | Assunto | Criada em | Situação |
 |---|---|---|---|
+| #9 | Filtro e campo produto_id em GET /api/v1/logistica/entregas | 14/12 | FECHADA hoje |
 | #7 | Banco: transportadora sem empresa e origem/destino da solicitação | 07/12 | Aberta |
 | #5 | Perguntas ao professor e decisões da turma (P1, P2, P3, P5 e formato dos erros) | 23/11 | Aberta |
 | #4 | Logística × Autenticação: tipos de carga no empresa_cadastrada e refresh com contexto | 23/11 | Aberta |
 | #3 | Logística × Banco de Dados: aplicar as migrações dos schemas logistica e transportadoras | 23/11 | Aberta |
 
 ## O que mudou no código no dia
-Nenhum commit na `main` neste dia.
+| Hora | Commit | Autor | Mensagem |
+|---|---|---|---|
+| 16:00 | `29dff75` | ArrozbR | feat: filtro e campo produto_id na lista de entregas (issue #9, ESP-LOG-001 1.16) |
+| 16:00 | `98012ca` | ArrozbR | chore: deploy falha quando nenhuma instância da AWS está ligada (modelo do kit) |
+| 16:00 | `326d31e` | ArrozbR | docs: situação de 14/12 (domínio oficial da AWS, rodada 5 do QA e fluxo do Pedidos até FRETE_SELECIONADO) |
 
 ## Mudanças em relação ao último teste válido
-Nenhuma mudança de resultado.
+| Verificação | Antes | Agora |
+|---|---|---|
+| Nenhum pedido tem entrega repetida na mesma tentativa | novo | Passou |
 
 ## Todas as verificações
 | Resultado | Verificação | Detalhe |
@@ -74,23 +81,24 @@ Nenhuma mudança de resultado.
 | Passou | `GET /api/v1/logistica/entregas` como **administrador** (Matriz B2B Integracao / BUYER) | Respondeu 200, 0 registro(s). |
 | Passou | `GET /api/v1/logistica/solicitacoes` como **administrador** (Matriz B2B Integracao / BUYER) | Respondeu 200, 0 registro(s). |
 | Passou | `GET /api/v1/transportadoras` como **administrador** (Matriz B2B Integracao / SUPPLIER) | Respondeu 200, 1 registro(s). |
-| Passou | `GET /api/v1/logistica/entregas` como **administrador** (Matriz B2B Integracao / SUPPLIER) | Respondeu 200, 2 registro(s). |
-| Passou | `GET /api/v1/logistica/solicitacoes` como **administrador** (Matriz B2B Integracao / SUPPLIER) | Respondeu 200, 2 registro(s). |
+| Passou | `GET /api/v1/logistica/entregas` como **administrador** (Matriz B2B Integracao / SUPPLIER) | Respondeu 200, 3 registro(s). |
+| Passou | `GET /api/v1/logistica/solicitacoes` como **administrador** (Matriz B2B Integracao / SUPPLIER) | Respondeu 200, 3 registro(s). |
 | Passou | `GET /api/v1/transportadoras` como **administrador** (Matriz B2B Integracao / TENANT_ADMIN) | Acesso negado a esse perfil (403): O escopo TENANT_ADMIN administra a empresa e não usa o módulo de logística. Troque o contexto para BUYER, SUPPLIER ou CARRIER. |
 | Passou | `GET /api/v1/logistica/entregas` como **administrador** (Matriz B2B Integracao / TENANT_ADMIN) | Acesso negado a esse perfil (403): O escopo TENANT_ADMIN administra a empresa e não usa o módulo de logística. Troque o contexto para BUYER, SUPPLIER ou CARRIER. |
 | Passou | `GET /api/v1/logistica/solicitacoes` como **administrador** (Matriz B2B Integracao / TENANT_ADMIN) | Acesso negado a esse perfil (403): O escopo TENANT_ADMIN administra a empresa e não usa o módulo de logística. Troque o contexto para BUYER, SUPPLIER ou CARRIER. |
 | Passou | `GET /api/v1/transportadoras` como **vendedor** (Matriz B2B Integracao / SUPPLIER) | Respondeu 200, 1 registro(s). |
-| Passou | `GET /api/v1/logistica/entregas` como **vendedor** (Matriz B2B Integracao / SUPPLIER) | Respondeu 200, 2 registro(s). |
-| Passou | `GET /api/v1/logistica/solicitacoes` como **vendedor** (Matriz B2B Integracao / SUPPLIER) | Respondeu 200, 2 registro(s). |
+| Passou | `GET /api/v1/logistica/entregas` como **vendedor** (Matriz B2B Integracao / SUPPLIER) | Respondeu 200, 3 registro(s). |
+| Passou | `GET /api/v1/logistica/solicitacoes` como **vendedor** (Matriz B2B Integracao / SUPPLIER) | Respondeu 200, 3 registro(s). |
 | Passou | `GET /api/v1/transportadoras` como **comprador** (Filial B2B Integracao / BUYER) | Respondeu 200, 1 registro(s). |
-| Passou | `GET /api/v1/logistica/entregas` como **comprador** (Filial B2B Integracao / BUYER) | Respondeu 200, 2 registro(s). |
-| Passou | `GET /api/v1/logistica/solicitacoes` como **comprador** (Filial B2B Integracao / BUYER) | Respondeu 200, 2 registro(s). |
+| Passou | `GET /api/v1/logistica/entregas` como **comprador** (Filial B2B Integracao / BUYER) | Respondeu 200, 3 registro(s). |
+| Passou | `GET /api/v1/logistica/solicitacoes` como **comprador** (Filial B2B Integracao / BUYER) | Respondeu 200, 3 registro(s). |
 | Passou | `GET /api/v1/transportadoras` como **comprador** (Matriz B2B Integracao / BUYER) | Respondeu 200, 1 registro(s). |
 | Passou | `GET /api/v1/logistica/entregas` como **comprador** (Matriz B2B Integracao / BUYER) | Respondeu 200, 0 registro(s). |
 | Passou | `GET /api/v1/logistica/solicitacoes` como **comprador** (Matriz B2B Integracao / BUYER) | Respondeu 200, 0 registro(s). |
 | Passou | `GET /api/v1/transportadoras` como **transportador** (Transportadora B2B Integracao / CARRIER) | Respondeu 200, 1 registro(s). |
 | Passou | `GET /api/v1/logistica/entregas` como **transportador** (Transportadora B2B Integracao / CARRIER) | Acesso negado a esse perfil (403): O perfil 'transportadora' não pode usar esta rota. Perfis permitidos: comprador, fornecedor, admin. |
 | Passou | `GET /api/v1/logistica/solicitacoes` como **transportador** (Transportadora B2B Integracao / CARRIER) | Acesso negado a esse perfil (403): O perfil 'transportadora' não pode usar esta rota. Perfis permitidos: comprador, fornecedor, admin. |
+| Passou | Nenhum pedido tem entrega repetida na mesma tentativa | 3 entregas conferidas; repetidas: nenhuma |
 
 ## Como ler este relatório
 - **Passou:** o sistema respondeu como esperado. Um 403 (acesso negado) conta como passou quando o perfil não deveria ter acesso.

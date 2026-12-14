@@ -1,10 +1,10 @@
 # Relatório diário de QA — Fornecimento e Produtos
-<p class='meta'>Dia: 14/12/2026 (segunda-feira) · Gerado em: 2026-12-14 10:07 · Repositório: davicalvarenga/Sistema-MicServ-SD<br>Responsáveis no QA: Kayky Momoli, Gabriel Jonas Lucio</p>
+<p class='meta'>Dia: 14/12/2026 (segunda-feira) · Gerado em: 2026-12-14 19:49 · Repositório: davicalvarenga/Sistema-MicServ-SD<br>Responsáveis no QA: Kayky Momoli, Gabriel Jonas Lucio</p>
 
 ## Resumo
-**Situação:** <span class='st-v'>APROVADO</span>
+**Situação:** <span class='st-a'>ATENÇÃO</span>
 
-Verificações automáticas: **17**. 17 passaram, 0 falharam, 0 com atenção, 0 inconclusivas e 0 sem teste automático.
+Verificações automáticas: **18**. 17 passaram, 0 falharam, 1 com atenção, 0 inconclusivas e 0 sem teste automático.
 
 ## Evolução desde 10/12
 | Dia | Commits | Passou | Falhou | Atenção | Não testado | Situação |
@@ -13,11 +13,13 @@ Verificações automáticas: **17**. 17 passaram, 0 falharam, 0 com atenção, 0
 | 11/12 | 0 | 0 | 0 | 0 | 1 | <span class='st-c'>SEM TESTE</span> |
 | 12/12 | 0 | 0 | 0 | 0 | 1 | <span class='st-c'>SEM TESTE</span> |
 | 13/12 | 0 | 0 | 0 | 0 | 1 | <span class='st-c'>SEM TESTE</span> |
-| 14/12 | 1 | 17 | 0 | 0 | 0 | <span class='st-v'>APROVADO</span> |
+| 14/12 | 2 | 17 | 0 | 1 | 0 | <span class='st-a'>ATENÇÃO</span> |
 
 ## Erros: o que foi corrigido e o que continua
 ### Nos testes automáticos
-Nenhum erro ou ponto de atenção até este dia.
+| Verificação | Tipo | Desde | Situação |
+|---|---|---|---|
+| Toda oferta ativa de Fornecimentos aparece no Mercado | Atenção | 14/12 | Aberto |
 
 ### Issues no repositório do grupo
 Inclui erros, dúvidas e pendências entre grupos.
@@ -34,9 +36,12 @@ Inclui erros, dúvidas e pendências entre grupos.
 | Hora | Commit | Autor | Mensagem |
 |---|---|---|---|
 | 07:42 | `398ecf3` | Davi Coelho de Alvarenga | Tira o endereço antigo do ALB do teste E2E e do README do kit (#75) |
+| 11:38 | `cb7f12b` | Davi Coelho de Alvarenga | Adiciona a matriz de rastreabilidade de Produtos e Fornecimentos (#76) |
 
 ## Mudanças em relação ao último teste válido
-Nenhuma mudança de resultado.
+| Verificação | Antes | Agora |
+|---|---|---|
+| Toda oferta ativa de Fornecimentos aparece no Mercado | novo | Atenção |
 
 ## Todas as verificações
 | Resultado | Verificação | Detalhe |
@@ -44,7 +49,7 @@ Nenhuma mudança de resultado.
 | Passou | `/api/v1/produtos` sem login responde 401 | Respondeu 401. |
 | Passou | `/api/v1/fornecimentos` sem login responde 401 | Respondeu 401. |
 | Passou | `GET /api/v1/produtos` como **administrador** (Matriz B2B Integracao / BUYER) | Respondeu 200, 10 registro(s). |
-| Passou | `GET /api/v1/fornecimentos` como **administrador** (Matriz B2B Integracao / BUYER) | Respondeu 200, 7 registro(s). |
+| Passou | `GET /api/v1/fornecimentos` como **administrador** (Matriz B2B Integracao / BUYER) | Respondeu 200, 10 registro(s). |
 | Passou | `GET /api/v1/produtos` como **administrador** (Matriz B2B Integracao / SUPPLIER) | Respondeu 200, 10 registro(s). |
 | Passou | `GET /api/v1/fornecimentos` como **administrador** (Matriz B2B Integracao / SUPPLIER) | Respondeu 200, 10 registro(s). |
 | Passou | `GET /api/v1/produtos` como **administrador** (Matriz B2B Integracao / TENANT_ADMIN) | Respondeu 200, 10 registro(s). |
@@ -52,12 +57,17 @@ Nenhuma mudança de resultado.
 | Passou | `GET /api/v1/produtos` como **vendedor** (Matriz B2B Integracao / SUPPLIER) | Respondeu 200, 10 registro(s). |
 | Passou | `GET /api/v1/fornecimentos` como **vendedor** (Matriz B2B Integracao / SUPPLIER) | Respondeu 200, 10 registro(s). |
 | Passou | `GET /api/v1/produtos` como **comprador** (Filial B2B Integracao / BUYER) | Respondeu 200, 10 registro(s). |
-| Passou | `GET /api/v1/fornecimentos` como **comprador** (Filial B2B Integracao / BUYER) | Respondeu 200, 7 registro(s). |
+| Passou | `GET /api/v1/fornecimentos` como **comprador** (Filial B2B Integracao / BUYER) | Respondeu 200, 10 registro(s). |
 | Passou | `GET /api/v1/produtos` como **comprador** (Matriz B2B Integracao / BUYER) | Respondeu 200, 10 registro(s). |
-| Passou | `GET /api/v1/fornecimentos` como **comprador** (Matriz B2B Integracao / BUYER) | Respondeu 200, 7 registro(s). |
+| Passou | `GET /api/v1/fornecimentos` como **comprador** (Matriz B2B Integracao / BUYER) | Respondeu 200, 10 registro(s). |
 | Passou | `GET /api/v1/produtos` como **transportador** (Transportadora B2B Integracao / CARRIER) | Respondeu 200, 10 registro(s). |
 | Passou | `GET /api/v1/fornecimentos` como **transportador** (Transportadora B2B Integracao / CARRIER) | Acesso negado a esse perfil (403): O escopo CARRIER não tem permissão para esta operação. |
 | Passou | Busca de produtos trata ou bloqueia SQLi/XSS em query params (sem 500) | SQLi -> 200 \| XSS -> 403 (403 indica bloqueio pelo WAF) |
+| Atenção | Toda oferta ativa de Fornecimentos aparece no Mercado | 12 ofertas ativas; ausentes no Mercado: 3d238c7c (unidade kg); 4fa4896a (unidade kg); 9f91de13 (unidade pacote); fb71f150 (unidade pacote). 4 com unidade fora do contrato (KG, TON, UN, CX, L), que o Mercado recusa (issue #61 do Mercado) |
+
+## Pontos de atenção
+
+- **Toda oferta ativa de Fornecimentos aparece no Mercado:** 12 ofertas ativas; ausentes no Mercado: 3d238c7c (unidade kg); 4fa4896a (unidade kg); 9f91de13 (unidade pacote); fb71f150 (unidade pacote). 4 com unidade fora do contrato (KG, TON, UN, CX, L), que o Mercado recusa (issue #61 do Mercado)
 
 ## Como ler este relatório
 - **Passou:** o sistema respondeu como esperado. Um 403 (acesso negado) conta como passou quando o perfil não deveria ter acesso.

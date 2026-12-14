@@ -155,6 +155,14 @@ def testes_banco(v, pasta, dia):
                 extra.append(f"{l['papel']}→{l['tabela']} {'+'.join(sorted(a_mais))}")
         add(v, g, "matriz-aprovada", "Permissões efetivas no public não vão além da matriz aprovada (#25, migration 021)",
             "passou" if not extra else "falhou", f"além da matriz: {extra or 'nada'}")
+
+    arq = saida / "duplicidade.csv"
+    linhas = list(csv.DictReader(open(arq), delimiter=";")) if arq.exists() and not erros else None
+    for tipo, id_, titulo in (("copia", "copias-entre-schemas", "Sem tabelas provisórias que copiam dados de outro schema (migrations 011 e 014)"),
+                              ("indice", "indices-repetidos", "Sem índices iguais na mesma tabela")):
+        achados = [f"{l['item']} repete {l['repete']}" if tipo == "copia" else f"{l['item']}: {l['repete']}" for l in linhas or [] if l["tipo"] == tipo]
+        add(v, g, id_, titulo, "inconclusivo" if linhas is None else ("aviso" if achados else "passou"),
+            "consulta não executada" if linhas is None else ("; ".join(achados) or "nada encontrado"), "qa-diario/banco/duplicidade.sql no banco recriado")
     return shas
 
 

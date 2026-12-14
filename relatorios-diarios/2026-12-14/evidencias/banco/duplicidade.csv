@@ -1,0 +1,7 @@
+tipo;item;repete
+copia;mercado.produto;public.produto
+copia;mercado.oferta;public.fornecimento
+copia;mercado.demanda;public.demanda
+copia;negociacao.negociacao;demanda, oferta e pedido
+copia;negociacao.oferta_leilao;oferta, pedido e lote
+indice;usuarios.tenant_member;usuarios.ak_tenant_member_id_tenant_id = usuarios.uq_tenant_member_id_tenant_id

@@ -1,0 +1,37 @@
+{
+ "gerado_em": "2026-12-14T19:45:47-03:00",
+ "verificacoes": [
+  {
+   "id": "dup:pedido-repetido",
+   "grupo": "mercado-negociacao-pedidos",
+   "titulo": "Nenhuma negociação tem dois pedidos para o mesmo fornecimento",
+   "status": "passou",
+   "detalhe": "18 pedidos conferidos; repetidos: nenhum",
+   "como_reproduzir": "GET /api/v1/pedidos, todas as páginas"
+  },
+  {
+   "id": "dup:entrega-repetida",
+   "grupo": "logistica-transporte",
+   "titulo": "Nenhum pedido tem entrega repetida na mesma tentativa",
+   "status": "passou",
+   "detalhe": "3 entregas conferidas; repetidas: nenhuma",
+   "como_reproduzir": "GET /api/v1/logistica/entregas, todas as páginas"
+  },
+  {
+   "id": "dup:oferta-divergente",
+   "grupo": "mercado-negociacao-pedidos",
+   "titulo": "Preço e quantidade das ofertas iguais em Fornecimentos e no Mercado",
+   "status": "passou",
+   "detalhe": "8 ofertas comparadas; diferentes: nenhuma",
+   "como_reproduzir": "Comparar GET /api/v1/fornecimentos com GET /api/v1/mercado/produtos/{id}/ofertas, como comprador"
+  },
+  {
+   "id": "dup:oferta-ausente",
+   "grupo": "fornecimento-produtos",
+   "titulo": "Toda oferta ativa de Fornecimentos aparece no Mercado",
+   "status": "aviso",
+   "detalhe": "12 ofertas ativas; ausentes no Mercado: 3d238c7c (unidade kg); 4fa4896a (unidade kg); 9f91de13 (unidade pacote); fb71f150 (unidade pacote). 4 com unidade fora do contrato (KG, TON, UN, CX, L), que o Mercado recusa (issue #61 do Mercado)",
+   "como_reproduzir": "Comparar GET /api/v1/fornecimentos com GET /api/v1/mercado/produtos/{id}/ofertas, como comprador"
+  }
+ ]
+}

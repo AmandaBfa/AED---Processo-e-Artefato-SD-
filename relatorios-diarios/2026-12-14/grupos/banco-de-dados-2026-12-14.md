@@ -1,10 +1,10 @@
 # Relatório diário de QA — Banco de Dados
-<p class='meta'>Dia: 14/12/2026 (segunda-feira) · Gerado em: 2026-12-14 10:07 · Repositório: zzMaverick/BDSD<br>Responsáveis no QA: Amanda Barbosa Ferreira Agapito, Antônio Calixto da Silva, Matheus Silva Pains</p>
+<p class='meta'>Dia: 14/12/2026 (segunda-feira) · Gerado em: 2026-12-14 19:49 · Repositório: zzMaverick/BDSD<br>Responsáveis no QA: Amanda Barbosa Ferreira Agapito, Antônio Calixto da Silva, Matheus Silva Pains</p>
 
 ## Resumo
-**Situação:** <span class='st-v'>APROVADO</span>
+**Situação:** <span class='st-a'>ATENÇÃO</span>
 
-Verificações automáticas: **26**. 25 passaram, 0 falharam, 0 com atenção, 0 inconclusivas e 1 sem teste automático.
+Verificações automáticas: **28**. 25 passaram, 0 falharam, 2 com atenção, 0 inconclusivas e 1 sem teste automático.
 
 ## Evolução desde 10/12
 | Dia | Commits | Passou | Falhou | Atenção | Não testado | Situação |
@@ -13,11 +13,14 @@ Verificações automáticas: **26**. 25 passaram, 0 falharam, 0 com atenção, 0
 | 11/12 | 0 | 24 | 0 | 0 | 1 | <span class='st-a'>ATENÇÃO</span> |
 | 12/12 | 0 | 24 | 0 | 0 | 1 | <span class='st-a'>ATENÇÃO</span> |
 | 13/12 | 0 | 24 | 0 | 0 | 1 | <span class='st-a'>ATENÇÃO</span> |
-| 14/12 | 0 | 25 | 0 | 0 | 1 | <span class='st-v'>APROVADO</span> |
+| 14/12 | 0 | 25 | 0 | 2 | 1 | <span class='st-a'>ATENÇÃO</span> |
 
 ## Erros: o que foi corrigido e o que continua
 ### Nos testes automáticos
-Nenhum erro ou ponto de atenção até este dia.
+| Verificação | Tipo | Desde | Situação |
+|---|---|---|---|
+| Sem tabelas provisórias que copiam dados de outro schema (migrations 011 e 014) | Atenção | 14/12 | Aberto |
+| Sem índices iguais na mesma tabela | Atenção | 14/12 | Aberto |
 
 ### No registro de falhas do QA
 | ID | Falha | Prioridade | Situação |
@@ -29,6 +32,7 @@ Inclui erros, dúvidas e pendências entre grupos.
 
 | Issue | Assunto | Criada em | Situação |
 |---|---|---|---|
+| #40 | Identity: Pedido 1 da gestão de usuários (migração AddUserManagement), ambiente integracao | 14/12 | Aberta |
 | #34 | Implantação da 021 no RDS antes dos patches da Infra e de Produtos | 10/12 | Aberta |
 | #25 | Quem grava cada tabela do public | 07/12 | Aberta |
 | #23 | [QA] Revisão do banco: migration 006 quebra o contrato, testes não cobrem o estado atual e verificações no RDS | 07/12 | Aberta |
@@ -37,7 +41,10 @@ Inclui erros, dúvidas e pendências entre grupos.
 Nenhum commit na `main` neste dia.
 
 ## Mudanças em relação ao último teste válido
-Nenhuma mudança de resultado.
+| Verificação | Antes | Agora |
+|---|---|---|
+| Sem tabelas provisórias que copiam dados de outro schema (migrations 011 e 014) | novo | Atenção |
+| Sem índices iguais na mesma tabela | novo | Atenção |
 
 ## Todas as verificações
 | Resultado | Verificação | Detalhe |
@@ -46,7 +53,7 @@ Nenhuma mudança de resultado.
 | Não testado | Scripts de aceitação do BDSD em banco descartável | Ainda não automatizado na rodada diária; validação manual da dupla. |
 | Passou | Migrations numeradas sem lacuna nem número repetido (25 arquivos) | lacunas: -; repetidos: - |
 | Passou | RLS das tabelas compartilhadas está nas migrations (chega à AWS) | migrations com RLS: 001_schema_usuarios.sql, 021_rls_public_por_servico.sql |
-| Passou | Banco recriado do zero na ordem do deploy da AWS (30 scripts) | BDSD 23bbfac + Infra f0e866e; com erro: nenhum |
+| Passou | Banco recriado do zero na ordem do deploy da AWS (30 scripts) | BDSD 23bbfac + Infra 0faafb9; com erro: nenhum |
 | Passou | CA-050 svc_usuarios: SELECT 1 → esperado BLOQUEADO | obtido BLOQUEADO: psql: error: connection to server at "172.17.0.2", port 5432 failed: FATAL:  password authentication failed fo |
 | Passou | CA-050 svc_pedidos: SELECT current_user → esperado PERMITIDO | obtido PERMITIDO: svc_pedidos  |
 | Passou | CA-050 svc_produtos: UPDATE public.produto SET nome = nome → esperado BLOQUEADO | obtido BLOQUEADO: UPDATE 0  |
@@ -68,10 +75,14 @@ Nenhuma mudança de resultado.
 | Passou | CA-050 svc_negociacao: UPDATE public.demanda SET status = status → esperado BLOQUEADO | obtido BLOQUEADO: ERROR:  permission denied for table demanda  |
 | Passou | CA-050 svc_pedidos: DELETE FROM public.demanda → esperado BLOQUEADO | obtido BLOQUEADO: ERROR:  permission denied for table demanda  |
 | Passou | Permissões efetivas no public não vão além da matriz aprovada (#25, migration 021) | além da matriz: nada |
+| Atenção | Sem tabelas provisórias que copiam dados de outro schema (migrations 011 e 014) | mercado.produto repete public.produto; mercado.oferta repete public.fornecimento; mercado.demanda repete public.demanda; negociacao.negociacao repete demanda, oferta e pedido; negociacao.oferta_leilao repete oferta, pedido e lote |
+| Atenção | Sem índices iguais na mesma tabela | usuarios.tenant_member: usuarios.ak_tenant_member_id_tenant_id = usuarios.uq_tenant_member_id_tenant_id |
 
 ## Pontos de atenção
 
 - **Scripts de aceitação do BDSD em banco descartável:** Ainda não automatizado na rodada diária; validação manual da dupla.
+- **Sem tabelas provisórias que copiam dados de outro schema (migrations 011 e 014):** mercado.produto repete public.produto; mercado.oferta repete public.fornecimento; mercado.demanda repete public.demanda; negociacao.negociacao repete demanda, oferta e pedido; negociacao.oferta_leilao repete oferta, pedido e lote
+- **Sem índices iguais na mesma tabela:** usuarios.tenant_member: usuarios.ak_tenant_member_id_tenant_id = usuarios.uq_tenant_member_id_tenant_id
 
 ## Como ler este relatório
 - **Passou:** o sistema respondeu como esperado. Um 403 (acesso negado) conta como passou quando o perfil não deveria ter acesso.

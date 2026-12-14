@@ -1,26 +1,26 @@
 {
   "dia": "2026-12-14",
-  "gerado_em": "2026-12-14T10:07:24-03:00",
+  "gerado_em": "2026-12-14T19:49:23-03:00",
   "ambiente_valido": true,
   "status": {
     "autenticacao": "amarelo",
-    "fornecimento-produtos": "verde",
+    "fornecimento-produtos": "amarelo",
     "mercado-negociacao-pedidos": "verde",
     "compra-demanda": "verde",
     "logistica-transporte": "verde",
-    "ux-ui": "vermelho",
-    "banco-de-dados": "verde",
+    "ux-ui": "verde",
+    "banco-de-dados": "amarelo",
     "infraestrutura": "verde"
   },
   "commits": {
     "autenticacao": 0,
-    "fornecimento-produtos": 1,
+    "fornecimento-produtos": 2,
     "mercado-negociacao-pedidos": 0,
     "compra-demanda": 0,
-    "logistica-transporte": 0,
-    "ux-ui": 0,
+    "logistica-transporte": 3,
+    "ux-ui": 10,
     "banco-de-dados": 0,
-    "infraestrutura": 0
+    "infraestrutura": 1
   },
   "verificacoes": [
     {
@@ -52,7 +52,7 @@
       "grupo": "infraestrutura",
       "titulo": "Verificação geral de prontidão (`/health/ready`)",
       "status": "passou",
-      "detalhe": "status READY, em 677 ms",
+      "detalhe": "status READY, em 799 ms",
       "como_reproduzir": ""
     },
     {
@@ -268,7 +268,7 @@
       "grupo": "fornecimento-produtos",
       "titulo": "`GET /api/v1/fornecimentos` como **administrador** (Matriz B2B Integracao / BUYER)",
       "status": "passou",
-      "detalhe": "Respondeu 200, 7 registro(s).",
+      "detalhe": "Respondeu 200, 10 registro(s).",
       "como_reproduzir": "Login como administrador, entrar em Matriz B2B Integracao / BUYER, chamar GET /api/v1/fornecimentos"
     },
     {
@@ -276,7 +276,7 @@
       "grupo": "compra-demanda",
       "titulo": "`GET /api/v1/demandas` como **administrador** (Matriz B2B Integracao / BUYER)",
       "status": "passou",
-      "detalhe": "Respondeu 200, 6 registro(s).",
+      "detalhe": "Respondeu 200, 8 registro(s).",
       "como_reproduzir": "Login como administrador, entrar em Matriz B2B Integracao / BUYER, chamar GET /api/v1/demandas"
     },
     {
@@ -284,7 +284,7 @@
       "grupo": "mercado-negociacao-pedidos",
       "titulo": "`GET /api/v1/mercado/negociacoes` como **administrador** (Matriz B2B Integracao / BUYER)",
       "status": "passou",
-      "detalhe": "Respondeu 200, 2 registro(s).",
+      "detalhe": "Respondeu 200, 9 registro(s).",
       "como_reproduzir": "Login como administrador, entrar em Matriz B2B Integracao / BUYER, chamar GET /api/v1/mercado/negociacoes"
     },
     {
@@ -292,7 +292,7 @@
       "grupo": "mercado-negociacao-pedidos",
       "titulo": "`GET /api/v1/negociacoes` como **administrador** (Matriz B2B Integracao / BUYER)",
       "status": "passou",
-      "detalhe": "Respondeu 200, 2 registro(s).",
+      "detalhe": "Respondeu 200, 9 registro(s).",
       "como_reproduzir": "Login como administrador, entrar em Matriz B2B Integracao / BUYER, chamar GET /api/v1/negociacoes"
     },
     {
@@ -364,7 +364,7 @@
       "grupo": "mercado-negociacao-pedidos",
       "titulo": "`GET /api/v1/mercado/negociacoes` como **administrador** (Matriz B2B Integracao / SUPPLIER)",
       "status": "passou",
-      "detalhe": "Respondeu 200, 7 registro(s).",
+      "detalhe": "Respondeu 200, 10 registro(s).",
       "como_reproduzir": "Login como administrador, entrar em Matriz B2B Integracao / SUPPLIER, chamar GET /api/v1/mercado/negociacoes"
     },
     {
@@ -372,7 +372,7 @@
       "grupo": "mercado-negociacao-pedidos",
       "titulo": "`GET /api/v1/negociacoes` como **administrador** (Matriz B2B Integracao / SUPPLIER)",
       "status": "passou",
-      "detalhe": "Respondeu 200, 7 registro(s).",
+      "detalhe": "Respondeu 200, 10 registro(s).",
       "como_reproduzir": "Login como administrador, entrar em Matriz B2B Integracao / SUPPLIER, chamar GET /api/v1/negociacoes"
     },
     {
@@ -380,7 +380,7 @@
       "grupo": "mercado-negociacao-pedidos",
       "titulo": "`GET /api/v1/pedidos` como **administrador** (Matriz B2B Integracao / SUPPLIER)",
       "status": "passou",
-      "detalhe": "Respondeu 200, 7 registro(s).",
+      "detalhe": "Respondeu 200, 10 registro(s).",
       "como_reproduzir": "Login como administrador, entrar em Matriz B2B Integracao / SUPPLIER, chamar GET /api/v1/pedidos"
     },
     {
@@ -396,7 +396,7 @@
       "grupo": "logistica-transporte",
       "titulo": "`GET /api/v1/logistica/entregas` como **administrador** (Matriz B2B Integracao / SUPPLIER)",
       "status": "passou",
-      "detalhe": "Respondeu 200, 2 registro(s).",
+      "detalhe": "Respondeu 200, 3 registro(s).",
       "como_reproduzir": "Login como administrador, entrar em Matriz B2B Integracao / SUPPLIER, chamar GET /api/v1/logistica/entregas"
     },
     {
@@ -404,7 +404,7 @@
       "grupo": "logistica-transporte",
       "titulo": "`GET /api/v1/logistica/solicitacoes` como **administrador** (Matriz B2B Integracao / SUPPLIER)",
       "status": "passou",
-      "detalhe": "Respondeu 200, 2 registro(s).",
+      "detalhe": "Respondeu 200, 3 registro(s).",
       "como_reproduzir": "Login como administrador, entrar em Matriz B2B Integracao / SUPPLIER, chamar GET /api/v1/logistica/solicitacoes"
     },
     {
@@ -460,7 +460,7 @@
       "grupo": "mercado-negociacao-pedidos",
       "titulo": "`GET /api/v1/pedidos` como **administrador** (Matriz B2B Integracao / TENANT_ADMIN)",
       "status": "passou",
-      "detalhe": "Respondeu 200, 7 registro(s).",
+      "detalhe": "Respondeu 200, 10 registro(s).",
       "como_reproduzir": "Login como administrador, entrar em Matriz B2B Integracao / TENANT_ADMIN, chamar GET /api/v1/pedidos"
     },
     {
@@ -532,7 +532,7 @@
       "grupo": "mercado-negociacao-pedidos",
       "titulo": "`GET /api/v1/mercado/negociacoes` como **vendedor** (Matriz B2B Integracao / SUPPLIER)",
       "status": "passou",
-      "detalhe": "Respondeu 200, 7 registro(s).",
+      "detalhe": "Respondeu 200, 10 registro(s).",
       "como_reproduzir": "Login como vendedor, entrar em Matriz B2B Integracao / SUPPLIER, chamar GET /api/v1/mercado/negociacoes"
     },
     {
@@ -540,7 +540,7 @@
       "grupo": "mercado-negociacao-pedidos",
       "titulo": "`GET /api/v1/negociacoes` como **vendedor** (Matriz B2B Integracao / SUPPLIER)",
       "status": "passou",
-      "detalhe": "Respondeu 200, 7 registro(s).",
+      "detalhe": "Respondeu 200, 10 registro(s).",
       "como_reproduzir": "Login como vendedor, entrar em Matriz B2B Integracao / SUPPLIER, chamar GET /api/v1/negociacoes"
     },
     {
@@ -548,7 +548,7 @@
       "grupo": "mercado-negociacao-pedidos",
       "titulo": "`GET /api/v1/pedidos` como **vendedor** (Matriz B2B Integracao / SUPPLIER)",
       "status": "passou",
-      "detalhe": "Respondeu 200, 7 registro(s).",
+      "detalhe": "Respondeu 200, 10 registro(s).",
       "como_reproduzir": "Login como vendedor, entrar em Matriz B2B Integracao / SUPPLIER, chamar GET /api/v1/pedidos"
     },
     {
@@ -564,7 +564,7 @@
       "grupo": "logistica-transporte",
       "titulo": "`GET /api/v1/logistica/entregas` como **vendedor** (Matriz B2B Integracao / SUPPLIER)",
       "status": "passou",
-      "detalhe": "Respondeu 200, 2 registro(s).",
+      "detalhe": "Respondeu 200, 3 registro(s).",
       "como_reproduzir": "Login como vendedor, entrar em Matriz B2B Integracao / SUPPLIER, chamar GET /api/v1/logistica/entregas"
     },
     {
@@ -572,7 +572,7 @@
       "grupo": "logistica-transporte",
       "titulo": "`GET /api/v1/logistica/solicitacoes` como **vendedor** (Matriz B2B Integracao / SUPPLIER)",
       "status": "passou",
-      "detalhe": "Respondeu 200, 2 registro(s).",
+      "detalhe": "Respondeu 200, 3 registro(s).",
       "como_reproduzir": "Login como vendedor, entrar em Matriz B2B Integracao / SUPPLIER, chamar GET /api/v1/logistica/solicitacoes"
     },
     {
@@ -604,7 +604,7 @@
       "grupo": "fornecimento-produtos",
       "titulo": "`GET /api/v1/fornecimentos` como **comprador** (Filial B2B Integracao / BUYER)",
       "status": "passou",
-      "detalhe": "Respondeu 200, 7 registro(s).",
+      "detalhe": "Respondeu 200, 10 registro(s).",
       "como_reproduzir": "Login como comprador, entrar em Filial B2B Integracao / BUYER, chamar GET /api/v1/fornecimentos"
     },
     {
@@ -620,7 +620,7 @@
       "grupo": "mercado-negociacao-pedidos",
       "titulo": "`GET /api/v1/mercado/negociacoes` como **comprador** (Filial B2B Integracao / BUYER)",
       "status": "passou",
-      "detalhe": "Respondeu 200, 7 registro(s).",
+      "detalhe": "Respondeu 200, 10 registro(s).",
       "como_reproduzir": "Login como comprador, entrar em Filial B2B Integracao / BUYER, chamar GET /api/v1/mercado/negociacoes"
     },
     {
@@ -628,7 +628,7 @@
       "grupo": "mercado-negociacao-pedidos",
       "titulo": "`GET /api/v1/negociacoes` como **comprador** (Filial B2B Integracao / BUYER)",
       "status": "passou",
-      "detalhe": "Respondeu 200, 7 registro(s).",
+      "detalhe": "Respondeu 200, 10 registro(s).",
       "como_reproduzir": "Login como comprador, entrar em Filial B2B Integracao / BUYER, chamar GET /api/v1/negociacoes"
     },
     {
@@ -636,7 +636,7 @@
       "grupo": "mercado-negociacao-pedidos",
       "titulo": "`GET /api/v1/pedidos` como **comprador** (Filial B2B Integracao / BUYER)",
       "status": "passou",
-      "detalhe": "Respondeu 200, 6 registro(s).",
+      "detalhe": "Respondeu 200, 10 registro(s).",
       "como_reproduzir": "Login como comprador, entrar em Filial B2B Integracao / BUYER, chamar GET /api/v1/pedidos"
     },
     {
@@ -652,7 +652,7 @@
       "grupo": "logistica-transporte",
       "titulo": "`GET /api/v1/logistica/entregas` como **comprador** (Filial B2B Integracao / BUYER)",
       "status": "passou",
-      "detalhe": "Respondeu 200, 2 registro(s).",
+      "detalhe": "Respondeu 200, 3 registro(s).",
       "como_reproduzir": "Login como comprador, entrar em Filial B2B Integracao / BUYER, chamar GET /api/v1/logistica/entregas"
     },
     {
@@ -660,7 +660,7 @@
       "grupo": "logistica-transporte",
       "titulo": "`GET /api/v1/logistica/solicitacoes` como **comprador** (Filial B2B Integracao / BUYER)",
       "status": "passou",
-      "detalhe": "Respondeu 200, 2 registro(s).",
+      "detalhe": "Respondeu 200, 3 registro(s).",
       "como_reproduzir": "Login como comprador, entrar em Filial B2B Integracao / BUYER, chamar GET /api/v1/logistica/solicitacoes"
     },
     {
@@ -684,7 +684,7 @@
       "grupo": "fornecimento-produtos",
       "titulo": "`GET /api/v1/fornecimentos` como **comprador** (Matriz B2B Integracao / BUYER)",
       "status": "passou",
-      "detalhe": "Respondeu 200, 7 registro(s).",
+      "detalhe": "Respondeu 200, 10 registro(s).",
       "como_reproduzir": "Login como comprador, entrar em Matriz B2B Integracao / BUYER, chamar GET /api/v1/fornecimentos"
     },
     {
@@ -692,7 +692,7 @@
       "grupo": "compra-demanda",
       "titulo": "`GET /api/v1/demandas` como **comprador** (Matriz B2B Integracao / BUYER)",
       "status": "passou",
-      "detalhe": "Respondeu 200, 6 registro(s).",
+      "detalhe": "Respondeu 200, 8 registro(s).",
       "como_reproduzir": "Login como comprador, entrar em Matriz B2B Integracao / BUYER, chamar GET /api/v1/demandas"
     },
     {
@@ -700,7 +700,7 @@
       "grupo": "mercado-negociacao-pedidos",
       "titulo": "`GET /api/v1/mercado/negociacoes` como **comprador** (Matriz B2B Integracao / BUYER)",
       "status": "passou",
-      "detalhe": "Respondeu 200, 2 registro(s).",
+      "detalhe": "Respondeu 200, 9 registro(s).",
       "como_reproduzir": "Login como comprador, entrar em Matriz B2B Integracao / BUYER, chamar GET /api/v1/mercado/negociacoes"
     },
     {
@@ -708,7 +708,7 @@
       "grupo": "mercado-negociacao-pedidos",
       "titulo": "`GET /api/v1/negociacoes` como **comprador** (Matriz B2B Integracao / BUYER)",
       "status": "passou",
-      "detalhe": "Respondeu 200, 2 registro(s).",
+      "detalhe": "Respondeu 200, 9 registro(s).",
       "como_reproduzir": "Login como comprador, entrar em Matriz B2B Integracao / BUYER, chamar GET /api/v1/negociacoes"
     },
     {
@@ -892,7 +892,7 @@
       "grupo": "ux-ui",
       "titulo": "Tela de Produtos e Fornecimentos usa a API real",
       "status": "passou",
-      "detalhe": "/fornecimentos: GET /api/fornecimentos 200, GET /api/produtos 200",
+      "detalhe": "/fornecimentos: GET /api/demandas/abertas 200, GET /api/fornecimentos 200, GET /api/produtos 200",
       "como_reproduzir": ""
     },
     {
@@ -900,7 +900,7 @@
       "grupo": "ux-ui",
       "titulo": "Tela de Mercado usa a API real",
       "status": "passou",
-      "detalhe": "/mercado/fornecedor: GET /api/mercado/produtos/d859f4e0-d5a4-4d13-bb63-3596a739b384/balanco 200, GET /api/mercado/sugestoes-leilao 200, GET /api/produtos 200; /mercado/negociacoes: GET /api/mercado/negociacoes 200, GET /api/produtos 200; /mercado/negociacoes: GET /api/mercado/negociacoes 200, GET /a",
+      "detalhe": "/mercado/fornecedor: GET /api/mercado/produtos/38ae89a7-d69c-4f8b-babf-37f55a6fa1a9/balanco 200, GET /api/mercado/sugestoes-leilao 200, GET /api/produtos 200; /mercado/negociacoes: GET /api/mercado/negociacoes 200, GET /api/produtos 200; /mercado/negociacoes: GET /api/mercado/negociacoes 200, GET /a",
       "como_reproduzir": ""
     },
     {
@@ -947,8 +947,8 @@
       "id": "portal:valores-invalidos",
       "grupo": "ux-ui",
       "titulo": "Telas sem valores quebrados (NaN, undefined)",
-      "status": "falhou",
-      "detalhe": "/mercado/negociacoes (vendedor): NaN/NaN/NaN, NaN:NaN; /mercado/negociacoes (comprador): NaN/NaN/NaN, NaN:NaN; /mercado/produtos/6024d273-e1fb-4e05-b8b9-27110b9812ec/ofertas (comprador): NaN,NaN",
+      "status": "passou",
+      "detalhe": "11 telas abertas, nenhuma com valor quebrado.",
       "como_reproduzir": "Abrir as telas indicadas e procurar por NaN nos preços e nas datas"
     },
     {
@@ -1068,7 +1068,7 @@
       "grupo": "infraestrutura",
       "titulo": "Verificação de saúde responde em menos de 2 s",
       "status": "passou",
-      "detalhe": "mediana de 209 ms em 8 chamadas",
+      "detalhe": "mediana de 231 ms em 8 chamadas",
       "como_reproduzir": ""
     },
     {
@@ -1124,7 +1124,7 @@
       "grupo": "banco-de-dados",
       "titulo": "Banco recriado do zero na ordem do deploy da AWS (30 scripts)",
       "status": "passou",
-      "detalhe": "BDSD 23bbfac + Infra f0e866e; com erro: nenhum",
+      "detalhe": "BDSD 23bbfac + Infra 0faafb9; com erro: nenhum",
       "como_reproduzir": "bash qa-diario/banco/recriar_banco.sh <pasta>"
     },
     {
@@ -1294,6 +1294,54 @@
       "status": "passou",
       "detalhe": "além da matriz: nada",
       "como_reproduzir": ""
+    },
+    {
+      "id": "infrabd:copias-entre-schemas",
+      "grupo": "banco-de-dados",
+      "titulo": "Sem tabelas provisórias que copiam dados de outro schema (migrations 011 e 014)",
+      "status": "aviso",
+      "detalhe": "mercado.produto repete public.produto; mercado.oferta repete public.fornecimento; mercado.demanda repete public.demanda; negociacao.negociacao repete demanda, oferta e pedido; negociacao.oferta_leilao repete oferta, pedido e lote",
+      "como_reproduzir": "qa-diario/banco/duplicidade.sql no banco recriado"
+    },
+    {
+      "id": "infrabd:indices-repetidos",
+      "grupo": "banco-de-dados",
+      "titulo": "Sem índices iguais na mesma tabela",
+      "status": "aviso",
+      "detalhe": "usuarios.tenant_member: usuarios.ak_tenant_member_id_tenant_id = usuarios.uq_tenant_member_id_tenant_id",
+      "como_reproduzir": "qa-diario/banco/duplicidade.sql no banco recriado"
+    },
+    {
+      "id": "dup:pedido-repetido",
+      "grupo": "mercado-negociacao-pedidos",
+      "titulo": "Nenhuma negociação tem dois pedidos para o mesmo fornecimento",
+      "status": "passou",
+      "detalhe": "18 pedidos conferidos; repetidos: nenhum",
+      "como_reproduzir": "GET /api/v1/pedidos, todas as páginas"
+    },
+    {
+      "id": "dup:entrega-repetida",
+      "grupo": "logistica-transporte",
+      "titulo": "Nenhum pedido tem entrega repetida na mesma tentativa",
+      "status": "passou",
+      "detalhe": "3 entregas conferidas; repetidas: nenhuma",
+      "como_reproduzir": "GET /api/v1/logistica/entregas, todas as páginas"
+    },
+    {
+      "id": "dup:oferta-divergente",
+      "grupo": "mercado-negociacao-pedidos",
+      "titulo": "Preço e quantidade das ofertas iguais em Fornecimentos e no Mercado",
+      "status": "passou",
+      "detalhe": "8 ofertas comparadas; diferentes: nenhuma",
+      "como_reproduzir": "Comparar GET /api/v1/fornecimentos com GET /api/v1/mercado/produtos/{id}/ofertas, como comprador"
+    },
+    {
+      "id": "dup:oferta-ausente",
+      "grupo": "fornecimento-produtos",
+      "titulo": "Toda oferta ativa de Fornecimentos aparece no Mercado",
+      "status": "aviso",
+      "detalhe": "12 ofertas ativas; ausentes no Mercado: 3d238c7c (unidade kg); 4fa4896a (unidade kg); 9f91de13 (unidade pacote); fb71f150 (unidade pacote). 4 com unidade fora do contrato (KG, TON, UN, CX, L), que o Mercado recusa (issue #61 do Mercado)",
+      "como_reproduzir": "Comparar GET /api/v1/fornecimentos com GET /api/v1/mercado/produtos/{id}/ofertas, como comprador"
     }
   ]
 }

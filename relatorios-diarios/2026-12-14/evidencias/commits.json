@@ -1,5 +1,5 @@
 {
-  "coletado_em": "2026-12-14T10:06:45-03:00",
+  "coletado_em": "2026-12-14T19:46:03-03:00",
   "dia": "2026-12-14",
   "grupos": {
     "autenticacao": {
@@ -11,7 +11,7 @@
           "numero": 47,
           "titulo": "[Fornecimento e Produtos] Primeiro acesso com senha temporária (ERR-AUTH-011) não redireciona para troca de senha",
           "aberta": "2026-12-08T00:30:58Z",
-          "fechada": null,
+          "fechada": "2026-12-14T13:33:52Z",
           "autor": "rafaelcnoleto",
           "url": "https://github.com/Matheus-Allvz/Identity-Service/issues/47"
         },
@@ -64,6 +64,14 @@
     "fornecimento-produtos": {
       "repo": "davicalvarenga/Sistema-MicServ-SD",
       "commits": [
+        {
+          "autor": "Davi Coelho de Alvarenga",
+          "data": "2026-12-14T14:38:26Z",
+          "mensagem": "Adiciona a matriz de rastreabilidade de Produtos e Fornecimentos (#76)",
+          "merge": false,
+          "sha": "cb7f12b",
+          "hora": "11:38"
+        },
         {
           "autor": "Davi Coelho de Alvarenga",
           "data": "2026-12-14T10:42:37Z",
@@ -341,8 +349,8 @@
         }
       ],
       "ultimo": {
-        "data": "2026-12-14T10:42:37Z",
-        "sha": "398ecf3"
+        "data": "2026-12-14T14:38:26Z",
+        "sha": "cb7f12b"
       }
     },
     "mercado-negociacao-pedidos": {
@@ -350,6 +358,14 @@
       "commits": [],
       "erro": null,
       "issues": [
+        {
+          "numero": 65,
+          "titulo": "[QA] Negociação responde 404 sem aviso de espera logo depois de abrir a venda direta",
+          "aberta": "2026-12-14T21:14:57Z",
+          "fechada": null,
+          "autor": "1kookieh",
+          "url": "https://github.com/brunnoalexcson/portal-b2b-mercado-negociacao-pedidos/issues/65"
+        },
         {
           "numero": 64,
           "titulo": "Negociação: deploy ainda no modelo de 27/11 (app1 e app2 ao mesmo tempo e sem Trivy)",
@@ -362,7 +378,7 @@
           "numero": 63,
           "titulo": "[QA] Sem rota para retirar oferta de teste e sem limpeza de pedidos e negociações na AWS",
           "aberta": "2026-12-10T19:41:32Z",
-          "fechada": null,
+          "fechada": "2026-12-14T21:14:55Z",
           "autor": "1kookieh",
           "url": "https://github.com/brunnoalexcson/portal-b2b-mercado-negociacao-pedidos/issues/63"
         },
@@ -370,7 +386,7 @@
           "numero": 62,
           "titulo": "[QA] Demanda recém-criada responde 404/422 no Mercado por alguns segundos",
           "aberta": "2026-12-10T19:41:30Z",
-          "fechada": null,
+          "fechada": "2026-12-14T21:14:52Z",
           "autor": "1kookieh",
           "url": "https://github.com/brunnoalexcson/portal-b2b-mercado-negociacao-pedidos/issues/62"
         },
@@ -378,7 +394,7 @@
           "numero": 61,
           "titulo": "[QA] Oferta criada em POST /fornecimentos não aparece na vitrine do Mercado nem abre negociação",
           "aberta": "2026-12-10T19:41:29Z",
-          "fechada": null,
+          "fechada": "2026-12-14T21:14:49Z",
           "autor": "1kookieh",
           "url": "https://github.com/brunnoalexcson/portal-b2b-mercado-negociacao-pedidos/issues/61"
         },
@@ -730,6 +746,14 @@
       "erro": null,
       "issues": [
         {
+          "numero": 45,
+          "titulo": "[QA] Demandas abertas: produtoId fora do formato UUID responde 200 e o resumo ecoa o valor enviado",
+          "aberta": "2026-12-14T21:14:58Z",
+          "fechada": null,
+          "autor": "1kookieh",
+          "url": "https://github.com/LuccaStuart/portal-b2b-compra-demanda/issues/45"
+        },
+        {
           "numero": 39,
           "titulo": "[QA] Exemplos de evento de demanda em comum/contratos usam ids que não são UUID e o schema do Mercado rejeita",
           "aberta": "2026-12-08T14:13:20Z",
@@ -937,9 +961,42 @@
     },
     "logistica-transporte": {
       "repo": "ArrozbR/portal-b2b-logistica-transporte",
-      "commits": [],
+      "commits": [
+        {
+          "autor": "ArrozbR",
+          "data": "2026-12-14T19:00:37Z",
+          "mensagem": "docs: situação de 14/12 (domínio oficial da AWS, rodada 5 do QA e fluxo do Pedidos até FRETE_SELECIONADO)",
+          "merge": false,
+          "sha": "326d31e",
+          "hora": "16:00"
+        },
+        {
+          "autor": "ArrozbR",
+          "data": "2026-12-14T19:00:36Z",
+          "mensagem": "chore: deploy falha quando nenhuma instância da AWS está ligada (modelo do kit)",
+          "merge": false,
+          "sha": "98012ca",
+          "hora": "16:00"
+        },
+        {
+          "autor": "ArrozbR",
+          "data": "2026-12-14T19:00:34Z",
+          "mensagem": "feat: filtro e campo produto_id na lista de entregas (issue #9, ESP-LOG-001 1.16)",
+          "merge": false,
+          "sha": "29dff75",
+          "hora": "16:00"
+        }
+      ],
       "erro": null,
       "issues": [
+        {
+          "numero": 9,
+          "titulo": "Filtro e campo produto_id em GET /api/v1/logistica/entregas",
+          "aberta": "2026-12-14T17:37:15Z",
+          "fechada": "2026-12-14T19:25:22Z",
+          "autor": "gvicentte",
+          "url": "https://github.com/ArrozbR/portal-b2b-logistica-transporte/issues/9"
+        },
         {
           "numero": 8,
           "titulo": "[QA] BUG-AWS-LOG-001 (Crítico): HTTP 500 na AWS de integração nas rotas de Logística e Transportadoras (status RECUSADO)",
@@ -1006,20 +1063,125 @@
         }
       ],
       "ultimo": {
-        "data": "2026-12-10T20:14:40Z",
-        "sha": "1bcbf7d"
+        "data": "2026-12-14T19:00:37Z",
+        "sha": "326d31e"
       }
     },
     "ux-ui": {
       "repo": "HugoParzival007/portal-b2b-UI-UX",
-      "commits": [],
+      "commits": [
+        {
+          "autor": "Eduardo Souza",
+          "data": "2026-12-14T21:17:05Z",
+          "mensagem": "Merge branch 'main' para integrar atualizações recentes e resolver conflitos",
+          "merge": true,
+          "sha": "3ff9f60",
+          "hora": "18:17"
+        },
+        {
+          "autor": "HugoParzival007",
+          "data": "2026-12-14T21:13:24Z",
+          "mensagem": "Merge pull request #42 from HugoParzival007/fix/issue-38-comprar-preco-anunciado",
+          "merge": true,
+          "sha": "41c612f",
+          "hora": "18:13"
+        },
+        {
+          "autor": "Eduardo Souza",
+          "data": "2026-12-14T21:07:27Z",
+          "mensagem": "Ajuste da coluna Unidade na tela de Produtos",
+          "merge": false,
+          "sha": "1660857",
+          "hora": "18:07"
+        },
+        {
+          "autor": "HugoParzival007",
+          "data": "2026-12-14T20:58:29Z",
+          "mensagem": "feat(mercado): botão \"Comprar\" na vitrine e preço anunciado fora da lista de propostas (issue #38)",
+          "merge": false,
+          "sha": "d1ed474",
+          "hora": "17:58"
+        },
+        {
+          "autor": "HugoParzival007",
+          "data": "2026-12-14T20:45:51Z",
+          "mensagem": "Merge pull request #41 from HugoParzival007/fix/issue-36-demandas-abertas",
+          "merge": true,
+          "sha": "df6548f",
+          "hora": "17:45"
+        },
+        {
+          "autor": "HugoParzival007",
+          "data": "2026-12-14T20:43:30Z",
+          "mensagem": "feat(fornecimentos): demandas abertas para o fornecedor e categorias do catálogo real (issue #36)",
+          "merge": false,
+          "sha": "169d07f",
+          "hora": "17:43"
+        },
+        {
+          "autor": "HugoParzival007",
+          "data": "2026-12-14T20:35:29Z",
+          "mensagem": "Merge pull request #40 from HugoParzival007/fix/issue-37-sessao-401",
+          "merge": true,
+          "sha": "9f9ac90",
+          "hora": "17:35"
+        },
+        {
+          "autor": "HugoParzival007",
+          "data": "2026-12-14T20:29:24Z",
+          "mensagem": "fix(auth): sessão revogada no Identity apaga o cookie e leva ao login (issue #37)",
+          "merge": false,
+          "sha": "9dfdf2f",
+          "hora": "17:29"
+        },
+        {
+          "autor": "HugoParzival007",
+          "data": "2026-12-14T20:18:03Z",
+          "mensagem": "Merge pull request #39 from HugoParzival007/fix/issue-35-mercado-campos",
+          "merge": true,
+          "sha": "372bdcd",
+          "hora": "17:18"
+        },
+        {
+          "autor": "HugoParzival007",
+          "data": "2026-12-14T20:12:51Z",
+          "mensagem": "fix(mercado,pedidos): campos da API no Mercado, 422 do Pedidos e duração em minutos (issue #35)",
+          "merge": false,
+          "sha": "e161846",
+          "hora": "17:12"
+        }
+      ],
       "erro": null,
       "issues": [
+        {
+          "numero": 43,
+          "titulo": "Admin da plataforma fica preso na tela de escolha de empresa",
+          "aberta": "2026-12-14T22:33:58Z",
+          "fechada": null,
+          "autor": "Matheus-Allvz",
+          "url": "https://github.com/HugoParzival007/portal-b2b-UI-UX/issues/43"
+        },
+        {
+          "numero": 38,
+          "titulo": "Vitrine e venda direta: botão \"Comprar\" e preço anunciado fora da lista de propostas",
+          "aberta": "2026-12-14T17:05:39Z",
+          "fechada": "2026-12-14T21:13:26Z",
+          "autor": "CaioA34",
+          "url": "https://github.com/HugoParzival007/portal-b2b-UI-UX/issues/38"
+        },
+        {
+          "numero": 37,
+          "titulo": "[Identity] Gestão de usuários: rotas novas, erros novos e renovação do token no 401",
+          "aberta": "2026-12-14T16:18:34Z",
+          "fechada": null,
+          "autor": "Matheus-Allvz",
+          "url": "https://github.com/HugoParzival007/portal-b2b-UI-UX/issues/37"
+        },
         {
           "numero": 36,
           "titulo": "Demandas abertas na tela do fornecedor e categorias do catálogo real",
           "aberta": "2026-12-14T10:37:16Z",
-          "fechada": null,
+          "fechada": "2026-12-14T20:45:53Z",
           "autor": "davicalvarenga",
           "url": "https://github.com/HugoParzival007/portal-b2b-UI-UX/issues/36"
         },
@@ -1027,7 +1189,7 @@
           "numero": 35,
           "titulo": "Portal: telas do Mercado com campos diferentes da API (NaN), proxy do Pedidos trocando o 422 e duração do leilão em minutos",
           "aberta": "2026-12-14T00:11:54Z",
-          "fechada": null,
+          "fechada": "2026-12-14T20:18:04Z",
           "autor": "brunnoalexcson",
           "url": "https://github.com/HugoParzival007/portal-b2b-UI-UX/issues/35"
         },
@@ -1145,8 +1307,8 @@
         }
       ],
       "ultimo": {
-        "data": "2026-12-12T17:34:54Z",
-        "sha": "d15b935"
+        "data": "2026-12-14T21:17:05Z",
+        "sha": "3ff9f60"
       }
     },
     "banco-de-dados": {
@@ -1154,6 +1316,14 @@
       "commits": [],
       "erro": null,
       "issues": [
+        {
+          "numero": 40,
+          "titulo": "Identity: Pedido 1 da gestão de usuários (migração AddUserManagement), ambiente integracao",
+          "aberta": "2026-12-14T16:18:32Z",
+          "fechada": null,
+          "autor": "Matheus-Allvz",
+          "url": "https://github.com/zzMaverick/BDSD/issues/40"
+        },
         {
           "numero": 35,
           "titulo": "Trilha de auditoria (022): o login de migração pode desligar a gravação",
@@ -1322,9 +1492,26 @@
     },
     "infraestrutura": {
       "repo": "Printf-PedroCardoso/portal-b2b-kit-infra",
-      "commits": [],
+      "commits": [
+        {
+          "autor": "Flaelisnanda Dacio",
+          "data": "2026-12-14T20:02:23Z",
+          "mensagem": "feat(infra): adiciona topico compactado usuario_atualizado (issue #20)",
+          "merge": false,
+          "sha": "0faafb9",
+          "hora": "17:02"
+        }
+      ],
       "erro": null,
       "issues": [
+        {
+          "numero": 20,
+          "titulo": "Identity: criar o tópico usuario_atualizado (compactado, como empresa_atualizada)",
+          "aberta": "2026-12-14T16:18:33Z",
+          "fechada": null,
+          "autor": "Matheus-Allvz",
+          "url": "https://github.com/Printf-PedroCardoso/portal-b2b-kit-infra/issues/20"
+        },
         {
           "numero": 19,
           "titulo": "Portal: PEDIDOS_BASE_URL no app1/app2 e redirecionamento de /pedidos para :8080",
@@ -1463,8 +1650,8 @@
         }
       ],
       "ultimo": {
-        "data": "2026-12-11T03:00:47Z",
-        "sha": "f0e866e"
+        "data": "2026-12-14T20:02:23Z",
+        "sha": "0faafb9"
       }
     }
   }
