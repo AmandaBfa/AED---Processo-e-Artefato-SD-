@@ -1,0 +1,184 @@
+{
+  "coletado_em": "2026-12-13T23:02:59-03:00",
+  "dia": "2026-12-13",
+  "grupos": {
+    "autenticacao": {
+      "repo": "Matheus-Allvz/Identity-Service",
+      "commits": [],
+      "erro": null,
+      "ultimo": {
+        "data": "2026-12-10T15:34:15Z",
+        "sha": "26f2fe5"
+      }
+    },
+    "fornecimento-produtos": {
+      "repo": "davicalvarenga/Sistema-MicServ-SD",
+      "commits": [],
+      "erro": null,
+      "ultimo": {
+        "data": "2026-12-10T21:59:45Z",
+        "sha": "f11dc5d"
+      }
+    },
+    "mercado-negociacao-pedidos": {
+      "repo": "brunnoalexcson/portal-b2b-mercado-negociacao-pedidos",
+      "commits": [
+        {
+          "autor": "Brunno Alexcson",
+          "data": "2026-12-13T22:31:41Z",
+          "mensagem": "feat(mercado): duração do leilão em minutos no aceite que fecha o lote (DG-73, ESP v0.23)",
+          "merge": false,
+          "sha": "0c38e19",
+          "hora": "19:31"
+        },
+        {
+          "autor": "^Vdev-danielJunio",
+          "data": "2026-12-13T20:55:29Z",
+          "mensagem": "docs(pedidos): fluxo na AWS até FRETE_SELECIONADO pelo portal [skip ci]",
+          "merge": false,
+          "sha": "e49f997",
+          "hora": "17:55"
+        },
+        {
+          "autor": "^Vdev-danielJunio",
+          "data": "2026-12-13T20:46:51Z",
+          "mensagem": "docs(pedidos): #42 uso de IA, testes manuais e fluxo completo na AWS no relatório técnico [skip ci]",
+          "merge": false,
+          "sha": "d4507b4",
+          "hora": "17:46"
+        },
+        {
+          "autor": "Caio Almeida",
+          "data": "2026-12-13T19:48:34Z",
+          "mensagem": "docs(negociacao): #42 validação operacional e principais decisões no relatório técnico",
+          "merge": false,
+          "sha": "264865b",
+          "hora": "16:48"
+        },
+        {
+          "autor": "Brunno Alexcson",
+          "data": "2026-12-13T19:29:44Z",
+          "mensagem": "Merge origin/main: resolve conflito no relatório técnico (#42) [skip ci]",
+          "merge": true,
+          "sha": "defedd1",
+          "hora": "16:29"
+        },
+        {
+          "autor": "Brunno Alexcson",
+          "data": "2026-12-13T19:27:18Z",
+          "mensagem": "docs(mercado): fluxo completo na AWS no relatório técnico do grupo (#42)",
+          "merge": false,
+          "sha": "efd4aea",
+          "hora": "16:27"
+        },
+        {
+          "autor": "Caio Almeida",
+          "data": "2026-12-13T19:21:36Z",
+          "mensagem": "docs(negociacao): #46 D61 registra o CA-58 como não atendido (ESP v1.15)",
+          "merge": false,
+          "sha": "ae0c059",
+          "hora": "16:21"
+        },
+        {
+          "autor": "Caio Almeida",
+          "data": "2026-12-13T19:21:36Z",
+          "mensagem": "ci(negociacao): #64 deploy no modelo atual do kit",
+          "merge": false,
+          "sha": "bae8a8c",
+          "hora": "16:21"
+        }
+      ],
+      "erro": null,
+      "ultimo": {
+        "data": "2026-12-13T22:31:41Z",
+        "sha": "0c38e19"
+      }
+    },
+    "compra-demanda": {
+      "repo": "LuccaStuart/portal-b2b-compra-demanda",
+      "commits": [
+        {
+          "autor": "Matheus Caetano",
+          "data": "2026-12-13T16:29:23Z",
+          "mensagem": "Merge pull request #44 from LuccaStuart/feat/demandas-abertas-tenant-admin",
+          "merge": true,
+          "sha": "c86753d",
+          "hora": "13:29"
+        },
+        {
+          "autor": "Matheus Caetano",
+          "data": "2026-12-13T16:28:12Z",
+          "mensagem": "docs: rotulo das demandas abertas no README",
+          "merge": false,
+          "sha": "90c3372",
+          "hora": "13:28"
+        },
+        {
+          "autor": "Matheus Caetano",
+          "data": "2026-12-13T16:10:08Z",
+          "mensagem": "docs: TENANT_ADMIN nas demandas abertas",
+          "merge": false,
+          "sha": "4b4debb",
+          "hora": "13:10"
+        },
+        {
+          "autor": "Matheus Caetano",
+          "data": "2026-12-13T16:10:08Z",
+          "mensagem": "test(demanda): TENANT_ADMIN nas demandas abertas",
+          "merge": false,
+          "sha": "c1096dc",
+          "hora": "13:10"
+        },
+        {
+          "autor": "Matheus Caetano",
+          "data": "2026-12-13T16:10:08Z",
+          "mensagem": "feat(demanda): TENANT_ADMIN tambem consulta as demandas abertas",
+          "merge": false,
+          "sha": "2edc01d",
+          "hora": "13:10"
+        }
+      ],
+      "erro": null,
+      "ultimo": {
+        "data": "2026-12-13T16:29:23Z",
+        "sha": "c86753d"
+      }
+    },
+    "logistica-transporte": {
+      "repo": "ArrozbR/portal-b2b-logistica-transporte",
+      "commits": [],
+      "erro": null,
+      "ultimo": {
+        "data": "2026-12-10T20:14:40Z",
+        "sha": "1bcbf7d"
+      }
+    },
+    "ux-ui": {
+      "repo": "HugoParzival007/portal-b2b-UI-UX",
+      "commits": [],
+      "erro": null,
+      "ultimo": {
+        "data": "2026-12-12T17:34:54Z",
+        "sha": "d15b935"
+      }
+    },
+    "banco-de-dados": {
+      "repo": "zzMaverick/BDSD",
+      "commits": [],
+      "erro": null,
+      "ultimo": {
+        "data": "2026-12-10T22:34:52Z",
+        "sha": "23bbfac"
+      }
+    },
+    "infraestrutura": {
+      "repo": "Printf-PedroCardoso/portal-b2b-kit-infra",
+      "commits": [],
+      "erro": null,
+      "ultimo": {
+        "data": "2026-12-11T03:00:47Z",
+        "sha": "f0e866e"
+      }
+    }
+  }
+}
