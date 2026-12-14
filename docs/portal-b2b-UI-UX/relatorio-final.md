@@ -1,47 +1,46 @@
 # Status Report — Testes do Frontend (Portal B2B UX/UI)
 
-**Grupo:** Testes / QA · **Entrega testada:** frontend do Portal B2B (grupo de UX/UI) · **Reteste:** 13/12/2026, sobre os 10 commits de 10/12 (20h08) a 12/12 (`4816845` a `d15b935`) · **Teste manual no site oficial:** 13/12/2026, com as 4 contas · **Rodadas anteriores:** 29/11, 06/12, 07/12, 08/12 (AWS) e 10/12 (site oficial)
+**Grupo:** Testes / QA · **Entrega testada:** frontend do Portal B2B (grupo de UX/UI) · **Reteste:** 14/12/2026, sobre os PRs #39 a #42 do Hugo e o commit `1660857` (até `3ff9f60`) · **Teste manual no site oficial:** 14/12/2026 · **Rodadas anteriores:** 29/11, 06/12, 07/12, 08/12 (AWS), 10/12 e 13/12 (site oficial)
 
 **Responsável pela auditoria:** Lavínia Maria Moreira Silva
 
-**Endereço avaliado:** https://portal-b2b.printf-pedro.com.br (site oficial, publica o commit `d15b935`, com todos os repasses ligados: Identity, Logística, Demandas, Pedidos, Produtos, Fornecimentos, Mercado e Negociação). O endereço do ALB na AWS foi recusado pelo navegador por certificado de outro nome; o site oficial aponta para o mesmo ambiente.
+**Endereço avaliado:** https://portal-b2b.printf-pedro.com.br (site oficial, ambiente AWS de integração, publica o commit `3ff9f60`, com todos os repasses ligados).
 
-Versão em PDF: [`status-report-testes-frontend.pdf`](status-report-testes-frontend.pdf) · Análise dos commits: [`analise-commits-10-a-12-12.md`](analise-commits-10-a-12-12.md) · Teste no site oficial: [`teste-manual-site-oficial-13-12.md`](teste-manual-site-oficial-13-12.md)
+Versão em PDF: [`status-report-testes-frontend.pdf`](status-report-testes-frontend.pdf) · Análise dos commits: [`analise-commits-14-12.md`](analise-commits-14-12.md) · Teste no site oficial: [`teste-manual-site-oficial-14-12.md`](teste-manual-site-oficial-14-12.md)
 
 ## 1. Resumo
 
 | Item | Status | Situação |
 |---|---|---|
-| **Status geral** | 🟡 AMARELO | Todo o portal usa dados reais: o modo demonstração e a faixa de “dados fictícios” saíram (F-12 e F-19 corrigidas). Mas o Mercado, ligado à API real em 11/12, mostra preço “R$ NaN,NaN” e datas “NaN” (F-26, alta), além de erros em produtos que o Mercado não conhece (F-27) e no preço inicial do leilão (F-28) |
-| Teste manual no site oficial | 🟡 AMARELO | 35 passos com as 4 contas: 20 OK, 9 OK com observação, 5 falharam (F-09, F-26, F-27 e F-28) e 1 a confirmar (comprador pode editar e excluir produtos do catálogo) |
-| Dados fictícios | 🟢 VERDE | Nenhum. Mercado e Negociações passaram aos serviços reais; NG-2048, FR-1084 e PD-4578 foram removidas |
-| Novidades de 11 e 12/12 | 🟡 AMARELO | Casos N13: 6 de 10. Passam login no servidor, faixa removida, menu por perfil, rotas antigas removidas, troca de escopo e 320 px; falham os 4 casos do Mercado |
-| Troca de escopo (novo) | 🟢 VERDE | O administrador troca de papel pelo menu da conta, sem novo login, e o papel continua depois de recarregar |
-| Celular em 320 px | 🟢 VERDE | 13 telas sem rolagem lateral (F-15 corrigida) |
-| Login | 🟢 VERDE | As 4 contas entram e saem; `next` funciona; sem sessão, os arquivos internos respondem 401. Continua a F-09 (campos vazios) |
-| Qualidade do produto (66 critérios) | ⚪ NÃO MEDIDA | Os roteiros dependem do modo demo, removido de vez em `d15b935`. Última medição: 99,2% em 07/12 |
+| **Status geral** | 🟢 VERDE | A falha alta da rodada anterior foi corrigida: o Mercado mostra preço e datas (F-26). O filtro de categoria usa o catálogo real (F-22), e chegaram “Comprar”, “Demandas abertas”, o quadro do preço anunciado e o tratamento de sessão revogada. Ficam só pendências de média e baixa prioridade, entre elas uma nova: categoria repetida no filtro (F-31) |
+| Teste manual no site oficial | 🟡 AMARELO | 17 passos: 13 OK, 2 OK com observação e 2 falharam (F-28 e F-31) |
+| Novidades de 14/12 | 🟢 VERDE | Casos N14: 6 de 7 (eram 0 de 7 na versão de 13/12). Só falha a F-31 |
+| Novidades de 11 e 12/12 | 🟢 VERDE | Casos N13: 8 de 10 (eram 6). Continuam F-28 e a parte da tela da F-27 |
+| Mercado | 🟡 AMARELO | Preço e datas corretos; falta o rótulo do preço inicial do leilão (F-28) e a vitrine inicial vazia (F-27) |
+| Celular em 320 px | 🟢 VERDE | 7 telas novas ou alteradas sem rolagem lateral |
+| Login e sessão | 🟢 VERDE | Sessão revogada no Identity volta ao login (N14-06). Continua a F-09 (campos vazios) |
+| Testes do próprio projeto | 🟢 VERDE | 67 de 67 (eram 63) |
+| Qualidade do produto (66 critérios) | ⚪ NÃO MEDIDA | Os roteiros dependem do modo demo, removido em 12/12. Última medição: 99,2% em 07/12 |
 
-**Pendências para a apresentação:** Mercado com NaN (F-26), produtos sem Mercado (F-27), preço inicial do leilão (F-28), filtro de categoria (F-22), tabela de cargas (F-24), textos técnicos e ambíguos (F-23, F-25 e F-29), acessibilidade e idioma do mapa (F-08 e F-16), mapa dependente de internet externa (F-07) e login com campos vazios (F-09).
+**Pendências para a apresentação:** categoria repetida no filtro (F-31), preço inicial do leilão (F-28), vitrine inicial vazia (F-27), tabela de cargas (F-24), textos técnicos e ambíguos (F-23, F-25 e F-29), mapa (F-07, F-08 e F-16) e login com campos vazios (F-09).
 
-**Pendências internas:** README e testes do projeto desatualizados (F-30); roteiros do QA que dependiam do modo demo precisam ser refeitos com serviços simulados.
+**Pendências internas:** README do projeto (F-30), `.patch` na raiz (F-21) e roteiros do QA que dependiam do modo demo.
 
 ## 2. Indicadores
 
-| Conformidade | Passos no site oficial | Contas testadas | Falhas novas em 13/12 | Corrigidas ou encerradas em 13/12 | Pendências abertas |
-|:---:|:---:|:---:|:---:|:---:|:---:|
-| **não medida** (última: 99,2%) | **29 de 35** OK ou OK com observação | **4 de 4** | **5** (F-26 a F-30) | **6** (F-12, F-15 e F-19 corrigidas; F-13, F-14 e F-18 encerradas) | **14** |
+| Conformidade | Passos no site oficial | Falhas novas em 14/12 | Corrigidas em 14/12 | Pendências abertas |
+|:---:|:---:|:---:|:---:|:---:|
+| **não medida** (última: 99,2%) | **15 de 17** OK ou OK com observação | **1** (F-31) | **2** (F-26 e F-22) | **13** |
 
-| Roteiro | `89ee896` (10/12) | `d15b935` (13/12) |
-|---|:---:|:---:|
-| Testes do próprio projeto (`npm test`) | 109 de 109 | **63 de 63** (46 testes removidos com os mocks) |
-| Novidades de 11 e 12/12 (`npm run novidades-13-12`, novo) | — | **6 de 10** |
-| Novidades de 10/12 (`npm run novidades-10-12`) | 3 de 5 | 3 de 5 (N10-03 ficou obsoleto: a faixa saiu) |
-| Rastreamento e repasses (`npm run novidades`) | 22 de 23 | 20 de 23 (RTR-14 pela F-08; RTR-01 e RTR-08 obsoletos: FR-1084 removida) |
-| Login (`npm run login`) | 8 de 10 | 7 de 10 (LOG-04, LOG-07 e LOG-10 procuram o botão Sair antigo e o modo demo) |
-| Regras do professor e Fornecimentos | não executam | não executam (modo demo removido) |
-| 66 critérios (`instrumentos-r5-ajustados/`) | não executam | não executam (modo demo removido) |
-
-Os casos que falham por “obsoleto” não são defeitos do produto: verificavam recursos removidos de propósito (faixa, entrega simulada, modo demo).
+| Roteiro | `89ee896` (10/12) | `d15b935` (13/12) | `3ff9f60` (14/12) |
+|---|:---:|:---:|:---:|
+| Testes do próprio projeto (`npm test`) | 109 de 109 | 63 de 63 | **67 de 67** |
+| Novidades de 14/12 (`npm run novidades-14-12`, novo) | — | 0 de 7 | **6 de 7** |
+| Novidades de 11 e 12/12 (`npm run novidades-13-12`) | — | 6 de 10 | **8 de 10** |
+| Novidades de 10/12 (`npm run novidades-10-12`) | 3 de 5 | 3 de 5 | 3 de 5 (2 obsoletos) |
+| Rastreamento e repasses (`npm run novidades`) | 22 de 23 | 20 de 23 | 20 de 23 (2 obsoletos; RTR-14 pela F-08) |
+| Login (`npm run login`) | 8 de 10 | 7 de 10 | 7 de 10 (3 a adaptar ou aposentar) |
+| 66 critérios, regras do professor e Fornecimentos | não executam | não executam | não executam (modo demo removido) |
 
 ### Última medição dos 66 critérios (07/12)
 
@@ -51,17 +50,18 @@ Os casos que falham por “obsoleto” não são defeitos do produto: verificava
 
 ![Conformidade por área](evidencias/grafico-conformidade-por-area.png)
 
-O único critério abaixo de 1 foi o UX-GLB-10 (nota 0,5), pela F-08. O resultado de cada critério está em [`matriz-de-rastreabilidade.csv`](matriz-de-rastreabilidade.csv), que continua sendo a de 07/12. Com o fim do modo demo, critérios como UX-GLB-04 (sinalização de demonstração) e UX-GLB-12 (coerência de fixtures) deixaram de se aplicar; a próxima medição precisa de critérios revistos para o portal com dados reais.
+O resultado de cada critério está em [`matriz-de-rastreabilidade.csv`](matriz-de-rastreabilidade.csv), que continua sendo a de 07/12. Com o fim do modo demo, critérios como UX-GLB-04 (sinalização de demonstração) e UX-GLB-12 (coerência de fixtures) deixaram de se aplicar; a próxima medição precisa de critérios revistos para o portal com dados reais.
 
 ## 3. Evolução desde a rodada anterior
 
-| Indicador | 29/11 | 06/12 | 07/12 | 10/12 | 13/12 |
-|---|---|---|---|---|---|
-| Conformidade | 94,7% | 99,2% | 99,2% | não medida | não medida |
-| Áreas com dados reais | 0 | 0 | 1 | 8 | **todas** |
-| Passos do teste manual OK (com ou sem observação) | — | — | — | 21 de 30 | **29 de 35** |
-| Testes do próprio projeto | — | 83 | 83 | 109 | 63 |
-| Falhas abertas | 7 | 4 | 5 | 16 | **14** (5 novas, 6 fechadas) |
+| Indicador | 29/11 | 06/12 | 07/12 | 10/12 | 13/12 | 14/12 |
+|---|---|---|---|---|---|---|
+| Conformidade | 94,7% | 99,2% | 99,2% | não medida | não medida | não medida |
+| Áreas com dados reais | 0 | 0 | 1 | 8 | todas | todas |
+| Passos do teste manual OK (com ou sem observação) | — | — | — | 21 de 30 | 29 de 35 | **15 de 17** |
+| Testes do próprio projeto | — | 83 | 83 | 109 | 63 | **67** |
+| Falhas abertas | 7 | 4 | 5 | 16 | 14 | **13** (1 nova, 2 corrigidas) |
+| Falhas abertas de prioridade alta | 0 | 0 | 0 | 0 | 1 (F-26) | **0** |
 
 ## 4. Como os testes foram feitos
 
@@ -70,12 +70,118 @@ O único critério abaixo de 1 foi o UX-GLB-10 (nota 0,5), pela F-08. O resultad
 3. **Cobertura.** Quatro tamanhos de tela (computador, tablet, celular e 320 px), teclado, falhas simuladas e verificação automática de acessibilidade (WCAG).
 4. **Nota.** 1 quando A e B passam; 0,5 quando só A passa; 0 quando A falha. Um crítico com nota 0 reprova o produto.
 5. **Causa raiz.** Cada reprovação foi investigada para separar defeito do produto, problema do teste e requisito desatualizado.
-6. **Casos complementares.** 8 casos para as regras do professor, 10 para o login, 23 para as novidades de 06 e 07/12, 5 para as de 10/12 e 10 para as de 11 e 12/12.
+6. **Casos complementares.** 8 casos para as regras do professor, 10 para o login, 23 para as novidades de 06 e 07/12, 5 para as de 10/12, 10 para as de 11 e 12/12 e 7 para as de 14/12.
 7. **Comparação de versões.** Cada roteiro roda na versão anterior e na nova, para separar defeito novo de problema do ambiente de teste.
-8. **Site oficial (13/12).** Os arquivos públicos servidos por https://portal-b2b.printf-pedro.com.br foram comparados com o `d15b935` (SHA-256 idêntico). O teste manual percorreu as telas com as quatro contas, conferindo as respostas das APIs de cada tela. Nenhum dado foi gravado nos serviços: os formulários foram testados só com envio vazio. As senhas foram digitadas pela testadora e não aparecem em nenhum documento.
-9. **Serviços simulados com formato real (13/12).** Como o modo demo foi removido, o roteiro novo `novidades-13-12.cjs` sobe o frontend com Identity, Produtos, Demandas, Mercado e Negociação simulados, devolvendo respostas no mesmo formato que a API real devolveu no site oficial. Assim os defeitos do Mercado (F-26 a F-28) são reproduzidos sem depender do ambiente publicado.
+8. **Site oficial.** Os arquivos servidos por https://portal-b2b.printf-pedro.com.br são comparados com o commit (SHA-256). O teste manual percorre as telas conferindo as respostas das APIs. Nenhum dado é gravado nos serviços: formulários só com envio vazio, e compras e negociações só com serviços simulados. As senhas foram digitadas pela testadora e não aparecem em nenhum documento.
+9. **Serviços simulados com formato real.** Desde 13/12, os roteiros novos sobem o frontend com Identity, Produtos, Demandas, Mercado e Negociação simulados, devolvendo respostas no formato que a API real devolveu no site oficial. Assim dá para testar “Comprar” e a sessão revogada sem gravar dados reais.
 
-## 5. Novidades de 10/12 (noite) a 12/12
+## 5. Novidades de 14/12
+
+| Commit | O que mudou | Entra nos testes? |
+|---|---|---|
+| PR #39 (`e161846`, Hugo, issue #35) | Mercado lê os campos da API real; aptidão e demanda aberta seguem a API; repasse de Pedidos devolve o 422; duração do leilão em minutos | Sim: N13-04 e N13-05 e passos 2, 5 e 6 do site; **F-26 corrigida** |
+| PR #40 (`9dfdf2f`, Hugo, issue #37) | Sessão revogada no Identity apaga o cookie e leva ao login | Sim: N14-06 |
+| PR #41 (`169d07f`, Hugo, issue #36) | “Demandas abertas” em Fornecimentos; filtro de categoria com as categorias do catálogo | Sim: N14-01, N14-02 e N14-07 e passos 10 a 12 e 15 do site; **F-22 corrigida**, **F-31 nova** |
+| PR #42 (`d1ed474`, Hugo, issue #38) | “Comprar” na vitrine; preço anunciado fora da lista de propostas | Sim: N14-03 a N14-05 e passo 13 do site |
+| `1660857` (Eduardo) | Coluna Unidade de Produtos só com a unidade; apresentação final em `docs/apresentacao/` | Passo 14 do site |
+
+Detalhes de cada commit em [`analise-commits-14-12.md`](analise-commits-14-12.md). Os casos N14 estão em [`testes/novidades-14-12.cjs`](testes/novidades-14-12.cjs).
+
+| Caso | O que verifica | `d15b935` | `3ff9f60` |
+|---|---|---|---|
+| N14-01 | Filtro de categoria com as categorias do catálogo (Mercearia, Congelados) | Falhou (F-22) | Passou |
+| N14-02 | Mesma categoria com grafias diferentes aparece uma vez e filtra todos os produtos | Falhou | **Falhou (F-31)** |
+| N14-03 | Oferta apta tem “Comprar” e “Negociar” | Falhou | Passou |
+| N14-04 | “Comprar” mostra o total e envia `compraImediata: true` | Falhou | Passou |
+| N14-05 | Venda direta: preço anunciado fora da lista; contraproposta como “Proposta 1” | Falhou | Passou |
+| N14-06 | Sessão revogada no Identity: cookie apagado e login com `next` | Falhou | Passou |
+| N14-07 | Fornecedor vê “Demandas abertas” com filtro por produto e resumo | Falhou | Passou |
+
+<div class="bloco">
+<p><b>F-26 corrigida: preço na vitrine</b></p>
+<table class="prints"><tr><td width="100%"><b>Antes (13/12)</b><br><img src="evidencias/site-13-12-comprador-mercado-preco-nan.jpg" alt="F-26 antes: preço NaN" width="100%"></td></tr>
+<tr><td><b>Depois (14/12)</b><br><img src="evidencias/site-14-12-comprador-vitrine-preco-corrigido.jpg" alt="F-26 depois: R$ 150,00 / kg" width="100%"></td></tr></table>
+</div>
+<div class="bloco">
+<p><b>“Comprar” na vitrine (serviços simulados)</b></p>
+<p align="center"><img src="evidencias/N14-04-confirmar-compra-3ff9f60.png" alt="Confirmação da compra" width="85%"></p>
+<p><i>Confirmação curta com o total (80 kg × R$ 45,00 = R$ 3.600,00). Ao confirmar, a tela envia <code>compraImediata: true</code>.</i></p>
+</div>
+<div class="bloco">
+<p><b>F-31: categoria repetida no filtro</b></p>
+<p align="center"><img src="evidencias/site-14-12-produtos-categoria-repetida.jpg" alt="F-31" width="90%"></p>
+<p><i>O catálogo grava “HORTIFRUTI” e “Hortifrúti”. O filtro mostra “Hortifrúti” duas vezes; esta opção traz só 2 dos 4 produtos de hortifrúti.</i></p>
+</div>
+
+## 6. Teste manual no site oficial (14/12)
+
+Feito no navegador do app Claude, com a conta de administrador da empresa nos papéis Comprador e Fornecedor (troca de escopo pelo menu da conta), sobre o `3ff9f60`. Roteiro completo em [`teste-manual-site-oficial-14-12.md`](teste-manual-site-oficial-14-12.md).
+
+| Área | Resultado |
+|---|---|
+| Vitrine do Mercado (preço) | Passou (F-26 corrigida) |
+| Negociações do Mercado (datas) | Passou (F-26 corrigida) |
+| Formação do leilão | <strong>Falhou (F-28)</strong>: datas certas, preço inicial com “/ kg” |
+| Vitrine inicial do Mercado | Passou, com observação (F-27: abre num produto sem ofertas) |
+| Privacidade entre compradores e entre papéis | Passou: negociação de outro comprador dá 404; comprador não acessa Demandas abertas (403) |
+| Demandas abertas (fornecedor) | Passou, com observação (F-29 e demanda vencida listada) |
+| Venda direta (preço anunciado) | Passou |
+| Produtos: coluna Unidade | Passou |
+| Filtro de categoria | <strong>Falhou (F-31)</strong>; F-22 corrigida |
+| Celular em 320 px (7 telas) | Passou |
+
+<div class="bloco">
+<p><b>Demandas abertas na tela do fornecedor</b></p>
+<p align="center"><img src="evidencias/site-14-12-fornecedor-demandas-abertas-filtro.jpg" alt="Demandas abertas" width="90%"></p>
+</div>
+<div class="bloco">
+<p><b>Venda direta: preço anunciado na vitrine</b></p>
+<p align="center"><img src="evidencias/site-14-12-venda-direta-preco-anunciado.jpg" alt="Preço anunciado" width="90%"></p>
+</div>
+
+## 7. Dados por tela
+
+
+Confirmado no site oficial em 13/12 e mantido em 14/12, conferindo as respostas das APIs de cada tela.
+
+| Tela | Dados | Real? |
+|---|---|---|
+| Visão geral | Demandas, Negociação, Pedidos e Logística | **Sim** |
+| Produtos | Serviço de Produtos (27 produtos) | **Sim** |
+| Fornecimentos e Demandas abertas | Serviços de Fornecimentos e de Demandas (`/demandas/abertas`, desde 14/12) | **Sim** |
+| Demandas e Nova demanda | Serviço de Demandas | **Sim** |
+| Mercado | Serviço de Mercado (desde `0caf4f5`); F-26 corrigida em 14/12 | **Sim** |
+| Negociações | Serviço de Negociação (desde `0caf4f5`) | **Sim** |
+| Pedidos | Serviço de Pedidos | **Sim** |
+| Entregas, cotações, ranking, solicitações de frete e frota | Módulos do grupo 5 | **Sim** |
+| Sino de notificações | Módulo de Logística | **Sim** |
+| NG-2048, FR-1084 e PD-4578 | Removidas em `d15b935` | — |
+
+Observação para a apresentação: o catálogo e as listas têm dados de teste de outros grupos (“QA-Kayky Corrida 37f0”, “Fumaca Leite UHT Editado d22753”, “Soja E2E Pedidos 1210132454”).
+
+## 8. Login
+
+
+| Caso | O que verifica | 07/12 | 10/12 | 13/12 (`d15b935`) |
+|---|---|---|---|---|
+| LOG-01 | Sem sessão, só a tela de acesso aparece, com labels e foco no e-mail | Passou | Passou | Passou |
+| LOG-02 | Senha errada mostra mensagem e permite tentar de novo | Passou | Passou | Passou |
+| LOG-03 | Campos vazios não entram no portal | Passou (F-09) | Passou (F-09) | Passou (F-09) |
+| LOG-04 | Conta com um papel entra no perfil certo, com botão Sair | Passou | Erro no roteiro | Erro no roteiro: o Sair agora fica no menu da conta |
+| LOG-05 | Conta com vários vínculos escolhe empresa e papel; administrador acessa Fornecimentos | Passou | Passou | Passou |
+| LOG-06 | Papel sem tela no portal é recusado com mensagem clara | Passou | Passou | Passou |
+| LOG-07 | Sair encerra a sessão | Passou | Passou | Erro no roteiro: o Sair agora fica no menu da conta |
+| LOG-08 | Sessão continua ao recarregar a página | Passou | Passou | Passou |
+| LOG-09 | Identity-Service fora do ar mostra aviso | Passou | Passou | Passou |
+| LOG-10 | Sem login configurado, o portal segue em modo demonstração | Passou | Erro no roteiro | Obsoleto: o modo demonstração não existe mais |
+
+No site oficial, o que LOG-04 e LOG-07 verificam foi conferido à mão em 13/12: vendedor e transportador entram direto no seu papel, e “Sair” no menu da conta volta à tela de acesso.
+
+Em 14/12 os resultados se repetiram (7 de 10). O caso novo N14-06 cobre a sessão revogada no Identity (PR #40).
+
+## 9. Rodada de 13/12: novidades de 10/12 (noite) a 12/12
+
+Mantido como registro. A F-26 foi corrigida em 14/12 (seção 5).
 
 | Commit | O que mudou | Entra nos testes? |
 |---|---|---|
@@ -123,7 +229,9 @@ Detalhes de cada commit em [`analise-commits-10-a-12-12.md`](analise-commits-10-
 <p><i>O seletor oferece o produto, mas o serviço de Mercado responde 404; “Tentar novamente” repete o erro.</i></p>
 </div>
 
-## 6. Teste manual no site oficial (13/12)
+## 10. Rodada de 13/12: teste manual no site oficial
+
+Mantido como registro. Em 14/12 o Mercado foi refeito (seção 6).
 
 Feito no navegador do app Claude, com as quatro contas, sobre o `d15b935`. Roteiro completo, com os 35 passos e as evidências, em [`teste-manual-site-oficial-13-12.md`](teste-manual-site-oficial-13-12.md).
 
@@ -153,43 +261,8 @@ Feito no navegador do app Claude, com as quatro contas, sobre o `d15b935`. Rotei
 <p align="center"><img src="evidencias/site-13-12-comprador-visao-geral.jpg" alt="Visão geral do comprador" width="90%"></p>
 </div>
 
-## 7. Dados por tela
+## 11. Rodada de 10/12: novidades daquele dia
 
-Confirmado no site oficial em 13/12, conferindo as respostas das APIs de cada tela.
-
-| Tela | Dados | Real? |
-|---|---|---|
-| Visão geral | Demandas, Negociação, Pedidos e Logística | **Sim** |
-| Produtos | Serviço de Produtos (27 produtos) | **Sim** |
-| Fornecimentos | Serviço de Fornecimentos (21 ofertas da Matriz) | **Sim** |
-| Demandas e Nova demanda | Serviço de Demandas | **Sim** |
-| Mercado | Serviço de Mercado (desde `0caf4f5`), com F-26 e F-27 | **Sim** |
-| Negociações | Serviço de Negociação (desde `0caf4f5`) | **Sim** |
-| Pedidos | Serviço de Pedidos | **Sim** |
-| Entregas, cotações, ranking, solicitações de frete e frota | Módulos do grupo 5 | **Sim** |
-| Sino de notificações | Módulo de Logística | **Sim** |
-| NG-2048, FR-1084 e PD-4578 | Removidas em `d15b935` | — |
-
-Observação para a apresentação: o catálogo e as listas têm dados de teste de outros grupos (“QA-Kayky Corrida 37f0”, “Fumaca Leite UHT Editado d22753”, “Soja E2E Pedidos 1210132454”).
-
-## 8. Login
-
-| Caso | O que verifica | 07/12 | 10/12 | 13/12 (`d15b935`) |
-|---|---|---|---|---|
-| LOG-01 | Sem sessão, só a tela de acesso aparece, com labels e foco no e-mail | Passou | Passou | Passou |
-| LOG-02 | Senha errada mostra mensagem e permite tentar de novo | Passou | Passou | Passou |
-| LOG-03 | Campos vazios não entram no portal | Passou (F-09) | Passou (F-09) | Passou (F-09) |
-| LOG-04 | Conta com um papel entra no perfil certo, com botão Sair | Passou | Erro no roteiro | Erro no roteiro: o Sair agora fica no menu da conta |
-| LOG-05 | Conta com vários vínculos escolhe empresa e papel; administrador acessa Fornecimentos | Passou | Passou | Passou |
-| LOG-06 | Papel sem tela no portal é recusado com mensagem clara | Passou | Passou | Passou |
-| LOG-07 | Sair encerra a sessão | Passou | Passou | Erro no roteiro: o Sair agora fica no menu da conta |
-| LOG-08 | Sessão continua ao recarregar a página | Passou | Passou | Passou |
-| LOG-09 | Identity-Service fora do ar mostra aviso | Passou | Passou | Passou |
-| LOG-10 | Sem login configurado, o portal segue em modo demonstração | Passou | Erro no roteiro | Obsoleto: o modo demonstração não existe mais |
-
-No site oficial, o que LOG-04 e LOG-07 verificam foi conferido à mão em 13/12: vendedor e transportador entram direto no seu papel, e “Sair” no menu da conta volta à tela de acesso.
-
-## 9. Rodada de 10/12: novidades daquele dia
 
 Mantido como registro. A faixa de aviso (N10-03) e o gancho do demo (N10-05) deixaram de existir em `d15b935`.
 
@@ -222,7 +295,8 @@ Detalhes de cada commit em [`analise-commits-10-12.md`](analise-commits-10-12.md
 <p><i>Antes, o sino mostrava 2 notificações não lidas do módulo de Logística. Depois do último commit, saíram o seletor e os controles do demo (esperado), mas também o sino (não esperado).</i></p>
 </div>
 
-## 10. Rodada de 10/12: teste manual no site oficial
+## 12. Rodada de 10/12: teste manual no site oficial
+
 
 Mantido como registro. Em 13/12 o teste foi refeito (seção 6): F-15 e F-19 foram corrigidas, e F-13 deixou de existir com a remoção de NG-2048.
 
@@ -254,7 +328,8 @@ Feito no navegador do app Claude, com as quatro contas, sobre o `86477f0` (passo
 <p><i>As notificações citam o pedido pelo identificador completo, que não bate com o código curto da lista de pedidos (F-23).</i></p>
 </div>
 
-## 11. Validação no endereço público com login (06/12)
+## 13. Validação no endereço público com login (06/12)
+
 
 
 Feita em 06/12, sobre a versão `2273610`, e não repetida em 07/12. Endereço https://portal-b2b-ui-ux-public.vercel.app/, entrando com as contas de demonstração do Identity-Service.
@@ -275,7 +350,8 @@ Feita em 06/12, sobre a versão `2273610`, e não repetida em 07/12. Endereço h
 
 Observação: ao recarregar a página, os dados de demonstração voltam ao estado inicial. É o comportamento esperado do protótipo, que guarda os dados só na memória da página.
 
-## 12. Novidades de 06 e 07/12
+## 14. Novidades de 06 e 07/12
+
 
 
 | Commit | O que mudou | Entra nos testes? |
@@ -335,7 +411,8 @@ Capturados em 07/12 com o frontend rodando localmente (commit `b0e76c0`) e servi
 <p><i>A tela avisa a falha e mantém a última leitura.</i></p>
 </div>
 
-## 13. Teste manual na AWS (08/12)
+## 15. Teste manual na AWS (08/12)
+
 
 
 Mantido como registro. Em 10/12 o teste manual foi refeito no site oficial (seção 10). Os passos de erros simulados abaixo não podem mais ser refeitos, porque o painel “Controles do demo” saiu da tela (F-18).
@@ -375,7 +452,8 @@ Feito no Edge, com as contas de comprador e administrador. Roteiro completo, com
 <p align="center"><img src="evidencias/aws-fretes-erro-logistica.png" alt="Erro da Logística na AWS" width="100%"></p>
 </div>
 
-## 14. Regras novas do professor
+## 16. Regras novas do professor
+
 
 
 | Regra | Resultado |
@@ -389,39 +467,44 @@ Feito no Edge, com as contas de comprador e administrador. Roteiro completo, com
 
 **13/12:** os casos IMP não rodam mais (dependem do modo demo, removido). No site oficial, o administrador da empresa continua com “Fornecimentos da empresa”, Novo fornecimento e Alterar, e os indicadores separam ofertas zeradas (14) e sem preço (0). A regra “qualquer empresa altera ou exclui produto” agora tem tela: Produtos mostra Editar e Excluir também para o comprador (a confirmar com o grupo de Produtos).
 
-## 15. Situação das falhas
+## 17. Situação das falhas
+
 
 | ID | Falha | Situação |
 |---|---|---|
 | F-01 a F-06 | Endereço antigo, critérios de Fornecimentos, administrador, contraste, 320 px na negociação, preço zero | Corrigidas (29/11 a 06/12) |
 | F-07 | Mapa depende de internet externa | Aberta |
-| F-08 | Mapa com botões que o leitor de tela não anuncia | Aberta (RTR-14 falhou de novo em 13/12) |
-| F-09 | Login com campos vazios mostra mensagem genérica | Aberta (confirmada em 13/12) |
+| F-08 | Mapa com botões que o leitor de tela não anuncia | Aberta (RTR-14 falhou de novo em 14/12) |
+| F-09 | Login com campos vazios mostra mensagem genérica | Aberta |
 | F-10 | Endereço público sem conta de teste | Corrigida |
 | F-11 | Opções repetidas na escolha de empresa e papel | Não reproduzida desde 08/12 |
-| F-12 | Faixa de “dados fictícios” na entrega real | **Corrigida em `d15b935`** |
-| F-13 | Selo “Destaque ilustrativo” cortado | Encerrada (tela NG-2048 removida) |
-| F-14 | Erro de concordância na falha de envio | Encerrada (função removida) |
-| F-15 | Rolagem lateral em 320 px na tela de troca de perfil | **Corrigida em `628c1f9`** |
+| F-12 e F-19 | Faixa de “dados fictícios” sobre dados reais | Corrigidas em `d15b935` (12/12) |
+| F-13, F-14 e F-18 | Selo cortado, concordância e gancho do demo | Encerradas (recursos removidos em 12/12) |
+| F-15 | Rolagem lateral em 320 px na tela de troca de perfil | Corrigida em `628c1f9` (10/12) |
 | F-16 | Zoom do mapa em inglês | Aberta |
 | F-17 | Sino de notificações reais apagado | Corrigida em `86477f0` |
-| F-18 | Gancho do demo removido; E2E e roteiros do QA sem rodar | Encerrada (modo demo removido de vez) |
-| F-19 | Faixa diz “Nenhuma transação, envio” em telas reais | **Corrigida em `d15b935`** |
 | F-20 | Nova demanda fora do demanda-service | Corrigida em `89ee896` |
 | F-21 | `pedidos-ajustes.patch` solto na raiz | Aberta, baixa |
-| F-22 | Filtro de categoria sem as categorias reais | Aberta, média |
+| F-22 | Filtro de categoria sem as categorias reais | **Corrigida em `169d07f` (14/12)** |
 | F-23 | Identificadores técnicos na tela | Aberta, baixa |
 | F-24 | Tabela de cargas esconde Situação e Ação em 1280 px | Aberta, média |
 | F-25 | “Sua cotação venceu” é ambíguo | Aberta, baixa |
-| F-26 | Mercado com preço e datas “NaN” (campos com nomes diferentes da API) | **Nova, alta** |
-| F-27 | Produtos que o Mercado não conhece dão erro com “Tentar novamente” | **Nova, média** |
-| F-28 | Preço inicial do leilão mostrado por unidade | **Nova, média** |
-| F-29 | Textos: plural e lista de perfis | **Nova, baixa** |
-| F-30 | README e testes do projeto desatualizados | **Nova, baixa** |
+| F-26 | Mercado com preço e datas “NaN” | **Corrigida em `e161846` (14/12)** |
+| F-27 | Produto sem Mercado com “Tentar novamente”; vitrine inicial vazia | Aberta, média (parcial: o erro não acontece mais no site) |
+| F-28 | Preço inicial do leilão mostrado por unidade | Aberta, média |
+| F-29 | Textos: plural, lista de perfis e “demanda(s)” | Aberta, baixa |
+| F-30 | README e testes do projeto desatualizados | Aberta, baixa (parcial: testes em 67) |
+| F-31 | Categoria repetida no filtro quando o catálogo usa grafias diferentes | **Nova, média** |
 
 Descrição completa de cada falha em [`registro-de-falhas.md`](registro-de-falhas.md).
 
 ### Falhas em aberto
+
+<div class="bloco">
+<p><b>F-28: preço inicial do lote com “/ kg” (14/12)</b></p>
+<p align="center"><img src="evidencias/site-14-12-formacao-leilao-F-28-continua.jpg" alt="F-28" width="90%"></p>
+<p><i>Lote de 80 kg a R$ 150,00/kg: R$ 12.000,00 é o valor do lote, não o preço por kg. Início e Fim já aparecem certos (F-26 corrigida).</i></p>
+</div>
 
 <div class="bloco">
 <p><b>F-08: o teclado entra no mapa</b></p>
@@ -443,7 +526,7 @@ Descrição completa de cada falha em [`registro-de-falhas.md`](registro-de-falh
 <p align="center"><img src="evidencias/site-13-12-login-campos-vazios.jpg" alt="F-09" width="70%"></p>
 </div>
 
-### Corrigidas nesta rodada
+### Corrigidas em 13/12
 
 <div class="bloco">
 <p><b>F-15: 320 px na tela de acesso restrito</b></p>
@@ -480,55 +563,52 @@ Descrição completa de cada falha em [`registro-de-falhas.md`](registro-de-falh
 <p><i>Agora há o indicador “Ofertas sem preço” e a marca “Fora da vitrine”.</i></p>
 </div>
 
-## 16. Entregas do grupo
+## 18. Entregas do grupo
 
 | Entrega | Situação | Onde |
 |---|---|---|
-| Teste manual no site oficial (13/12) | Novo | [`teste-manual-site-oficial-13-12.md`](teste-manual-site-oficial-13-12.md) |
-| Análise dos commits de 10/12 (noite) a 12/12 | Novo | [`analise-commits-10-a-12-12.md`](analise-commits-10-a-12-12.md) |
-| Testes das novidades de 11 e 12/12 | Novo | [`testes/novidades-13-12.cjs`](testes/novidades-13-12.cjs) |
-| Teste manual no site oficial (10/12) | Concluído | [`teste-manual-site-oficial-10-12.md`](teste-manual-site-oficial-10-12.md) |
-| Análise dos commits de 10/12 | Concluída | [`analise-commits-10-12.md`](analise-commits-10-12.md) |
-| Testes das novidades de 10/12 | Reexecutados em 13/12 | [`testes/novidades-10-12.cjs`](testes/novidades-10-12.cjs) |
-| Testes das novidades de 06 e 07/12 | Reexecutados em 13/12 | [`testes/rastreamento-e-repasses.cjs`](testes/rastreamento-e-repasses.cjs) |
-| Testes do login | Reexecutados em 13/12 | [`testes/login-identity.cjs`](testes/login-identity.cjs) |
+| Teste manual no site oficial (14/12) | Novo | [`teste-manual-site-oficial-14-12.md`](teste-manual-site-oficial-14-12.md) |
+| Análise dos commits de 14/12 | Novo | [`analise-commits-14-12.md`](analise-commits-14-12.md) |
+| Testes das novidades de 14/12 | Novo | [`testes/novidades-14-12.cjs`](testes/novidades-14-12.cjs) |
+| Teste manual no site oficial (13/12) | Concluído | [`teste-manual-site-oficial-13-12.md`](teste-manual-site-oficial-13-12.md) |
+| Análise dos commits de 10/12 (noite) a 12/12 | Concluída | [`analise-commits-10-a-12-12.md`](analise-commits-10-a-12-12.md) |
+| Testes das novidades de 11 e 12/12 | Reexecutados em 14/12 | [`testes/novidades-13-12.cjs`](testes/novidades-13-12.cjs) |
+| Teste manual no site oficial (10/12) e análise de 10/12 | Concluídos | [`teste-manual-site-oficial-10-12.md`](teste-manual-site-oficial-10-12.md), [`analise-commits-10-12.md`](analise-commits-10-12.md) |
+| Testes das novidades de 06, 07 e 10/12 e do login | Reexecutados em 14/12 | [`testes/`](testes/) |
 | Roteiros dos 66 critérios, regras do professor e Fornecimentos | Sem execução: dependem do modo demo removido | [`testes/`](testes/) |
 | Matriz de rastreabilidade | Mantida (última medição: 07/12) | [`matriz-de-rastreabilidade.csv`](matriz-de-rastreabilidade.csv) |
 | Teste manual na AWS (08/12) | Concluído | [`teste-manual-aws-08-12.md`](teste-manual-aws-08-12.md) |
 | Registro de falhas | Atualizado | [`registro-de-falhas.md`](registro-de-falhas.md) |
 
-## 17. Próximos passos
+## 19. Próximos passos
 
-Em ordem de urgência para a reta final.
+Em ordem de urgência para a apresentação.
 
 | # | Ação | Responsável |
 |---|---|---|
-| 1 | Ler no Mercado os campos que a API real devolve (`preco`, `definidaEm`, `iniciaEm`, `encerraEm`) (F-26) | Grupo de UX/UI |
-| 2 | Tratar produto sem Mercado como “sem ofertas” e abrir o Mercado num produto com ofertas (F-27) | Grupo de UX/UI |
-| 3 | Corrigir o rótulo do preço inicial do lote (F-28) | Grupo de UX/UI |
-| 4 | Montar o filtro de categoria com as categorias do catálogo (F-22) | Grupo de UX/UI |
-| 5 | Mostrar Situação e Ação da tabela de cargas sem rolagem (F-24) e trocar “venceu” por “foi escolhida” (F-25) | Grupo de UX/UI |
-| 6 | Nomes legíveis para status, empresas, pedidos e tipos de veículo (F-23) e corrigir os textos da F-29 | Grupo de UX/UI e grupo 5 |
-| 7 | Corrigir a acessibilidade e o idioma do mapa (F-08 e F-16) e guardar cópia local da biblioteca (F-07) | Grupo de UX/UI |
-| 8 | Indicar o campo vazio na tela de login, em português do Brasil (F-09) | Grupo de UX/UI |
-| 9 | Atualizar o README do `projeto-final`, criar testes com respostas reais das APIs (F-30) e remover o `.patch` da raiz (F-21) | Grupo de UX/UI |
-| 10 | Confirmar com o grupo de Produtos se o comprador pode editar e excluir produtos do catálogo | Grupo de Teste |
-| 11 | Adaptar LOG-04 e LOG-07 ao menu da conta; aposentar LOG-10, N10-03, N10-05, RTR-01 e RTR-08 (recursos removidos) | Grupo de Teste |
-| 12 | Refazer os roteiros dos 66 critérios, das regras do professor e de Fornecimentos com serviços simulados, como em `novidades-13-12.cjs`, e rever os critérios que eram da demonstração (UX-GLB-04 e UX-GLB-12) | Grupo de Teste |
-| 13 | Criar casos para troca de senha temporária e para Pedidos e Fretes reais | Grupo de Teste |
-| 14 | Combinar com os grupos a limpeza dos dados de teste antes da apresentação | Grupo de Teste e demais grupos |
+| 1 | Agrupar o filtro de categoria pelo nome exibido (F-31) e combinar com o grupo de Produtos uma grafia única no catálogo | Grupo de UX/UI e grupo de Produtos |
+| 2 | Corrigir o rótulo do preço inicial do lote na formação do leilão (F-28) | Grupo de UX/UI |
+| 3 | Abrir o Mercado num produto com ofertas e tratar o 404 do Mercado como “sem ofertas” (F-27) | Grupo de UX/UI |
+| 4 | Mostrar Situação e Ação da tabela de cargas sem rolagem (F-24) e trocar “venceu” por “foi escolhida” (F-25) | Grupo de UX/UI |
+| 5 | Nomes legíveis para empresas, pedidos e tipos de veículo (F-23) e corrigir os textos da F-29 | Grupo de UX/UI e grupo 5 |
+| 6 | Acessibilidade e idioma do mapa (F-08 e F-16) e cópia local da biblioteca (F-07) | Grupo de UX/UI |
+| 7 | Indicar o campo vazio na tela de login (F-09) | Grupo de UX/UI |
+| 8 | Atualizar o README (F-30) e remover o `.patch` da raiz (F-21) | Grupo de UX/UI |
+| 9 | Confirmar com o grupo de Demandas se `/demandas/abertas` deve listar demandas com prazo vencido, e com o grupo de Produtos se o comprador pode editar e excluir produtos | Grupo de Teste |
+| 10 | Adaptar LOG-04 e LOG-07 ao menu da conta; aposentar LOG-10, N10-03, N10-05, RTR-01 e RTR-08 | Grupo de Teste |
+| 11 | Refazer os roteiros dos 66 critérios com serviços simulados, como em `novidades-14-12.cjs`, e rever os critérios da demonstração (UX-GLB-04 e UX-GLB-12) | Grupo de Teste |
+| 12 | Combinar com os grupos a limpeza dos dados de teste antes da apresentação | Grupo de Teste e demais grupos |
 
-## 18. Riscos
+## 20. Riscos
 
 | Risco | Efeito | Tratamento |
 |---|---|---|
-| Commits direto na `main`, sem PR (8 de 10 nesta rodada) | A F-26 chegou ao site oficial sem revisão; testes removidos sem substituição | Pedir que as mudanças passem por PR, como as do Hugo |
-| Testes do projeto sem respostas reais | Diferenças de nome entre a tela e as APIs só aparecem no site (F-26) | Item 9 dos próximos passos |
-| Roteiros do QA presos ao modo demo | Sem medida automática de conformidade até a apresentação | Teste manual no site oficial e roteiros novos com serviços simulados (item 12) |
-| Dados de teste de outros grupos no catálogo real | Nomes como “QA-Kayky Corrida 37f0” aparecem na apresentação | Item 14 |
-| Certificado do ALB com outro nome | O endereço `*.elb.amazonaws.com` não abre no navegador | Usar o site oficial, que aponta para o mesmo ambiente |
-| Mapa depende de um serviço de internet externo | Sem conexão, o mapa não aparece | Item 7 |
+| Dados do catálogo com grafias diferentes | Filtros repetidos (F-31) e textos fora do padrão | Item 1 dos próximos passos |
+| Mudanças de última hora antes da apresentação | Defeito novo sem tempo de reteste | Manter o fluxo por PR, como em 14/12, e pedir reteste depois de cada merge |
+| Roteiros do QA presos ao modo demo | Sem medida automática de conformidade até a apresentação | Teste manual no site oficial e roteiros novos com serviços simulados |
+| Dados de teste de outros grupos no catálogo real | Nomes como “QA-Kayky Corrida 37f0” aparecem na apresentação | Item 12 |
+| Mapa depende de um serviço de internet externo | Sem conexão, o mapa não aparece | Item 6 |
 
-## 19. Conclusão
+## 21. Conclusão
 
-O site oficial (https://portal-b2b.printf-pedro.com.br) publica o `d15b935` e funciona com as quatro contas. Desde a última rodada, o grupo de UX/UI ligou Mercado e Negociações às APIs reais e removeu todo o modo demonstração. Com isso, o portal não tem mais dados fictícios, e saíram a faixa de aviso que contradizia as telas reais (F-12 e F-19). A rolagem em 320 px foi corrigida (F-15), e a troca de escopo pelo menu da conta funciona e se mantém ao recarregar. O novo Mercado, porém, chegou ao site com os nomes de campo do mock antigo: o preço aparece como “R$ NaN,NaN” e as datas como “NaN” (F-26, alta). Também há produtos do catálogo que o Mercado não conhece (F-27) e um preço inicial de leilão mostrado por unidade (F-28). Os testes do próprio projeto caíram de 109 para 63 e não pegaram esses defeitos (F-30). O status geral fica amarelo até a F-26 ser corrigida. As outras pendências são de média e baixa prioridade.
+O site oficial publica o `3ff9f60` e está mais estável que na rodada anterior. O Hugo resolveu em PRs, ligados a issues dos outros grupos, a falha alta do Mercado (F-26): preço e datas agora aparecem. Também saíram o filtro de categoria com o catálogo real (F-22), a compra direta pelo preço anunciado, as demandas abertas para o fornecedor e a volta ao login quando a sessão é revogada. Os testes do projeto subiram para 67, e os roteiros novos do QA passam 6 de 7 e 8 de 10. Ficam pendências de média e baixa prioridade. A mais visível na apresentação é a categoria repetida no filtro (F-31), causada pelas duas grafias do catálogo. Vêm depois o preço inicial do leilão com “/ kg” (F-28) e a vitrine que abre vazia (F-27). Sem falhas de prioridade alta, o status geral passa a verde.

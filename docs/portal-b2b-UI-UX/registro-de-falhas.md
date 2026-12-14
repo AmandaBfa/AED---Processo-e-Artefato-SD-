@@ -1,6 +1,6 @@
 # Registro de falhas — Frontend do Portal B2B (UX/UI)
 
-Rodada de 29/11/2026, reteste de 06/12/2026 (commit `2273610`), reteste de 07/12/2026 (commit `b0e76c0`), teste manual na AWS em 08/12/2026 ([roteiro e resultados](teste-manual-aws-08-12.md)) reteste de 10/12/2026 (commits `48000cd` e `86477f0`, comparados com `080ffc7`; [análise dos commits](analise-commits-10-12.md)) teste manual no site oficial em 10/12/2026 (https://portal-b2b.printf-pedro.com.br, versões `86477f0` e `89ee896`; [roteiro e resultados](teste-manual-site-oficial-10-12.md)), reteste de 13/12/2026 sobre os commits de 10/12 (noite) a 12/12, até `d15b935` ([análise dos commits](analise-commits-10-a-12-12.md)) e teste manual no site oficial em 13/12/2026, versão `d15b935` ([roteiro e resultados](teste-manual-site-oficial-13-12.md)). Endereço avaliado: https://portal-b2b-ui-ux-public.vercel.app/. Responsável pela correção: grupo de UX/UI.
+Rodada de 29/11/2026, reteste de 06/12/2026 (commit `2273610`), reteste de 07/12/2026 (commit `b0e76c0`), teste manual na AWS em 08/12/2026 ([roteiro e resultados](teste-manual-aws-08-12.md)) reteste de 10/12/2026 (commits `48000cd` e `86477f0`, comparados com `080ffc7`; [análise dos commits](analise-commits-10-12.md)) teste manual no site oficial em 10/12/2026 (https://portal-b2b.printf-pedro.com.br, versões `86477f0` e `89ee896`; [roteiro e resultados](teste-manual-site-oficial-10-12.md)), reteste de 13/12/2026 sobre os commits de 10/12 (noite) a 12/12, até `d15b935` ([análise dos commits](analise-commits-10-a-12-12.md)) teste manual no site oficial em 13/12/2026, versão `d15b935` ([roteiro e resultados](teste-manual-site-oficial-13-12.md)), reteste de 14/12/2026 sobre os PRs #39 a #42 e o commit `1660857`, até `3ff9f60` ([análise dos commits](analise-commits-14-12.md)) e teste manual no site oficial em 14/12/2026, versão `3ff9f60` ([roteiro e resultados](teste-manual-site-oficial-14-12.md)). Endereço avaliado: https://portal-b2b-ui-ux-public.vercel.app/. Responsável pela correção: grupo de UX/UI.
 
 | ID | Prioridade | Falha | Critério ou caso | Situação |
 |---|---|---|---|---|
@@ -25,15 +25,16 @@ Rodada de 29/11/2026, reteste de 06/12/2026 (commit `2273610`), reteste de 07/12
 | F-19 | Média | A faixa diz “Nenhuma transação, envio” em telas que agora gravam nos serviços reais | N10-03 | Corrigida em `d15b935` (faixa removida; N13-02) |
 | F-20 | Média | A Nova demanda não usa o repasse ao demanda-service | N10-04 | Corrigida em `89ee896` (verificada no site oficial em 10/12) |
 | F-21 | Baixa | Arquivo `pedidos-ajustes.patch` solto na raiz e protótipo histórico alterado | Repositório | **Aberta** (continua em `d15b935`) |
-| F-22 | Média | Filtro de categoria com lista fixa que não tem categorias reais do catálogo | Site oficial, passo 12 | **Aberta** (confirmada em 13/12) |
-| F-23 | Baixa | Identificadores técnicos na tela (UUID de empresas, código do pedido diferente entre lista e notificações, `CARRETA_GRANELEIRA`) | Site oficial, passos 8, 16 e 24 | **Aberta** (confirmada em 13/12) |
+| F-22 | Média | Filtro de categoria com lista fixa que não tem categorias reais do catálogo | Site oficial, passo 12; N14-01 | Corrigida em `169d07f` (PR #41, 14/12); a agregação nova causa a F-31 |
+| F-23 | Baixa | Identificadores técnicos na tela (UUID de empresas, código do pedido diferente entre lista e notificações, `CARRETA_GRANELEIRA`) | Site oficial, passos 8, 16 e 24 | **Aberta** (continua em 14/12) |
 | F-24 | Média | Em 1280 px, a tabela de cargas da transportadora esconde Situação e Ação atrás de rolagem lateral | Site oficial, passo 23 | **Aberta** (confirmada em 13/12) |
 | F-25 | Baixa | “Sua cotação venceu” é ambíguo (ganhou ou expirou?) | Site oficial, passo 23 | **Aberta** (confirmada em 13/12) |
-| F-26 | **Alta** | O Mercado lê campos com nomes diferentes dos da API real: preço “R$ NaN,NaN” na vitrine e datas “NaN/NaN/NaN” nas negociações do Mercado | N13-04, N13-05, N13-06; site 13/12, passos 10, 25 e 26 | **Nova, aberta** |
-| F-27 | Média | Produtos do seletor da vitrine que o Mercado não conhece dão erro com “Tentar novamente”; Mercado abre numa vitrine vazia | N13-07; site 13/12, passos 8 e 9 | **Nova, aberta** |
-| F-28 | Média | “Preço inicial” do leilão mostra o valor do lote como preço por unidade | N13-06; site 13/12, passo 26 | **Nova, aberta** |
-| F-29 | Baixa | Textos: “1 transportadoras ativas”; “Comprador ou Fornecedor ou Administrador da empresa ou Suporte” | Site 13/12, passos 13 e 31 | **Nova, aberta** |
-| F-30 | Baixa | README do `projeto-final` descreve a demonstração removida; testes do projeto caíram de 109 para 63 sem cobrir as telas reais | Repositório | **Nova, aberta** |
+| F-26 | Alta | O Mercado lê campos com nomes diferentes dos da API real: preço “R$ NaN,NaN” na vitrine e datas “NaN/NaN/NaN” nas negociações do Mercado | N13-04, N13-05, N13-06; site 13/12, passos 10, 25 e 26 | Corrigida em `e161846` (PR #39, 14/12; verificada no site) |
+| F-27 | Média | Produtos do seletor da vitrine que o Mercado não conhece dão erro com “Tentar novamente”; Mercado abre numa vitrine vazia | N13-07; site 13/12, passos 8 e 9 | **Aberta, parcial**: no site o erro não acontece mais (o Mercado conhece os 31 produtos em 14/12); a tela e a vitrine inicial vazia não mudaram |
+| F-28 | Média | “Preço inicial” do leilão mostra o valor do lote como preço por unidade | N13-06; site 13/12, passo 26; site 14/12, passo 6 | **Aberta** (confirmada em 14/12) |
+| F-29 | Baixa | Textos: “1 transportadoras ativas”; “Comprador ou Fornecedor ou Administrador da empresa ou Suporte”; “2 demanda(s) aberta(s)” | Site 13/12, passos 13 e 31; site 14/12, passo 12 | **Aberta** |
+| F-30 | Baixa | README do `projeto-final` descreve a demonstração removida; testes do projeto caíram de 109 para 63 sem cobrir as telas reais | Repositório | **Aberta, parcial** (14/12: testes em 67; README só ganhou notas da issue #38) |
+| F-31 | Média | Filtro de categoria mostra a mesma categoria duas vezes quando o catálogo usa grafias diferentes, e cada opção mostra só parte dos produtos | N14-02; site 14/12, passo 15 | **Nova, aberta** |
 
 ---
 
@@ -60,6 +61,7 @@ Rodada de 29/11/2026, reteste de 06/12/2026 (commit `2273610`), reteste de 07/12
 - **Observação:** o mapa existe desde 29/11, mas naquela rodada ele não carregou no roteiro de acessibilidade. Por isso a falha só apareceu agora.
 - **Sugestão:** tirar o `role="img"` do contêiner e deixar a descrição num texto associado (`aria-describedby`), ou desativar o foco dos controles do mapa e manter a descrição textual.
 - **Reteste 13/12 (`d15b935`):** RTR-14 falha de novo (“nested-interactive”). No site não há entrega real em andamento para ver o mapa, e FR-1084 foi removida.
+- **Reteste 14/12 (`3ff9f60`):** RTR-14 falha de novo.
 
 ### F-09 — Login com campos vazios mostra só “E-mail ou senha inválidos”
 
@@ -102,17 +104,6 @@ Rodada de 29/11/2026, reteste de 06/12/2026 (commit `2273610`), reteste de 07/12
 - **Sugestão:** remover o `.patch` e confirmar se a alteração do protótipo foi intencional.
 - **Reteste 13/12:** o `.patch` continua na raiz em `d15b935`.
 
-### F-22 — Filtro de categoria sem as categorias reais do catálogo
-
-- **Prioridade:** Média
-- **Onde:** telas Produtos e Fornecimentos, campo “Categoria”.
-- **Como reproduzir:** no site oficial, abrir Produtos e abrir a lista de categorias.
-- **Esperado:** as opções correspondem às categorias dos produtos cadastrados.
-- **Obtido:** a lista é fixa (Grãos, Insumos, Subprodutos, Laticínios, Carnes, Hortifrúti, Bebidas, Outros). O catálogo real tem “Mercearia” (Arroz branco, Feijão carioca) e “Congelados” (Ervilha congelada), que não aparecem. Esses produtos não podem ser filtrados por categoria.
-- **Evidência:** [print](evidencias/site-produtos.jpg) (a coluna Categoria mostra Mercearia e Congelados)
-- **Sugestão:** montar a lista a partir das categorias dos produtos carregados, ou alinhar a lista com o serviço de Produtos.
-- **Reteste 13/12:** continua; o catálogo agora tem 27 produtos, com “Mercearia” e “Congelados” fora do filtro.
-
 ### F-23 — Identificadores técnicos na tela
 
 - **Prioridade:** Baixa
@@ -122,6 +113,7 @@ Rodada de 29/11/2026, reteste de 06/12/2026 (commit `2273610`), reteste de 07/12
 - **Evidência:** [print](evidencias/site-sino-vendedor-notificacoes-reais.jpg), [print](evidencias/site-transportador-frota.jpg)
 - **Sugestão:** usar o mesmo código curto do pedido nos dois lugares e mostrar o tipo do veículo com nome legível.
 - **Reteste 13/12:** continua: status `ATIVA`/`CANCELADA` na Visão geral, UUID do pedido nas notificações do vendedor ([print](evidencias/site-13-12-vendedor-sino-uuid.jpg)), “(comprador 01a252e8-…)” em Pedidos e `CARRETA_GRANELEIRA` na frota ([print](evidencias/site-13-12-transportador-frota.jpg)).
+- **Reteste 14/12:** continua: “Comprador: Empresa …7f8dd09e” na venda direta e a dica “Ex.: CARRETA_GRANELEIRA” no cadastro de veículo.
 
 ### F-24 — Tabela de cargas esconde Situação e Ação
 
@@ -142,17 +134,6 @@ Rodada de 29/11/2026, reteste de 06/12/2026 (commit `2273610`), reteste de 07/12
 - **Sugestão:** “Sua cotação foi escolhida”.
 - **Reteste 13/12:** continua, nas duas cargas da transportadora.
 
-### F-26 — Mercado lê campos com nomes diferentes dos da API real
-
-- **Prioridade:** Alta. Afeta o preço que o comprador vê antes de negociar e a regra que diz se a oferta cabe no preço máximo.
-- **Onde:** `public/js/pages.js` (`o.precoUnitario` nas linhas 2265, 2283, 2299 e 2482; `n.criadaEm` nas linhas 2623 e 2994; `n.inicioEm` e `n.fimEm` nas linhas 3007 e 3008) e `public/js/mercado.js`, linha 71. Entrou no `0caf4f5` (11/12), que ligou o Mercado à API real.
-- **Como reproduzir:** como comprador, abrir Mercado e escolher “Café arábica em grão BA-7341”; como vendedor, abrir Mercado > Negociações do Mercado e o leilão de Café.
-- **Esperado:** preço “R$ 45,00 / kg”; datas de criação, início e fim.
-- **Obtido:** “R$ NaN,NaN / kg” na vitrine; “NaN/NaN/NaN NaN:NaN” na coluna “Criada em” de todas as negociações do Mercado e em Início e Fim da formação do leilão.
-- **Causa:** a API real devolve `preco`, `definidaEm`, `iniciaEm` e `encerraEm`; a tela lê os nomes do mock antigo (`precoUnitario`, `criadaEm`, `inicioEm`, `fimEm`). Com isso, o valor estimado ao abrir negociação direta também fica NaN, e a regra “Acima do seu preço máximo” nunca dispara.
-- **Evidência:** [vitrine](evidencias/site-13-12-comprador-mercado-preco-nan.jpg), [lista](evidencias/site-13-12-vendedor-mercado-negociacoes-data-nan.jpg), [formação do leilão](evidencias/site-13-12-vendedor-mercado-leilao-nan-preco-por-kg.jpg); reprodução automática nos casos N13-04 a N13-06 de [`testes/novidades-13-12.cjs`](testes/novidades-13-12.cjs).
-- **Sugestão:** ler os campos da API real e criar testes com respostas copiadas da API.
-
 ### F-27 — Produtos que o Mercado não conhece
 
 - **Prioridade:** Média
@@ -162,6 +143,7 @@ Rodada de 29/11/2026, reteste de 06/12/2026 (commit `2273610`), reteste de 07/12
 - **Obtido:** “Erro: Produto não encontrado.”, código para o suporte e “Tentar novamente”, que repete o erro. Acontece com 6 dos 27 produtos (Batata-inglesa, Ervilha congelada, Feijão carioca, Leite pasteurizado, Óleo de soja e Queijo minas frescal). Além disso, o menu Mercado abre sempre no primeiro produto do catálogo (“arroz branco”), que não tem oferta.
 - **Evidência:** [produto não encontrado](evidencias/site-13-12-comprador-mercado-produto-nao-encontrado.jpg), [vitrine inicial vazia](evidencias/site-13-12-comprador-mercado-vitrine-vazia.jpg); caso N13-07.
 - **Sugestão:** tratar o 404 como “sem ofertas no Mercado”, sem “Tentar novamente”; abrir o Mercado num produto com ofertas ou numa lista de produtos.
+- **Reteste 14/12 (`3ff9f60`):** no site, o serviço de Mercado responde 200 para os 31 produtos do seletor, então o erro não aparece mais. O código da tela não mudou: com um 404, ainda mostra “Tentar novamente” (N13-07 falha). O menu Mercado continua abrindo em “arroz branco”, sem ofertas.
 
 ### F-28 — “Preço inicial” do leilão por unidade
 
@@ -170,23 +152,38 @@ Rodada de 29/11/2026, reteste de 06/12/2026 (commit `2273610`), reteste de 07/12
 - **Obtido:** “Preço inicial R$ 4.500,00 / kg” num lote de 100 kg a R$ 45,00/kg. R$ 4.500,00 é o valor do lote; a tela da Negociação mostra o mesmo valor sem unidade, corretamente.
 - **Evidência:** [print](evidencias/site-13-12-vendedor-mercado-leilao-nan-preco-por-kg.jpg); caso N13-06.
 - **Sugestão:** tirar “/ kg” ou escrever “Preço inicial do lote”.
+- **Reteste 14/12 (`3ff9f60`):** continua: “Preço inicial R$ 12.000,00 / kg” num lote de 80 kg a R$ 150,00/kg ([print](evidencias/site-14-12-formacao-leilao-F-28-continua.jpg)). A tela da Negociação (`/negociacoes/{id}`) mostra o valor sem unidade, corretamente.
 
 ### F-29 — Textos com erro
 
 - **Prioridade:** Baixa
 - **Obtido:** “1 transportadoras ativas” em `/fretes/ranking`; “Esta tela pertence ao perfil Comprador ou Fornecedor ou Administrador da empresa ou Suporte (somente leitura)” na tela de acesso restrito de Pedidos.
 - **Sugestão:** concordar o plural com o número e listar os perfis com vírgulas (“Comprador, Fornecedor, Administrador da empresa ou Suporte”).
+- **Reteste 14/12:** novo caso no resumo de Demandas abertas: “2 demanda(s) aberta(s), 200 kg no total”. Sugestão: “2 demandas abertas”.
 
 ### F-30 — README e testes do projeto desatualizados
 
 - **Prioridade:** Baixa (não aparece para o usuário)
 - **Obtido:** o README do `projeto-final` ainda diz “Produto demonstrativo… dados fictícios… Não há backend, autenticação…”, lista as rotas NG-2048, FR-1084 e PD-4578 e explica o E2E, tudo removido em `d15b935`. O `npm test` caiu de 109 para 63 testes; os que saíram cobriam Mercado, Negociação e Pedidos sobre o mock e não foram trocados por testes com respostas reais (a F-26 passou por esse buraco).
 - **Sugestão:** atualizar o README e criar testes das telas com respostas reais.
+- **Reteste 14/12:** o `npm test` subiu para 67 (testes novos de sessão e repasses). O README ganhou 2 linhas sobre a issue #38, mas a primeira linha ainda diz “Produto demonstrativo… dados fictícios… Não há backend”.
+
+### F-31 — Categoria repetida no filtro
+
+- **Prioridade:** Média
+- **Onde:** função `opcoesCategoria` (`public/js/pages.js`, linhas 24 a 33), nos filtros de Produtos e Fornecimentos. Entrou no `169d07f` (PR #41), junto com a correção da F-22.
+- **Como reproduzir:** no site oficial, abrir Produtos e o filtro Categoria; escolher o primeiro “Hortifrúti”.
+- **Esperado:** cada categoria uma vez; “Hortifrúti” mostra os 4 produtos de hortifrúti.
+- **Obtido:** o catálogo grava a mesma categoria de dois jeitos (`HORTIFRUTI` e `Hortifrúti`; `LATICINIOS` e `Laticínios`). O filtro separa pela grafia exata: “Hortifrúti” e “Laticínios” aparecem duas vezes. O primeiro “Hortifrúti” mostra só Batata-inglesa e Ervilha congelada; Banana-prata e Cebola amarela ficam na outra opção.
+- **Evidência:** [print](evidencias/site-14-12-produtos-categoria-repetida.jpg); caso N14-02 em [`testes/novidades-14-12.cjs`](testes/novidades-14-12.cjs).
+- **Sugestão:** agrupar e filtrar pelo rótulo (`catLabel`) ou normalizar a categoria antes de comparar. Avisar o grupo de Produtos das duas grafias no catálogo.
 
 ## Falhas corrigidas
 
 | ID | Corrigido em | Verificado por |
 |---|---|---|
+| F-26 | `e161846` (PR #39, Hugo, 14/12): o Mercado lê `preco`, `definidaEm`, `iniciaEm` e `encerraEm` | N13-04 e N13-05 aprovados; no site, a vitrine mostra “R$ 150,00 / kg” e as datas aparecem. Evidência: [`evidencias/site-14-12-comprador-vitrine-preco-corrigido.jpg`](evidencias/site-14-12-comprador-vitrine-preco-corrigido.jpg), [`evidencias/site-14-12-mercado-negociacoes-datas-corrigidas.jpg`](evidencias/site-14-12-mercado-negociacoes-datas-corrigidas.jpg) |
+| F-22 | `169d07f` (PR #41, Hugo, 14/12): filtro montado com as categorias dos itens | N14-01 aprovado; no site, Mercearia, Congelados e Subprodutos aparecem. A agregação pela grafia exata causa a F-31 |
 | F-19 e F-12 | `d15b935` (Eduardo, 12/12): faixa de aviso removida junto com o modo demonstração | N13-02 aprovado; no site oficial em 13/12 nenhuma tela mostra a faixa. Evidência: [`evidencias/site-13-12-comprador-visao-geral.jpg`](evidencias/site-13-12-comprador-visao-geral.jpg) |
 | F-15 | `628c1f9` (Eduardo, 10/12, 21:51): tela de “acesso restrito” com botão curto | N13-10 aprovado; no site, 13 telas sem rolagem lateral em 320 px. Evidência: [`evidencias/site-13-12-F-15-320-corrigida.jpg`](evidencias/site-13-12-F-15-320-corrigida.jpg) |
 | F-20 | `89ee896` (Eduardo, 10/12, 20:01): Nova demanda e lista `/demandas` no serviço de Demandas (issue #31) | N10-04 aprovado em `89ee896`; no site oficial, a lista mostra “Dados reais do serviço de Demandas” e a Nova demanda diz “publicação no serviço de Demandas”. Evidência: [`evidencias/site-comprador-demandas-reais.jpg`](evidencias/site-comprador-demandas-reais.jpg) |

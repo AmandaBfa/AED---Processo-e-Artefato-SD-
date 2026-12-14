@@ -22,6 +22,7 @@ npm run login            # 10 casos do login (portas 4330 a 4332 e Identity simu
 npm run novidades        # 23 casos de rastreamento real, repasse de demandas e servidor (portas 4340 a 4342 e simulados na 4398)
 npm run novidades-10-12  # 5 casos das mudanças de 10/12: sino, cabeçalho, faixa, demanda e gancho de teste (porta 4350 e simulados na 4397)
 npm run novidades-13-12  # 10 casos das mudanças de 10/12 (noite) a 12/12: login no servidor, menu por perfil, Mercado real, rotas removidas, troca de escopo e 320 px (porta 4360 e simulados na 4396)
+npm run novidades-14-12  # 7 casos das mudanças de 14/12: filtro de categoria, Comprar na vitrine, preço anunciado na venda direta, sessão revogada e demandas abertas (porta 4370 e simulados na 4395)
 ```
 
 **Atenção (13/12):** o commit `d15b935` removeu o modo demonstração do frontend. Os roteiros `complementares`, `fornecimentos` e os 66 critérios dependem desse modo e não rodam mais; `novidades-13-12` já usa serviços simulados com o formato das APIs reais e serve de modelo para refazê-los. Nos demais, os casos LOG-04, LOG-07, LOG-10, N10-03, N10-05, RTR-01 e RTR-08 verificam recursos removidos de propósito.
