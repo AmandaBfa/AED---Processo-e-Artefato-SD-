@@ -1,0 +1,102 @@
+{
+ "quando": "2026-12-14T18:37:07-03:00",
+ "visoes": {
+  "comprador": {
+   "/api/v1/demandas": "200/28",
+   "/api/v1/negociacoes": "200/15",
+   "/api/v1/mercado/negociacoes": "200/15",
+   "/api/v1/pedidos": "200/11",
+   "/api/v1/fornecimentos": "200/10",
+   "/api/v1/mercado/sugestoes-leilao": "403",
+   "/api/v1/demandas/abertas": "403",
+   "/api/v1/logistica/entregas": "200/3"
+  },
+  "admin-BUYER": {
+   "/api/v1/demandas": "200/7",
+   "/api/v1/negociacoes": "200/7",
+   "/api/v1/mercado/negociacoes": "200/7",
+   "/api/v1/pedidos": "200/0",
+   "/api/v1/fornecimentos": "200/10",
+   "/api/v1/mercado/sugestoes-leilao": "403",
+   "/api/v1/demandas/abertas": "403",
+   "/api/v1/logistica/entregas": "200/0"
+  },
+  "admin-SUPPLIER": {
+   "/api/v1/demandas": "403",
+   "/api/v1/negociacoes": "200/15",
+   "/api/v1/mercado/negociacoes": "200/15",
+   "/api/v1/pedidos": "200/15",
+   "/api/v1/fornecimentos": "200/27",
+   "/api/v1/mercado/sugestoes-leilao": "200/2",
+   "/api/v1/demandas/abertas": "200/15",
+   "/api/v1/logistica/entregas": "200/3"
+  },
+  "admin-TENANT": {
+   "/api/v1/demandas": "403",
+   "/api/v1/negociacoes": "403",
+   "/api/v1/mercado/negociacoes": "403",
+   "/api/v1/pedidos": "200/15",
+   "/api/v1/fornecimentos": "200/27",
+   "/api/v1/mercado/sugestoes-leilao": "403",
+   "/api/v1/demandas/abertas": "200/15",
+   "/api/v1/logistica/entregas": "403"
+  },
+  "vendedor": {
+   "/api/v1/demandas": "403",
+   "/api/v1/negociacoes": "200/15",
+   "/api/v1/mercado/negociacoes": "200/15",
+   "/api/v1/pedidos": "200/15",
+   "/api/v1/fornecimentos": "200/27",
+   "/api/v1/mercado/sugestoes-leilao": "200/2",
+   "/api/v1/demandas/abertas": "200/15",
+   "/api/v1/logistica/entregas": "200/3"
+  },
+  "transportador": {
+   "/api/v1/demandas": "403",
+   "/api/v1/negociacoes": "403",
+   "/api/v1/mercado/negociacoes": "403",
+   "/api/v1/pedidos": "403",
+   "/api/v1/fornecimentos": "403",
+   "/api/v1/mercado/sugestoes-leilao": "403",
+   "/api/v1/demandas/abertas": "403",
+   "/api/v1/logistica/entregas": "403"
+  }
+ },
+ "passos": [
+  {
+   "passo": "transportador sem acesso a demandas e pedidos do comprador",
+   "ok": true,
+   "det": "{'/api/v1/demandas': '403', '/api/v1/negociacoes': '403', '/api/v1/mercado/negociacoes': '403', '/api/v1/pedidos': '403', '/api/v1/fornecimentos': '403', '/api/v1/mercado/sugestoes-leilao': '403', '/api/v1/demandas/abertas': '403', '/api/v1/logistica/entregas': '403'}"
+  },
+  {
+   "passo": "fornecedor sem lista de demandas do comprador (403)",
+   "ok": true,
+   "det": "403"
+  },
+  {
+   "passo": "comprador sem demandas abertas (403)",
+   "ok": true,
+   "det": "403"
+  },
+  {
+   "passo": "2 aceites simultâneos criam no máximo 1 leilão",
+   "ok": true,
+   "det": "status [201, 409]"
+  },
+  {
+   "passo": "8 lances iguais ao mesmo tempo: só 1 aceito, sem 5xx",
+   "ok": true,
+   "det": "[422, 201, 422, 422, 422, 422, 422, 422]"
+  },
+  {
+   "passo": "lista de lances com 1 lance",
+   "ok": true,
+   "det": "total 1"
+  },
+  {
+   "passo": "um pedido só para o leilão (sem duplicar)",
+   "ok": true,
+   "det": "status ENCERRADO, pedidos 1"
+  }
+ ]
+}

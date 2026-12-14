@@ -1,0 +1,140 @@
+{
+ "quando": "2026-12-14T18:31:23-03:00",
+ "base": "https://portal-b2b.printf-pedro.com.br",
+ "carga": {
+  "/api/v1/pedidos?size=10": {
+   "n": 150,
+   "p50": 174,
+   "p95": 553,
+   "max": 585,
+   "5xx": 0,
+   "n200": 150
+  },
+  "/api/v1/negociacoes?size=10": {
+   "n": 150,
+   "p50": 171,
+   "p95": 178,
+   "max": 189,
+   "5xx": 0,
+   "n200": 150
+  },
+  "/api/v1/mercado/negociacoes?size=10": {
+   "n": 150,
+   "p50": 172,
+   "p95": 197,
+   "max": 263,
+   "5xx": 0,
+   "n200": 150
+  },
+  "/api/v1/demandas?size=10": {
+   "n": 150,
+   "p50": 174,
+   "p95": 207,
+   "max": 225,
+   "5xx": 0,
+   "n200": 150
+  }
+ },
+ "passos": [
+  {
+   "passo": "Matriz BUYER lê /pedidos/{id}-ff29-4aab-8fb6-26787c9dce9d de outra empresa",
+   "status": 404,
+   "ok": true
+  },
+  {
+   "passo": "resposta idêntica ao id inexistente (sem enumeração) 87c9dce9d",
+   "status": 404,
+   "ok": true
+  },
+  {
+   "passo": "Matriz BUYER lê /pedidos/{id}-ff29-4aab-8fb6-26787c9dce9d/historico de outra empresa",
+   "status": 404,
+   "ok": true
+  },
+  {
+   "passo": "resposta idêntica ao id inexistente (sem enumeração) historico",
+   "status": 404,
+   "ok": true
+  },
+  {
+   "passo": "transportador lê pedido sem frete (403/404)",
+   "status": 403,
+   "ok": true
+  },
+  {
+   "passo": "comprador dono lê o pedido",
+   "status": 200,
+   "ok": true
+  },
+  {
+   "passo": "fornecedor do pedido lê o pedido",
+   "status": 200,
+   "ok": true
+  },
+  {
+   "passo": "destino com status e valorTotal extras (422)",
+   "status": 422,
+   "ok": true
+  },
+  {
+   "passo": "pedido não mudou após campos extras",
+   "status": 200,
+   "ok": true
+  },
+  {
+   "passo": "cidade com 5000 caracteres (422)",
+   "status": 422,
+   "ok": true
+  },
+  {
+   "passo": "destino com JSON quebrado (4xx)",
+   "status": 422,
+   "ok": true
+  },
+  {
+   "passo": "demanda com status e id forjados (422)",
+   "status": 422,
+   "ok": true
+  },
+  {
+   "passo": "Idempotency-Key inválida (4xx, sem 500)",
+   "status": 422,
+   "ok": true
+  },
+  {
+   "passo": "Idempotency-Key de 300 caracteres (4xx)",
+   "status": 422,
+   "ok": true
+  },
+  {
+   "passo": "PATCH em /negociacoes/{id} (405)",
+   "status": 405,
+   "ok": true
+  },
+  {
+   "passo": "DELETE em /negociacoes/{id} (405)",
+   "status": 405,
+   "ok": true
+  },
+  {
+   "passo": "PUT em /negociacoes/{id} (405)",
+   "status": 405,
+   "ok": true
+  },
+  {
+   "passo": "CORS não reflete origem estranha",
+   "status": 200,
+   "ok": true
+  },
+  {
+   "passo": "preflight não libera origem estranha",
+   "status": 405,
+   "ok": true
+  },
+  {
+   "passo": "carga leve sem 5xx",
+   "status": 200,
+   "ok": true
+  }
+ ]
+}

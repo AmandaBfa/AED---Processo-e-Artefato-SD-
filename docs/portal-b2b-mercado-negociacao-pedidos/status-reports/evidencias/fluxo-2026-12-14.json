@@ -1,0 +1,206 @@
+{
+ "quando": "2026-12-14T18:13:17-03:00",
+ "base": "https://portal-b2b.printf-pedro.com.br",
+ "passos": [
+  {
+   "passo": "comprador cria demanda QA-AUTO",
+   "status": 201,
+   "ok": true
+  },
+  {
+   "passo": "abertas sem login (401)",
+   "status": 401,
+   "ok": true
+  },
+  {
+   "passo": "abertas como comprador (403)",
+   "status": 403,
+   "ok": true
+  },
+  {
+   "passo": "abertas como transportador (403)",
+   "status": 403,
+   "ok": true
+  },
+  {
+   "passo": "abertas como fornecedor",
+   "status": 200,
+   "ok": true
+  },
+  {
+   "passo": "abertas não expõe compradorId/precoMaximo/criadoPor",
+   "status": 200,
+   "ok": true
+  },
+  {
+   "passo": "filtro produtoId+uf",
+   "status": 200,
+   "ok": true
+  },
+  {
+   "passo": "sort=precoMaximo (422)",
+   "status": 422,
+   "ok": true
+  },
+  {
+   "passo": "sort=status (422)",
+   "status": 422,
+   "ok": true
+  },
+  {
+   "passo": "produtoId inválido (422)",
+   "status": 200,
+   "ok": false
+  },
+  {
+   "passo": "page/size absurdos (4xx, sem 500)",
+   "status": 422,
+   "ok": true
+  },
+  {
+   "passo": "SQLi no produtoId (422)",
+   "status": 200,
+   "ok": false
+  },
+  {
+   "passo": "resumo da soja",
+   "status": 200,
+   "ok": true
+  },
+  {
+   "passo": "resumo de produto sem demanda (zeros)",
+   "status": 200,
+   "ok": true
+  },
+  {
+   "passo": "resumo sem produtoId (422)",
+   "status": 422,
+   "ok": true
+  },
+  {
+   "passo": "resumo como comprador (403)",
+   "status": 403,
+   "ok": true
+  },
+  {
+   "passo": "abertas como TENANT_ADMIN (novo em 13/12)",
+   "status": 200,
+   "ok": true
+  },
+  {
+   "passo": "lista do comprador como TENANT_ADMIN (403)",
+   "status": 403,
+   "ok": true
+  },
+  {
+   "passo": "fornecedor cria demanda (403)",
+   "status": 403,
+   "ok": true
+  },
+  {
+   "passo": "cancela demanda de teste",
+   "status": 204,
+   "ok": true
+  },
+  {
+   "passo": "demanda cancelada some das abertas",
+   "status": 200,
+   "ok": true
+  },
+  {
+   "passo": "vitrine do leite antes",
+   "status": 200,
+   "ok": true
+  },
+  {
+   "passo": "fornecedor cria oferta CX",
+   "status": 201,
+   "ok": true
+  },
+  {
+   "passo": "oferta CX chega à vitrine do Mercado",
+   "status": 200,
+   "ok": true
+  },
+  {
+   "passo": "demanda em CX",
+   "status": 201,
+   "ok": true
+  },
+  {
+   "passo": "vitrine logo após criar (200 ou 404 com aviso de espera)",
+   "status": 404,
+   "ok": true
+  },
+  {
+   "passo": "abre negociação com a oferta nova",
+   "status": 201,
+   "ok": true
+  },
+  {
+   "passo": "comprador recusa (sem gerar pedido)",
+   "status": 404,
+   "ok": false
+  },
+  {
+   "passo": "cancela demanda CX",
+   "status": 204,
+   "ok": true
+  },
+  {
+   "passo": "sugestões de leilão do fornecedor",
+   "status": 200,
+   "ok": true
+  },
+  {
+   "passo": "aceite com minutos, sugestão inexistente (404)",
+   "status": 404,
+   "ok": true
+  },
+  {
+   "passo": "horas e minutos juntos (422)",
+   "status": 422,
+   "ok": true
+  },
+  {
+   "passo": "minutos 0 (422)",
+   "status": 422,
+   "ok": true
+  },
+  {
+   "passo": "minutos booleano (422)",
+   "status": 422,
+   "ok": true
+  },
+  {
+   "passo": "minutos texto (422)",
+   "status": 422,
+   "ok": true
+  },
+  {
+   "passo": "minutos acima do máximo (422)",
+   "status": 422,
+   "ok": true
+  },
+  {
+   "passo": "comprador aceita sugestão (403)",
+   "status": 403,
+   "ok": true
+  },
+  {
+   "passo": "aceite sem login (401)",
+   "status": 401,
+   "ok": true
+  },
+  {
+   "passo": "pedidos do comprador",
+   "status": 200,
+   "ok": true
+  },
+  {
+   "passo": "negociações do comprador",
+   "status": 200,
+   "ok": true
+  }
+ ]
+}

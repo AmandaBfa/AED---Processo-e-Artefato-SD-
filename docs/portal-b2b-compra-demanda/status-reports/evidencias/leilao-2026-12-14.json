@@ -1,0 +1,72 @@
+{
+ "quando": "2026-12-14T18:30:16-03:00",
+ "base": "https://portal-b2b.printf-pedro.com.br",
+ "negociacao": "9cc25d29-0432-4a2f-90ad-240ed94a58cf",
+ "passos": [
+  {
+   "passo": "fornecedor aceita a sugestão e abre leilão de 3 min",
+   "status": 201,
+   "ok": true
+  },
+  {
+   "passo": "detalhe do leilão (comprador)",
+   "status": 200,
+   "ok": true
+  },
+  {
+   "passo": "lance abaixo do preço inicial (4xx)",
+   "status": 422,
+   "ok": true
+  },
+  {
+   "passo": "lance negativo (422)",
+   "status": 422,
+   "ok": true
+  },
+  {
+   "passo": "lance texto (422)",
+   "status": 422,
+   "ok": true
+  },
+  {
+   "passo": "campo extra no lance (422)",
+   "status": 422,
+   "ok": true
+  },
+  {
+   "passo": "fornecedor dá lance (403)",
+   "status": 403,
+   "ok": true
+  },
+  {
+   "passo": "comprador dá o 1º lance",
+   "status": 201,
+   "ok": true
+  },
+  {
+   "passo": "repetir o mesmo valor (esperado 4xx)",
+   "status": 422,
+   "ok": true
+  },
+  {
+   "passo": "outro comprador cobre o lance",
+   "status": 403,
+   "ok": false
+  },
+  {
+   "passo": "lista de lances",
+   "status": 200,
+   "ok": true
+  },
+  {
+   "passo": "leilão encerra no prazo",
+   "status": 200,
+   "ok": true
+  },
+  {
+   "passo": "lance depois de encerrado (409)",
+   "status": 409,
+   "ok": true
+  }
+ ]
+}
