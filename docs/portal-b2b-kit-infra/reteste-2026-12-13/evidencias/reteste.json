@@ -1,0 +1,1323 @@
+{
+  "started": "2026-12-14T02:08:00.100Z",
+  "timezone": "America/Sao_Paulo",
+  "base": "https://portal-b2b.printf-pedro.com.br",
+  "tlsVerification": true,
+  "redirectsFollowed": false,
+  "requests": [
+    {
+      "label": "anonymous /",
+      "at": "2026-12-14T02:08:01.148Z",
+      "method": "GET",
+      "url": "https://portal-b2b.printf-pedro.com.br/",
+      "status": 302,
+      "elapsedMs": 537,
+      "tlsAuthorized": true,
+      "headers": {
+        "strict-transport-security": "max-age=31536000; includeSubDomains",
+        "location": "/login",
+        "x-correlation-id": "qa-infra-1797214080611-0",
+        "x-served-by": "app1",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "SAMEORIGIN",
+        "referrer-policy": "strict-origin-when-cross-origin",
+        "permissions-policy": "camera=(), microphone=(), payment=(), usb=()",
+        "server": "nginx",
+        "date": "Mon, 14 Dec 2026 02:08:01 GMT"
+      },
+      "body": {
+        "type": "text",
+        "bytes": 0
+      }
+    },
+    {
+      "label": "anonymous /login",
+      "at": "2026-12-14T02:08:01.668Z",
+      "method": "GET",
+      "url": "https://portal-b2b.printf-pedro.com.br/login",
+      "status": 200,
+      "elapsedMs": 518,
+      "tlsAuthorized": true,
+      "headers": {
+        "content-type": "text/html; charset=utf-8",
+        "strict-transport-security": "max-age=31536000; includeSubDomains",
+        "x-correlation-id": "qa-infra-1797214081150-1",
+        "x-served-by": "app2",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "SAMEORIGIN",
+        "referrer-policy": "strict-origin-when-cross-origin",
+        "permissions-policy": "camera=(), microphone=(), payment=(), usb=()",
+        "server": "nginx",
+        "date": "Mon, 14 Dec 2026 02:08:01 GMT"
+      },
+      "body": {
+        "type": "text",
+        "bytes": 557,
+        "title": "Entrar · Portal B2B"
+      }
+    },
+    {
+      "label": "anonymous /health",
+      "at": "2026-12-14T02:08:02.193Z",
+      "method": "GET",
+      "url": "https://portal-b2b.printf-pedro.com.br/health",
+      "status": 200,
+      "elapsedMs": 524,
+      "tlsAuthorized": true,
+      "headers": {
+        "content-type": "application/json",
+        "strict-transport-security": "max-age=31536000; includeSubDomains",
+        "x-served-by": "app2",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "SAMEORIGIN",
+        "referrer-policy": "strict-origin-when-cross-origin",
+        "permissions-policy": "camera=(), microphone=(), payment=(), usb=()",
+        "server": "nginx",
+        "date": "Mon, 14 Dec 2026 02:08:02 GMT"
+      },
+      "body": {
+        "type": "object",
+        "keys": [
+          "status"
+        ],
+        "status": "UP",
+        "publicHealth": {
+          "status": "UP"
+        }
+      }
+    },
+    {
+      "label": "anonymous /health/live",
+      "at": "2026-12-14T02:08:02.708Z",
+      "method": "GET",
+      "url": "https://portal-b2b.printf-pedro.com.br/health/live",
+      "status": 200,
+      "elapsedMs": 514,
+      "tlsAuthorized": true,
+      "headers": {
+        "content-type": "application/json",
+        "strict-transport-security": "max-age=31536000; includeSubDomains",
+        "x-served-by": "app1",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "SAMEORIGIN",
+        "referrer-policy": "strict-origin-when-cross-origin",
+        "permissions-policy": "camera=(), microphone=(), payment=(), usb=()",
+        "server": "nginx",
+        "date": "Mon, 14 Dec 2026 02:08:02 GMT"
+      },
+      "body": {
+        "type": "object",
+        "keys": [
+          "status"
+        ],
+        "status": "UP",
+        "publicHealth": {
+          "status": "UP"
+        }
+      }
+    },
+    {
+      "label": "anonymous /health/ready",
+      "at": "2026-12-14T02:08:03.259Z",
+      "method": "GET",
+      "url": "https://portal-b2b.printf-pedro.com.br/health/ready",
+      "status": 200,
+      "elapsedMs": 551,
+      "tlsAuthorized": true,
+      "headers": {
+        "content-type": "application/json",
+        "strict-transport-security": "max-age=31536000; includeSubDomains",
+        "x-served-by": "app2",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "SAMEORIGIN",
+        "referrer-policy": "strict-origin-when-cross-origin",
+        "permissions-policy": "camera=(), microphone=(), payment=(), usb=()",
+        "server": "nginx",
+        "date": "Mon, 14 Dec 2026 02:08:03 GMT"
+      },
+      "body": {
+        "type": "object",
+        "keys": [
+          "checks",
+          "status"
+        ],
+        "status": "READY",
+        "publicHealth": {
+          "status": "READY",
+          "checks": {
+            "database": "UP",
+            "redpanda": "UP",
+            "services": "UP"
+          }
+        }
+      }
+    },
+    {
+      "label": "anonymous /health/ready?full=true",
+      "at": "2026-12-14T02:08:03.817Z",
+      "method": "GET",
+      "url": "https://portal-b2b.printf-pedro.com.br/health/ready?full=true",
+      "status": 200,
+      "elapsedMs": 558,
+      "tlsAuthorized": true,
+      "headers": {
+        "content-type": "application/json",
+        "strict-transport-security": "max-age=31536000; includeSubDomains",
+        "x-served-by": "app1",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "SAMEORIGIN",
+        "referrer-policy": "strict-origin-when-cross-origin",
+        "permissions-policy": "camera=(), microphone=(), payment=(), usb=()",
+        "server": "nginx",
+        "date": "Mon, 14 Dec 2026 02:08:03 GMT"
+      },
+      "body": {
+        "type": "object",
+        "keys": [
+          "checks",
+          "status"
+        ],
+        "status": "READY",
+        "publicHealth": {
+          "status": "READY",
+          "checks": {
+            "database": "UP",
+            "redpanda": "UP",
+            "services": "UP"
+          }
+        }
+      }
+    },
+    {
+      "label": "anonymous /.well-known/jwks.json",
+      "at": "2026-12-14T02:08:04.336Z",
+      "method": "GET",
+      "url": "https://portal-b2b.printf-pedro.com.br/.well-known/jwks.json",
+      "status": 200,
+      "elapsedMs": 519,
+      "tlsAuthorized": true,
+      "headers": {
+        "content-type": "application/json; charset=utf-8",
+        "strict-transport-security": "max-age=31536000; includeSubDomains",
+        "x-correlation-id": "qa-infra-1797214083818-6",
+        "x-served-by": "app1",
+        "x-service-name": "usuarios-service",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "SAMEORIGIN",
+        "referrer-policy": "strict-origin-when-cross-origin",
+        "permissions-policy": "camera=(), microphone=(), payment=(), usb=()",
+        "server": "nginx",
+        "date": "Mon, 14 Dec 2026 02:08:04 GMT"
+      },
+      "body": {
+        "type": "object",
+        "keys": [
+          "keys"
+        ],
+        "keyCount": 1,
+        "keysSummary": [
+          {
+            "kty": "RSA",
+            "alg": "RS256",
+            "use": "sig",
+            "hasKid": true,
+            "hasPrivateMaterial": false
+          }
+        ]
+      }
+    },
+    {
+      "label": "anonymous /api/v1/rota-inexistente-qa",
+      "at": "2026-12-14T02:08:04.855Z",
+      "method": "GET",
+      "url": "https://portal-b2b.printf-pedro.com.br/api/v1/rota-inexistente-qa",
+      "status": 404,
+      "elapsedMs": 518,
+      "tlsAuthorized": true,
+      "headers": {
+        "content-type": "application/json",
+        "strict-transport-security": "max-age=31536000; includeSubDomains",
+        "x-correlation-id": "qa-infra-1797214084337-7",
+        "x-served-by": "app2",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "SAMEORIGIN",
+        "referrer-policy": "strict-origin-when-cross-origin",
+        "permissions-policy": "camera=(), microphone=(), payment=(), usb=()",
+        "server": "nginx",
+        "date": "Mon, 14 Dec 2026 02:08:04 GMT"
+      },
+      "body": {
+        "type": "object",
+        "keys": [
+          "error",
+          "message"
+        ],
+        "publicError": {
+          "error": "Not Found",
+          "message": "Rota de API nao encontrada"
+        }
+      }
+    },
+    {
+      "label": "anonymous /api/v1",
+      "at": "2026-12-14T02:08:05.366Z",
+      "method": "GET",
+      "url": "https://portal-b2b.printf-pedro.com.br/api/v1",
+      "status": 404,
+      "elapsedMs": 511,
+      "tlsAuthorized": true,
+      "headers": {
+        "content-type": "application/json",
+        "strict-transport-security": "max-age=31536000; includeSubDomains",
+        "x-correlation-id": "qa-infra-1797214084855-8",
+        "x-served-by": "app2",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "SAMEORIGIN",
+        "referrer-policy": "strict-origin-when-cross-origin",
+        "permissions-policy": "camera=(), microphone=(), payment=(), usb=()",
+        "server": "nginx",
+        "date": "Mon, 14 Dec 2026 02:08:05 GMT"
+      },
+      "body": {
+        "type": "object",
+        "keys": [
+          "error",
+          "message"
+        ],
+        "publicError": {
+          "error": "Not Found",
+          "message": "Rota de API nao encontrada"
+        }
+      }
+    },
+    {
+      "label": "anonymous /api/v1/",
+      "at": "2026-12-14T02:08:05.876Z",
+      "method": "GET",
+      "url": "https://portal-b2b.printf-pedro.com.br/api/v1/",
+      "status": 404,
+      "elapsedMs": 509,
+      "tlsAuthorized": true,
+      "headers": {
+        "content-type": "application/json",
+        "strict-transport-security": "max-age=31536000; includeSubDomains",
+        "x-correlation-id": "qa-infra-1797214085367-9",
+        "x-served-by": "app1",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "SAMEORIGIN",
+        "referrer-policy": "strict-origin-when-cross-origin",
+        "permissions-policy": "camera=(), microphone=(), payment=(), usb=()",
+        "server": "nginx",
+        "date": "Mon, 14 Dec 2026 02:08:05 GMT"
+      },
+      "body": {
+        "type": "object",
+        "keys": [
+          "error",
+          "message"
+        ],
+        "publicError": {
+          "error": "Not Found",
+          "message": "Rota de API nao encontrada"
+        }
+      }
+    },
+    {
+      "label": "anonymous /api/auth/me",
+      "at": "2026-12-14T02:08:06.388Z",
+      "method": "GET",
+      "url": "https://portal-b2b.printf-pedro.com.br/api/auth/me",
+      "status": 401,
+      "elapsedMs": 511,
+      "tlsAuthorized": true,
+      "headers": {
+        "content-type": "application/json; charset=utf-8",
+        "strict-transport-security": "max-age=31536000; includeSubDomains",
+        "x-correlation-id": "qa-infra-1797214085877-10",
+        "x-served-by": "app2",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "SAMEORIGIN",
+        "referrer-policy": "strict-origin-when-cross-origin",
+        "permissions-policy": "camera=(), microphone=(), payment=(), usb=()",
+        "server": "nginx",
+        "date": "Mon, 14 Dec 2026 02:08:06 GMT"
+      },
+      "body": {
+        "type": "object",
+        "keys": [
+          "code",
+          "detail",
+          "status"
+        ]
+      }
+    },
+    {
+      "label": "anonymous /api/v1/auth/me",
+      "at": "2026-12-14T02:08:06.909Z",
+      "method": "GET",
+      "url": "https://portal-b2b.printf-pedro.com.br/api/v1/auth/me",
+      "status": 401,
+      "elapsedMs": 521,
+      "tlsAuthorized": true,
+      "headers": {
+        "content-type": "application/problem+json; charset=utf-8",
+        "strict-transport-security": "max-age=31536000; includeSubDomains",
+        "x-correlation-id": "qa-infra-1797214086388-11",
+        "x-served-by": "app1",
+        "x-service-name": "usuarios-service",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "SAMEORIGIN",
+        "referrer-policy": "strict-origin-when-cross-origin",
+        "permissions-policy": "camera=(), microphone=(), payment=(), usb=()",
+        "server": "nginx",
+        "date": "Mon, 14 Dec 2026 02:08:06 GMT"
+      },
+      "body": {
+        "type": "object",
+        "keys": [
+          "code",
+          "correlation_id",
+          "detail",
+          "status",
+          "title",
+          "type"
+        ]
+      }
+    },
+    {
+      "label": "anonymous /pedidos",
+      "at": "2026-12-14T02:08:07.449Z",
+      "method": "GET",
+      "url": "https://portal-b2b.printf-pedro.com.br/pedidos",
+      "status": 301,
+      "elapsedMs": 540,
+      "tlsAuthorized": true,
+      "headers": {
+        "content-type": "text/html",
+        "strict-transport-security": "max-age=31536000; includeSubDomains",
+        "location": "/pedidos/",
+        "x-correlation-id": "qa-infra-1797214086909-12",
+        "x-served-by": "app2",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "SAMEORIGIN",
+        "referrer-policy": "strict-origin-when-cross-origin",
+        "permissions-policy": "camera=(), microphone=(), payment=(), usb=()",
+        "server": "nginx",
+        "date": "Mon, 14 Dec 2026 02:08:07 GMT"
+      },
+      "body": {
+        "type": "text",
+        "bytes": 162,
+        "title": "301 Moved Permanently"
+      }
+    },
+    {
+      "label": "HTTP redirect",
+      "at": "2026-12-14T02:08:07.796Z",
+      "method": "GET",
+      "url": "http://portal-b2b.printf-pedro.com.br/login",
+      "status": 301,
+      "elapsedMs": 347,
+      "headers": {
+        "content-type": "text/html",
+        "location": "https://portal-b2b.printf-pedro.com.br:443/login",
+        "server": "awselb/2.0",
+        "date": "Mon, 14 Dec 2026 02:08:07 GMT"
+      },
+      "body": {
+        "type": "text",
+        "bytes": 134,
+        "title": "301 Moved Permanently"
+      }
+    },
+    {
+      "label": "raw ALB hostname negative control",
+      "at": "2026-12-14T02:08:08.145Z",
+      "method": "GET",
+      "url": "https://portal-b2b-integracao-alb-846612406.us-east-2.elb.amazonaws.com/health/ready",
+      "status": null,
+      "elapsedMs": 349,
+      "error": {
+        "code": "ERR_TLS_CERT_ALTNAME_INVALID",
+        "message": "Hostname/IP does not match certificate's altnames: Host: portal-b2b-integracao-alb-846612406.us-east-2.elb.amazonaws.com. is not in the cert's altnames: DNS:portal-b2b.printf-pedro.com.br"
+      }
+    },
+    {
+      "label": "ALB IP 3.20.146.157 /login",
+      "at": "2026-12-14T02:08:08.674Z",
+      "method": "GET",
+      "url": "https://portal-b2b.printf-pedro.com.br/login",
+      "resolvedIp": "3.20.146.157",
+      "status": 200,
+      "elapsedMs": 529,
+      "tlsAuthorized": true,
+      "headers": {
+        "content-type": "text/html; charset=utf-8",
+        "strict-transport-security": "max-age=31536000; includeSubDomains",
+        "x-correlation-id": "qa-infra-1797214088145-15",
+        "x-served-by": "app1",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "SAMEORIGIN",
+        "referrer-policy": "strict-origin-when-cross-origin",
+        "permissions-policy": "camera=(), microphone=(), payment=(), usb=()",
+        "server": "nginx",
+        "date": "Mon, 14 Dec 2026 02:08:08 GMT"
+      },
+      "body": {
+        "type": "text",
+        "bytes": 557,
+        "title": "Entrar · Portal B2B"
+      }
+    },
+    {
+      "label": "ALB IP 3.20.146.157 /api/v1/rota-inexistente-qa",
+      "at": "2026-12-14T02:08:09.185Z",
+      "method": "GET",
+      "url": "https://portal-b2b.printf-pedro.com.br/api/v1/rota-inexistente-qa",
+      "resolvedIp": "3.20.146.157",
+      "status": 404,
+      "elapsedMs": 510,
+      "tlsAuthorized": true,
+      "headers": {
+        "content-type": "application/json",
+        "strict-transport-security": "max-age=31536000; includeSubDomains",
+        "x-correlation-id": "qa-infra-1797214088675-16",
+        "x-served-by": "app2",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "SAMEORIGIN",
+        "referrer-policy": "strict-origin-when-cross-origin",
+        "permissions-policy": "camera=(), microphone=(), payment=(), usb=()",
+        "server": "nginx",
+        "date": "Mon, 14 Dec 2026 02:08:09 GMT"
+      },
+      "body": {
+        "type": "object",
+        "keys": [
+          "error",
+          "message"
+        ],
+        "publicError": {
+          "error": "Not Found",
+          "message": "Rota de API nao encontrada"
+        }
+      }
+    },
+    {
+      "label": "ALB IP 18.190.79.196 /login",
+      "at": "2026-12-14T02:08:09.704Z",
+      "method": "GET",
+      "url": "https://portal-b2b.printf-pedro.com.br/login",
+      "resolvedIp": "18.190.79.196",
+      "status": 200,
+      "elapsedMs": 519,
+      "tlsAuthorized": true,
+      "headers": {
+        "content-type": "text/html; charset=utf-8",
+        "strict-transport-security": "max-age=31536000; includeSubDomains",
+        "x-correlation-id": "qa-infra-1797214089185-17",
+        "x-served-by": "app1",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "SAMEORIGIN",
+        "referrer-policy": "strict-origin-when-cross-origin",
+        "permissions-policy": "camera=(), microphone=(), payment=(), usb=()",
+        "server": "nginx",
+        "date": "Mon, 14 Dec 2026 02:08:09 GMT"
+      },
+      "body": {
+        "type": "text",
+        "bytes": 557,
+        "title": "Entrar · Portal B2B"
+      }
+    },
+    {
+      "label": "ALB IP 18.190.79.196 /api/v1/rota-inexistente-qa",
+      "at": "2026-12-14T02:08:10.213Z",
+      "method": "GET",
+      "url": "https://portal-b2b.printf-pedro.com.br/api/v1/rota-inexistente-qa",
+      "resolvedIp": "18.190.79.196",
+      "status": 404,
+      "elapsedMs": 509,
+      "tlsAuthorized": true,
+      "headers": {
+        "content-type": "application/json",
+        "strict-transport-security": "max-age=31536000; includeSubDomains",
+        "x-correlation-id": "qa-infra-1797214089704-18",
+        "x-served-by": "app1",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "SAMEORIGIN",
+        "referrer-policy": "strict-origin-when-cross-origin",
+        "permissions-policy": "camera=(), microphone=(), payment=(), usb=()",
+        "server": "nginx",
+        "date": "Mon, 14 Dec 2026 02:08:10 GMT"
+      },
+      "body": {
+        "type": "object",
+        "keys": [
+          "error",
+          "message"
+        ],
+        "publicError": {
+          "error": "Not Found",
+          "message": "Rota de API nao encontrada"
+        }
+      }
+    },
+    {
+      "label": "sample 1 readiness",
+      "at": "2026-12-14T02:08:10.759Z",
+      "method": "GET",
+      "url": "https://portal-b2b.printf-pedro.com.br/health/ready",
+      "status": 200,
+      "elapsedMs": 545,
+      "tlsAuthorized": true,
+      "headers": {
+        "content-type": "application/json",
+        "strict-transport-security": "max-age=31536000; includeSubDomains",
+        "x-served-by": "app2",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "SAMEORIGIN",
+        "referrer-policy": "strict-origin-when-cross-origin",
+        "permissions-policy": "camera=(), microphone=(), payment=(), usb=()",
+        "server": "nginx",
+        "date": "Mon, 14 Dec 2026 02:08:10 GMT"
+      },
+      "body": {
+        "type": "object",
+        "keys": [
+          "checks",
+          "status"
+        ],
+        "status": "READY",
+        "publicHealth": {
+          "status": "READY",
+          "checks": {
+            "database": "UP",
+            "redpanda": "UP",
+            "services": "UP"
+          }
+        }
+      }
+    },
+    {
+      "label": "sample 1 unknown API",
+      "at": "2026-12-14T02:08:11.272Z",
+      "method": "GET",
+      "url": "https://portal-b2b.printf-pedro.com.br/api/v1/rota-inexistente-qa",
+      "status": 404,
+      "elapsedMs": 513,
+      "tlsAuthorized": true,
+      "headers": {
+        "content-type": "application/json",
+        "strict-transport-security": "max-age=31536000; includeSubDomains",
+        "x-correlation-id": "qa-infra-1797214090759-20",
+        "x-served-by": "app2",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "SAMEORIGIN",
+        "referrer-policy": "strict-origin-when-cross-origin",
+        "permissions-policy": "camera=(), microphone=(), payment=(), usb=()",
+        "server": "nginx",
+        "date": "Mon, 14 Dec 2026 02:08:11 GMT"
+      },
+      "body": {
+        "type": "object",
+        "keys": [
+          "error",
+          "message"
+        ],
+        "publicError": {
+          "error": "Not Found",
+          "message": "Rota de API nao encontrada"
+        }
+      }
+    },
+    {
+      "label": "sample 2 readiness",
+      "at": "2026-12-14T02:08:11.856Z",
+      "method": "GET",
+      "url": "https://portal-b2b.printf-pedro.com.br/health/ready",
+      "status": 200,
+      "elapsedMs": 584,
+      "tlsAuthorized": true,
+      "headers": {
+        "content-type": "application/json",
+        "strict-transport-security": "max-age=31536000; includeSubDomains",
+        "x-served-by": "app1",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "SAMEORIGIN",
+        "referrer-policy": "strict-origin-when-cross-origin",
+        "permissions-policy": "camera=(), microphone=(), payment=(), usb=()",
+        "server": "nginx",
+        "date": "Mon, 14 Dec 2026 02:08:11 GMT"
+      },
+      "body": {
+        "type": "object",
+        "keys": [
+          "checks",
+          "status"
+        ],
+        "status": "READY",
+        "publicHealth": {
+          "status": "READY",
+          "checks": {
+            "database": "UP",
+            "redpanda": "UP",
+            "services": "UP"
+          }
+        }
+      }
+    },
+    {
+      "label": "sample 2 unknown API",
+      "at": "2026-12-14T02:08:12.367Z",
+      "method": "GET",
+      "url": "https://portal-b2b.printf-pedro.com.br/api/v1/rota-inexistente-qa",
+      "status": 404,
+      "elapsedMs": 511,
+      "tlsAuthorized": true,
+      "headers": {
+        "content-type": "application/json",
+        "strict-transport-security": "max-age=31536000; includeSubDomains",
+        "x-correlation-id": "qa-infra-1797214091856-22",
+        "x-served-by": "app2",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "SAMEORIGIN",
+        "referrer-policy": "strict-origin-when-cross-origin",
+        "permissions-policy": "camera=(), microphone=(), payment=(), usb=()",
+        "server": "nginx",
+        "date": "Mon, 14 Dec 2026 02:08:12 GMT"
+      },
+      "body": {
+        "type": "object",
+        "keys": [
+          "error",
+          "message"
+        ],
+        "publicError": {
+          "error": "Not Found",
+          "message": "Rota de API nao encontrada"
+        }
+      }
+    },
+    {
+      "label": "sample 3 readiness",
+      "at": "2026-12-14T02:08:12.941Z",
+      "method": "GET",
+      "url": "https://portal-b2b.printf-pedro.com.br/health/ready",
+      "status": 200,
+      "elapsedMs": 574,
+      "tlsAuthorized": true,
+      "headers": {
+        "content-type": "application/json",
+        "strict-transport-security": "max-age=31536000; includeSubDomains",
+        "x-served-by": "app1",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "SAMEORIGIN",
+        "referrer-policy": "strict-origin-when-cross-origin",
+        "permissions-policy": "camera=(), microphone=(), payment=(), usb=()",
+        "server": "nginx",
+        "date": "Mon, 14 Dec 2026 02:08:12 GMT"
+      },
+      "body": {
+        "type": "object",
+        "keys": [
+          "checks",
+          "status"
+        ],
+        "status": "READY",
+        "publicHealth": {
+          "status": "READY",
+          "checks": {
+            "database": "UP",
+            "redpanda": "UP",
+            "services": "UP"
+          }
+        }
+      }
+    },
+    {
+      "label": "sample 3 unknown API",
+      "at": "2026-12-14T02:08:13.446Z",
+      "method": "GET",
+      "url": "https://portal-b2b.printf-pedro.com.br/api/v1/rota-inexistente-qa",
+      "status": 404,
+      "elapsedMs": 505,
+      "tlsAuthorized": true,
+      "headers": {
+        "content-type": "application/json",
+        "strict-transport-security": "max-age=31536000; includeSubDomains",
+        "x-correlation-id": "qa-infra-1797214092941-24",
+        "x-served-by": "app1",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "SAMEORIGIN",
+        "referrer-policy": "strict-origin-when-cross-origin",
+        "permissions-policy": "camera=(), microphone=(), payment=(), usb=()",
+        "server": "nginx",
+        "date": "Mon, 14 Dec 2026 02:08:13 GMT"
+      },
+      "body": {
+        "type": "object",
+        "keys": [
+          "error",
+          "message"
+        ],
+        "publicError": {
+          "error": "Not Found",
+          "message": "Rota de API nao encontrada"
+        }
+      }
+    },
+    {
+      "label": "sample 4 readiness",
+      "at": "2026-12-14T02:08:13.993Z",
+      "method": "GET",
+      "url": "https://portal-b2b.printf-pedro.com.br/health/ready",
+      "status": 200,
+      "elapsedMs": 547,
+      "tlsAuthorized": true,
+      "headers": {
+        "content-type": "application/json",
+        "strict-transport-security": "max-age=31536000; includeSubDomains",
+        "x-served-by": "app2",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "SAMEORIGIN",
+        "referrer-policy": "strict-origin-when-cross-origin",
+        "permissions-policy": "camera=(), microphone=(), payment=(), usb=()",
+        "server": "nginx",
+        "date": "Mon, 14 Dec 2026 02:08:13 GMT"
+      },
+      "body": {
+        "type": "object",
+        "keys": [
+          "checks",
+          "status"
+        ],
+        "status": "READY",
+        "publicHealth": {
+          "status": "READY",
+          "checks": {
+            "database": "UP",
+            "redpanda": "UP",
+            "services": "UP"
+          }
+        }
+      }
+    },
+    {
+      "label": "sample 4 unknown API",
+      "at": "2026-12-14T02:08:14.505Z",
+      "method": "GET",
+      "url": "https://portal-b2b.printf-pedro.com.br/api/v1/rota-inexistente-qa",
+      "status": 404,
+      "elapsedMs": 511,
+      "tlsAuthorized": true,
+      "headers": {
+        "content-type": "application/json",
+        "strict-transport-security": "max-age=31536000; includeSubDomains",
+        "x-correlation-id": "qa-infra-1797214093994-26",
+        "x-served-by": "app2",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "SAMEORIGIN",
+        "referrer-policy": "strict-origin-when-cross-origin",
+        "permissions-policy": "camera=(), microphone=(), payment=(), usb=()",
+        "server": "nginx",
+        "date": "Mon, 14 Dec 2026 02:08:14 GMT"
+      },
+      "body": {
+        "type": "object",
+        "keys": [
+          "error",
+          "message"
+        ],
+        "publicError": {
+          "error": "Not Found",
+          "message": "Rota de API nao encontrada"
+        }
+      }
+    },
+    {
+      "label": "login administrador",
+      "at": "2026-12-14T02:08:15.217Z",
+      "method": "POST",
+      "url": "https://portal-b2b.printf-pedro.com.br/api/v1/auth/login",
+      "status": 200,
+      "elapsedMs": 709,
+      "tlsAuthorized": true,
+      "headers": {
+        "content-type": "application/json; charset=utf-8",
+        "strict-transport-security": "max-age=31536000; includeSubDomains",
+        "x-correlation-id": "qa-infra-1797214094508-27",
+        "x-served-by": "app1",
+        "x-service-name": "usuarios-service",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "SAMEORIGIN",
+        "referrer-policy": "strict-origin-when-cross-origin",
+        "permissions-policy": "camera=(), microphone=(), payment=(), usb=()",
+        "server": "nginx",
+        "date": "Mon, 14 Dec 2026 02:08:15 GMT"
+      },
+      "body": {
+        "type": "object",
+        "keys": [
+          "access_token",
+          "available_contexts",
+          "expires_in",
+          "refresh_expires_in",
+          "refresh_token",
+          "token_type",
+          "user"
+        ]
+      }
+    },
+    {
+      "label": "authenticated administrador me",
+      "at": "2026-12-14T02:08:15.743Z",
+      "method": "GET",
+      "url": "https://portal-b2b.printf-pedro.com.br/api/v1/auth/me",
+      "status": 200,
+      "elapsedMs": 525,
+      "tlsAuthorized": true,
+      "headers": {
+        "content-type": "application/json; charset=utf-8",
+        "strict-transport-security": "max-age=31536000; includeSubDomains",
+        "x-correlation-id": "qa-infra-1797214095218-28",
+        "x-served-by": "app2",
+        "x-service-name": "usuarios-service",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "SAMEORIGIN",
+        "referrer-policy": "strict-origin-when-cross-origin",
+        "permissions-policy": "camera=(), microphone=(), payment=(), usb=()",
+        "server": "nginx",
+        "date": "Mon, 14 Dec 2026 02:08:15 GMT"
+      },
+      "body": {
+        "type": "object",
+        "keys": [
+          "act",
+          "active_scope",
+          "allowed_tenants",
+          "exp",
+          "group_id",
+          "iat",
+          "jti",
+          "permissions",
+          "platform_role",
+          "roles",
+          "sub",
+          "tenant_id",
+          "view_mode"
+        ]
+      }
+    },
+    {
+      "label": "authenticated administrador unknown API",
+      "at": "2026-12-14T02:08:16.251Z",
+      "method": "GET",
+      "url": "https://portal-b2b.printf-pedro.com.br/api/v1/rota-inexistente-qa",
+      "status": 404,
+      "elapsedMs": 507,
+      "tlsAuthorized": true,
+      "headers": {
+        "content-type": "application/json",
+        "strict-transport-security": "max-age=31536000; includeSubDomains",
+        "x-correlation-id": "qa-infra-1797214095744-29",
+        "x-served-by": "app1",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "SAMEORIGIN",
+        "referrer-policy": "strict-origin-when-cross-origin",
+        "permissions-policy": "camera=(), microphone=(), payment=(), usb=()",
+        "server": "nginx",
+        "date": "Mon, 14 Dec 2026 02:08:16 GMT"
+      },
+      "body": {
+        "type": "object",
+        "keys": [
+          "error",
+          "message"
+        ],
+        "publicError": {
+          "error": "Not Found",
+          "message": "Rota de API nao encontrada"
+        }
+      }
+    },
+    {
+      "label": "login vendedor",
+      "at": "2026-12-14T02:08:16.905Z",
+      "method": "POST",
+      "url": "https://portal-b2b.printf-pedro.com.br/api/v1/auth/login",
+      "status": 200,
+      "elapsedMs": 654,
+      "tlsAuthorized": true,
+      "headers": {
+        "content-type": "application/json; charset=utf-8",
+        "strict-transport-security": "max-age=31536000; includeSubDomains",
+        "x-correlation-id": "qa-infra-1797214096251-30",
+        "x-served-by": "app1",
+        "x-service-name": "usuarios-service",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "SAMEORIGIN",
+        "referrer-policy": "strict-origin-when-cross-origin",
+        "permissions-policy": "camera=(), microphone=(), payment=(), usb=()",
+        "server": "nginx",
+        "date": "Mon, 14 Dec 2026 02:08:16 GMT"
+      },
+      "body": {
+        "type": "object",
+        "keys": [
+          "access_token",
+          "available_contexts",
+          "expires_in",
+          "refresh_expires_in",
+          "refresh_token",
+          "token_type",
+          "user"
+        ]
+      }
+    },
+    {
+      "label": "authenticated vendedor me",
+      "at": "2026-12-14T02:08:17.423Z",
+      "method": "GET",
+      "url": "https://portal-b2b.printf-pedro.com.br/api/v1/auth/me",
+      "status": 200,
+      "elapsedMs": 518,
+      "tlsAuthorized": true,
+      "headers": {
+        "content-type": "application/json; charset=utf-8",
+        "strict-transport-security": "max-age=31536000; includeSubDomains",
+        "x-correlation-id": "qa-infra-1797214096905-31",
+        "x-served-by": "app2",
+        "x-service-name": "usuarios-service",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "SAMEORIGIN",
+        "referrer-policy": "strict-origin-when-cross-origin",
+        "permissions-policy": "camera=(), microphone=(), payment=(), usb=()",
+        "server": "nginx",
+        "date": "Mon, 14 Dec 2026 02:08:17 GMT"
+      },
+      "body": {
+        "type": "object",
+        "keys": [
+          "act",
+          "active_scope",
+          "allowed_tenants",
+          "exp",
+          "group_id",
+          "iat",
+          "jti",
+          "permissions",
+          "platform_role",
+          "roles",
+          "sub",
+          "tenant_id",
+          "view_mode"
+        ]
+      }
+    },
+    {
+      "label": "authenticated vendedor unknown API",
+      "at": "2026-12-14T02:08:17.945Z",
+      "method": "GET",
+      "url": "https://portal-b2b.printf-pedro.com.br/api/v1/rota-inexistente-qa",
+      "status": 404,
+      "elapsedMs": 522,
+      "tlsAuthorized": true,
+      "headers": {
+        "content-type": "application/json",
+        "strict-transport-security": "max-age=31536000; includeSubDomains",
+        "x-correlation-id": "qa-infra-1797214097423-32",
+        "x-served-by": "app1",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "SAMEORIGIN",
+        "referrer-policy": "strict-origin-when-cross-origin",
+        "permissions-policy": "camera=(), microphone=(), payment=(), usb=()",
+        "server": "nginx",
+        "date": "Mon, 14 Dec 2026 02:08:17 GMT"
+      },
+      "body": {
+        "type": "object",
+        "keys": [
+          "error",
+          "message"
+        ],
+        "publicError": {
+          "error": "Not Found",
+          "message": "Rota de API nao encontrada"
+        }
+      }
+    },
+    {
+      "label": "login comprador",
+      "at": "2026-12-14T02:08:18.570Z",
+      "method": "POST",
+      "url": "https://portal-b2b.printf-pedro.com.br/api/v1/auth/login",
+      "status": 200,
+      "elapsedMs": 625,
+      "tlsAuthorized": true,
+      "headers": {
+        "content-type": "application/json; charset=utf-8",
+        "strict-transport-security": "max-age=31536000; includeSubDomains",
+        "x-correlation-id": "qa-infra-1797214097945-33",
+        "x-served-by": "app2",
+        "x-service-name": "usuarios-service",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "SAMEORIGIN",
+        "referrer-policy": "strict-origin-when-cross-origin",
+        "permissions-policy": "camera=(), microphone=(), payment=(), usb=()",
+        "server": "nginx",
+        "date": "Mon, 14 Dec 2026 02:08:18 GMT"
+      },
+      "body": {
+        "type": "object",
+        "keys": [
+          "access_token",
+          "available_contexts",
+          "expires_in",
+          "refresh_expires_in",
+          "refresh_token",
+          "token_type",
+          "user"
+        ]
+      }
+    },
+    {
+      "label": "authenticated comprador me",
+      "at": "2026-12-14T02:08:19.091Z",
+      "method": "GET",
+      "url": "https://portal-b2b.printf-pedro.com.br/api/v1/auth/me",
+      "status": 200,
+      "elapsedMs": 520,
+      "tlsAuthorized": true,
+      "headers": {
+        "content-type": "application/json; charset=utf-8",
+        "strict-transport-security": "max-age=31536000; includeSubDomains",
+        "x-correlation-id": "qa-infra-1797214098571-34",
+        "x-served-by": "app2",
+        "x-service-name": "usuarios-service",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "SAMEORIGIN",
+        "referrer-policy": "strict-origin-when-cross-origin",
+        "permissions-policy": "camera=(), microphone=(), payment=(), usb=()",
+        "server": "nginx",
+        "date": "Mon, 14 Dec 2026 02:08:19 GMT"
+      },
+      "body": {
+        "type": "object",
+        "keys": [
+          "act",
+          "active_scope",
+          "allowed_tenants",
+          "exp",
+          "group_id",
+          "iat",
+          "jti",
+          "permissions",
+          "platform_role",
+          "roles",
+          "sub",
+          "tenant_id",
+          "view_mode"
+        ]
+      }
+    },
+    {
+      "label": "authenticated comprador unknown API",
+      "at": "2026-12-14T02:08:19.600Z",
+      "method": "GET",
+      "url": "https://portal-b2b.printf-pedro.com.br/api/v1/rota-inexistente-qa",
+      "status": 404,
+      "elapsedMs": 509,
+      "tlsAuthorized": true,
+      "headers": {
+        "content-type": "application/json",
+        "strict-transport-security": "max-age=31536000; includeSubDomains",
+        "x-correlation-id": "qa-infra-1797214099091-35",
+        "x-served-by": "app1",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "SAMEORIGIN",
+        "referrer-policy": "strict-origin-when-cross-origin",
+        "permissions-policy": "camera=(), microphone=(), payment=(), usb=()",
+        "server": "nginx",
+        "date": "Mon, 14 Dec 2026 02:08:19 GMT"
+      },
+      "body": {
+        "type": "object",
+        "keys": [
+          "error",
+          "message"
+        ],
+        "publicError": {
+          "error": "Not Found",
+          "message": "Rota de API nao encontrada"
+        }
+      }
+    },
+    {
+      "label": "login transportador",
+      "at": "2026-12-14T02:08:20.219Z",
+      "method": "POST",
+      "url": "https://portal-b2b.printf-pedro.com.br/api/v1/auth/login",
+      "status": 200,
+      "elapsedMs": 618,
+      "tlsAuthorized": true,
+      "headers": {
+        "content-type": "application/json; charset=utf-8",
+        "strict-transport-security": "max-age=31536000; includeSubDomains",
+        "x-correlation-id": "qa-infra-1797214099601-36",
+        "x-served-by": "app2",
+        "x-service-name": "usuarios-service",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "SAMEORIGIN",
+        "referrer-policy": "strict-origin-when-cross-origin",
+        "permissions-policy": "camera=(), microphone=(), payment=(), usb=()",
+        "server": "nginx",
+        "date": "Mon, 14 Dec 2026 02:08:20 GMT"
+      },
+      "body": {
+        "type": "object",
+        "keys": [
+          "access_token",
+          "available_contexts",
+          "expires_in",
+          "refresh_expires_in",
+          "refresh_token",
+          "token_type",
+          "user"
+        ]
+      }
+    },
+    {
+      "label": "authenticated transportador me",
+      "at": "2026-12-14T02:08:20.729Z",
+      "method": "GET",
+      "url": "https://portal-b2b.printf-pedro.com.br/api/v1/auth/me",
+      "status": 200,
+      "elapsedMs": 510,
+      "tlsAuthorized": true,
+      "headers": {
+        "content-type": "application/json; charset=utf-8",
+        "strict-transport-security": "max-age=31536000; includeSubDomains",
+        "x-correlation-id": "qa-infra-1797214100219-37",
+        "x-served-by": "app1",
+        "x-service-name": "usuarios-service",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "SAMEORIGIN",
+        "referrer-policy": "strict-origin-when-cross-origin",
+        "permissions-policy": "camera=(), microphone=(), payment=(), usb=()",
+        "server": "nginx",
+        "date": "Mon, 14 Dec 2026 02:08:20 GMT"
+      },
+      "body": {
+        "type": "object",
+        "keys": [
+          "act",
+          "active_scope",
+          "allowed_tenants",
+          "exp",
+          "group_id",
+          "iat",
+          "jti",
+          "permissions",
+          "platform_role",
+          "roles",
+          "sub",
+          "tenant_id",
+          "view_mode"
+        ]
+      }
+    },
+    {
+      "label": "authenticated transportador unknown API",
+      "at": "2026-12-14T02:08:21.232Z",
+      "method": "GET",
+      "url": "https://portal-b2b.printf-pedro.com.br/api/v1/rota-inexistente-qa",
+      "status": 404,
+      "elapsedMs": 503,
+      "tlsAuthorized": true,
+      "headers": {
+        "content-type": "application/json",
+        "strict-transport-security": "max-age=31536000; includeSubDomains",
+        "x-correlation-id": "qa-infra-1797214100729-38",
+        "x-served-by": "app2",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "SAMEORIGIN",
+        "referrer-policy": "strict-origin-when-cross-origin",
+        "permissions-policy": "camera=(), microphone=(), payment=(), usb=()",
+        "server": "nginx",
+        "date": "Mon, 14 Dec 2026 02:08:21 GMT"
+      },
+      "body": {
+        "type": "object",
+        "keys": [
+          "error",
+          "message"
+        ],
+        "publicError": {
+          "error": "Not Found",
+          "message": "Rota de API nao encontrada"
+        }
+      }
+    }
+  ],
+  "personas": [
+    {
+      "profile": "administrador",
+      "loginStatus": 200,
+      "tokenReceived": true,
+      "availableContextCount": 1,
+      "meStatus": 200,
+      "unknownRouteStatus": 404
+    },
+    {
+      "profile": "vendedor",
+      "loginStatus": 200,
+      "tokenReceived": true,
+      "availableContextCount": 1,
+      "meStatus": 200,
+      "unknownRouteStatus": 404
+    },
+    {
+      "profile": "comprador",
+      "loginStatus": 200,
+      "tokenReceived": true,
+      "availableContextCount": 2,
+      "meStatus": 200,
+      "unknownRouteStatus": 404
+    },
+    {
+      "profile": "transportador",
+      "loginStatus": 200,
+      "tokenReceived": true,
+      "availableContextCount": 1,
+      "meStatus": 200,
+      "unknownRouteStatus": 404
+    }
+  ],
+  "cloneHead": "f0e866e819c58663bc0848271b62f4275ded141a",
+  "dns": {
+    "cname": [
+      "portal-b2b-integracao-alb-846612406.us-east-2.elb.amazonaws.com"
+    ],
+    "ipv4": [
+      "3.20.146.157",
+      "18.190.79.196"
+    ]
+  },
+  "certificate": {
+    "authorized": true,
+    "protocol": "TLSv1.3",
+    "subject": {
+      "CN": "portal-b2b.printf-pedro.com.br"
+    },
+    "issuer": {
+      "C": "US",
+      "O": "Amazon",
+      "CN": "Amazon RSA 2048 S21"
+    },
+    "subjectAltName": "DNS:portal-b2b.printf-pedro.com.br",
+    "validFrom": "Dec 10 12:17:35 2026 GMT",
+    "validTo": "Jun 26 13:17:35 2027 GMT",
+    "fingerprint256": "0B:36:B8:FB:4B:43:AA:2C:1D:2E:F4:01:3D:84:0E:4E:C7:B8:F1:B6:25:6D:E3:2C:BB:D8:E9:4E:9E:7B:B2:AE"
+  },
+  "finished": "2026-12-14T02:08:21.232Z"
+}

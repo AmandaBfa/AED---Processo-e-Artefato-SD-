@@ -1,0 +1,8 @@
+diff --git a/qa-diario/coletar_aws.py b/qa-diario/coletar_aws.py
+--- a/qa-diario/coletar_aws.py
++++ b/qa-diario/coletar_aws.py
+@@ -18,3 +18,3 @@
+-BASE = os.environ.get("QA_AWS_URL", "https://portal-b2b-integracao-alb-846612406.us-east-2.elb.amazonaws.com")
++BASE = os.environ.get("QA_AWS_URL", "https://portal-b2b.printf-pedro.com.br")
+ TZ = ZoneInfo("America/Sao_Paulo")
+ RAIZ = Path(__file__).resolve().parent

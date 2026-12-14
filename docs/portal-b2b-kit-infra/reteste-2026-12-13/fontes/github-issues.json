@@ -1,0 +1,121 @@
+[
+  {
+    "number": 19,
+    "title": "Portal: PEDIDOS_BASE_URL no app1/app2 e redirecionamento de /pedidos para :8080",
+    "state": "closed",
+    "html_url": "https://github.com/Printf-PedroCardoso/portal-b2b-kit-infra/issues/19",
+    "closed_at": "2026-12-13T20:40:29Z"
+  },
+  {
+    "number": 17,
+    "title": "Modelo de deploy dos microsserviços: deploys simultâneos sem fila e Re-run falhando (tag repetida no ECR)",
+    "state": "closed",
+    "html_url": "https://github.com/Printf-PedroCardoso/portal-b2b-kit-infra/issues/17",
+    "closed_at": "2026-12-10T18:50:00Z"
+  },
+  {
+    "number": 16,
+    "title": "Reteste QA 10/12 (849af5d): patch de RLS pendente, Redpanda não inicia e gateway em loop no infra-up",
+    "state": "closed",
+    "html_url": "https://github.com/Printf-PedroCardoso/portal-b2b-kit-infra/issues/16",
+    "closed_at": "2026-12-10T18:52:21Z"
+  },
+  {
+    "number": 15,
+    "title": "[Identity] Tópico empresa_atualizada (compactado) e variáveis da recuperação de senha no usuarios-service",
+    "state": "closed",
+    "html_url": "https://github.com/Printf-PedroCardoso/portal-b2b-kit-infra/issues/15",
+    "closed_at": "2026-12-10T16:53:44Z"
+  },
+  {
+    "number": 14,
+    "title": "[Alinhamento Identity] Endereço HTTPS oficial da AWS, rotas novas no Nginx da VPS e aviso do tópico empresa_atualizada",
+    "state": "closed",
+    "html_url": "https://github.com/Printf-PedroCardoso/portal-b2b-kit-infra/issues/14",
+    "closed_at": "2026-12-10T15:16:19Z"
+  },
+  {
+    "number": 13,
+    "title": "Grupo 5: acesso do frontend do UX à API de Logística sem erro de certificado",
+    "state": "closed",
+    "html_url": "https://github.com/Printf-PedroCardoso/portal-b2b-kit-infra/issues/13",
+    "closed_at": "2026-12-10T15:16:15Z"
+  },
+  {
+    "number": 12,
+    "title": "[QA] Health check sem checar serviços, permissões amplas no public e evidências pendentes",
+    "state": "closed",
+    "html_url": "https://github.com/Printf-PedroCardoso/portal-b2b-kit-infra/issues/12",
+    "closed_at": "2026-12-08T00:32:53Z"
+  },
+  {
+    "number": 11,
+    "title": "[Compra e Demanda] Variáveis de JWT do demanda-service no ambiente de integração",
+    "state": "closed",
+    "html_url": "https://github.com/Printf-PedroCardoso/portal-b2b-kit-infra/issues/11",
+    "closed_at": "2026-12-10T15:16:11Z"
+  },
+  {
+    "number": 10,
+    "title": "usuarios-service (Identity): o que falta na AWS",
+    "state": "closed",
+    "html_url": "https://github.com/Printf-PedroCardoso/portal-b2b-kit-infra/issues/10",
+    "closed_at": "2026-12-07T03:40:03Z"
+  },
+  {
+    "number": 9,
+    "title": "Mercado × Infra: consumidores no CONTRACTS.md e tópico demanda_cancelada (substitui #6)",
+    "state": "closed",
+    "html_url": "https://github.com/Printf-PedroCardoso/portal-b2b-kit-infra/issues/9",
+    "closed_at": "2026-12-04T12:49:33Z"
+  },
+  {
+    "number": 8,
+    "title": "Fornecimento e Produtos × Infra: deploy na AWS, DDL no RDS e 4 tópicos",
+    "state": "closed",
+    "html_url": "https://github.com/Printf-PedroCardoso/portal-b2b-kit-infra/issues/8",
+    "closed_at": "2026-11-30T15:46:47Z"
+  },
+  {
+    "number": 7,
+    "title": "[Alinhamento Identity] Variáveis de Ambiente AWS (RSA/RS256, Redis e Porta 8101)",
+    "state": "closed",
+    "html_url": "https://github.com/Printf-PedroCardoso/portal-b2b-kit-infra/issues/7",
+    "closed_at": "2026-12-01T23:58:32Z"
+  },
+  {
+    "number": 6,
+    "title": "Mercado × Infra: tópicos que o Mercado consome, consumidores no CONTRACTS.md e tabelas de exemplo do schema mercado",
+    "state": "closed",
+    "html_url": "https://github.com/Printf-PedroCardoso/portal-b2b-kit-infra/issues/6",
+    "closed_at": "2026-12-02T02:26:11Z"
+  },
+  {
+    "number": 5,
+    "title": "Logística × Infra: tópicos novos, CONTRACTS.md e build dos serviços do grupo 5",
+    "state": "closed",
+    "html_url": "https://github.com/Printf-PedroCardoso/portal-b2b-kit-infra/issues/5",
+    "closed_at": "2026-11-30T14:30:54Z"
+  },
+  {
+    "number": 3,
+    "title": "Pedidos × Infra: tópicos novos, CONTRACTS.md e rota no gateway",
+    "state": "closed",
+    "html_url": "https://github.com/Printf-PedroCardoso/portal-b2b-kit-infra/issues/3",
+    "closed_at": "2026-12-07T23:33:34Z"
+  },
+  {
+    "number": 2,
+    "title": "[Alinhamento Identity] Roteamento Nginx, container Redis, tópicos Kafka e permissões PostgreSQL",
+    "state": "closed",
+    "html_url": "https://github.com/Printf-PedroCardoso/portal-b2b-kit-infra/issues/2",
+    "closed_at": "2026-12-07T23:33:06Z"
+  },
+  {
+    "number": 1,
+    "title": "[Alinhamento Identity] Roteamento Nginx, container Redis, tópicos Kafka e permissões PostgreSQL",
+    "state": "closed",
+    "html_url": "https://github.com/Printf-PedroCardoso/portal-b2b-kit-infra/issues/1",
+    "closed_at": "2026-11-09T23:40:48Z"
+  }
+]

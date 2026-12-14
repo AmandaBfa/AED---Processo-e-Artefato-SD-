@@ -1,0 +1,165 @@
+{
+  "evaluatedAt": "2026-12-14T02:09:27.711Z",
+  "source": "reteste.json",
+  "results": [
+    {
+      "id": "TLS-01",
+      "description": "Cadeia confiavel e hostname oficial validado, dentro da validade",
+      "status": "PASSOU",
+      "evidence": {
+        "certificate": {
+          "authorized": true,
+          "protocol": "TLSv1.3",
+          "subject": {
+            "CN": "portal-b2b.printf-pedro.com.br"
+          },
+          "issuer": {
+            "C": "US",
+            "O": "Amazon",
+            "CN": "Amazon RSA 2048 S21"
+          },
+          "subjectAltName": "DNS:portal-b2b.printf-pedro.com.br",
+          "validFrom": "Dec 10 12:17:35 2026 GMT",
+          "validTo": "Jun 26 13:17:35 2027 GMT",
+          "fingerprint256": "0B:36:B8:FB:4B:43:AA:2C:1D:2E:F4:01:3D:84:0E:4E:C7:B8:F1:B6:25:6D:E3:2C:BB:D8:E9:4E:9E:7B:B2:AE"
+        },
+        "verifiedRequests": 37
+      }
+    },
+    {
+      "id": "JWKS-01",
+      "description": "JWKS acessivel por HTTPS com chave publica RSA/RS256",
+      "status": "PASSOU",
+      "evidence": {
+        "type": "object",
+        "keys": [
+          "keys"
+        ],
+        "keyCount": 1,
+        "keysSummary": [
+          {
+            "kty": "RSA",
+            "alg": "RS256",
+            "use": "sig",
+            "hasKid": true,
+            "hasPrivateMaterial": false
+          }
+        ]
+      }
+    },
+    {
+      "id": "HSTS-01",
+      "description": "HSTS exato nas respostas HTTPS, incluindo erros e redirects",
+      "status": "PASSOU",
+      "evidence": {
+        "checked": 37
+      }
+    },
+    {
+      "id": "API-404",
+      "description": "Rota inexistente retorna 404 JSON sem redirecionamento e sem 5xx",
+      "status": "PASSOU",
+      "evidence": {
+        "checked": 11,
+        "nodes": [
+          "app2",
+          "app1"
+        ]
+      }
+    },
+    {
+      "id": "API-BASE",
+      "description": "/api/v1 e /api/v1/ retornam 404 JSON",
+      "status": "PASSOU",
+      "evidence": {}
+    },
+    {
+      "id": "HEALTH-01",
+      "description": "Prontidao publica READY nas duas instancias",
+      "status": "PASSOU",
+      "evidence": {
+        "response": {
+          "status": "READY",
+          "checks": {
+            "database": "UP",
+            "redpanda": "UP",
+            "services": "UP"
+          }
+        }
+      }
+    },
+    {
+      "id": "AUTH-01",
+      "description": "Quatro personas autenticam, consultam /me e recebem 404 na rota inexistente",
+      "status": "PASSOU",
+      "evidence": [
+        {
+          "profile": "administrador",
+          "loginStatus": 200,
+          "tokenReceived": true,
+          "availableContextCount": 1,
+          "meStatus": 200,
+          "unknownRouteStatus": 404
+        },
+        {
+          "profile": "vendedor",
+          "loginStatus": 200,
+          "tokenReceived": true,
+          "availableContextCount": 1,
+          "meStatus": 200,
+          "unknownRouteStatus": 404
+        },
+        {
+          "profile": "comprador",
+          "loginStatus": 200,
+          "tokenReceived": true,
+          "availableContextCount": 2,
+          "meStatus": 200,
+          "unknownRouteStatus": 404
+        },
+        {
+          "profile": "transportador",
+          "loginStatus": 200,
+          "tokenReceived": true,
+          "availableContextCount": 1,
+          "meStatus": 200,
+          "unknownRouteStatus": 404
+        }
+      ]
+    },
+    {
+      "id": "HTTP-301",
+      "description": "HTTP redireciona ao mesmo dominio em HTTPS",
+      "status": "PASSOU",
+      "evidence": {
+        "location": "https://portal-b2b.printf-pedro.com.br:443/login"
+      }
+    },
+    {
+      "id": "ALB-CONTROLE",
+      "description": "DNS bruto do ALB reproduz incompatibilidade de hostname",
+      "status": "PASSOU",
+      "evidence": {
+        "errorCode": "ERR_TLS_CERT_ALTNAME_INVALID"
+      }
+    },
+    {
+      "id": "BFF-01",
+      "description": "BFF fora de /api/v1 continua atendendo /api/auth/me",
+      "status": "PASSOU",
+      "evidence": {
+        "status": 401
+      }
+    },
+    {
+      "id": "SUITE-BASE",
+      "description": "URL padrao da suite diaria usa o dominio oficial",
+      "status": "PENDENTE",
+      "evidence": {
+        "line": 18,
+        "environmentOverride": "QA_AWS_URL",
+        "scheduledEnvironmentInspected": false
+      }
+    }
+  ]
+}

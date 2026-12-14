@@ -1,0 +1,447 @@
+{
+  "reviewedAt": "2026-12-14T02:17:10.032Z",
+  "timezone": "America/Sao_Paulo",
+  "qaRepository": "https://github.com/AmandaBfa/AED---Processo-e-Artefato-SD-",
+  "qaCommit": "3c9628da334351e57c6af3b8f1dd1cc7364b428b",
+  "reviewMethod": "Read-only source/evidence comparison; no upstream tests executed and no upstream reports modified.",
+  "upstreamDay": "2026-12-13",
+  "upstreamGenerated": "2026-12-13T23:03:10-03:00",
+  "retestStarted": "2026-12-14T02:08:00.100Z",
+  "originalCounts": {
+    "inconclusivo": 2,
+    "aviso": 5,
+    "falhou": 3,
+    "passou": 2
+  },
+  "comparisonCounts": {
+    "passou": 10,
+    "inconclusivo": 2
+  },
+  "note": "Mapped to the 12 upstream check IDs; certificate is counted twice upstream. These counts differ from the 10 independent criteria in avaliacao.json.",
+  "comparison": [
+    {
+      "id": "aws",
+      "title": "Ambiente da AWS no ar",
+      "upstream": {
+        "status": "inconclusivo",
+        "detail": "A AWS não respondeu na hora do teste (pode estar desligada)."
+      },
+      "localRetest": {
+        "status": "passou",
+        "detail": "Dominio oficial: HTTP 200 e status READY; o historico recebeu HTTP 403, nao ausencia de resposta."
+      }
+    },
+    {
+      "id": "certificado",
+      "title": "Certificado HTTPS válido",
+      "upstream": {
+        "status": "aviso",
+        "detail": "O certificado não é reconhecido pelo navegador (autoassinado). Quem acessa vê o aviso de conexão não segura."
+      },
+      "localRetest": {
+        "status": "passou",
+        "detail": "Cadeia e hostname oficiais validados; a evidencia historica registra hostname mismatch, nao certificado autoassinado."
+      }
+    },
+    {
+      "id": "semlogin:/.well-known/jwks.json",
+      "title": "`/.well-known/jwks.json` está publicado",
+      "upstream": {
+        "status": "falhou",
+        "detail": "Respondeu 403."
+      },
+      "localRetest": {
+        "status": "passou",
+        "detail": "HTTP 200 com chave publica RSA/RS256."
+      }
+    },
+    {
+      "id": "seg:headers-seguranca",
+      "title": "Gateway envia cabeçalhos básicos de segurança HTTP",
+      "upstream": {
+        "status": "aviso",
+        "detail": "Ausentes em /health/ready: x-content-type-options, x-frame-options"
+      },
+      "localRetest": {
+        "status": "passou",
+        "detail": "Nosniff e SAMEORIGIN presentes em /health/ready."
+      }
+    },
+    {
+      "id": "infrabd:http-para-https",
+      "title": "Acesso por HTTP é redirecionado para HTTPS",
+      "upstream": {
+        "status": "passou",
+        "detail": "HTTP 301 → https://portal-b2b.printf-pedro.com.br:443/"
+      },
+      "localRetest": {
+        "status": "passou",
+        "detail": "HTTP /login redirecionou com 301 para o dominio oficial em HTTPS."
+      }
+    },
+    {
+      "id": "infrabd:componentes",
+      "title": "Todos os componentes no ar (0 serviços, banco e Redpanda)",
+      "upstream": {
+        "status": "falhou",
+        "detail": "serviços fora: nenhum; banco: None; Redpanda: None/None"
+      },
+      "localRetest": {
+        "status": "inconclusivo",
+        "detail": "Prontidao publica declara database/redpanda/services UP; resposta nao enumera nove servicos ou detalhes individuais. Nao comprova todos os componentes por consulta independente."
+      }
+    },
+    {
+      "id": "infrabd:redpanda-quorum",
+      "title": "Redpanda com todos os brokers alcançáveis",
+      "upstream": {
+        "status": "falhou",
+        "detail": "None/None (mínimo None)"
+      },
+      "localRetest": {
+        "status": "inconclusivo",
+        "detail": "Redpanda publico UP; contagens total/reachable/min_required e quorum real nao estao disponiveis na borda."
+      }
+    },
+    {
+      "id": "infrabd:latencia-health",
+      "title": "Verificação de saúde responde em menos de 2 s",
+      "upstream": {
+        "status": "passou",
+        "detail": "667 ms (interno: None ms)"
+      },
+      "localRetest": {
+        "status": "passou",
+        "detail": "Seis respostas de prontidao com HTTP 200 em 545 a 584 ms; amostra sem teste de carga."
+      }
+    },
+    {
+      "id": "infrabd:balanceamento",
+      "title": "Load balancer distribui entre mais de uma instância",
+      "upstream": {
+        "status": "inconclusivo",
+        "detail": "instâncias vistas em 8 chamadas: -"
+      },
+      "localRetest": {
+        "status": "passou",
+        "detail": "Instancias identificadas pelo cabecalho X-Served-By: app1, app2. Nao e um teste de failover."
+      }
+    },
+    {
+      "id": "infrabd:rota-inexistente",
+      "title": "Rota inexistente da API responde 404/401, nunca 5xx",
+      "upstream": {
+        "status": "aviso",
+        "detail": "HTTP 403"
+      },
+      "localRetest": {
+        "status": "passou",
+        "detail": "Onze consultas retornaram 404 JSON, incluindo as quatro personas."
+      }
+    },
+    {
+      "id": "infrabd:hsts",
+      "title": "HTTPS com cabeçalho Strict-Transport-Security",
+      "upstream": {
+        "status": "aviso",
+        "detail": "ausente"
+      },
+      "localRetest": {
+        "status": "passou",
+        "detail": "Valor exato de HSTS nas 37 respostas HTTPS oficiais."
+      }
+    },
+    {
+      "id": "infrabd:certificado",
+      "title": "Certificado HTTPS válido (confiado pelo navegador)",
+      "upstream": {
+        "status": "aviso",
+        "detail": "[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: Hostname mismatch, certificate is not valid for 'portal-b2b-integracao-alb-846612406.us-ea"
+      },
+      "localRetest": {
+        "status": "passou",
+        "detail": "Mesma evidencia TLS da verificacao certificado; e uma duplicata no painel de origem."
+      }
+    }
+  ],
+  "historicalDailyResults": [
+    {
+      "day": "2026-12-07",
+      "generated": "2026-12-08T00:01:19-03:00",
+      "panelStatus": "amarelo",
+      "total": 4,
+      "counts": {
+        "passou": 3,
+        "aviso": 1
+      },
+      "base": "https://portal-b2b-integracao-alb-846612406.us-east-2.elb.amazonaws.com",
+      "readinessStatus": 200,
+      "jwksStatus": 200,
+      "certificateValid": false,
+      "loginStatuses": [
+        {
+          "profile": "administrador",
+          "status": 200
+        },
+        {
+          "profile": "vendedor",
+          "status": 200
+        },
+        {
+          "profile": "comprador",
+          "status": 200
+        },
+        {
+          "profile": "transportador",
+          "status": 200
+        }
+      ]
+    },
+    {
+      "day": "2026-12-08",
+      "generated": "2026-12-08T21:50:56-03:00",
+      "panelStatus": "amarelo",
+      "total": 4,
+      "counts": {
+        "passou": 3,
+        "aviso": 1
+      },
+      "base": "https://portal-b2b-integracao-alb-846612406.us-east-2.elb.amazonaws.com",
+      "readinessStatus": 200,
+      "jwksStatus": 200,
+      "certificateValid": false,
+      "loginStatuses": [
+        {
+          "profile": "administrador",
+          "status": 200
+        },
+        {
+          "profile": "vendedor",
+          "status": 200
+        },
+        {
+          "profile": "comprador",
+          "status": 200
+        },
+        {
+          "profile": "transportador",
+          "status": 200
+        }
+      ]
+    },
+    {
+      "day": "2026-12-09",
+      "generated": "2026-12-09T23:08:51-03:00",
+      "panelStatus": "amarelo",
+      "total": 5,
+      "counts": {
+        "passou": 3,
+        "aviso": 2
+      },
+      "base": "https://portal-b2b-integracao-alb-846612406.us-east-2.elb.amazonaws.com",
+      "readinessStatus": 200,
+      "jwksStatus": 200,
+      "certificateValid": false,
+      "loginStatuses": [
+        {
+          "profile": "administrador",
+          "status": 200
+        },
+        {
+          "profile": "vendedor",
+          "status": 200
+        },
+        {
+          "profile": "comprador",
+          "status": 200
+        },
+        {
+          "profile": "transportador",
+          "status": 200
+        }
+      ]
+    },
+    {
+      "day": "2026-12-10",
+      "generated": "2026-12-10T23:05:27-03:00",
+      "panelStatus": "amarelo",
+      "total": 5,
+      "counts": {
+        "passou": 3,
+        "aviso": 1,
+        "inconclusivo": 1
+      },
+      "base": "https://portal-b2b-integracao-alb-846612406.us-east-2.elb.amazonaws.com",
+      "readinessStatus": 200,
+      "jwksStatus": null,
+      "certificateValid": false,
+      "loginStatuses": [
+        {
+          "profile": "administrador",
+          "status": 200
+        },
+        {
+          "profile": "vendedor",
+          "status": 200
+        },
+        {
+          "profile": "comprador",
+          "status": 200
+        },
+        {
+          "profile": "transportador",
+          "status": 200
+        }
+      ]
+    },
+    {
+      "day": "2026-12-11",
+      "generated": "2026-12-11T23:01:56-03:00",
+      "panelStatus": "vermelho",
+      "total": 12,
+      "counts": {
+        "inconclusivo": 2,
+        "aviso": 5,
+        "falhou": 3,
+        "passou": 2
+      },
+      "base": "https://portal-b2b-integracao-alb-846612406.us-east-2.elb.amazonaws.com",
+      "readinessStatus": 403,
+      "jwksStatus": 403,
+      "certificateValid": false,
+      "loginStatuses": [
+        {
+          "profile": "administrador",
+          "status": 403
+        },
+        {
+          "profile": "vendedor",
+          "status": 403
+        },
+        {
+          "profile": "comprador",
+          "status": 403
+        },
+        {
+          "profile": "transportador",
+          "status": 403
+        }
+      ]
+    },
+    {
+      "day": "2026-12-12",
+      "generated": "2026-12-12T23:17:26-03:00",
+      "panelStatus": "vermelho",
+      "total": 4,
+      "counts": {
+        "inconclusivo": 1,
+        "aviso": 2,
+        "falhou": 1
+      },
+      "base": "https://portal-b2b-integracao-alb-846612406.us-east-2.elb.amazonaws.com",
+      "readinessStatus": 403,
+      "jwksStatus": 403,
+      "certificateValid": false,
+      "loginStatuses": [
+        {
+          "profile": "administrador",
+          "status": 403
+        },
+        {
+          "profile": "vendedor",
+          "status": 403
+        },
+        {
+          "profile": "comprador",
+          "status": 403
+        },
+        {
+          "profile": "transportador",
+          "status": 403
+        }
+      ]
+    },
+    {
+      "day": "2026-12-13",
+      "generated": "2026-12-13T23:03:10-03:00",
+      "panelStatus": "vermelho",
+      "total": 12,
+      "counts": {
+        "inconclusivo": 2,
+        "aviso": 5,
+        "falhou": 3,
+        "passou": 2
+      },
+      "base": "https://portal-b2b-integracao-alb-846612406.us-east-2.elb.amazonaws.com",
+      "readinessStatus": 403,
+      "jwksStatus": 403,
+      "certificateValid": false,
+      "loginStatuses": [
+        {
+          "profile": "administrador",
+          "status": 403
+        },
+        {
+          "profile": "vendedor",
+          "status": 403
+        },
+        {
+          "profile": "comprador",
+          "status": 403
+        },
+        {
+          "profile": "transportador",
+          "status": 403
+        }
+      ]
+    }
+  ],
+  "staticEvaluation": {
+    "date": "2026-11-30",
+    "infrastructureCommit": "f791e23",
+    "total": 58,
+    "counts": {
+      "PASS": 30,
+      "FAIL": 28
+    },
+    "requirementCount": 55,
+    "plannedDynamicTests": 22,
+    "fullDynamicCycleExecuted": false
+  },
+  "integratedEvaluation": {
+    "date": "2026-12-10",
+    "commits": {
+      "BDSD": "8648809815e464c111ad342abc382ab6b279ef8a",
+      "portal-b2b-kit-infra": "61d2afaad46d31f4be86eb7845b075a93e1170ca",
+      "qa-evidencias": "c101b42b30dfc407fe1ecb14f2980dda90388bdd"
+    },
+    "total": 792,
+    "counts": {
+      "PASSOU": 741,
+      "BLOQUEADO": 6,
+      "FALHOU": 40,
+      "PENDENTE": 5
+    },
+    "upstreamSummary": {
+      "PASSOU": 741,
+      "BLOQUEADO": 6,
+      "FALHOU": 40,
+      "PENDENTE": 5
+    },
+    "note": "Mixed BDSD, configuration, local boilerplates and AWS checks. No global acceptance percentage inferred."
+  },
+  "sourceHashes": {
+    "qa-diario/coletar_aws.py": "06a1dbbf1b2cd345ed06cf810dc2bea39f05b44963f82ae39a88410b78066f13",
+    "qa-diario/testes_infra_bd.py": "55525371afb2a03343587d8f7782dbf8ac17b3723c051edd8d5b8728c7dc7d54",
+    "qa-diario/testes_seguranca.py": "7639a9ae67e65455256f5cde0079da1c36d48bd5cf25984a8528e7fe4f9718f1",
+    "qa-diario/gerar_relatorios.py": "fb322bac68801add35dcb8185b9cdde1583acfb855a6e7a6145fa9be5a52207c",
+    "qa-diario/rodada_23h.sh": "9076608effa3d7f9869b9cbb1626ddb18182b2bbfb4ec3477c905753e08000ab",
+    "docs/portal-b2b-kit-infra/relatorio-final.md": "9587935a663d6ceba670f5981016732f4e0c737c44e9ce4395a5c8976e26d03c",
+    "docs/portal-b2b-kit-infra/matriz-rastreabilidade.csv": "7d25a15ef5ca4f3d28fd58232c39f7bd20528744ae5eddcbff0a7a68b111e398",
+    "docs/portal-b2b-kit-infra/static-results.json": "97ed4463cce1a3e22e179df201ed79ee122c9990aecce5d04fcce9132da3e521",
+    "docs/qa-bdsd-infra/2026-12-10/resultado.json": "0ea3764dd7a2f8bb79340e67792b9a5371c25d4dd5aaa0703f96dcec947f70cc",
+    "relatorios-diarios/2026-12-13/resultado.json": "c8d7dfc5a26eee4c7d3615aa513b4aba46312f45f9bd1f45026dd7643f5468e7",
+    "relatorios-diarios/2026-12-13/evidencias/aws.json": "71c52ed5a210334602cc90d619bf888c0b39ddeab9cb47259d39b55a02e8421d",
+    "relatorios-diarios/2026-12-13/evidencias/infra-bd.json": "79855c995d17252aa6a4582f172ad956adf1cd0cf08179550ab451dc6755aac5"
+  }
+}
