@@ -1,0 +1,45 @@
+=== VALIDACAO SOMENTE LEITURA AWS — FILTRO E CAMPO produto_id EM ENTREGAS (14/12/2026) ===
+Data/Hora:       2026-12-14 16:19 -03:00
+Responsavel QA:  Nicole Gomes C Yssob
+Ambiente:        AWS Integracao — Dominio oficial (https://portal-b2b.printf-pedro.com.br, TLS verificado)
+Commit avaliado: 29dff75 / 326d31e (deploy AWS de 14/12; copia local QA na main em 1bcbf7d aguardando sincronizacao)
+Referencia:      ArrozbR/portal-b2b-logistica-transporte#9, ESP-LOG-001 v1.16 (API-08, CA-54)
+Operacoes:       Somente leitura (21 cenarios GET + login/switch-context). Nenhum dado criado/alterado/excluido. Sem UX/UI. Sem credenciais ou tokens.
+
+Entregas reais encontradas na AWS (Filial BUYER / Matriz SUPPLIER):
+- entrega_id=0f9b652b-e924-4a52-9e97-c6344f271c12 | pedido_id=f3c7115d-9df3-43b8-a736-b1e76fe278e2 | status=EM_TRANSITO | produto_id=d859f4e0-d5a4-4d13-bb63-3596a739b384
+- entrega_id=26f6fe65-1fff-4af0-9c03-55d0eb44b85f | pedido_id=0ae0a84f-4d62-43de-9b48-71978a47fd48 | status=EM_TRANSITO | produto_id=d859f4e0-d5a4-4d13-bb63-3596a739b384
+
+--- 1. SAUDE E AUTENTICACAO (2/2 APROVADOS) ---
+[APROVADO] SAUDE-01 | publico   | GET /health/ready?full=true (TLS valido) -> HTTP 200 READY
+[APROVADO] AUTH-01  | sem_login | GET /api/v1/logistica/entregas?produto_id=00000000-0000-0000-0000-000000000000 -> HTTP 401 NAO_AUTENTICADO | cid=f9d7926debe19d71d2d24bea31d0e13e
+
+--- 2. PRESENCA DO CAMPO produto_id NA LISTA E NOS DETALHES (6/6 APROVADOS) ---
+[APROVADO] PROD-01 | comprador (Filial BUYER)    | GET /api/v1/logistica/entregas                         -> HTTP 200 | total=2 | produto_id presente nos 2 itens | cid=0c0018fa8182f54e5cfdbb7cd7066689
+[APROVADO] PROD-02 | vendedor  (Matriz SUPPLIER) | GET /api/v1/logistica/entregas                         -> HTTP 200 | total=2 | produto_id presente nos 2 itens | cid=686721f0a00690ad0d06a9cadbdcb306
+[APROVADO] PROD-03 | comprador (Filial BUYER)    | GET /api/v1/logistica/entregas/0f9b652b-...            -> HTTP 200 | produto_id=d859f4e0-... (igual a lista) | cid=789688a86935f7c2f64944277f6d21c5
+[APROVADO] PROD-04 | vendedor  (Matriz SUPPLIER) | GET /api/v1/logistica/entregas/0f9b652b-...            -> HTTP 200 | produto_id=d859f4e0-... (igual a lista) | cid=390e3d3c68eb28abb28d481025ff3634
+[APROVADO] PROD-05 | comprador (Filial BUYER)    | GET /api/v1/logistica/pedidos/f3c7115d-.../entrega     -> HTTP 200 | produto_id=d859f4e0-... (igual a lista) | cid=3173370675d0d3f6c61719b2ccbf2ab5
+[APROVADO] PROD-06 | vendedor  (Matriz SUPPLIER) | GET /api/v1/logistica/pedidos/f3c7115d-.../entrega     -> HTTP 200 | produto_id=d859f4e0-... (igual a lista) | cid=81b4f9e1b94db0e678527b33e16b960a
+
+--- 3. FILTRO ?produto_id= E COMBINACOES DE PARAMETROS (6/6 APROVADOS) ---
+[APROVADO] PROD-07 | comprador (Filial BUYER)    | GET /api/v1/logistica/entregas?produto_id=d859f4e0-...                       -> HTTP 200 | total=2 | 100% batem | eco X-Correlation-Id=qa-14-12-prodid-01
+[APROVADO] PROD-08 | vendedor  (Matriz SUPPLIER) | GET /api/v1/logistica/entregas?produto_id=d859f4e0-...                       -> HTTP 200 | total=2 | 100% batem | cid=909283ccbcf5385678078098967dfcb8
+[APROVADO] PROD-09 | comprador (Filial BUYER)    | GET /api/v1/logistica/entregas?produto_id=d859f4e0-...&status=EM_TRANSITO    -> HTTP 200 | total=2 | cid=90d10567b7bb9dc4ccb678916daff234
+[APROVADO] PROD-10 | comprador (Filial BUYER)    | GET /api/v1/logistica/entregas?produto_id=d859f4e0-...&status=CANCELADA      -> HTTP 200 | total=0 | cid=7a0eebb2f1a4e317aa80672c28059c9b
+[APROVADO] PROD-11 | comprador (Filial BUYER)    | GET /api/v1/logistica/entregas?produto_id=d859f4e0-...&incluir_recusadas=true -> HTTP 200 | total=2 | cid=780cb7b5925fbb40b4aadef369f5a8ca
+[APROVADO] PROD-12 | comprador (Filial BUYER)    | GET /api/v1/logistica/entregas?produto_id=d859f4e0-...&status=INVALIDO       -> HTTP 422 DADOS_INVALIDOS | cid=cbdd89862310c240ea5c07261d682a05
+
+--- 4. ISOLAMENTO MULTI-TENANT E RBAC (4/4 APROVADOS) ---
+[APROVADO] ISO-01  | comprador (Matriz BUYER)     | GET /api/v1/logistica/entregas?produto_id=d859f4e0-...         -> HTTP 200 | total=0 (sem vazamento da Filial) | cid=b83a5d6f9aa05d7893387b2ca88b4b68
+[APROVADO] ISO-02  | comprador (Matriz BUYER)     | GET /api/v1/logistica/pedidos/f3c7115d-.../entrega             -> HTTP 404 ENTREGA_NAO_ENCONTRADA           | cid=a3a8536e357933af8c2b9dedeb4b7879
+[APROVADO] RBAC-01 | admin     (TENANT_ADMIN)     | GET /api/v1/logistica/entregas?produto_id=d859f4e0-...         -> HTTP 403 PERFIL_NAO_PERMITIDO             | cid=82e87bd7083f81085170696eaa16a907
+[APROVADO] RBAC-02 | transp.   (CARRIER)          | GET /api/v1/logistica/entregas?produto_id=d859f4e0-...         -> HTTP 403 PERFIL_NAO_PERMITIDO             | cid=ee689f53b907a49de4f4a821b8e90af6
+
+--- 5. CASOS DE BORDA E SEGURANCA NO FILTRO produto_id (3/3 APROVADOS) ---
+[APROVADO] EDGE-01 | comprador (Filial BUYER) | GET /api/v1/logistica/entregas?produto_id=00000000-0000-0000-0000-000000000000 -> HTTP 200 | total=0 | cid=0539c4c79c40019cbe9b844e18cca8e5
+[APROVADO] EDGE-02 | comprador (Filial BUYER) | GET /api/v1/logistica/entregas?produto_id=nao-e-um-uuid                        -> HTTP 200 | total=0 (sem erro, CA-54) | cid=ce9758cc39fc7a7b53d51b66b5f25f7a
+[APROVADO] EDGE-03 | comprador (Filial BUYER) | GET /api/v1/logistica/entregas?produto_id=' OR '1'='1                          -> HTTP 200 | total=0 (sem erro 500)    | cid=7e7d8fec1148cdefcf0034844ee24f89
+
+--- RESUMO FINAL ---
+21/21 cenarios aprovados na AWS (0 falhas). Feature produto_id (commit 29dff75 / Issue #9 / ESP-LOG-001 1.16 API-08 e CA-54) integralmente validada ao vivo.

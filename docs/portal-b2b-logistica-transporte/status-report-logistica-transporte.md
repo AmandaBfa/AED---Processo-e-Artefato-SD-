@@ -2,15 +2,15 @@
 
 **Projeto:** Portal B2B Distribuído (Sistemas Distribuídos — 2026)  
 **Entrega avaliada:** `portal-b2b-logistica-transporte` (`logistica-service` + `transportadoras-service`)  
-**Última atualização:** 13/12/2026 (validação ao vivo no domínio oficial AWS + dados reais + `249` unitários em `1bcbf7d`) · **Responsável QA:** Nicole Gomes C Yssob  
-**Versão avaliada atual:** commit de origem `1bcbf7d` (cópia local atualizada na `main` de QA em 13/12/2026)
+**Última atualização:** 14/12/2026 (validação ao vivo da feature `produto_id` — commit `29dff75` / Issue #9) · **Responsável QA:** Nicole Gomes C Yssob  
+**Versão avaliada atual:** ambiente AWS no commit `29dff75`/`326d31e` (cópia local na `main` de QA em `1bcbf7d` aguardando sincronização)
 
 ---
 
 ## 1. Situação atual da entrega
 
-**Parecer atualizado (`1bcbf7d` — 13/12/2026):**
-- **Ambiente AWS de integração — domínio oficial `https://portal-b2b.printf-pedro.com.br` (validação ao vivo 13/12/2026):** **APROVADO** (**48/48 verificações aprovadas**, `0` falhas, TLS válido, fluxo real ponta a ponta validado com transportadora homologada, frota `2/2`, solicitação `SELECIONADA`, entrega `EM_TRANSITO` e `4.469` eventos de rastreio). *(Nota: o `RECUSADO` de 11/12 por `403` no relatório automático foi causado pela migração de domínio/restrição no ALB antigo para todos os grupos — dependência externa de Infraestrutura / `coletar_aws.py`, não defeito de Logística; o relatório de 12/12 não foi gerado.)*
+**Parecer atualizado (14/12/2026):**
+- **Ambiente AWS de integração — domínio oficial `https://portal-b2b.printf-pedro.com.br`:** **APROVADO** — relatório diário de 14/12 com **`24/24`** (`0` falhas), somado à validação ao vivo em 13/12 (`48/48` em `1bcbf7d`) e à validação ao vivo em **14/12 (`21/21` no commit `29dff75` / Issue #9)** confirmando o campo e filtro `?produto_id=` em entregas (`ESP-LOG-001 1.16`, `API-08`, `CA-54`), combinações com `status`/`incluir_recusadas`, `200` vazio para não-UUID/SQLi, isolamento multi-tenant (`Matriz BUYER` → `0`/`404`) e RBAC (`TENANT_ADMIN` e `CARRIER` → `403`).
 - **Suíte unitária local (`1bcbf7d`, 13/12/2026):** **249/249 aprovados** (`19,06 s`, com `-c comum/versoes-fixas.txt`), mantendo-se apenas a ressalva local histórica `BUG-LOG-002` (latência `p95` sob carga `k6` em WSL2 de 3,72 GiB).
 
 O bloqueador crítico da rodada anterior (**`BUG-LOG-001`**) e as divergências documentais (**`BUG-LOG-003`**) foram **corrigidos e integralmente validados em build limpo sem cache**. Todos os **252 testes automatizados** (223 unitários com e sem `-c`, 20 integração distribuída e 9 complementares de QA), além das novas rotas `/health/live`, `/api/v1/auth/me` e prioridade `JWT_JWKS_URL`, passaram sem qualquer mitigação externa.
@@ -56,6 +56,6 @@ As **ressalvas** mantidas referem-se à latência `p95` sob carga sustentada em 
 
 ## 5. Próximas atividades
 
-1. Avisar o grupo de QA para atualizar a URL padrão de `qa-diario/coletar_aws.py` do endereço antigo do ALB para o domínio oficial `https://portal-b2b.printf-pedro.com.br` (eliminando os falsos `403` registrados em 11/12).
+1. Aguardar a sincronização automática (`sync-qa.yml`) da cópia local de `1bcbf7d` para `326d31e` para reexecutar regressão unitária local se houver novos testes.
 2. Corrigir internamente no grupo de QA o falso positivo do Conflito #1 (`RF-10` / `pedido_cancelado`) em `docs/plano-qa-diario/analise-requisitos.md` e `analise-requisitos.csv`.
-3. Acompanhar eventuais novos commits de Logística até a apresentação final (18/12) e reexecutar testes de regressão se houver mudanças no código.
+3. Acompanhar eventuais novos commits de Logística até a apresentação final (18/12).

@@ -7,7 +7,7 @@
 - **Entrega sob teste:** Grupo 5 — Logística e Transporte ([ArrozbR/portal-b2b-logistica-transporte](https://github.com/ArrozbR/portal-b2b-logistica-transporte))
 - **Repositório de QA:** [AmandaBfa/AED---Processo-e-Artefato-SD-](https://github.com/AmandaBfa/AED---Processo-e-Artefato-SD-)
 - **Responsável pela auditoria:** Nicole Gomes C Yssob (Grupo de Teste/QA)
-- **Datas das avaliações:** Rodada 1 em 04/12/2026 (`a3c25a2`); Rodada 2 (Reteste limpo local) em 07/12/2026 (`810f6af`); Rodada 3 (Validação ao vivo AWS + auditoria de contratos) em 09/12/2026 (`810f6af`); Rodada 4 (Reteste ao vivo AWS — Issue #8) em 10/12/2026 (`1a56b9b`); **Rodada 5 (Domínio oficial AWS com dados reais + 249 unitários) em 13/12/2026 (`1bcbf7d`)**
+- **Datas das avaliações:** Rodada 1 em 04/12/2026 (`a3c25a2`); Rodada 2 (Reteste limpo local) em 07/12/2026 (`810f6af`); Rodada 3 (Validação ao vivo AWS + auditoria de contratos) em 09/12/2026 (`810f6af`); Rodada 4 (Reteste ao vivo AWS — Issue #8) em 10/12/2026 (`1a56b9b`); Rodada 5 (Domínio oficial AWS com dados reais + 249 unitários) em 13/12/2026 (`1bcbf7d`); **Rodada 6 (Validação ao vivo `produto_id` — Issue #9) em 14/12/2026 (`29dff75`/`326d31e`)**
 
 ## 2. Objetivo da avaliação
 
@@ -139,6 +139,14 @@ Em 13/12/2026 (15:05–15:18 BRT), após sincronização da cópia local para **
   - Regressão: `/notificacoes` (`200`, `4` itens), `/relogio` (`200`) e `422 DADOS_INVALIDOS` com eco exato de `X-Correlation-Id`.
 - **Suíte unitária atualizada (`1bcbf7d`):** **`249/249` testes aprovados em `19,06 s`** com `-c comum/versoes-fixas.txt` (evolução de `223` → `249` casos, validando `test_modelo_bdsd.py`, `test_ids_e_demonstracao.py`, `RN-39` e `EV-06`).
 
+### 13.4 Validação ao vivo da funcionalidade `produto_id` em entregas (14/12/2026 — commit `29dff75` / Issue #9)
+
+Em 14/12/2026 (16:19 BRT), após o relatório diário oficial confirmar **`APROVADO` (`24/24`)** no domínio oficial e a equipe publicar o commit `29dff75` (`326d31e`, `ESP-LOG-001 1.16` `API-08`/`CA-54`), foram executados **21 cenários somente leitura** na AWS (`https://portal-b2b.printf-pedro.com.br`, TLS verificado), com **21/21 aprovados (`0` falhas)**:
+- **Campo `produto_id` (6/6):** presente nas `2` entregas reais em `GET /api/v1/logistica/entregas` (`d859f4e0-d5a4-4d13-bb63-3596a739b384`) e idêntico em `GET /entregas/{id}` e `GET /pedidos/{pedido_id}/entrega` (`Filial BUYER` e `Matriz SUPPLIER`).
+- **Filtro `?produto_id=` e combinações (6/6):** retornou `200` com `total=2` (100% correspondentes + eco exato de `X-Correlation-Id`), combinando corretamente com `status=EM_TRANSITO` (`2`), `status=CANCELADA` (`0`), `incluir_recusadas=true` (`2`) e `status=INVALIDO` (`422 DADOS_INVALIDOS`).
+- **Isolamento multi-tenant e RBAC (4/4):** `Matriz BUYER` filtrando pelo `produto_id` real da Filial recebeu `200` com `total=0` (sem vazamento) e `404` em `/pedidos/{pedido_id}/entrega`; `TENANT_ADMIN` e `CARRIER` mantiveram bloqueio `403 PERFIL_NAO_PERMITIDO`.
+- **Bordas e segurança (3/3) + Saúde/Auth (2/2):** UUID inexistente, texto não-UUID (`nao-e-um-uuid`, `CA-54`) e payload `' OR '1'='1` retornaram `200` com `total=0` sem erro `500`; `/health/ready` `200 READY` e acesso sem login `401 NAO_AUTENTICADO`. *(Cópia local em `repositorios-analisados/` segue em `1bcbf7d` aguardando sincronização.)*
+
 ## 14. Resultados dos testes de carga (Reteste 07/12/2026 — `810f6af`)
 
 Executados em rede Docker local isolada (`qa-logistica-nicole-r2_default`, Docker Desktop WSL2 8 CPUs / 3,722 GiB RAM):
@@ -169,8 +177,8 @@ Em relação à Rodada 1, o cenário de escrita concluiu mais iterações (`412`
 
 ## 18. Conclusão
 
-**Classificação geral da entrega (`1bcbf7d`, 13/12/2026):**
-- **Ambiente AWS de integração (`https://portal-b2b.printf-pedro.com.br`):** **APROVADO** (**48/48 verificações aprovadas** com TLS válido, transportadora real, frota, cotação, entrega `EM_TRANSITO`, `4.469` eventos de rastreio e isolamento multi-tenant/RBAC; `403` de 11/12 confirmado como restrição do ALB antigo).
+**Classificação geral da entrega (`29dff75`/`326d31e` na AWS; `1bcbf7d` local — 14/12/2026):**
+- **Ambiente AWS de integração (`https://portal-b2b.printf-pedro.com.br`):** **APROVADO** (relatório diário de 14/12 `24/24` + validação ao vivo de 13/12 `48/48` + validação ao vivo de 14/12 `21/21` para `produto_id` / Issue #9; `0` falhas).
 - **Ambiente local isolado:** **Aprovado com ressalvas** (`249/249` unitários em `1bcbf7d` + `20` integração e `9` complementares validados em build limpo; ressalva única mantida para `BUG-LOG-002` — `p95` sob carga `k6` em WSL2 de 3,72 GiB, com `0%` de erro HTTP e `0` duplicações).
 
 **Justificativa objetiva:** todos os defeitos críticos (`BUG-LOG-001` e `BUG-AWS-LOG-001`), documentais (`BUG-LOG-003`) e históricos (`BUG-HIST-001`, `BUG-HIST-002`) foram corrigidos e validados com evidências reproduzíveis, e o fluxo real de Logística e Transporte na AWS está operacional de ponta a ponta no domínio oficial.
@@ -178,6 +186,9 @@ Em relação à Rodada 1, o cenário de escrita concluiu mais iterações (`412`
 ## 19. Referências às evidências
 
 - Documentos consolidados: `registro-de-falhas.md`, `matriz-de-rastreabilidade.csv`, `status-report-logistica-transporte.md`, `LEIA-ME-testes.md`, `testes/test_complementares_qa.py`.
+- **Evidências da Rodada 6 (14/12/2026 — `29dff75`/`326d31e`, validação ao vivo `produto_id` / Issue #9 na AWS):**
+  - `evidencias/2026-12-14-validacao-aws-produto-id-nicole.log`
+  - `relatorios-diarios/2026-12-14/grupos/logistica-transporte-2026-12-14.md`
 - **Evidências da Rodada 5 (13/12/2026 — `1bcbf7d`, domínio oficial AWS com dados reais e `249` unitários):**
   - `evidencias/2026-12-13-validacao-aws-dominio-e-dados-reais-nicole.log`
   - `evidencias/2026-12-13-pytest-logistica-1bcbf7d-nicole.log`
