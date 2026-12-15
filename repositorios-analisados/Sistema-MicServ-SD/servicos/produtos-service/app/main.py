@@ -47,6 +47,7 @@ class EventBus(Protocol):
 
 class ProdutoRepositorio(Protocol):
     def inserir(self, produto: dict) -> None: ...
+    def existe_duplicado(self, categoria: str, nome: str, ignorar_produto_id: str | None = None) -> bool: ...
     def obter(self, produto_id: str) -> dict | None: ...
     def listar(self, categoria: str | None, offset: int, limite: int) -> tuple[list[dict], int]: ...
     def marcar_movimentado(self, produto_id: str) -> bool: ...
@@ -143,6 +144,16 @@ def create_app(event_bus: EventBus, clock: Clock, repositorio: ProdutoRepositori
     def publicar(topico: str, chave: str, correlacao: str, payload: dict) -> None:
         event_bus.publish(topico, chave, envelope(topico, NOME_SERVICO, chave, correlacao, clock, payload))
 
+    def _garantir_sem_duplicidade(categoria: str, nome: str, ignorar_produto_id: str | None = None) -> None:
+        """Impede dois produtos ativos com o mesmo nome na mesma categoria."""
+        if repositorio.existe_duplicado(categoria, nome, ignorar_produto_id):
+            raise ErroApi(
+                409,
+                "PRODUTO_DUPLICADO",
+                f"Não foi possível salvar porque já existe o produto '{nome}' cadastrado na categoria {categoria}. "
+                "Use o produto existente no catálogo ou escolha outro nome ou categoria.",
+            )
+
     @app.post("/api/v1/produtos", status_code=201)
     async def cadastrar_produto(request: Request):
         claims = autenticar(request, chaves_publicas, clock, emissor, audiencia)
@@ -160,10 +171,13 @@ def create_app(event_bus: EventBus, clock: Clock, repositorio: ProdutoRepositori
             "com_movimentacao": False,
         }
         try:
+            _garantir_sem_duplicidade(dados["categoria"], dados["nome"])
             repositorio.inserir(dict(produto))
+        except ErroApi:
+            raise
         except Exception:
             logger.exception("falha ao gravar produto", extra={"correlationId": correlation_id(request)})
-            raise ErroApi(500, "ERRO_INTERNO", "Não foi possível gravar o produto.")
+            raise ErroApi(500, "ERRO_INTERNO", "Não foi possível gravar o produto por uma falha interna inesperada. Tente novamente em instantes.")
         publicar("produto_cadastrado", produto["produto_id"], correlation_id(request), _payload_evento(produto, instante_evento(agora)))
         logger.info(f"produto cadastrado {produto['produto_id']}", extra={"correlationId": correlation_id(request)})
         return JSONResponse(_projecao(produto), status_code=201)
@@ -206,10 +220,13 @@ def create_app(event_bus: EventBus, clock: Clock, repositorio: ProdutoRepositori
         momento = instante(agora)
         novo = {**atual, **dados, "atualizado_em": momento}
         try:
+            _garantir_sem_duplicidade(dados["categoria"], dados["nome"], ignorar_produto_id=produto_id)
             alterado = repositorio.atualizar_se_sem_movimentacao(dict(novo))
+        except ErroApi:
+            raise
         except Exception:
             logger.exception("falha ao alterar produto", extra={"correlationId": correlation_id(request)})
-            raise ErroApi(500, "ERRO_INTERNO", "Não foi possível alterar o produto.")
+            raise ErroApi(500, "ERRO_INTERNO", "Não foi possível alterar o produto por uma falha interna inesperada. Tente novamente em instantes.")
         if not alterado:
             # O fornecimento_criado chegou entre a leitura e a gravação
             raise ErroApi(409, "PRODUTO_COM_MOVIMENTACAO", "O produto passou a ter fornecimento e não pode mais ser alterado.")

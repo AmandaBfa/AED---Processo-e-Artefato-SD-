@@ -14,8 +14,11 @@ As tabelas das migrações são procuradas ao conectar: sem a 012, o peso volta 
 import logging
 import uuid
 
+import psycopg2
 from psycopg2 import errors
 from psycopg2.pool import ThreadedConnectionPool
+
+from app.erros import ErroApi
 
 logger = logging.getLogger(__name__)
 
@@ -81,6 +84,32 @@ class RepositorioProdutosPostgres:
                 if buscar == "todos":
                     return cursor.fetchall()
                 return None
+        except errors.UniqueViolation as erro:
+            raise ErroApi(
+                409,
+                "PRODUTO_DUPLICADO",
+                "Já existe um produto cadastrado com esse mesmo nome nesta categoria. Use o produto existente ou cadastre com outro nome.",
+            ) from erro
+        except (errors.StringDataRightTruncation, errors.NumericValueOutOfRange, errors.CheckViolation) as erro:
+            raise ErroApi(
+                422,
+                "DADOS_INVALIDOS",
+                "Um ou mais campos ultrapassam os limites aceitos pelo banco (nome até 150 caracteres ou peso inválido).",
+            ) from erro
+        except (errors.UndefinedTable, errors.InvalidSchemaName, errors.InsufficientPrivilege) as erro:
+            logger.error("estrutura ou permissão ausente no banco de produtos: %s", erro)
+            raise ErroApi(
+                503,
+                "CADASTRO_INDISPONIVEL",
+                "Estrutura ou permissão de banco necessária para Produtos ainda não está disponível.",
+            ) from erro
+        except (psycopg2.OperationalError, psycopg2.InterfaceError) as erro:
+            logger.error("banco de produtos indisponível: %s", erro)
+            raise ErroApi(
+                503,
+                "DEPENDENCIA_INDISPONIVEL",
+                "O banco de dados está temporariamente indisponível para concluir a operação. Tente novamente em instantes.",
+            ) from erro
         finally:
             self._pool.putconn(conexao)
 
@@ -91,6 +120,22 @@ class RepositorioProdutosPostgres:
             "INSERT INTO public.categoria_produto (nome) SELECT n FROM unnest(%s::text[]) AS n "
             "WHERE NOT EXISTS (SELECT 1 FROM public.categoria_produto c WHERE c.nome = n)",
             (list(categorias),))
+
+    def existe_duplicado(self, categoria: str, nome: str, ignorar_produto_id: str | None = None) -> bool:
+        """Verifica se já existe produto ativo com o mesmo nome normalizado na categoria."""
+        nome_normalizado = " ".join(nome.split()).lower()
+        sql = (
+            "SELECT 1 FROM public.produto p "
+            "JOIN public.categoria_produto c ON c.id = p.categoria_id "
+            "WHERE p.ativo AND c.nome = %s "
+            "AND lower(regexp_replace(btrim(p.nome), '[[:space:]]+', ' ', 'g')) = %s"
+        )
+        parametros: tuple = (categoria, nome_normalizado)
+        pid = _uuid(ignorar_produto_id) if ignorar_produto_id is not None else None
+        if pid is not None:
+            sql += " AND p.id <> %s"
+            parametros += (pid,)
+        return self._executar(sql + " LIMIT 1", parametros, "um") is not None
 
     def inserir(self, produto: dict) -> None:
         sql = ("INSERT INTO public.produto (id, categoria_id, nome, unidade_medida, tipo_transporte_necessario) "

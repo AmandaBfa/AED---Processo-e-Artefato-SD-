@@ -115,6 +115,10 @@ As migrations 001 a 004 criam o schema `usuarios` do `usuarios-service` (issues 
 
 A migration 007 cria o schema `demanda` (issue #16) só com o que não existe no `public` nem pode ser calculado dele: destino, usuário criador, cancelamento e frequência em segundos (`detalhe`), ocorrências da recorrência, idempotência do consumidor e outbox. A demanda, o comprador, o produto e a empresa ficam no `public`; a unidade da demanda é `public.produto.unidade_medida`, e o próximo slot é calculado das ocorrências. `detalhe` e `ocorrencia` têm FK para `public.demanda`.
 
+## SKU e unicidade de produtos
+
+A [migration 026](migrations/026_sku_e_unicidade_produto.sql) adiciona o campo opcional `public.produto.sku`, único sem distinção de maiúsculas/minúsculas. Também impede nomes vazios e nomes duplicados após normalizar caixa e espaços dentro da mesma categoria e unidade de medida. A migration aborta se encontrar colisões no catálogo existente, sem apagar ou mesclar produtos.
+
 ## RLS por serviço no banco integrado
 
 A [migration 021](migrations/021_rls_public_por_servico.sql) protege as 16 tabelas de negócio de `public`. O [guia da issue #25](integracao/rls-021/README.md) reúne os ajustes de Infra e Produtos, a ordem de implantação e os resultados dos testes. O isolamento de compradores por empresa permanece no laboratório.
@@ -128,6 +132,10 @@ python3 06_executar_testes.py --bin-dir /caminho/para/postgresql-17.6/bin --orga
 ## Trilha de auditoria
 
 A [migration 022](migrations/022_trilha_auditoria.sql) registra no schema `auditoria` quem inseriu, alterou ou apagou dados de negócio, quando, e o estado antes e depois, seguindo a Aula 09 (slides 7, 20 e 22). As tabelas existentes não foram alteradas, e as 13 tabelas base do DR-BD-002 ficam fora porque o contrato proíbe trigger nelas. Consulta, cobertura, dados ocultos e limites estão em [migrations/README.md](migrations/README.md#trilha-de-auditoria-022).
+
+## Funções de acesso por tipo de usuário
+
+A [migration 025](migrations/025_catalogo_funcoes_acesso.sql) cadastra cada função do sistema (por exemplo, `pedido:visualizar`) como registro independente em `usuarios.funcao_sistema` e a atribui aos tipos de usuário em `usuarios.tipo_usuario_funcao`. Nenhum papel, permissão ou token muda; funções novas gravadas pelo Identity entram no catálogo automaticamente. Uso, inclusão de funções e reversão estão em [migrations/README.md](migrations/README.md#funções-de-acesso-por-tipo-de-usuário-025).
 
 ## Revisão dos requisitos — RNF-002 e CA-050
 
