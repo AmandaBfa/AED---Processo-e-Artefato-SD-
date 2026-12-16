@@ -112,7 +112,7 @@ def test_alteracao_exclusao_e_movimentacao(banco):
     from tests.conftest import PRODUTO_VALIDO, auth
 
     repo, bus, cliente = _cliente(banco[1])
-    livre = cliente.post("/api/v1/produtos", json=PRODUTO_VALIDO, headers=auth()).json()
+    livre = cliente.post("/api/v1/produtos", json={**PRODUTO_VALIDO, "nome": "Leite alteravel"}, headers=auth()).json()
     assert livre["com_movimentacao"] is False
     r = cliente.put(f"/api/v1/produtos/{livre['produto_id']}", json={**PRODUTO_VALIDO, "nome": "Leite A2", "categoria": "GRAOS"},
                     headers=auth())
@@ -131,11 +131,12 @@ def test_alteracao_exclusao_e_movimentacao(banco):
     assert cliente.get(f"/api/v1/produtos/{livre['produto_id']}", headers=auth()).status_code == 404
 
     # Produto referenciado por uma negociação (tabela de outro serviço) passa a ter movimentação
-    usado = cliente.post("/api/v1/produtos", json=PRODUTO_VALIDO, headers=auth()).json()
+    corpo_usado = {**PRODUTO_VALIDO, "nome": "Leite usado em negociacao"}
+    usado = cliente.post("/api/v1/produtos", json=corpo_usado, headers=auth()).json()
     with psycopg2.connect(banco[0]) as conexao, conexao.cursor() as cursor:
         cursor.execute("INSERT INTO public.processo_negociacao (produto_id) VALUES (%s)", (usado["produto_id"],))
     assert repo.obter(usado["produto_id"])["com_movimentacao"] is True
-    assert cliente.put(f"/api/v1/produtos/{usado['produto_id']}", json=PRODUTO_VALIDO, headers=auth()).status_code == 409
+    assert cliente.put(f"/api/v1/produtos/{usado['produto_id']}", json=corpo_usado, headers=auth()).status_code == 409
     assert cliente.delete(f"/api/v1/produtos/{usado['produto_id']}", headers=auth()).status_code == 409
     assert repo.atualizar_se_sem_movimentacao({**repo.obter(usado["produto_id"]), "nome": "X"}) is False
     assert repo.excluir_se_sem_movimentacao(usado["produto_id"]) is False
@@ -154,7 +155,7 @@ def test_produto_com_oferta_nao_e_excluido(banco):
     from tests.conftest import PRODUTO_VALIDO, auth
 
     repo, _, cliente = _cliente(banco[1])
-    produto = cliente.post("/api/v1/produtos", json={**PRODUTO_VALIDO, "peso_unitario_kg": 10}, headers=auth()).json()
+    produto = cliente.post("/api/v1/produtos", json={**PRODUTO_VALIDO, "nome": "Leite com oferta", "peso_unitario_kg": 10}, headers=auth()).json()
     empresa = str(uuid.uuid4())
     with psycopg2.connect(banco[0]) as conexao, conexao.cursor() as cursor:
         cursor.execute("INSERT INTO public.empresa (id, razao_social, cnpj, email, senha_hash) "
@@ -175,3 +176,34 @@ def test_banco_sem_as_migracoes(baseline):
     assert repo.obter(r.json()["produto_id"])["peso_unitario_kg"] is None
     cliente.put(f"/api/v1/produtos/{r.json()['produto_id']}", json=PRODUTO_VALIDO, headers=auth())
     assert cliente.delete(f"/api/v1/produtos/{r.json()['produto_id']}", headers=auth()).status_code == 204
+
+
+def test_produto_duplicado_mesma_categoria_no_postgres(banco):
+    from tests.conftest import PRODUTO_VALIDO, auth
+
+    repo, _, cliente = _cliente(banco[1])
+    base = {**PRODUTO_VALIDO, "nome": "Arroz branco", "categoria": "GRAOS"}
+    p1 = cliente.post("/api/v1/produtos", json=base, headers=auth())
+    assert p1.status_code == 201
+    pid1 = p1.json()["produto_id"]
+
+    assert repo.existe_duplicado("GRAOS", "  arroz   branco ") is True
+    assert repo.existe_duplicado("GRAOS", "arroz branco", ignorar_produto_id=pid1) is False
+    assert repo.existe_duplicado("OUTROS", "arroz branco") is False
+
+    dup = cliente.post("/api/v1/produtos", json={**base, "nome": "  ARROZ   branco "}, headers=auth())
+    assert dup.status_code == 409 and dup.json()["codigo"] == "PRODUTO_DUPLICADO"
+
+    p2 = cliente.post("/api/v1/produtos", json={**base, "categoria": "OUTROS"}, headers=auth())
+    assert p2.status_code == 201
+    pid2 = p2.json()["produto_id"]
+
+    assert cliente.put(f"/api/v1/produtos/{pid1}", json={**base, "unidade": "TON"}, headers=auth()).status_code == 200
+    colisao = cliente.put(f"/api/v1/produtos/{pid2}", json=base, headers=auth())
+    assert colisao.status_code == 409 and colisao.json()["codigo"] == "PRODUTO_DUPLICADO"
+
+    assert cliente.delete(f"/api/v1/produtos/{pid1}", headers=auth()).status_code == 204
+    r3 = cliente.post("/api/v1/produtos", json=base, headers=auth())
+    assert r3.status_code == 201
+    assert cliente.delete(f"/api/v1/produtos/{pid2}", headers=auth()).status_code == 204
+    assert cliente.delete(f"/api/v1/produtos/{r3.json()['produto_id']}", headers=auth()).status_code == 204

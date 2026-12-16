@@ -1,26 +1,13 @@
-// Shell, roteador (History API), perfis demonstrativos e painel de controles do demo.
-import { state, PROFILES, matchRoute, routePerfis, MOCK_LABELS, buildData, esc, $, $$, toast, openDialog, confirmDiscard, notice, outOfScope, L } from './core.js';
+// Shell e roteador (History API) — Portal B2B autenticado.
+import { state, PROFILES, matchRoute, routePerfis, visibleMenu, esc, $, openDialog, confirmDiscard, L } from './core.js';
 import { PAGES } from './pages.js';
-import { PRODUTOS } from './mercado.js';
 import * as auth from './auth.js';
 import * as LOG from './logistica.js';
 
-const MENU = [
-  { key: 'dashboard', label: 'Visão geral', href: () => '/dashboard', icon: '⌂' },
-  { key: 'produtos', label: 'Produtos', out: true, icon: '◇' },
-  { key: 'fornecimentos', label: 'Fornecimentos', href: () => '/fornecimentos', icon: '▣' },
-  { key: 'demandas', label: 'Demandas', href: () => '/demandas/nova', icon: '▤' },
-  // Mercado (issue #5): fica entre a Demanda e a Negociação. Comprador entra pela vitrine; fornecedor, pelo próprio mercado.
-  { key: 'mercado', label: 'Mercado', href: () => (state.perfil === 'fornecedor' ? '/mercado/fornecedor' : state.perfil === 'comprador' ? `/mercado/produtos/${PRODUTOS[0].produtoId}/ofertas` : '/mercado/negociacoes'), icon: '◈' },
-  { key: 'negociacoes', label: 'Negociações', href: () => '/negociacoes', icon: '⇄' },
-  { key: 'pedidos', label: 'Pedidos', href: () => '/pedidos', icon: '☰' },
-  { key: 'fretes', label: 'Fretes', href: () => (state.perfil === 'comprador' ? (state.logistica ? '/fretes/entregas' : '/fretes/entregas/FR-1084') : '/fretes/solicitacoes'), icon: '⛟' },
-  { key: 'empresas', label: 'Empresas', out: true, icon: '▦' },
-];
-
 let currentPath = null;
-let identity = null; // null = demonstração; { user } = servidor com AUTH_MODE=identity (perfil vem do Identity-Service)
+let identity = null;
 let cleanups = [];
+
 const ctxFor = (params = []) => ({
   params,
   setGuard: (g) => { state.guard = g; },
@@ -34,43 +21,130 @@ function normPath(p) {
 // ---------- Shell ----------
 function renderNav(activeKey) {
   const nav = $('#nav-list');
-  nav.innerHTML = MENU.map((m) => {
-    if (m.out) {
-      return `<li><button type="button" class="nav-item is-out" data-out="${esc(m.label)}"><span class="nav-icon" aria-hidden="true">${m.icon}</span><span>${esc(m.label)}</span><span class="nav-badge">fora do recorte</span></button></li>`;
-    }
-    const href = m.href();
-    const r = matchRoute(href);
-    const owner = r && !routePerfis(r).includes(state.perfil) ? routePerfis(r)[0] : null;
-    const hint = owner ? `<span class="nav-badge">perfil ${esc(PROFILES[owner].label)}</span>` : '';
-    return `<li><a class="nav-item${m.key === activeKey ? ' is-active' : ''}" href="${href}" data-link ${m.key === activeKey ? 'aria-current="page"' : ''}><span class="nav-icon" aria-hidden="true">${m.icon}</span><span>${esc(m.label)}</span>${hint}</a></li>`;
-  }).join('');
+  nav.innerHTML = visibleMenu(state).map((m) =>
+    `<li><a class="nav-item${m.key === activeKey ? ' is-active' : ''}" href="${m.resolvedHref}" data-link ${m.key === activeKey ? 'aria-current="page"' : ''}><span class="nav-icon" aria-hidden="true">${m.icon}</span><span>${esc(m.label)}</span></a></li>`,
+  ).join('');
 }
 
 function renderUser() {
-  if (identity) {
-    const name = identity.user?.name || 'Usuário autenticado';
-    $('#user-role').textContent = PROFILES[state.perfil].label;
-    $('.user-name').textContent = name;
-    $('.avatar').textContent = name.split(' ').map((w) => w[0]).slice(0, 2).join('').toUpperCase();
-    $('#btn-account').setAttribute('aria-label', `Conta de ${name}`);
-  } else $('#user-role').textContent = `${PROFILES[state.perfil].label} (perfil demo)`;
-  $('#perfil-select').value = state.perfil;
+  const home = PROFILES[state.perfil]?.home || '/';
+  const brand = $('a.brand');
+  if (brand) {
+    brand.setAttribute('href', home);
+    brand.setAttribute('aria-label', `Portal B2B - ${PROFILES[state.perfil].label}`);
+  }
+  const name = identity?.user?.name || identity?.user?.email || 'Usuário';
+  $('#user-role').textContent = PROFILES[state.perfil].label;
+  $('.user-name').textContent = name;
+  $('.avatar').textContent = name.split(/\s+/).filter(Boolean).map((w) => w[0]).slice(0, 2).join('').toUpperCase() || 'U';
+  $('#btn-account').setAttribute('aria-label', `Conta de ${name}`);
+  const bell = $('#btn-bell');
+  if (bell) bell.hidden = !sinoAtivo();
 }
 
-// Com identidade real o perfil vem do token: seletor travado, aviso e botão Sair ajustados.
-function setupIdentityShell() {
-  $('#perfil-select').disabled = true;
-  $('label[for="perfil-select"]').innerHTML = 'Perfil <span class="muted">(Identity-Service)</span>';
-  $('.demo-banner').innerHTML = '<strong>PORTAL B2B</strong> — identidade real via Identity-Service. Dados de negócio fictícios, guardados só na memória desta aba. Nenhuma transação, envio ou GPS real.';
-  const out = $('#btn-logout');
-  out.hidden = false;
-  out.addEventListener('click', async () => { if (!(await guardOk())) return; await auth.logout().catch(() => {}); location.assign('/'); });
+function closeAccountMenu() {
+  const menu = $('#account-menu');
+  const btn = $('#btn-account');
+  if (!menu || menu.hidden) return;
+  menu.hidden = true;
+  btn?.setAttribute('aria-expanded', 'false');
 }
 
-// ---------- Sino (issue #20) ----------
-// Notificações reais do módulo de Logística (ESP-LOG-001 API-17 a API-19) para comprador e fornecedor com o módulo ligado;
-// nos demais casos o sino segue com o aviso de demonstração.
-const sinoReal = () => state.logistica && LOG.temSinoReal(state.perfil);
+function renderAccountMenu() {
+  const menu = $('#account-menu');
+  if (!menu || !identity) return;
+  const opts = auth.availableContextOptions(identity.contexts, identity.context);
+  const current = opts.find((o) => o.current);
+  const others = opts.filter((o) => !o.current);
+  const name = identity.user?.name || identity.user?.email || 'Usuário';
+  const roleLabel = PROFILES[state.perfil].label;
+  const empresa = current?.legal_name || identity.context?.legal_name || '';
+
+  menu.innerHTML = `
+    <div class="account-menu-head">
+      <strong>${esc(name)}</strong>
+      <span>${esc(roleLabel)}${empresa ? ` · ${esc(empresa)}` : ''}</span>
+    </div>
+    ${others.length ? `<div class="account-scope-wrap">
+      <button type="button" class="account-menu-item" id="btn-scope-toggle" aria-haspopup="menu" aria-expanded="false">
+        <span aria-hidden="true">‹</span><span>Trocar escopo</span>
+      </button>
+      <div class="scope-flyout" id="scope-flyout" hidden>
+        <div class="scope-flyout-title">Escopos disponíveis</div>
+        ${others.map((o) => `<button type="button" class="scope-option" data-tenant="${esc(o.tenant_id)}" data-scope="${esc(o.scope)}">
+          <strong>${esc(PROFILES[o.perfil].label)}</strong>
+          ${o.legal_name ? `<small>${esc(o.legal_name)}</small>` : ''}
+        </button>`).join('')}
+        <div class="scope-flyout-err" id="scope-err" role="alert" hidden></div>
+      </div>
+    </div>` : ''}
+    <button type="button" class="account-menu-item is-danger" id="btn-menu-logout">Sair</button>`;
+
+  const flyout = $('#scope-flyout', menu);
+  const scopeBtn = $('#btn-scope-toggle', menu);
+  scopeBtn?.addEventListener('click', (e) => {
+    e.stopPropagation();
+    const open = flyout.hidden;
+    flyout.hidden = !open;
+    scopeBtn.setAttribute('aria-expanded', String(open));
+    if (open) flyout.querySelector('.scope-option')?.focus();
+  });
+
+  menu.querySelectorAll('.scope-option').forEach((b) => {
+    b.addEventListener('click', async () => {
+      if (b.getAttribute('aria-disabled') === 'true') return;
+      const tenantId = b.dataset.tenant;
+      const scope = b.dataset.scope;
+      if (!(await guardOk())) return;
+      const errEl = $('#scope-err', menu);
+      errEl.hidden = true;
+      menu.querySelectorAll('.scope-option').forEach((x) => x.setAttribute('aria-disabled', 'true'));
+      try {
+        const r = await auth.switchContext(tenantId, scope);
+        const newCtx = r.context || { tenant_id: tenantId, active_scope: scope };
+        const newPerfil = auth.perfilOf(newCtx);
+        if (!newPerfil) throw new Error(`O papel ${newCtx.active_scope} não tem tela neste portal.`);
+        state.guard = null;
+        closeAccountMenu();
+        location.assign(PROFILES[newPerfil].home);
+      } catch (err) {
+        menu.querySelectorAll('.scope-option').forEach((x) => x.removeAttribute('aria-disabled'));
+        errEl.textContent = err?.message || 'Não foi possível trocar o escopo.';
+        errEl.hidden = false;
+      }
+    });
+  });
+
+  $('#btn-menu-logout', menu).addEventListener('click', async () => {
+    closeAccountMenu();
+    if (!(await guardOk())) return;
+    await auth.logout().catch(() => { });
+    location.assign('/');
+  });
+}
+
+function bindAccountDismiss() {
+  document.addEventListener('click', (e) => {
+    if (!e.target.closest('#account-wrap')) closeAccountMenu();
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key !== 'Escape') return;
+    const menu = $('#account-menu');
+    if (!menu || menu.hidden) return;
+    const flyout = $('#scope-flyout', menu);
+    if (flyout && !flyout.hidden) {
+      flyout.hidden = true;
+      $('#btn-scope-toggle', menu)?.setAttribute('aria-expanded', 'false');
+      $('#btn-scope-toggle', menu)?.focus();
+    } else {
+      closeAccountMenu();
+      $('#btn-account')?.focus();
+    }
+  });
+}
+
+// ---------- Sino de notificações (ESP-LOG-001 API-17 a API-19) ----------
+const sinoAtivo = () => LOG.temSinoReal(state.perfil);
 function mostrarContador(naoLidas) {
   const b = $('#btn-bell');
   b.setAttribute('aria-label', LOG.rotuloSino(naoLidas));
@@ -88,13 +162,13 @@ function abrirNotificacoes() {
       const titulo = api.el.querySelector('h2');
       const carregar = (foco = false) => {
         body.innerHTML = '<div class="state state-loading" role="status"><span class="spinner" aria-hidden="true"></span> Carregando as notificações…</div>';
-        atualizarSino().then((r) => { if (api.el.isConnected) render(r, foco); }).catch((e) => {
+        atualizarSino().then((r) => { if (api.el.isConnected) renderLista(r, foco); }).catch((e) => {
           if (!api.el.isConnected) return;
           body.innerHTML = `<div class="state state-error" role="alert"><p><strong>Erro:</strong> ${esc(LOG.mensagemFrete(e))}</p>${e.status === 401 ? '' : '<button type="button" class="btn btn-secondary" data-retry>Tentar novamente</button>'}</div>`;
           body.querySelector('[data-retry]')?.addEventListener('click', () => carregar());
         });
       };
-      const render = (r, foco) => {
+      const renderLista = (r, foco) => {
         body.innerHTML = `<div class="notif-head"><p class="muted small">${r.naoLidas ? `${r.naoLidas} não ${r.naoLidas === 1 ? 'lida' : 'lidas'}` : 'Nenhuma notificação não lida.'}</p>
             ${r.naoLidas ? '<button type="button" class="btn btn-secondary btn-sm" data-todas>Marcar todas como lidas</button>' : ''}</div>
           ${r.items.length ? `<ul class="notif-list">${r.items.map((n) => `<li class="notif${n.lida ? '' : ' is-unread'}">
@@ -104,7 +178,7 @@ function abrirNotificacoes() {
               ${n.lida ? '' : `<button type="button" class="btn btn-ghost btn-sm" data-lida="${esc(n.id)}">Marcar como lida<span class="sr-only">: ${esc(n.titulo)}</span></button>`}</div></li>`).join('')}</ul>`
             : '<p class="state state-empty">Nenhuma notificação.</p>'}
           <div class="state state-error" role="alert" data-err hidden></div>`;
-        if (foco) titulo.focus(); // o botão clicado sumiu com a nova lista: o foco volta ao título do diálogo
+        if (foco) titulo.focus();
         const falhou = (e) => { const el = body.querySelector('[data-err]'); if (el) { el.textContent = `Não foi possível marcar: ${LOG.mensagemFrete(e)}`; el.hidden = false; } };
         body.querySelector('[data-todas]')?.addEventListener('click', () => LOG.marcarTodasLidas().then(() => carregar(true), falhou));
         body.querySelectorAll('[data-lida]').forEach((b) => b.addEventListener('click', () => LOG.marcarNotificacao(b.dataset.lida).then(() => carregar(true), falhou)));
@@ -116,21 +190,24 @@ function abrirNotificacoes() {
 }
 
 // ---------- Rotas ----------
-function blockedPage(main, route, path) {
+function blockedPage(main, route) {
   const perfis = routePerfis(route);
-  const owner = PROFILES[perfis[0]];
-  main.innerHTML = `<div class="page-head"><div><h1 id="page-title" tabindex="-1">${esc(route.title)}: troca de perfil necessária</h1>
-    <p class="lead">Esta tela pertence ao perfil ${identity ? '' : 'demonstrativo '}<strong>${perfis.map((p) => esc(PROFILES[p].label)).join('</strong> ou <strong>')}</strong>. O perfil ${identity ? '' : 'demo '}atual é <strong>${esc(PROFILES[state.perfil].label)}</strong>.</p></div></div>
-    <div class="card state state-info"><p>${identity ? 'Seu papel vem do Identity-Service. Saia e entre com outro contexto para acessar esta tela.' : 'Para continuar, troque explicitamente o contexto da demonstração. Isto não é controle de acesso nem autorização de servidor: o seletor de perfil é apenas demonstrativo, sem login.'}</p>
-    <div class="row-actions">${identity ? '' : `<button type="button" class="btn btn-primary" id="btn-switch">Trocar para perfil ${esc(owner.label)} (demo)</button>`}
-    <a class="btn btn-secondary" href="${PROFILES[state.perfil].home}" data-link>Ir para a tela inicial do perfil ${esc(PROFILES[state.perfil].label)}</a></div></div>`;
-  $('#btn-switch', main)?.addEventListener('click', () => switchProfile(perfis[0], { skipGuard: true }));
+  main.innerHTML = `<div class="page-head"><div><h1 id="page-title" tabindex="-1">${esc(route.title)}: acesso restrito</h1>
+    <p class="lead">Esta tela pertence ao perfil <strong>${perfis.map((p) => esc(PROFILES[p].label)).join('</strong> ou <strong>')}</strong>. Seu perfil atual é <strong>${esc(PROFILES[state.perfil].label)}</strong>.</p></div></div>
+    <div class="card state state-info"><p>Caso sua conta possua outro escopo, altere-o no menu do perfil no canto superior direito.</p>
+    <div class="row-actions"><a class="btn btn-primary" href="${PROFILES[state.perfil].home}" data-link>Ir para a tela inicial (${esc(PROFILES[state.perfil].label)})</a></div></div>`;
 }
 
 function notFoundPage(main, path) {
   main.innerHTML = `<div class="page-head"><div><h1 id="page-title" tabindex="-1">Página não encontrada</h1>
-    <p class="lead">O endereço <code>${esc(path)}</code> não existe nesta demonstração.</p></div></div>
-    <div class="card state state-info"><p>As telas disponíveis estão no menu lateral.</p><a class="btn btn-primary" href="/dashboard" data-link>Voltar ao dashboard</a></div>`;
+    <p class="lead">O endereço <code>${esc(path)}</code> não existe.</p></div></div>
+    <div class="card state state-info"><p>As telas disponíveis para o seu perfil estão no menu lateral.</p><a class="btn btn-primary" href="${PROFILES[state.perfil].home}" data-link>Voltar à tela inicial</a></div>`;
+}
+
+export function refreshNav() {
+  const pathname = currentPath ? currentPath.split('?')[0] : normPath(location.pathname);
+  const route = matchRoute(pathname);
+  renderNav(route ? route.menu : null);
 }
 
 function render(path, { focus = true } = {}) {
@@ -152,12 +229,12 @@ function render(path, { focus = true } = {}) {
   if (!route) {
     renderNav(null);
     notFoundPage(main, path);
-    document.title = 'Página não encontrada · Portal B2B (demo)';
+    document.title = 'Página não encontrada · Portal B2B';
   } else {
     renderNav(route.menu);
-    if (!routePerfis(route).includes(state.perfil)) blockedPage(main, route, path);
+    if (!routePerfis(route).includes(state.perfil)) blockedPage(main, route);
     else PAGES[route.page](main, ctxFor(route.params));
-    document.title = `${route.title} · Portal B2B (demo)`;
+    document.title = `${route.title} · Portal B2B`;
   }
   renderUser();
   closeSidebar(false);
@@ -179,19 +256,6 @@ export async function navigate(path, { replace = false } = {}) {
   render(path);
 }
 
-async function switchProfile(perfil, { skipGuard = false } = {}) {
-  if (perfil === state.perfil) return;
-  if (!skipGuard && !(await guardOk())) { renderUser(); return; }
-  state.perfil = perfil;
-  try { sessionStorage.setItem('portal-demo-perfil', perfil); } catch { /* sem storage: perfil só em memória */ }
-  const route = matchRoute(currentPath.split('?')[0]);
-  const p = PROFILES[perfil];
-  toast(`Perfil demonstrativo alterado para ${p.label}. Nenhuma autenticação foi realizada.`, 'info');
-  state.guard = null;
-  if (route && routePerfis(route).includes(perfil)) render(currentPath);
-  else { history.pushState({}, '', p.home); render(p.home); }
-}
-
 // ---------- Sidebar (drawer em telas menores) ----------
 const mq = window.matchMedia('(max-width: 1099px)');
 function openSidebar() {
@@ -210,104 +274,50 @@ function closeSidebar(returnFocus = true) {
   if (returnFocus) $('#menu-toggle').focus();
 }
 
-// ---------- Painel demo ----------
-function openDemoPanel(trigger) {
-  openDialog({
-    title: 'Controles da demonstração', kind: 'drawer', returnFocus: trigger,
-    build(body, api) {
-      const offMin = Math.round(state.clockOffsetMs / 60000);
-      body.innerHTML = `<p class="muted">Ferramentas de teste do demo (mocks locais). Nada aqui conecta a servidor.</p>
-        <fieldset><legend>Falhas e estados simulados</legend>
-          ${Object.entries(MOCK_LABELS).map(([k, label]) => `<label class="check"><input type="checkbox" data-mock="${k}" ${state.mocks[k] ? 'checked' : ''}> ${esc(label)}</label>`).join('')}
-          <p class="hint">Mudanças valem para as próximas cargas e envios. Use “Recarregar tela” ou “Tentar novamente” para repetir uma leitura.</p>
-          <button type="button" class="btn btn-secondary" data-rerender>Recarregar tela (sem apagar dados)</button>
-        </fieldset>
-        <fieldset><legend>Relógio dos cenários</legend>
-          <p>Cada cenário usa sua REFERENCE_DATE e avança só com o tempo decorrido desde o reset e os avanços abaixo. Deslocamento manual atual: <strong data-off>${offMin} min</strong>.</p>
-          <div class="row-actions wrap"><button type="button" class="btn btn-secondary btn-sm" data-adv="60000">+1 min</button><button type="button" class="btn btn-secondary btn-sm" data-adv="3600000">+1 h</button>
-          <button type="button" class="btn btn-secondary btn-sm" data-adv="86400000">+1 dia</button><button type="button" class="btn btn-secondary btn-sm" data-adv="neg">Ir ao prazo da negociação NG-2048</button>
-          <button type="button" class="btn btn-ghost btn-sm" data-adv="0">Zerar relógio</button></div>
-        </fieldset>
-        <fieldset><legend>Reset da demonstração</legend>
-          <label for="ds-select">Base de fornecimentos</label>
-          <select id="ds-select"><option value="FOR-A" ${state.forDataset === 'FOR-A' ? 'selected' : ''}>FOR-A (8 itens)</option><option value="FOR-PAG" ${state.forDataset === 'FOR-PAG' ? 'selected' : ''}>FOR-PAG (12 itens, paginação)</option></select>
-          <p class="hint">Resetar restaura as fixtures, apaga registros DEMO, rascunhos e o relógio. Os interruptores de falha são mantidos.</p>
-          <button type="button" class="btn btn-danger" data-reset>Resetar demo</button>
-        </fieldset>`;
-      $$('[data-mock]', body).forEach((cb) => cb.addEventListener('change', () => { state.mocks[cb.dataset.mock] = cb.checked; }));
-      $('[data-rerender]', body).addEventListener('click', () => { api.close(); render(currentPath); });
-      $$('[data-adv]', body).forEach((b) => b.addEventListener('click', () => {
-        const v = b.dataset.adv;
-        if (v === '0') { state.clockOffsetMs = 0; state.clockStartReal = Date.now(); }
-        else if (v === 'neg') {
-          const target = L.parseISO(state.fixtures['NEG-A'].expiresAt);
-          const nowNeg = Date.parse(state.fixtures['NEG-A'].REFERENCE_DATE) + (Date.now() - state.clockStartReal) + state.clockOffsetMs;
-          if (target > nowNeg) state.clockOffsetMs += target - nowNeg;
-        } else state.clockOffsetMs += Number(v);
-        $('[data-off]', body).textContent = `${Math.round(state.clockOffsetMs / 60000)} min`;
-        toast('Relógio dos cenários avançado (demonstração).', 'info');
-      }));
-      $('[data-reset]', body).addEventListener('click', () => {
-        resetDemo($('#ds-select', body).value);
-        api.close();
-      });
-    },
-  });
-}
-
-export function resetDemo(dataset = state.forDataset) {
-  state.forDataset = dataset;
-  buildData();
-  state.clockOffsetMs = 0;
-  state.clockStartReal = Date.now();
-  state.guard = null;
-  render(currentPath);
-  toast(`Demonstração resetada (base ${dataset}). Dados restaurados das fixtures.`, 'info');
-}
-
 // ---------- Inicialização ----------
 async function boot() {
-  // Modo de acesso antes de tudo (issue #22): a shell fica escondida (body.booting) até aqui.
   let det;
   try {
-    det = await auth.detect(); // undefined = servidor sem AUTH_MODE: segue o modo demonstração
+    det = await auth.detect();
   } catch {
     const root = $('#auth-root');
     root.hidden = false;
     root.innerHTML = '<main class="card auth-card"><div class="state state-error" role="alert"><p><strong>Erro:</strong> não foi possível confirmar o acesso ao portal.</p><button type="button" class="btn btn-secondary" onclick="location.reload()">Tentar novamente</button></div></main>';
     return;
   }
-  const perfilReal = det && det.me?.view_mode === 'SINGLE' && auth.perfilOf(det.me);
-  if (det && !perfilReal) { // sem sessão válida, ou sessão sem contexto com tela: volta à tela de acesso
-    if (det.me) await auth.logout().catch(() => {});
+  const perfilReal = det?.me?.view_mode === 'SINGLE' && auth.perfilOf(det.me);
+  if (!perfilReal) {
+    if (det?.me) await auth.logout().catch(() => { });
     location.replace(auth.loginUrl(location.pathname + location.search));
     return;
   }
   document.body.classList.remove('booting');
 
-  try {
-    const res = await fetch('/fixtures.json', { cache: 'no-store' });
-    if (!res.ok) throw new Error(`fixtures ${res.status}`);
-    state.fixtures = await res.json();
-  } catch {
-    $('#main-content').innerHTML = '<div class="state state-error" role="alert"><p><strong>Erro:</strong> não foi possível carregar as fixtures locais do demo.</p><button type="button" class="btn btn-secondary" onclick="location.reload()">Tentar novamente</button></div>';
-    return;
-  }
-  try { const p = sessionStorage.getItem('portal-demo-perfil'); if (PROFILES[p]) state.perfil = p; } catch { /* ignora */ }
-  buildData();
+  const ctxInfo = det.me.context ?? det.me;
+  const contexts = det.me.available_contexts || [];
+  const matchedOpt = contexts.find((c) => c.tenant_id === ctxInfo.tenant_id);
+  identity = {
+    user: det.me.user,
+    context: { tenant_id: ctxInfo.tenant_id, active_scope: ctxInfo.active_scope, legal_name: ctxInfo.legal_name || matchedOpt?.legal_name || '' },
+    contexts,
+  };
+  state.logistica = det.logistica;
+  state.demandas = det.demandas;
+  state.pedidos = det.pedidos;
+  state.produtos = det.produtos;
+  state.fornecimentos = det.fornecimentos;
+  state.mercado = det.mercado;
+  state.negociacoes = det.negociacoes;
+  state.tenantId = identity.context.tenant_id || null;
+  state.legalName = identity.context.legal_name || '';
+  state.availableContexts = contexts;
+  state.perfil = perfilReal;
+  bindAccountDismiss();
 
-  if (det) {
-    identity = { user: det.me.user };
-    state.logistica = det.logistica;
-    state.pedidos = det.pedidos;
-    state.perfil = perfilReal;
-    setupIdentityShell();
-    if (sinoReal()) { // contador do sino: na entrada e a cada minuto com a aba visível
-      // Sessão expirada (401): para de consultar e esconde o contador, que ficaria parado num valor antigo.
-      const falhou = (e) => { if (e.status === 401) { clearInterval(iv); mostrarContador(0); } };
-      const iv = setInterval(() => { if (!document.hidden) atualizarSino().catch(falhou); }, 60_000);
-      atualizarSino().catch(falhou);
-    }
+  if (sinoAtivo()) {
+    const falhou = (e) => { if (e.status === 401) { clearInterval(iv); mostrarContador(0); } };
+    const iv = setInterval(() => { if (!document.hidden) atualizarSino().catch(falhou); }, 60_000);
+    atualizarSino().catch(falhou);
   }
 
   document.addEventListener('click', (e) => {
@@ -315,11 +325,7 @@ async function boot() {
     if (a && !e.ctrlKey && !e.metaKey && !e.shiftKey && e.button === 0) {
       e.preventDefault();
       navigate(a.getAttribute('href'));
-      return;
     }
-    const out = e.target.closest('[data-out]');
-    if (out) outOfScope(out.dataset.out);
-    if (e.target.closest('[data-open-demo]')) openDemoPanel(e.target.closest('[data-open-demo]'));
   });
   window.addEventListener('popstate', async () => {
     const target = normPath(location.pathname) + location.search;
@@ -331,30 +337,24 @@ async function boot() {
     render(target);
   });
 
-  $('#perfil-select').addEventListener('change', (e) => switchProfile(e.target.value));
   $('#menu-toggle').addEventListener('click', () => (document.body.classList.contains('nav-open') ? closeSidebar() : openSidebar()));
   $('#nav-close').addEventListener('click', () => closeSidebar());
   $('#nav-overlay').addEventListener('click', () => closeSidebar());
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && document.body.classList.contains('nav-open')) closeSidebar(); });
   mq.addEventListener('change', () => closeSidebar(false));
-  $('#global-search').addEventListener('submit', (e) => {
-    e.preventDefault();
-    notice('Busca global demonstrativa', '<p>A busca global é apenas ilustrativa: não há busca remota nesta demonstração e nenhuma tela foi alterada. Use os campos de busca locais das listas de Fornecimentos e Fretes.</p>');
+  $('#btn-bell').addEventListener('click', () => { if (sinoAtivo()) abrirNotificacoes(); });
+  $('#btn-account').addEventListener('click', (e) => {
+    e.stopPropagation();
+    const menu = $('#account-menu');
+    if (menu.hidden) {
+      renderAccountMenu();
+      menu.hidden = false;
+      $('#btn-account').setAttribute('aria-expanded', 'true');
+    } else {
+      closeAccountMenu();
+    }
   });
-  $('#btn-bell').addEventListener('click', () => (sinoReal() ? abrirNotificacoes()
-    : notice('Notificações (demonstração)', '<p>Não há central de notificações real nesta demonstração.</p>')));
-  $('#btn-account').addEventListener('click', () => (identity
-    ? notice('Conta', `<p>Sessão de <strong>${esc(identity.user?.name || 'usuário autenticado')}</strong> no Identity-Service. Use “Sair” para encerrar.</p>`)
-    : notice('Conta (demonstração)', '<p>Usuário fictício “João Silva”. Não há login, senha nem conta real: o perfil é escolhido no seletor “Perfil demo”.</p>')));
-  $('#btn-demo').addEventListener('click', (e) => openDemoPanel(e.currentTarget));
 
-  // Gancho de teste: permite que automações acionem os mocks sem depender da interface.
-  window.portalDemo = {
-    state, navigate, reset: resetDemo, switchProfile: (p) => switchProfile(p, { skipGuard: true }),
-    setMock: (k, v) => { if (k in state.mocks) state.mocks[k] = !!v; },
-    advanceClock: (ms) => { state.clockOffsetMs += ms; },
-    rerender: () => render(currentPath),
-  };
   render(location.pathname + location.search, { focus: false });
 }
 
