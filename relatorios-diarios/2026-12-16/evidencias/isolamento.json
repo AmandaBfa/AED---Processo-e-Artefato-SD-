@@ -1,0 +1,53 @@
+{
+ "gerado_em": "2026-12-16T17:28:16-03:00",
+ "verificacoes": [
+  {
+   "id": "iso:/api/v1/demandas",
+   "grupo": "compra-demanda",
+   "titulo": "Uma empresa não abre demandas de outra pelo id",
+   "status": "passou",
+   "detalhe": "40 tentativas bloqueadas (403/404), 15 delas com o mesmo perfil da dona; acessos indevidos: nenhum",
+   "como_reproduzir": "GET /api/v1/demandas/{id de outra empresa}"
+  },
+  {
+   "id": "iso:/api/v1/pedidos",
+   "grupo": "mercado-negociacao-pedidos",
+   "titulo": "Uma empresa não abre pedidos de outra pelo id",
+   "status": "nao_testado",
+   "detalhe": "11 tentativas bloqueadas (403/404), 0 delas com o mesmo perfil da dona; acessos indevidos: nenhum; nenhuma com o mesmo perfil, então o bloqueio pode ser do perfil e não da empresa. Falta conta de uma terceira empresa",
+   "como_reproduzir": "GET /api/v1/pedidos/{id de outra empresa}"
+  },
+  {
+   "id": "iso:/api/v1/negociacoes",
+   "grupo": "mercado-negociacao-pedidos",
+   "titulo": "Uma empresa não abre negociações de outra pelo id",
+   "status": "nao_testado",
+   "detalhe": "6 tentativas bloqueadas (403/404), 0 delas com o mesmo perfil da dona; acessos indevidos: nenhum; nenhuma com o mesmo perfil, então o bloqueio pode ser do perfil e não da empresa. Falta conta de uma terceira empresa",
+   "como_reproduzir": "GET /api/v1/negociacoes/{id de outra empresa}"
+  },
+  {
+   "id": "iso:/api/v1/mercado/negociacoes",
+   "grupo": "mercado-negociacao-pedidos",
+   "titulo": "Uma empresa não abre negociações do Mercado de outra pelo id",
+   "status": "nao_testado",
+   "detalhe": "6 tentativas bloqueadas (403/404), 0 delas com o mesmo perfil da dona; acessos indevidos: nenhum; nenhuma com o mesmo perfil, então o bloqueio pode ser do perfil e não da empresa. Falta conta de uma terceira empresa",
+   "como_reproduzir": "GET /api/v1/mercado/negociacoes/{id de outra empresa}"
+  },
+  {
+   "id": "iso:/api/v1/logistica/entregas",
+   "grupo": "logistica-transporte",
+   "titulo": "Uma empresa não abre entregas de outra pelo id",
+   "status": "nao_testado",
+   "detalhe": "4 tentativas bloqueadas (403/404), 0 delas com o mesmo perfil da dona; acessos indevidos: nenhum; nenhuma com o mesmo perfil, então o bloqueio pode ser do perfil e não da empresa. Falta conta de uma terceira empresa",
+   "como_reproduzir": "GET /api/v1/logistica/entregas/{id de outra empresa}"
+  },
+  {
+   "id": "iso:/api/v1/logistica/solicitacoes",
+   "grupo": "logistica-transporte",
+   "titulo": "Uma empresa não abre solicitações de frete de outra pelo id",
+   "status": "nao_testado",
+   "detalhe": "4 tentativas bloqueadas (403/404), 0 delas com o mesmo perfil da dona; acessos indevidos: nenhum; nenhuma com o mesmo perfil, então o bloqueio pode ser do perfil e não da empresa. Falta conta de uma terceira empresa",
+   "como_reproduzir": "GET /api/v1/logistica/solicitacoes/{id de outra empresa}"
+  }
+ ]
+}

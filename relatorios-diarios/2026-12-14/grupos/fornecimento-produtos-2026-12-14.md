@@ -1,5 +1,5 @@
 # Relatório diário de QA — Fornecimento e Produtos
-<p class='meta'>Dia: 14/12/2026 (segunda-feira) · Gerado em: 2026-12-14 20:02 · Repositório: davicalvarenga/Sistema-MicServ-SD<br>Responsáveis no QA: Kayky Momoli, Gabriel Jonas Lucio</p>
+<p class='meta'>Dia: 14/12/2026 (segunda-feira) · Gerado em: 2026-12-16 17:24 · Repositório: davicalvarenga/Sistema-MicServ-SD<br>Responsáveis no QA: Kayky Momoli, Gabriel Jonas Lucio</p>
 
 ## Resumo
 **Situação:** <span class='st-a'>ATENÇÃO</span>
@@ -13,7 +13,7 @@ Verificações automáticas: **19**. 17 passaram, 0 falharam, 2 com atenção, 0
 | 11/12 | 0 | 0 | 0 | 0 | 1 | <span class='st-c'>SEM TESTE</span> |
 | 12/12 | 0 | 0 | 0 | 0 | 1 | <span class='st-c'>SEM TESTE</span> |
 | 13/12 | 0 | 0 | 0 | 0 | 1 | <span class='st-c'>SEM TESTE</span> |
-| 14/12 | 2 | 17 | 0 | 2 | 0 | <span class='st-a'>ATENÇÃO</span> |
+| 14/12 | 4 | 17 | 0 | 2 | 0 | <span class='st-a'>ATENÇÃO</span> |
 
 ## Erros: o que foi corrigido e o que continua
 ### Nos testes automáticos
@@ -38,6 +38,8 @@ Inclui erros, dúvidas e pendências entre grupos.
 |---|---|---|---|
 | 07:42 | `398ecf3` | Davi Coelho de Alvarenga | Tira o endereço antigo do ALB do teste E2E e do README do kit (#75) |
 | 11:38 | `cb7f12b` | Davi Coelho de Alvarenga | Adiciona a matriz de rastreabilidade de Produtos e Fornecimentos (#76) |
+| 20:11 | `b423609` | gvicentte | fix: itens duplicados |
+| 20:28 | `6efcd5a` | gvicentte | fix: erros amigáveis |
 
 ## Mudanças em relação ao último teste válido
 | Verificação | Antes | Agora |

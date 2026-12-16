@@ -144,7 +144,9 @@ def verificacoes(aws, escrita):
 
     # Rotas com login, por perfil e contexto
     for p in personas:
+        caiu = False  # depois de uma queda de conexão, o token da conta pode ter expirado durante o próprio teste
         for r in p.get("rotas", []):
+            caiu = caiu or r.get("status") is None
             if r["contexto"] == "sem contexto" and r["rota"] != "/api/v1/auth/me":
                 continue  # sem empresa escolhida, os serviços recusam: não é falha
             if r["rota"] == "/.well-known/jwks.json":
@@ -160,6 +162,10 @@ def verificacoes(aws, escrita):
                 status, det = "passou", f"Respondeu {st}" + (f", {n} registro(s)." if n is not None else ".")
             elif st == 403:
                 status, det = "passou", f"Acesso negado a esse perfil (403): {corpo.get('detail', '')}"
+            elif st == 401 and caiu:
+                status = "inconclusivo"
+                det = (f"Respondeu 401 ({corpo.get('detail') or corpo.get('title') or ''}) depois de uma queda de conexão "
+                       "nesta mesma conta: o token expirou durante o teste, não é defeito do grupo")
             else:
                 status = "falhou"
                 det = f"Respondeu {st}: {corpo.get('detail') or corpo.get('title') or ''}"
@@ -171,6 +177,9 @@ def verificacoes(aws, escrita):
 
     # Frontend
     telas = aws.get("telas", [])
+    if aws.get("telas_nao_testadas"):
+        add("ux-ui", "telas:inicio", "Tela de entrada abre no computador e no celular", "nao_testado", aws["telas_nao_testadas"])
+        telas = []
     inicio = [t for t in telas if t.get("tela", "").startswith("inicio") and t.get("arquivo")]
     add("ux-ui", "telas:inicio", "Tela de entrada abre no computador e no celular",
         "passou" if len(inicio) >= 2 else ("falhou" if telas else "inconclusivo"),

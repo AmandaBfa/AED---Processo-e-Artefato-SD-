@@ -1,5 +1,5 @@
 # Relatório diário de QA — Banco de Dados
-<p class='meta'>Dia: 14/12/2026 (segunda-feira) · Gerado em: 2026-12-14 20:02 · Repositório: zzMaverick/BDSD<br>Responsáveis no QA: Amanda Barbosa Ferreira Agapito, Antônio Calixto da Silva, Matheus Silva Pains</p>
+<p class='meta'>Dia: 14/12/2026 (segunda-feira) · Gerado em: 2026-12-16 17:24 · Repositório: zzMaverick/BDSD<br>Responsáveis no QA: Amanda Barbosa Ferreira Agapito, Antônio Calixto da Silva, Matheus Silva Pains</p>
 
 ## Resumo
 **Situação:** <span class='st-a'>ATENÇÃO</span>
@@ -13,7 +13,7 @@ Verificações automáticas: **28**. 25 passaram, 0 falharam, 2 com atenção, 0
 | 11/12 | 0 | 24 | 0 | 0 | 1 | <span class='st-a'>ATENÇÃO</span> |
 | 12/12 | 0 | 24 | 0 | 0 | 1 | <span class='st-a'>ATENÇÃO</span> |
 | 13/12 | 0 | 24 | 0 | 0 | 1 | <span class='st-a'>ATENÇÃO</span> |
-| 14/12 | 2 | 25 | 0 | 2 | 1 | <span class='st-a'>ATENÇÃO</span> |
+| 14/12 | 4 | 25 | 0 | 2 | 1 | <span class='st-a'>ATENÇÃO</span> |
 
 ## Erros: o que foi corrigido e o que continua
 ### Nos testes automáticos
@@ -42,6 +42,8 @@ Inclui erros, dúvidas e pendências entre grupos.
 |---|---|---|---|
 | 19:51 | `5786cc2` | joaopedrolima | feat(produto): adiciona SKU e bloqueia duplicados |
 | 20:01 | `504362f` | joaopedrolima | fix(ci): reconhece extensão SKU no contrato integrado |
+| 20:10 | `f3f2ede` | joaopedrolima | fix(ci): exclui índices únicos do total de apoio |
+| 20:16 | `6a12674` | joaopedrolima | fix(produto): inclui categoria e unidade na unicidade |
 
 ## Mudanças em relação ao último teste válido
 | Verificação | Antes | Agora |

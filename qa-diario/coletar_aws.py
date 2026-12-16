@@ -116,11 +116,18 @@ def diagnosticar_ambiente(tentativas=3, espera=20):
 
 
 def ambiente_do_dia(dia):
-    """Lê o diagnóstico que a coleta gravou, para os outros testes não rodarem contra ambiente inválido."""
+    """Diz se os testes do dia podem rodar contra a AWS.
+
+    Vale o diagnóstico gravado pela coleta e, no dia corrente, também uma checagem feita agora: se o Mac dormir
+    no meio da rodada, o resto dela pode rodar com a AWS já desligada (aconteceu em 15/12, retomada às 08:11)."""
     arq = RAIZ / "dados-brutos" / dia / "aws.json"
-    if arq.exists():
-        return json.loads(arq.read_text(encoding="utf-8")).get("ambiente") or {"valido": True, "motivo": ""}
-    return diagnosticar_ambiente(1)
+    gravado = (json.loads(arq.read_text(encoding="utf-8")).get("ambiente") if arq.exists() else None) or {"valido": True, "motivo": ""}
+    if not gravado["valido"] or dia != datetime.now(TZ).date().isoformat():
+        return gravado
+    agora_ = diagnosticar_ambiente(2, 15)
+    if not agora_["valido"]:
+        agora_["motivo"] = f"No momento deste teste ({datetime.now(TZ):%d/%m %H:%M}): {agora_['motivo']}"
+    return agora_
 
 
 def campo(d, *nomes):

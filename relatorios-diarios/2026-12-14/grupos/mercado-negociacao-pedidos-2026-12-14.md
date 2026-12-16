@@ -1,5 +1,5 @@
 # Relatório diário de QA — Mercado, Negociação e Pedidos
-<p class='meta'>Dia: 14/12/2026 (segunda-feira) · Gerado em: 2026-12-14 20:02 · Repositório: brunnoalexcson/portal-b2b-mercado-negociacao-pedidos<br>Responsáveis no QA: Igor Santos Chediack Pimenta Bueno, Igor Nascimento Balduíno</p>
+<p class='meta'>Dia: 14/12/2026 (segunda-feira) · Gerado em: 2026-12-16 17:24 · Repositório: brunnoalexcson/portal-b2b-mercado-negociacao-pedidos<br>Responsáveis no QA: Igor Santos Chediack Pimenta Bueno, Igor Nascimento Balduíno</p>
 
 ## Resumo
 **Situação:** <span class='st-v'>APROVADO</span>
@@ -13,7 +13,7 @@ Verificações automáticas: **30**. 27 passaram, 0 falharam, 0 com atenção, 0
 | 11/12 | 1 | 0 | 0 | 0 | 1 | <span class='st-c'>SEM TESTE</span> |
 | 12/12 | 4 | 0 | 0 | 0 | 1 | <span class='st-c'>SEM TESTE</span> |
 | 13/12 | 9 | 0 | 0 | 0 | 1 | <span class='st-c'>SEM TESTE</span> |
-| 14/12 | 0 | 27 | 0 | 0 | 3 | <span class='st-v'>APROVADO</span> |
+| 14/12 | 2 | 27 | 0 | 0 | 3 | <span class='st-v'>APROVADO</span> |
 
 ## Erros: o que foi corrigido e o que continua
 ### Nos testes automáticos
@@ -27,11 +27,15 @@ Inclui erros, dúvidas e pendências entre grupos.
 | #63 | [QA] Sem rota para retirar oferta de teste e sem limpeza de pedidos e negociações na AWS | 10/12 | FECHADA hoje |
 | #62 | [QA] Demanda recém-criada responde 404/422 no Mercado por alguns segundos | 10/12 | FECHADA hoje |
 | #61 | [QA] Oferta criada em POST /fornecimentos não aparece na vitrine do Mercado nem abre negociação | 10/12 | FECHADA hoje |
+| #66 | [QA] Leilão sem lance e venda direta recusada geram pedido CANCELADO sem comprador | 14/12 | Aberta |
 | #65 | [QA] Negociação responde 404 sem aviso de espera logo depois de abrir a venda direta | 14/12 | Aberta |
 | #57 | [QA] svc_negociacao lê e altera tabelas do public, contra o NEG-CA-60 | 08/12 | Aberta |
 
 ## O que mudou no código no dia
-Nenhum commit na `main` neste dia.
+| Hora | Commit | Autor | Mensagem |
+|---|---|---|---|
+| 20:33 | `5a5707b` | Brunno Alexcson | docs(mercado): versão final do relatório com o fluxo pelo portal de 14/12 e pendências atualizadas [skip ci] |
+| 20:39 | `afbf061` | Caio Almeida | docs: #42 Negociação e Pedidos com o relatório final do QA de 14/12 [skip ci] |
 
 ## Mudanças em relação ao último teste válido
 | Verificação | Antes | Agora |

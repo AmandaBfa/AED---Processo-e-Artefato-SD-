@@ -1,10 +1,99 @@
 {
-  "coletado_em": "2026-12-14T20:01:49-03:00",
+  "coletado_em": "2026-12-16T17:23:44-03:00",
   "dia": "2026-12-14",
   "grupos": {
     "autenticacao": {
       "repo": "Matheus-Allvz/Identity-Service",
-      "commits": [],
+      "commits": [
+        {
+          "autor": "Matheus-Allvz",
+          "data": "2026-12-13T13:52:40Z",
+          "mensagem": "feat(m02): record the login IP as the session origin and keep it on every refresh rotation",
+          "merge": false,
+          "sha": "9c6f1e5",
+          "hora": "10:52"
+        },
+        {
+          "autor": "Matheus-Allvz",
+          "data": "2026-12-14T23:03:18Z",
+          "mensagem": "docs: user management is now in a GitHub PR, waiting for BDSD#40 and kit-infra#20 (C-142)",
+          "merge": false,
+          "sha": "70aace8",
+          "hora": "20:03"
+        },
+        {
+          "autor": "Matheus-Allvz",
+          "data": "2026-12-14T23:00:39Z",
+          "mensagem": "docs: apply the owner's decisions to the stable release report (C-142)",
+          "merge": false,
+          "sha": "de01e2c",
+          "hora": "20:00"
+        },
+        {
+          "autor": "Matheus-Allvz",
+          "data": "2026-12-14T22:59:40Z",
+          "mensagem": "docs: stable release technical report and documentation index (C-142)",
+          "merge": false,
+          "sha": "a36b487",
+          "hora": "19:59"
+        },
+        {
+          "autor": "Matheus-Allvz",
+          "data": "2026-12-14T15:02:57Z",
+          "mensagem": "docs(user-management): closing documents and prepared request package, nothing sent (T-050)",
+          "merge": false,
+          "sha": "ac687b1",
+          "hora": "12:02"
+        },
+        {
+          "autor": "Matheus-Allvz-Actuar",
+          "data": "2026-12-14T14:57:29Z",
+          "mensagem": "feat(telemetry): user management metrics and mutation log without personal data (T-049)",
+          "merge": false,
+          "sha": "2e94f2c",
+          "hora": "11:57"
+        },
+        {
+          "autor": "Matheus-Allvz-Actuar",
+          "data": "2026-12-14T13:59:48Z",
+          "mensagem": "docs(api): complete openapi.json and post-MVP spec for user management (T-042)",
+          "merge": false,
+          "sha": "a500471",
+          "hora": "10:59"
+        },
+        {
+          "autor": "Matheus-Allvz-Actuar",
+          "data": "2026-12-14T13:44:49Z",
+          "mensagem": "feat(m02): revoke one or all sessions of a user (EP-41, EP-42), checking the session belongs to the target and the admin scope",
+          "merge": false,
+          "sha": "c635bd9",
+          "hora": "10:44"
+        },
+        {
+          "autor": "Matheus-Allvz",
+          "data": "2026-12-14T13:35:48Z",
+          "mensagem": "feat(m02): list user sessions (EP-40) without token values, scoped for tenant admins, audited when the caller is not the owner",
+          "merge": false,
+          "sha": "e678c99",
+          "hora": "10:35"
+        },
+        {
+          "autor": "Matheus-Allvz-Actuar",
+          "data": "2026-12-14T13:49:22Z",
+          "mensagem": "merge: fase baixa, trilha C (T-036, T-037, T-038)",
+          "merge": true,
+          "sha": "c94bf6e",
+          "hora": "10:49"
+        },
+        {
+          "autor": "Matheus-Allvz-Actuar",
+          "data": "2026-12-14T13:49:10Z",
+          "mensagem": "merge: fase baixa, trilha B (T-033, T-039, T-040, T-041)",
+          "merge": true,
+          "sha": "feba5b9",
+          "hora": "10:49"
+        }
+      ],
       "erro": null,
       "issues": [
         {
@@ -57,13 +146,29 @@
         }
       ],
       "ultimo": {
-        "data": "2026-12-10T15:34:15Z",
-        "sha": "26f2fe5"
+        "data": "2026-12-13T13:52:40Z",
+        "sha": "9c6f1e5"
       }
     },
     "fornecimento-produtos": {
       "repo": "davicalvarenga/Sistema-MicServ-SD",
       "commits": [
+        {
+          "autor": "gvicentte",
+          "data": "2026-12-14T23:28:24Z",
+          "mensagem": "fix: erros amigáveis",
+          "merge": false,
+          "sha": "6efcd5a",
+          "hora": "20:28"
+        },
+        {
+          "autor": "gvicentte",
+          "data": "2026-12-14T23:11:01Z",
+          "mensagem": "fix: itens duplicados",
+          "merge": false,
+          "sha": "b423609",
+          "hora": "20:11"
+        },
         {
           "autor": "Davi Coelho de Alvarenga",
           "data": "2026-12-14T14:38:26Z",
@@ -349,20 +454,45 @@
         }
       ],
       "ultimo": {
-        "data": "2026-12-14T14:38:26Z",
-        "sha": "cb7f12b"
+        "data": "2026-12-14T23:28:24Z",
+        "sha": "6efcd5a"
       }
     },
     "mercado-negociacao-pedidos": {
       "repo": "brunnoalexcson/portal-b2b-mercado-negociacao-pedidos",
-      "commits": [],
+      "commits": [
+        {
+          "autor": "Caio Almeida",
+          "data": "2026-12-14T23:39:43Z",
+          "mensagem": "docs: #42 Negociação e Pedidos com o relatório final do QA de 14/12 [skip ci]",
+          "merge": false,
+          "sha": "afbf061",
+          "hora": "20:39"
+        },
+        {
+          "autor": "Brunno Alexcson",
+          "data": "2026-12-14T23:33:23Z",
+          "mensagem": "docs(mercado): versão final do relatório com o fluxo pelo portal de 14/12 e pendências atualizadas [skip ci]",
+          "merge": false,
+          "sha": "5a5707b",
+          "hora": "20:33"
+        }
+      ],
       "erro": null,
       "issues": [
+        {
+          "numero": 66,
+          "titulo": "[QA] Leilão sem lance e venda direta recusada geram pedido CANCELADO sem comprador",
+          "aberta": "2026-12-14T23:34:43Z",
+          "fechada": "2026-12-16T02:54:29Z",
+          "autor": "1kookieh",
+          "url": "https://github.com/brunnoalexcson/portal-b2b-mercado-negociacao-pedidos/issues/66"
+        },
         {
           "numero": 65,
           "titulo": "[QA] Negociação responde 404 sem aviso de espera logo depois de abrir a venda direta",
           "aberta": "2026-12-14T21:14:57Z",
-          "fechada": null,
+          "fechada": "2026-12-16T02:54:25Z",
           "autor": "1kookieh",
           "url": "https://github.com/brunnoalexcson/portal-b2b-mercado-negociacao-pedidos/issues/65"
         },
@@ -426,7 +556,7 @@
           "numero": 57,
           "titulo": "[QA] svc_negociacao lê e altera tabelas do public, contra o NEG-CA-60",
           "aberta": "2026-12-08T14:13:21Z",
-          "fechada": null,
+          "fechada": "2026-12-16T02:54:16Z",
           "autor": "1kookieh",
           "url": "https://github.com/brunnoalexcson/portal-b2b-mercado-negociacao-pedidos/issues/57"
         },
@@ -736,8 +866,8 @@
         }
       ],
       "ultimo": {
-        "data": "2026-12-14T02:34:52Z",
-        "sha": "3ca1fff"
+        "data": "2026-12-14T23:39:43Z",
+        "sha": "afbf061"
       }
     },
     "compra-demanda": {
@@ -749,7 +879,7 @@
           "numero": 45,
           "titulo": "[QA] Demandas abertas: produtoId fora do formato UUID responde 200 e o resumo ecoa o valor enviado",
           "aberta": "2026-12-14T21:14:58Z",
-          "fechada": null,
+          "fechada": "2026-12-16T02:58:35Z",
           "autor": "1kookieh",
           "url": "https://github.com/LuccaStuart/portal-b2b-compra-demanda/issues/45"
         },
@@ -781,7 +911,7 @@
           "numero": 35,
           "titulo": "Adaptar demanda-service ao desenho da migração 006 do Banco",
           "aberta": "2026-12-06T23:32:53Z",
-          "fechada": null,
+          "fechada": "2026-12-16T02:58:47Z",
           "autor": "Daniel-XDU",
           "url": "https://github.com/LuccaStuart/portal-b2b-compra-demanda/issues/35"
         },
@@ -1072,6 +1202,14 @@
       "commits": [
         {
           "autor": "Eduardo Souza",
+          "data": "2026-12-14T23:14:31Z",
+          "mensagem": "Corrigido mensagem de erro na troca de escopo na aba de mercado",
+          "merge": false,
+          "sha": "7b9b349",
+          "hora": "20:14"
+        },
+        {
+          "autor": "Eduardo Souza",
           "data": "2026-12-14T21:17:05Z",
           "mensagem": "Merge branch 'main' para integrar atualizações recentes e resolver conflitos",
           "merge": true,
@@ -1307,13 +1445,29 @@
         }
       ],
       "ultimo": {
-        "data": "2026-12-14T21:17:05Z",
-        "sha": "3ff9f60"
+        "data": "2026-12-14T23:14:31Z",
+        "sha": "7b9b349"
       }
     },
     "banco-de-dados": {
       "repo": "zzMaverick/BDSD",
       "commits": [
+        {
+          "autor": "joaopedrolima",
+          "data": "2026-12-14T23:16:37Z",
+          "mensagem": "fix(produto): inclui categoria e unidade na unicidade",
+          "merge": false,
+          "sha": "6a12674",
+          "hora": "20:16"
+        },
+        {
+          "autor": "joaopedrolima",
+          "data": "2026-12-14T23:10:45Z",
+          "mensagem": "fix(ci): exclui índices únicos do total de apoio",
+          "merge": false,
+          "sha": "f3f2ede",
+          "hora": "20:10"
+        },
         {
           "autor": "joaopedrolima",
           "data": "2026-12-14T23:01:11Z",
@@ -1503,8 +1657,8 @@
         }
       ],
       "ultimo": {
-        "data": "2026-12-14T23:01:11Z",
-        "sha": "504362f"
+        "data": "2026-12-14T23:16:37Z",
+        "sha": "6a12674"
       }
     },
     "infraestrutura": {
