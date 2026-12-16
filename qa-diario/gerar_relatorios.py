@@ -546,9 +546,9 @@ def rel_professor(dia, por_grupo, commits, mud, logs, aws, telas, nota, atual):
     esc = next((x for x in total if x["id"] == "escrita:demanda"), None)
     integ.append(("Gravar dados de negócio (criar demanda)", ROTULO[esc["status"]] if esc else "Não testado"))
     pl = [x for x in total if x["id"].startswith("portal:login:")]
-    integ.append(("Login pelo portal web", f"{sum(1 for x in pl if x['status'] == 'passou')} de {len(pl)} contas"))
+    integ.append(("Login pelo portal web", f"{sum(1 for x in pl if x['status'] == 'passou')} de {len(pl)} contas" if pl else "Não testado"))
     pdemo = next((x for x in total if x["id"] == "portal:demo"), None)
-    integ.append(("Portal web mostra dados das APIs", "Sim" if not pdemo or pdemo["status"] == "passou" else f"Em parte: {pdemo['detalhe']}"))
+    integ.append(("Portal web mostra dados das APIs", "Não testado" if not pdemo else "Sim" if pdemo["status"] == "passou" else f"Em parte: {pdemo['detalhe']}"))
     md += [tabela(integ, ["Item", "Situação"]) if valido else "Não testado neste dia.", ""]
     falhas = [x for x in total if x["status"] == "falhou"]
     md += ["## 4. Principais falhas encontradas"]

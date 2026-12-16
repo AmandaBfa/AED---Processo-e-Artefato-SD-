@@ -29,8 +29,8 @@ Em 15/12/2026 (terça-feira), a rodada automatizada do QA (scripts criados e exe
 | Login com as contas de teste | 4 de 4 |
 | Troca de empresa e perfil | 7 de 7 |
 | Gravar dados de negócio (criar demanda) | Não testado |
-| Login pelo portal web | 0 de 0 contas |
-| Portal web mostra dados das APIs | Sim |
+| Login pelo portal web | Não testado |
+| Portal web mostra dados das APIs | Não testado |
 
 ## 4. Principais falhas encontradas
 Nenhuma falha automática neste dia.

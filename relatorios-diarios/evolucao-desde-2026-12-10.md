@@ -1,7 +1,9 @@
 # Evolução do QA — Portal B2B — 10/12 a 16/12/2026
-<p class='meta'>Gerado em: 2026-12-16 17:28 · Testes automáticos criados e executados pelo Claude (agente de IA) para o grupo de QA</p>
+<p class='meta'>Gerado em: 2026-12-16 18:07 · Testes automáticos criados e executados pelo Claude (agente de IA) para o grupo de QA</p>
 
 > **Dias sem teste válido da AWS: 11/12, 12/12, 13/12.** A rodada usou o endereço antigo da AWS, que a Infra passou a recusar em 10/12 às 23:37. Foi erro do QA, não dos grupos. Nesses dias só valem os testes do banco, os commits, as issues e os testes manuais das duplas.
+
+> **15/12 foi testado em parte.** O Mac que roda a rodada entrou em repouso às 23:15 e ela só continuou com a AWS já desligada. Valem a saúde da AWS, os logins, as rotas, o banco e os commits; telas, escrita, segurança, duplicidade e isolamento ficaram sem teste.
 
 ## Situação por dia
 | Grupo | 10/12 | 11/12 | 12/12 | 13/12 | 14/12 | 15/12 | 16/12 |

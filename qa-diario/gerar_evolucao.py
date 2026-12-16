@@ -21,6 +21,9 @@ def main():
     if invalidos:
         md += [f"> **Dias sem teste válido da AWS: {', '.join(invalidos)}.** A rodada usou o endereço antigo da AWS, que a Infra passou a recusar em 10/12 às 23:37. "
                "Foi erro do QA, não dos grupos. Nesses dias só valem os testes do banco, os commits, as issues e os testes manuais das duplas.", ""]
+    if any(d.isoformat() == "2026-12-15" for d, _ in dias):
+        md += ["> **15/12 foi testado em parte.** O Mac que roda a rodada entrou em repouso às 23:15 e ela só continuou com a AWS já desligada. "
+               "Valem a saúde da AWS, os logins, as rotas, o banco e os commits; telas, escrita, segurança, duplicidade e isolamento ficaram sem teste.", ""]
     md += ["## Situação por dia",
            tabela([(g["nome"], *[SEMAFORO[r["status"][g["id"]]] for _, r in dias]) for g in GRUPOS], ["Grupo", *cab]), "",
            "## Commits por dia",
