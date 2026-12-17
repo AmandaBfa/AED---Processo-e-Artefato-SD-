@@ -32,10 +32,11 @@ entre oferta e demanda.
 | Item | Situação |
 |---|---|
 | Estrutura do repositório e documentação inicial | Pronto |
-| Contratos dos eventos (JSON Schema + exemplo) | Pronto (proposta, em validação com o grupo de Mercado) |
-| Serviço no ar com endpoint de saúde (`/saude`) | Pronto (esqueleto) |
-| Ambiente Docker (Postgres, Redpanda, serviço) | Esqueleto, valores provisórios |
+| Contratos dos eventos (JSON Schema + exemplo) | Pronto: validados com o grupo de Mercado |
+| Serviço no ar com endpoints de saúde | Pronto: `/health/ready`, `/health/live` e `/saude` (compatibilidade) |
+| Ambiente Docker (Postgres, Redpanda, serviço) | Pronto: `docker-compose` sobe tudo localmente; em produção, imagem no ECR e deploy na AWS |
 | API de demandas (criar, listar, consultar, cancelar) | Pronta e testada, com JWT RS256 do Identity (JWKS), paginação, erros RFC 7807, `/metrics` e `X-Correlation-Id` |
+| Consulta de demandas abertas para quem oferta | Pronta: `GET /api/v1/demandas/abertas` e `/abertas/resumo`, só leitura, escopo `SUPPLIER` ou `TENANT_ADMIN`, sem expor comprador nem preço máximo |
 | Persistência em Postgres e publicação com outbox | Pronta: demanda e evento na mesma transação; publicador envia ao Kafka; réplicas compartilham o banco |
 | Consumo de `produto_cadastrado` / `produto_atualizado` | Pronto: evento marcado como processado; produto e unidade são validados direto em `public.produto` (esquema oficial do BDSD) |
 | Consumo de `produto_excluido` (cancela demandas do produto e recusa novas) | Pronto (Postgres e memória); tópico configurável por `TOPICO_PRODUTO_EXCLUIDO` |
@@ -49,7 +50,7 @@ entre oferta e demanda.
 | Especificação para o QA | [`docs/especificacoes/ESP-01-demanda-service.md`](docs/especificacoes/ESP-01-demanda-service.md) |
 | Previsão, alertas, reposição, orçamento | Dependem de decisão (ver [seção 12](#12-decisões-em-aberto)) |
 
-> Esta tabela reflete o estado real do repositório. O que está como "Planejado" ainda não foi implementado.
+> Esta tabela reflete o estado real do repositório.
 
 ---
 
@@ -197,6 +198,8 @@ e [`comum/contratos/`](comum/contratos/).
 | POST | `/api/v1/demandas` | Cria uma demanda (única ou recorrente). 201 + `Location` |
 | GET | `/api/v1/demandas?page=1&size=10&sort=criadoEm,desc` | Lista as demandas do comprador (`size` de 1 a 100; acima disso, 422; `sort` por `criadoEm`, `prazoDesejado`, `quantidade`, `precoMaximo`, `status`, `tipo` ou `produtoId`) |
 | GET | `/api/v1/demandas/{id}` | Consulta uma demanda |
+| GET | `/api/v1/demandas/abertas?produtoId=&uf=&tipo=&page=1&size=10&sort=criadoEm,desc` | **Fornecedor ou administrador da empresa.** Demandas `ATIVA` de todas as empresas. Filtros opcionais; `sort` por `criadoEm`, `prazoDesejado`, `quantidade`, `tipo` ou `produtoId` |
+| GET | `/api/v1/demandas/abertas/resumo?produtoId=` | **Fornecedor ou administrador da empresa.** Total de demandas `ATIVA` e quantidade somada do produto, no geral e por UF. Sem demanda aberta: zeros |
 | DELETE | `/api/v1/demandas/{id}` | Cancela uma demanda (muda o status, não apaga). 204, idempotente |
 | GET | `/health`, `/health/live`, `/saude` | Vivo: 200 enquanto o processo está de pé |
 | GET | `/health/ready` | Pronto: 200 com Postgres e Kafka acessíveis, 503 caso contrário |
@@ -205,7 +208,8 @@ e [`comum/contratos/`](comum/contratos/).
 Regras:
 - O token é o RS256 emitido pelo Identity, validado com a chave pública do JWKS (`JWT_JWKS_URL`, cache de 1 h).
 - O comprador vem **do token** (claim `tenant_id`), nunca do corpo: `compradorId` no corpo dá 422.
-- Sem token, token inválido ou `view_mode` diferente de `SINGLE`: 401. `active_scope` diferente de `BUYER`: 403.
+- Sem token, token inválido ou `view_mode` diferente de `SINGLE`: 401. `active_scope` diferente do exigido pela rota: 403 (`SUPPLIER` ou `TENANT_ADMIN` em `/abertas` e `/abertas/resumo`, `BUYER` nas demais).
+- `/abertas` e `/abertas/resumo` **não** devolvem `compradorId`, `precoMaximo` nem `criadoPor`, e recusam (422) ordenar por `precoMaximo`: a ordem já revelaria quem paga mais.
 - HS256 com `JWT_SECRET_KEY` só existe para testes e desenvolvimento; em produção a variável fica vazia.
 - Demanda de outro comprador responde 404 (só o dono consulta e cancela).
 - `quantidade` e `precoMaximo` aceitam no máximo 2 casas decimais (422 caso contrário). `uf` e `cidade` perdem os espaços das pontas; `uf` vira maiúscula.
@@ -252,7 +256,7 @@ Pontos previstos para a implementação e para o relatório:
 | Grupo | Relação | O que precisamos combinar |
 |---|---|---|
 | Mercado, Negociação/Leilão e Pedidos | Consome nossos eventos | Campos de `demanda_criada` e `demanda_recorrente_gerada`; evento de cancelamento; repasse do `destino` à Logística |
-| Fornecimento e Produtos | Fornecemos validação com os eventos deles | Tópicos de atualização/exclusão de produto; se consumimos `estoque_atualizado` |
+| Fornecimento e Produtos | Fornecemos validação com os eventos deles; o fornecedor consulta as demandas abertas em `GET /api/v1/demandas/abertas` (token `SUPPLIER` ou `TENANT_ADMIN`, via gateway) | Tópicos de atualização/exclusão de produto; se consumimos `estoque_atualizado`; se os campos e filtros da consulta atendem |
 | Autenticação | Token JWT | Algoritmo (HS256 ou RS256), issuer, audience, claim `tenant_id` |
 | Infraestrutura | Kafka, gateway, Docker | Porta, schema, tópicos, `demanda.dlt`, rotas |
 | Banco de Dados | Schema `demanda` | Quem escreve o DDL |
@@ -264,23 +268,45 @@ Pontos previstos para a implementação e para o relatório:
 
 ## 10. Como rodar
 
-Requisitos: Docker Desktop aberto.
+### 10.1. Rodar do zero para avaliação (recomendado)
+
+Sobe tudo — Postgres (com o esquema oficial do Banco + um produto de exemplo), Redpanda (Kafka) e o serviço — com **um comando**. Não precisa de mais nada além do Docker.
+
+Requisito: **Docker Desktop aberto**.
 
 ```bash
-cp .env.example .env        # ajuste as senhas se quiser
-docker compose up -d --build
-docker compose ps           # aguarde ficar healthy/running
+cd local
+docker compose up --build
 ```
 
-Verificar o serviço: http://localhost:8104/saude
+Na primeira subida o Postgres aplica o esquema (pode levar ~1 min). Quando o serviço estiver de pé, abra o Swagger:
 
-Testes unitários, sem Docker:
+**http://localhost:8104/docs**
+
+**1. Gerar um token (crachá) para autenticar.** O ambiente local aceita tokens de teste HS256. Em outro terminal:
 
 ```bash
-cd services/demanda-service
-python -m venv .venv
-pip install -r requirements-test.txt
-pytest
+docker exec demanda-demo python -c "import jwt,time; print(jwt.encode({'sub':'usr-1','tenant_id':'11111111-1111-1111-1111-111111111111','active_scope':'BUYER','view_mode':'SINGLE','exp':int(time.time())+3600}, 'segredo-de-teste-com-pelo-menos-32-bytes!', algorithm='HS256'))"
+```
+
+No Swagger, clique em **Authorize**, cole o token (só o `eyJ...`, sem "Bearer") e confirme.
+
+**2. Criar uma demanda** — POST `/api/v1/demandas` → **Try it out** → cole o corpo → **Execute**:
+
+```json
+{"produtoId":"22222222-2222-2222-2222-222222222222","unidade":"UN","quantidade":100,"precoMaximo":9.90,"destino":{"cidade":"Goiânia","uf":"GO"},"tipo":"UNICA"}
+```
+
+Deve responder **201** com a demanda criada.
+
+**3. Listar** — GET `/api/v1/demandas` → **Execute**: a demanda recém-criada aparece (com paginação e ordenação).
+
+**4. Demandas abertas (visão do fornecedor)** — gere um token com `active_scope` igual a `SUPPLIER` (troque no comando acima) e use `GET /api/v1/demandas/abertas` e `/abertas/resumo`.
+
+Conferir que a demanda foi gravada no banco (opcional):
+
+```bash
+docker exec pg-demo psql -U teste -d portal_b2b -c "SELECT id, produto_id, quantidade_desejada, status FROM public.demanda ORDER BY data_criacao DESC LIMIT 5;"
 ```
 
 Derrubar tudo e apagar os dados:
@@ -289,7 +315,26 @@ Derrubar tudo e apagar os dados:
 docker compose down -v
 ```
 
-> Portas, usuário e senha do banco são **provisórios** e precisam ser alinhados com o `portal-b2b-kit-infra`.
+> O esquema em `local/bdsd/` é de autoria do grupo de Banco (`zzMaverick/BDSD`); está incluído apenas para a avaliação local (ver `local/bdsd/ATRIBUICAO.md`).
+
+### 10.2. Rodar integrado ao kit de Infraestrutura
+
+Em produção e integração, o Postgres e o Redpanda são providos pelo `portal-b2b-kit-infra`; neste modo sobe apenas o serviço, apontando para eles via `.env`:
+
+```bash
+cp .env.example .env        # preencha os endereços do kit de Infra
+docker compose up -d --build
+docker compose ps           # aguarde ficar healthy/running
+```
+
+### 10.3. Testes unitários (sem Docker)
+
+```bash
+cd services/demanda-service
+python -m venv .venv
+pip install -r requirements-test.txt
+pytest
+```
 
 ---
 
@@ -300,6 +345,7 @@ docker compose down -v
 ├── README.md
 ├── docker-compose.yml            # ambiente de desenvolvimento
 ├── .env.example
+├── local/                        # ambiente autossuficiente p/ avaliação (compose + esquema BDSD + seed)
 ├── comum/                        # código compartilhado: envelope de eventos, JWT, erros
 │   └── contratos/                # JSON Schemas e exemplos dos eventos
 ├── services/

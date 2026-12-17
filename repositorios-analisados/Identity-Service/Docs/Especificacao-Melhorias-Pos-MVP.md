@@ -1,6 +1,6 @@
 # Especificação das Melhorias Pós-MVP — Identity-Service B2B
 
-> **Estado:** Aprovado para construção · **Data:** 2026-11-16
+> **Estado:** Aprovado para construção · **Data:** 2026-11-16 · **Situação em 2026-12-14:** tudo construído e publicado, exceto a NEW-11 (encerrada); ver o §9 e o [relatório técnico da versão estável](Relatorio-Tecnico-Versao-Estavel.md)
 > **Origem:** [Guia-Onboarding-e-Matriz-Melhorias.md](Guia-Onboarding-e-Matriz-Melhorias.md) (Parte 1) e [Relatorio-Analise-e-Melhorias-Identity.md](Relatorio-Analise-e-Melhorias-Identity.md)
 > **Relação com a spec v2:** a especificação congelada em `Etapa2/spec-v2/` (Gate 4, `spec.sha256`) **não é alterada**. Este documento é a adenda viva que estende os contratos `40` e os dados `30` para as melhorias abaixo (seis construídas, a NEW-08 construída na branch e a NEW-09 com requisitos propostos e construção pendente); a rastreabilidade para o registo está em `Etapa2/spec-v2/90-registo.md` §12.
 
@@ -835,6 +835,32 @@ O procedimento completo em duas rodadas e as variáveis das contas de serviço e
 
 ---
 
+## 6H. Gestão de usuários (spec 006)
+
+Entrega em três fases (alta, média e baixa) sobre o mesmo esquema, com a documentação completa das rotas em `src/IdentityService/Modules/M15Docs/openapi.json` (Swagger UI em `/swagger`). **Papéis personalizados (REQ-013, EP-48 a EP-50) estão adiados e não fazem parte desta entrega**; o catálogo de papéis (`GET /api/v1/roles`) segue só com os papéis globais.
+
+| Rota | Quem pode | Resumo |
+|---|---|---|
+| `DELETE /api/v1/tenants/{tenant_id}/members/{member_id}` | `PLATFORM_ADMIN` ou `membro:remover` no tenant | Remove o vínculo; derruba as sessões do usuário no tenant. Último dono/administrador → `409 ERR-CTX-009`. |
+| `PUT .../members/{member_id}/roles` | `PLATFORM_ADMIN` ou `membro:editar` | Substitui os papéis; sem escalar além dos papéis do chamador. |
+| `DELETE /api/v1/users/{user_id}` e `POST .../restore` | `PLATFORM_ADMIN` | Exclusão lógica e restauração, que devolve o **status anterior à exclusão** (ADR-26); conta anonimizada → `409 ERR-CTX-009`. |
+| `PATCH .../members/{member_id}` e `.../status` | `membro:editar` / `usuario:suspender` | Edita `is_owner`/`can_view_group`; suspende ou reativa o vínculo no tenant. |
+| `PATCH /api/v1/users/{user_id}` | titular ou `PLATFORM_ADMIN` | Edita o nome. |
+| `POST .../email-change` e `.../email-change/confirm` | titular (pedido: ou `PLATFORM_ADMIN`) | Troca de e-mail por código enviado ao novo endereço (3 pedidos/hora → `429 ERR-REQ-005`; envio desligado → `503`). **Depois da confirmação todas as sessões caem e o titular entra de novo com o e-mail novo.** |
+| `POST .../unlock` | `PLATFORM_ADMIN` ou `usuario:suspender` no alcance | Destrava conta `LOCKED`. |
+| `GET .../sessions`, `DELETE .../sessions`, `DELETE .../sessions/{session_id}` | titular, `PLATFORM_ADMIN`, `TENANT_ADMIN` com `membro:editar` no alcance | Lista e revoga sessões; o `TENANT_ADMIN` não vê o IP; sessão alheia → `404`. |
+| `GET .../audit-events` | `PLATFORM_ADMIN` ou `TENANT_ADMIN` com `auditoria:ler` | Histórico do usuário com chaves permitidas por tipo; IP só para `PLATFORM_ADMIN`. |
+| `POST /api/v1/tenants/{tenant_id}/users` com `credential_mode: INVITE`, `POST .../users/{user_id}/invite`, `POST /api/v1/auth/invite/accept` | admin do tenant / anônima | Convite por e-mail com código; reenvio troca código e prazo; aceite define a senha (`401` genérico para qualquer recusa). |
+| `GET .../data-export`, `POST .../anonymization-request`, `POST .../anonymize` | titular / `PLATFORM_ADMIN` | Exportação dos dados, pedido do titular e anonimização manual feita pelo administrador da plataforma (sem prazo automático; o e-mail de conta excluída fica reservado até a anonimização). |
+
+Efeitos a conhecer:
+
+- **Suspensão por grupo** (`PATCH /api/v1/users/{user_id}/status`, `scope: GROUP`): passa a derrubar também o access token do usuário (denylist), além do refresh nos tenants do grupo. O contrato da rota não mudou.
+- **Token validado offline**: serviços que só conferem a assinatura enxergam a revogação com atraso de até **15 minutos** (a vida do access token); o Identity e o `introspect` recusam na hora.
+- **Erros**: `ERR-CTX-009` (409) protege o último administrador, dono ou `PLATFORM_ADMIN` ativo, a auto-exclusão e a restauração de conta anonimizada; `ERR-REQ-005` (429) limita pedidos; `ERR-SYS-002` (503) indica Redis, fila ou envio de e-mail indisponíveis, com a operação desfeita.
+- **Auditoria**: a lista de tipos passa a **36** (acrescenta, entre outros, `SESSIONS_LISTED`, `SESSION_REVOKED`, `INVITE_SENT`, `INVITE_ACCEPTED`, `USER_ANONYMIZED`, `DATA_EXPORTED`). A anonimização troca o IP das linhas da pessoa por `0.0.0.0` e remove as chaves pessoais, sem apagar linha (ADR-25; a pergunta Q-1, se o IP pode ficar, segue aberta).
+- Escritas aceitas só sem `act` (suporte); leituras aceitam `act`.
+
 ## 7. Impacto consolidado nos contratos
 
 | ID | Método e path | Módulo | UT |
@@ -895,3 +921,6 @@ A contagem canónica de testes é atualizada no Guia a cada UT (linha de base: 4
 | NEW-11 | `feat/ma/empresa-public-sync` (só local, mantida como histórico) | **Encerrada sem publicação** (D-37; D-39 após o fecho da BDSD#27): T-001 a T-005 feitas só na branch, T-006 a T-012 canceladas; substituída pelo EV-06 da NEW-12 | — | — |
 | NEW-12 | `feat/ma/empresa-evento-cdc` (trilhas `-a` e `-b` mescladas) | Concluída na branch (T-001 a T-010; EV-06 `empresa_atualizada`, migração `AddEmpresaAtualizadaTopic`, carga inicial, D-37/ADR-17); PR aberto (#55, merge só depois do DDL da BDSD#30); operação na AWS (T-011) autorizada pela pessoa em 2026-12-09, em andamento | #55 | 44 (`M04EmpresaEstadoTests` 25, `EmpresaEstadoCargaTests` 12, `M11EmpresaEstadoTopicoTests` 5, `EmpresaEstadoMetricasTests` 2) → total 707 (496 + 211); a linha de base da T-001 era 663 (452 + 211) |
 | NEW-13 | `feat/ma/esqueci-senha-email` (trilhas `-a` e `-b`, mais `feat/ma/esqueci-senha-docs` e `feat/ma/esqueci-senha-metricas`, todas juntas no tronco) | Construída na branch (T-001 a T-013; sem migração); sem PR aberto; operação (T-014) pendente da confirmação explícita da pessoa | — | 108 novos (`PasswordResetPedidoTests` 23, `PasswordResetResendTests` 23, `PasswordResetConfirmaTests` 21, `PasswordResetLimitesTests` 10, `PasswordResetCodigoTests` 7 + 1 unitário, `PasswordResetAvisoTests` 5, `PasswordResetMetricasTests` 5, `PasswordResetModelosTests` 4, `PasswordResetSettingsTests` 4, `PasswordResetConfigTests` 3, `PasswordResetResendRegistroTests` 2) → total 771 (560 + 211); a linha de base da T-001 era 663 (452 + 211) |
+| Gestão de usuários (spec 006) | `feat/ma/gestao-usuarios` (trilhas `-a`, `-b` e `-c` mescladas no tronco) | **Publicada** (fases 0 a 3; fase 4 de papéis personalizados adiada, C-134, trabalho futuro): na `main` pelo PR #70 e implantada na VPS; AWS desligada, então o Pedido 1 aos DBAs e o tópico à kit-infra (`Docs/GestaoUsuarios-Pacote-Pedidos.md`) não bloqueiam nada; registro D-40 e §6H | #70 | total 1222 (1011 + 211) na rodada do C-153; a linha de base da T-001 era 815 (604 + 211) |
+
+**Estado em 2026-12-16 (cartões C-142 e C-154).** As linhas acima guardam a situação de quando foram escritas. Hoje todas as UTs desta tabela, incluindo a gestão de usuários (PR #70), menos a NEW-11 (encerrada), estão na `main` e publicadas: NEW-08 pelo PR #29, NEW-09 pelo #35, NEW-10 pelos #42 a #45, NEW-12 pelos #55, #64 e #65 (operação na AWS feita) e NEW-13 pelos #58, #62, #63, #67 e #68. A suíte da `main` tem 1.222 testes (211 de aceite e 1.011 de unidade e integração), sem falhas nem testes pulados, na rodada do C-153; eram 815 antes da gestão de usuários. A AWS foi desligada em 2026-12-16. O estado consolidado, com riscos e próximos passos, está em [`Relatorio-Tecnico-Versao-Estavel.md`](Relatorio-Tecnico-Versao-Estavel.md).

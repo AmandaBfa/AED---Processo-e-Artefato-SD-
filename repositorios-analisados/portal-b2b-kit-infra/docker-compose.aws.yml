@@ -7,7 +7,7 @@
 # Topologia Redpanda 2+1 (producao/HA - RFI-07, RNF-04, RNF-42):
 #   Para ativar o broker local rp-0 (app1) / rp-1 (app2) formando quorum de 3
 #   brokers com rp-2 (msg), defina COMPOSE_PROFILES=redpanda-cluster no .env
-#   (mantido desligado em integracao por economia enquanto app2 estiver parada).
+#   (ativo em integracao, hml e prod em modo ativo-ativo).
 # ==============================================================================
 
 networks:
@@ -148,7 +148,9 @@ services:
       NODE_NAME: ${NODE_NAME:-app1}
       APP_VERSION: ${APP_VERSION:-1.0.0}
       HEALTH_MODE: single
-      HEALTH_STRICT_MODE: ${HEALTH_STRICT_MODE:-false}
+      HEALTH_STRICT_MODE: ${HEALTH_STRICT_MODE:-true}
+      HEALTH_EXPOSE_DETAILS: ${HEALTH_EXPOSE_DETAILS:-false}
+      HEALTH_ALLOW_FULL_QUERY: ${HEALTH_ALLOW_FULL_QUERY:-false}
       DB_HOST: ${RDS_HOST}
       DB_PORT: ${DB_PORT:-5432}
       KAFKA_BOOTSTRAP_SERVERS: ${KAFKA_BOOTSTRAP_SERVERS:-${MSG_PRIVATE_IP}:19092}
